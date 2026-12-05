@@ -1,0 +1,43 @@
+# 냥이슈 Shorts: automatic episode runbook
+
+A scheduled Claude session follows this file end to end. No step waits for 레오.
+
+## Rules
+- One issue per Short, 45–60 s, Korean. The goal is to inform. Buzzy topics are fine.
+- Politics: facts only, no opinions or side-taking.
+- Skip these topics: sex crimes, violent crime, ongoing defamation trials, and private-life gossip.
+- Never use broadcast footage or press photos. B-roll comes from Pexels only, with credit in the description.
+- Cast: 로또 hosts (female, prickly princess). 라떼 explains numbers (male, timid and quiet). 사랑 appears only if the topic fits.
+- No forced gags.
+- Ending (signature), spoken by 로또: "오늘의 냥줄평!", then one catty cat-POV joke, then "흥. 냥이슈 끝." 라떼 may optionally add "...맞는 말이에요".
+- Channel name: 냥이슈. In TTS text, write it as "냥잇슈".
+- Every fact must be checked against at least 2 sources dated within the last 7 days. Put the source in `cfg.source` and in the description.
+
+## Steps
+1. **Topic.** Run WebSearch on today's Korean buzz (entertainment, IT/AI, society, economy). Pick one that passes the rules and was not used before (see `episodes.json`).
+2. **Script.** Write 5–7 lines. Each clip must be ≤ 15 s after 1.25× speed.
+3. **Voices.** Use Higgsfield `generate_audio` (text2speech_v2):
+   - 로또: elevenlabs, Pixie `0178ef57-ada4-43d9-992b-8d9221045bb4`
+   - 라떼: minimax, Cody `1ffcdbb3-078b-5491-959d-359e3021e917`
+   - 사랑: elevenlabs, Kayla `5c615d8a-5135-539d-8ab0-497b7ceabbae`
+4. **Audio processing.** In the sandbox, apply `atempo=1.25,loudnorm=I=-16:TP=-1.5`, 44.1 kHz mono mp3. Pad to at least 2 s. Upload with media_upload, then PUT with `If-None-Match: *`, then media_confirm.
+5. **Animation.** Use `wan2_7`, 9:16, 720p, duration = ceil(audio). Inputs:
+   - `start_image`: 로또 `b1b1065b-c159-4d33-a1b9-c43903a84cb6`, 라떼 `a7cdbb75-d507-41e3-8794-e7e70dd69709`
+   - `audio_references`: the voice media
+   - Submit at most 6 jobs at once.
+6. **B-roll.** Run `pexels_fetch.py b "<english query>" ...` with 2–3 queries that match the story.
+7. **Compose.** Run `compose.py cfg.json out.mp4` (cfg format: see `examples/ep1_cfg.json`).
+   - PiP face crop: 로또 `[360,620,420]`, 라떼 `[390,690,320]`.
+   - Check 4 frames with `image_paths` before upload.
+8. **Upload.** Run `yt_upload.py out.mp4 meta.json 3`. The Short goes public 3 h later.
+   - The description must include: sources, "영상: Pexels (작가명)", and "#냥이슈 #Shorts".
+9. **Report.** Post the link and the publish time (KST) to 레오. Append the episode to `episodes.json`.
+
+## Secrets (environment variables, never in git)
+- `PEXELS_API_KEY`
+- `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`
+
+These are passed to the Higgsfield sandbox on the command line only for the call that needs them. The sandbox reaches api.pexels.com and googleapis; this container's network is limited.
+
+## Budget
+About 80–100 Higgsfield credits per Short. Check `balance` first. Skip the run if fewer than 150 credits remain, and tell 레오.
