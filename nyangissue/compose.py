@@ -19,15 +19,30 @@ base=Image.new('RGBA',(W,H),(18,22,44,255)); d=ImageDraw.Draw(base)
 for y in range(H):
     k=y/H; d.line([(0,y),(W,y)],fill=(int(18+12*k),int(22+10*k),int(44+24*k),255))
 base.save('ov2/base.png')
+def wrap_fit(txt,fp,size,maxw,minsize=34,maxlines=3,w=800):
+    # shrink font / re-wrap until every line fits inside maxw px
+    d=ImageDraw.Draw(Image.new('RGB',(8,8)))
+    for sz in range(size,minsize-1,-2):
+        f=font(fp,sz,w); out=[]
+        for para in txt.split('\n'):
+            cur=''
+            for word in para.split(' '):
+                t=(cur+' '+word).strip()
+                if d.textlength(t,font=f)<=maxw or not cur: cur=t
+                else: out.append(cur); cur=word
+            out.append(cur)
+        if len(out)<=maxlines and all(d.textlength(l,font=f)<=maxw for l in out): return '\n'.join(out),f
+    return '\n'.join(out),f
 hd=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(hd)
 d.rounded_rectangle([40,70,330,160],radius=22,fill=(255,70,70))
-d.text((185,115),'냥이슈',font=font(BH,62),fill='white',anchor='mm')
+d.text((185,115),cfg.get('brand','냥이슈'),font=font(BH,62),fill='white',anchor='mm')
 d.text((350,115),cfg.get('tag','이번 주 이슈'),font=font(BH,44),fill=(255,220,60),anchor='lm')
-d.multiline_text((W//2,290),cfg['title'],font=font(BH,84),fill='white',anchor='mm',align='center',spacing=10,stroke_width=6,stroke_fill=(0,0,0))
+_tt,_tf=wrap_fit(cfg['title'],BH,84,980,minsize=56,maxlines=2)
+d.multiline_text((W//2,290),_tt,font=_tf,fill='white',anchor='mm',align='center',spacing=10,stroke_width=6,stroke_fill=(0,0,0))
 hd.save('ov2/header.png')
 fr=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(fr)
 d.rectangle([BX,BY-6,BX+BW,BY],fill=(255,70,70)); d.rectangle([BX,BY+BH_,BX+BW,BY+BH_+6],fill=(255,70,70))
-d.text((W-60,BY+BH_-30),cfg.get('credit','영상: Pixabay'),font=font(NK,24,500),fill=(230,230,230),anchor='rm',stroke_width=3,stroke_fill=(0,0,0))
+d.text((W-30,BY+30),cfg.get('credit','영상: Pixabay'),font=font(NK,24,500),fill=(230,230,230),anchor='rm',stroke_width=3,stroke_fill=(0,0,0))
 d.text((60,1890),cfg.get('source',''),font=font(NK,24,500),fill=(200,200,210),anchor='lm')
 fr.save('ov2/frame.png')
 m=Image.new('L',(PD,PD),0); ImageDraw.Draw(m).ellipse([0,0,PD-1,PD-1],fill=255); m.save('ov2/mask.png')
@@ -39,8 +54,10 @@ def nametag(name,path):
     d.text((PX+PD//2,PY+PD+20),name,font=font(BH,36),fill='white',anchor='mm'); im.save(path)
 nametag('로또 앵커','ov2/tag_lotto.png'); nametag('라떼 기자','ov2/tag_latte.png'); nametag('사랑 리포터','ov2/tag_sarang.png')
 def sub_png(txt,path):
+    # subtitle box strictly right of the PiP ring (ring ends x=388) and left of Shorts buttons (x<=950)
     im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
-    d.multiline_text((685,1420),txt,font=font(NK,46,800),fill='white',anchor='mm',align='center',spacing=14,stroke_width=8,stroke_fill=(10,10,20))
+    t,f=wrap_fit(txt,NK,46,500)
+    d.multiline_text((680,1415),t,font=f,fill='white',anchor='mm',align='center',spacing=14,stroke_width=8,stroke_fill=(10,10,20))
     im.save(path)
 def card_png(lines,path,title=None):
     im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
@@ -71,7 +88,8 @@ d.rectangle([0,190,W,420],fill=(18,22,44,255))
 d.text((W//2,330),'오늘의 냥줄평',font=font(BH,120),fill=(255,220,60),anchor='mm',stroke_width=12,stroke_fill=(40,30,60)); stamp.save('ov2/stamp.png')
 def fsub(txt,path):
     im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
-    d.multiline_text((500,1480),txt,font=font(NK,58,800),fill='white',anchor='mm',align='center',spacing=16,stroke_width=9,stroke_fill=(10,10,20)); im.save(path)
+    t,f=wrap_fit(txt,NK,58,820)
+    d.multiline_text((500,1480),t,font=f,fill='white',anchor='mm',align='center',spacing=16,stroke_width=9,stroke_fill=(10,10,20)); im.save(path)
 args=[]; fl=[]; idx=0
 def inp(*a):
     global idx; args.extend(a); idx+=1; return idx-1

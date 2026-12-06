@@ -13,23 +13,27 @@ A scheduled Claude session follows this file end to end. No step waits for 레�
 - Channel name: 냥이슈. In TTS text, write it as "냥잇슈".
 - Every fact must be checked against at least 2 sources dated within the last 7 days. Put the source in `cfg.source` and in the description.
 
-## Audience and lineup (레오, 12-06)
+## Audience and format (레오, 12-06, latest)
 - Target audience: women 40+.
-- Tone: juicy, provocative hooks. Lead with the shock in the first 2 seconds.
-- Weekly lineup:
-  - **Mon: 연애·결혼 사연.** Spicy stories going viral on Nate Pann, Blind and similar sites: cheating, in-laws, money fights between couples, office romance. Favor 남편 이야기 (husband stories) and relatable stories 40+ women nod along to: housework, the husband's family, a husband's secret money, reaching for empathy ("우리 집 얘기 같다"). End with a question that invites comments, e.g. "여러분이라면?".
-  - **Wed: 돈 이야기.** Real-estate and stock issues: price records, 청약 frenzy, a stock surge or crash, controversies.
-  - **Fri: 그 주 최고 화제 이슈.** Entertainment, society or AI, whichever is the week's biggest.
+- Main format, every episode: retell a **provocative viral community post**, the juicy, curiosity-hooking kind that people often suspect is made up (주작글). Typical: 불륜 (affairs), a husband's secret, 시댁 drama, wedding and divorce money, betrayal by a friend or coworker. Real b-roll (Pixabay) carries the story; the cats narrate in the round PiP.
+  - Mix: about 70% affair, husband and in-law stories. The rest can be real estate or stocks as a "money fight" story, or a relatable empathy story ("우리 집 얘기 같다").
+  - Structure:
+    1. Hook in the first 2 s, the shocking line.
+    2. Setup.
+    3. Twist.
+    4. The writer's dilemma.
+    5. "여러분이라면?" question.
+    6. 로또's 냥줄평.
+- Advertiser-friendly limits: no explicit sexual descriptions, no graphic violence, no slurs. Imply and summarize ("둘이 모텔에서 나오는 걸 봤대요" is the ceiling).
 - Community-story rules:
   - Retell in our own words. Never copy the post's sentences. Use at most one short quoted phrase.
   - Change or omit any detail that could identify a person: names, company, region, age plus job.
-  - Always frame it as unverified: "온라인 커뮤니티에 올라온 사연이에요" / "글쓴이 주장에 따르면".
-  - Credit the platform only, without links to the post: "출처: 온라인 커뮤니티(네이트판) 사연 재구성".
+  - Always frame it as unverified: "온라인 커뮤니티에 올라온 사연이에요, 진위는 확인되지 않았어요".
+  - Credit the platform only: "출처: 온라인 커뮤니티 사연 재구성".
   - Skip stories that involve minors, sexual violence, self-harm, or a named or easily identifiable person.
-- Money rules:
-  - Facts and numbers with sources only. No buy or sell advice, no price predictions.
-  - Add "투자 권유 아님" in the description and as a small on-screen note.
-- 사랑 (the mom's-girl cat) may join relationship stories as the "공감 리액션" voice when it fits. 로또 delivers the 냥줄평.
+- Money stories: facts and numbers only. No buy or sell advice. Add "투자 권유 아님".
+- On-screen cast: 로또 (narrator). 라떼 or 사랑 may add a one-line reaction ("헐...") when it fits.
+- B-roll must never show a real person as if they were the people in the story. Prefer hands, backs, silhouettes, places and objects (phone chat, wedding ring, car, apartment).
 
 ## Steps
 1. **Topic.** Run WebSearch on today's Korean buzz (entertainment, IT/AI, society, economy). Pick one that passes the rules and was not used before (see `episodes.json`).
