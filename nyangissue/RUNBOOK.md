@@ -5,13 +5,31 @@ A scheduled Claude session follows this file end to end. No step waits for 레�
 ## Rules
 - One issue per Short, 45–60 s, Korean. The goal is to inform. Buzzy topics are fine.
 - Politics: facts only, no opinions or side-taking.
-- Skip these topics: sex crimes, violent crime, ongoing defamation trials, and private-life gossip.
+- Skip these topics: sex crimes, violent crime, ongoing defamation trials, and gossip about real identifiable private people.
 - Never use broadcast footage or press photos. B-roll comes from Pixabay (stock_fetch.py) only, with credit in the description. If no fitting clip exists, generate a neutral b-roll clip with Higgsfield (no real people, logos or broadcast look) and mark it "AI 생성 자료화면".
 - Cast: 로또 hosts (female, prickly princess). 라떼 explains numbers (male, timid and quiet). 사랑 appears only if the topic fits.
 - No forced gags.
 - Ending (signature), spoken by 로또: "오늘의 냥줄평!", then one catty cat-POV joke, then "흥. 냥이슈 끝." 라떼 may optionally add "...맞는 말이에요".
 - Channel name: 냥이슈. In TTS text, write it as "냥잇슈".
 - Every fact must be checked against at least 2 sources dated within the last 7 days. Put the source in `cfg.source` and in the description.
+
+## Audience and lineup (레오, 12-06)
+- Target audience: women 40+.
+- Tone: juicy, provocative hooks. Lead with the shock in the first 2 seconds.
+- Weekly lineup:
+  - **Mon: 연애·결혼 사연.** Spicy stories going viral on Nate Pann, Blind and similar sites: cheating, in-laws, money fights between couples, office romance.
+  - **Wed: 돈 이야기.** Real-estate and stock issues: price records, 청약 frenzy, a stock surge or crash, controversies.
+  - **Fri: 그 주 최고 화제 이슈.** Entertainment, society or AI, whichever is the week's biggest.
+- Community-story rules:
+  - Retell in our own words. Never copy the post's sentences. Use at most one short quoted phrase.
+  - Change or omit any detail that could identify a person: names, company, region, age plus job.
+  - Always frame it as unverified: "온라인 커뮤니티에 올라온 사연이에요" / "글쓴이 주장에 따르면".
+  - Credit the platform only, without links to the post: "출처: 온라인 커뮤니티(네이트판) 사연 재구성".
+  - Skip stories that involve minors, sexual violence, self-harm, or a named or easily identifiable person.
+- Money rules:
+  - Facts and numbers with sources only. No buy or sell advice, no price predictions.
+  - Add "투자 권유 아님" in the description and as a small on-screen note.
+- 사랑 (the mom's-girl cat) may join relationship stories as the "공감 리액션" voice when it fits. 로또 delivers the 냥줄평.
 
 ## Steps
 1. **Topic.** Run WebSearch on today's Korean buzz (entertainment, IT/AI, society, economy). Pick one that passes the rules and was not used before (see `episodes.json`).
