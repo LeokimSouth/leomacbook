@@ -155,12 +155,18 @@ def main():
     ap.add_argument('--title', default='미란이의 밤썰 - 1화'); ap.add_argument('--fps', type=int, default=24)
     ap.add_argument('--narrator', nargs='*', default=[], help='loop clip first, then variant clips')
     ap.add_argument('--every', type=float, default=40.0, help='insert a variant clip about every N s')
+    ap.add_argument('--speed', type=float, default=1.15, help='speech tempo factor')
     ap.add_argument('--font', default=os.path.expanduser('~/.fonts/GowunBatang-Bold.ttf'))
     a = ap.parse_args()
     global MAXLEN
     if a.narrator: MAXLEN = 18
     paras = [l.strip() for l in open(a.script, encoding='utf-8') if l.strip()]
-    files = [os.path.join(a.audio_dir, f'{i+1:02d}.mp3') for i in range(len(paras))]
+    src = [os.path.join(a.audio_dir, f'{i+1:02d}.mp3') for i in range(len(paras))]
+    files = []
+    for i, f in enumerate(src):  # tempo first, so alignment matches what is heard
+        out = f't{i:02d}.wav'
+        sh(f"ffmpeg -y -loglevel error -i '{f}' -af atempo={a.speed} -ar 44100 -ac 1 {out}")
+        files.append(out)
     lines, total = align(paras, files)
     json.dump(lines, open('lines.json', 'w'), ensure_ascii=False, indent=1)
     build_audio(files, total, 'mix.m4a')
@@ -185,7 +191,7 @@ def main():
         nmask = (np.asarray(m).astype(np.float32) / 255.0)[..., None]
 
     LH = 118  # line pitch
-    CY = 600  # y of the current line centre
+    CY = 760  # y of the current (newest) line centre; earlier lines stack above
     # pre-render each line as an RGBA sprite (white text + soft shadow)
     sprites = []
     for ln in lines:
@@ -211,12 +217,13 @@ def main():
         e = e * e * (3 - 2 * e)
         pos = (k - 1 + e) if k > 0 else 0.0
         fr = bg.copy()
-        for j in range(max(0, k - 3), min(len(lines), k + 4)):
+        for j in range(max(0, k - 4), min(len(lines), k + 1)):
+            if t < starts[j]: continue
             y = int(CY + (j - pos) * LH - 55)
             if y < 230 or y > H - 120: continue
             dist = abs(j - pos)
             alpha = 1.0 if j == k else max(0.0, 0.42 - 0.12 * (dist - 1))
-            if j == k: alpha = 0.42 + 0.58 * e if k > 0 else 1.0
+            if j == k: alpha = e if k > 0 or t > starts[0] + 0.45 else max(0.0, (t - starts[0]) / 0.45)
             if j == k - 1: alpha = max(alpha, 1.0 - 0.58 * e) if k > 0 else alpha
             s = sprites[j]; sh2, sw2 = s.shape[:2]
             x = CX - sw2 // 2
