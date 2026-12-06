@@ -27,7 +27,7 @@ d.multiline_text((W//2,290),cfg['title'],font=font(BH,84),fill='white',anchor='m
 hd.save('ov2/header.png')
 fr=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(fr)
 d.rectangle([BX,BY-6,BX+BW,BY],fill=(255,70,70)); d.rectangle([BX,BY+BH_,BX+BW,BY+BH_+6],fill=(255,70,70))
-d.text((W-60,BY+BH_-30),cfg.get('credit','영상: Pexels'),font=font(NK,24,500),fill=(230,230,230),anchor='rm',stroke_width=3,stroke_fill=(0,0,0))
+d.text((W-60,BY+BH_-30),cfg.get('credit','영상: Pixabay'),font=font(NK,24,500),fill=(230,230,230),anchor='rm',stroke_width=3,stroke_fill=(0,0,0))
 d.text((60,1890),cfg.get('source',''),font=font(NK,24,500),fill=(200,200,210),anchor='lm')
 fr.save('ov2/frame.png')
 m=Image.new('L',(PD,PD),0); ImageDraw.Draw(m).ellipse([0,0,PD-1,PD-1],fill=255); m.save('ov2/mask.png')
