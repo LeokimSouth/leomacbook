@@ -143,7 +143,7 @@ def fsub(txt,path):
 args=[]; fl=[]; idx=0
 def inp(*a):
     global idx; args.extend(a); idx+=1; return idx-1
-segs=cfg['segs']; t=0; vlabels=[]; overl=[]
+segs=cfg['segs']; t=0; vlabels=[]; overl=[]; sfx_at=[]
 for i,s in enumerate(segs):
     vd=dur(s['voice']); L=vd+0.12
     ci=inp('-i',s['clip'])
@@ -166,6 +166,10 @@ for i,s in enumerate(segs):
     if i==0 and cfg.get('hook'): overl.append(('ov2/hook.png',0,float(cfg.get('hook_dur',1.6))))
     if not s.get('full'):
         overl += [('ov2/ring.png',t,t+L),('ov2/frame.png',t,t+L),(f"ov2/tag_{s['who']}.png",t,t+L)]
+    # sound effects from the SFX library (~/sfx/<name>.wav, from 레오's 효과음모음2): "sfx":"name" or [["name",offset_s],...]
+    sx=s.get('sfx')
+    if sx:
+        for nm,off in ([[sx,s.get('sfx_at',0)]] if isinstance(sx,str) else sx): sfx_at.append((nm,t+float(off)))
     pn=s.get('panel')
     if pn=='chart':
         for k in range(1,6): overl.append((f'ov2/chart{k}.png',t+(k-1)*0.45,(t+L) if k==5 else t+k*0.45))
@@ -173,6 +177,14 @@ for i,s in enumerate(segs):
     t+=L
 fl.append(''.join(vlabels)+f'concat=n={len(segs)}:v=1:a=1[cv][ca]')
 amap='[ca]'
+SFXDIR=os.path.expanduser(cfg.get('sfx_dir','~/sfx'))
+sfx_at=[(n,a) for n,a in sfx_at if os.path.exists(f'{SFXDIR}/{n}.wav') or print('missing sfx',n)]
+if sfx_at:
+    labs=['[ca]']
+    for k,(nm,at) in enumerate(sfx_at):
+        si=inp('-i',f'{SFXDIR}/{nm}.wav'); ms=int(at*1000)
+        fl.append(f'[{si}:a]aresample=44100,aformat=channel_layouts=mono,volume={float(cfg.get("sfx_vol",0.6))},adelay={ms}|{ms}[sx{k}]'); labs.append(f'[sx{k}]')
+    fl.append(''.join(labs)+f'amix=inputs={len(labs)}:duration=first:normalize=0[am]'); amap='[am]'
 hi=inp('-i','ov2/header.png'); fl.append(f'[cv][{hi}:v]overlay=0:0[h]'); cur='h'
 for k,(p,a,b) in enumerate(overl):
     oi=inp('-i',p); fl.append(f"[{cur}][{oi}:v]overlay=0:0:enable='between(t,{a:.3f},{b:.3f})'[o{k}]"); cur=f'o{k}'

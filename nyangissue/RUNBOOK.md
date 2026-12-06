@@ -52,7 +52,8 @@ A scheduled Claude session follows this file end to end. No step waits for 레�
    - `"hook"`: the shocking first line, shown big over the b-roll for the first `hook_dur` s (default 1.6). Always set it.
    - `"chats"`: KakaoTalk-style cards, `{"chat1":{"name":"남편","msgs":[["them","..."],["me","..."]]}}`; show one with `"panel":"chat1"` on a segment. Use one for the key message moment of the story. No emoji (the fonts lack them).
    - Subtitles are timed to the voice automatically (faster-whisper word timestamps; falls back to length-proportional timing).
-   - **No sound effects or background music in the file.** 레오 adds music from the Shorts audio picker in the app when they want; the upload API cannot attach it.
+   - **No background music in the file** (레오 adds music from the Shorts audio picker when they want; the upload API cannot attach it).
+   - Sound effects are OK, only from 레오's own library 효과음모음2, copied once to sandbox `~/sfx/<name>.wav` (index `~/sfx/index.txt`). Per segment: `"sfx":"name"` (+ `"sfx_at"` seconds) or `"sfx":[["name",0.2],...]`. Use 1–3 per Short at story beats (hook, reveal), not under every line. Missing files are skipped.
    - PiP face crop: 로또 `[360,620,420]`, 라떼 `[390,690,320]`.
    - Check 4 frames with `image_paths` before upload.
 8. **Upload.** Run `yt_upload.py out.mp4 meta.json 3`. The Short goes public 3 h later.
