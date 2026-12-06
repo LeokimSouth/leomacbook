@@ -7,7 +7,7 @@ tok=json.load(urllib.request.urlopen('https://oauth2.googleapis.com/token',urlli
     'client_id':os.environ['YT_CLIENT_ID'],'client_secret':os.environ['YT_CLIENT_SECRET'],
     'refresh_token':os.environ['YT_REFRESH_TOKEN'],'grant_type':'refresh_token'}).encode()))['access_token']
 when=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=hours)).strftime('%Y-%m-%dT%H:%M:%S.000Z')
-body={'snippet':{'title':meta['title'][:100],'description':meta['description'],'tags':meta.get('tags',[]),'categoryId':'25','defaultLanguage':'ko'},
+body={'snippet':{'title':meta['title'][:100],'description':meta['description'],'tags':meta.get('tags',[]),'categoryId':'24','defaultLanguage':'ko'},
       'status':{'privacyStatus':'private','publishAt':when,'selfDeclaredMadeForKids':False,'containsSyntheticMedia':False}}
 size=os.path.getsize(vid)
 req=urllib.request.Request('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
