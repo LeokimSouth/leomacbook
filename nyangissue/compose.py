@@ -35,7 +35,7 @@ def wrap_fit(txt,fp,size,maxw,minsize=34,maxlines=3,w=800):
     return '\n'.join(out),f
 hd=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(hd)
 d.rounded_rectangle([40,70,330,160],radius=22,fill=(255,70,70))
-d.text((185,115),cfg.get('brand','냥이슈'),font=font(BH,62),fill='white',anchor='mm')
+d.text((185,115),cfg.get('brand','썰냥이'),font=font(BH,62),fill='white',anchor='mm')
 d.text((350,115),cfg.get('tag','이번 주 이슈'),font=font(BH,44),fill=(255,220,60),anchor='lm')
 _tt,_tf=wrap_fit(cfg['title'],BH,84,980,minsize=56,maxlines=2)
 d.multiline_text((W//2,290),_tt,font=_tf,fill='white',anchor='mm',align='center',spacing=10,stroke_width=6,stroke_fill=(0,0,0))

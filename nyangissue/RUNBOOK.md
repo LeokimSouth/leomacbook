@@ -9,8 +9,8 @@ A scheduled Claude session follows this file end to end. No step waits for 레�
 - Never use broadcast footage or press photos. B-roll comes from Pixabay (stock_fetch.py) only, with credit in the description. If no fitting clip exists, generate a neutral b-roll clip with Higgsfield (no real people, logos or broadcast look) and mark it "AI 생성 자료화면".
 - Cast: 로또 hosts (female, prickly princess). 라떼 explains numbers (male, timid and quiet). 사랑 appears only if the topic fits.
 - No forced gags.
-- Ending (signature), spoken by 로또: "오늘의 냥줄평!", then one catty cat-POV joke, then "흥. 냥이슈 끝." 라떼 may optionally add "...맞는 말이에요".
-- Channel name: 냥이슈. In TTS text, write it as "냥잇슈".
+- Ending (signature), spoken by 로또: "오늘의 냥줄평!", then one catty cat-POV joke, then "흥. 썰냥이 끝." 라떼 may optionally add "...맞는 말이에요".
+- Channel name: 썰냥이 (renamed 12-06 from 냥이슈). Ending line: "흥. 썰냥이 끝."
 - Every fact must be checked against at least 2 sources dated within the last 7 days. Put the source in `cfg.source` and in the description.
 
 ## Audience and format (레오, 12-06, latest)
@@ -52,7 +52,7 @@ A scheduled Claude session follows this file end to end. No step waits for 레�
    - PiP face crop: 로또 `[360,620,420]`, 라떼 `[390,690,320]`.
    - Check 4 frames with `image_paths` before upload.
 8. **Upload.** Run `yt_upload.py out.mp4 meta.json 3`. The Short goes public 3 h later.
-   - The description must include: sources, "영상: Pixabay (작가명)", and "#냥이슈 #Shorts".
+   - The description must include: sources, "영상: Pixabay (작가명)", and "#썰냥이 #Shorts".
 9. **Report.** Post the link and the publish time (KST) to 레오. Append the episode to `episodes.json`.
 
 ## Secrets (environment variables, never in git)
