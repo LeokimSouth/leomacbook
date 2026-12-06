@@ -13,7 +13,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H = 1920, 1080
-GAP = 0.8  # seconds between paragraphs
+GAP = 0.5  # seconds between paragraphs
 MAXLEN = 0
 
 def sh(cmd):
@@ -181,7 +181,7 @@ def main():
         sd = Image.new('L', (W, H), 0); ImageDraw.Draw(sd).rounded_rectangle((x-6, y-6, x+w+6, y+h+6), 24, fill=180)
         bgim = Image.composite(Image.new('RGB', (W, H), (0, 0, 0)), bgim, sd.filter(ImageFilter.GaussianBlur(18)))
         ImageDraw.Draw(bgim).rounded_rectangle((x-4, y-4, x+w+4, y+h+4), 22, outline=(200, 150, 90), width=3)
-    bg = np.asarray(bgim).astype(np.float32)
+    bg = np.ascontiguousarray(np.asarray(bgim), dtype=np.uint8)
     CX = 650 if narr else W // 2
     nproc = build_narrator(a.narrator, total, a.every, a.fps) if narr else None
     nmask = None
@@ -231,17 +231,20 @@ def main():
             if y1 <= y0 or x1 <= x0: continue
             sub = s[y0 - y:y1 - y, x0 - x:x1 - x]
             al = sub[..., 3:4] * alpha
-            fr[y0:y1, x0:x1] = fr[y0:y1, x0:x1] * (1 - al) + sub[..., :3] * 255 * al
+            fr[y0:y1, x0:x1] = (fr[y0:y1, x0:x1] * (1 - al) + sub[..., :3] * 255 * al).astype(np.uint8)
         if nproc is not None:
             x, y, w, h = NB
             buf = nproc.stdout.read(w * h * 3)
             if len(buf) == w * h * 3:
-                nf = np.frombuffer(buf, np.uint8).reshape(h, w, 3).astype(np.float32)
-                fr[y:y+h, x:x+w] = fr[y:y+h, x:x+w] * (1 - nmask) + nf * nmask
+                nf = np.frombuffer(buf, np.uint8).reshape(h, w, 3)
+                fr[y+24:y+h-24, x:x+w] = nf[24:h-24]
+                for (a0, a1) in ((0, 24), (h-24, h)):  # rounded corners: blend only the top/bottom strips
+                    m = nmask[a0:a1]
+                    fr[y+a0:y+a1, x:x+w] = (fr[y+a0:y+a1, x:x+w] * (1 - m) + nf[a0:a1] * m).astype(np.uint8)
         # progress bar
         pw = int(W * t / total)
         fr[H - 6:H, :pw] = (200, 150, 90)
-        p.stdin.write(fr.astype(np.uint8).tobytes())
+        p.stdin.write(fr.tobytes())
     p.stdin.close(); p.wait()
     print('done', a.out, total)
 
