@@ -49,6 +49,10 @@ A scheduled Claude session follows this file end to end. No step waits for 레�
    - Submit at most 6 jobs at once.
 6. **B-roll.** Run `stock_fetch.py b "<english query>" ...` with 2–3 queries that match the story.
 7. **Compose.** Run `compose.py cfg.json out.mp4` (cfg format: see `examples/ep1_cfg.json`).
+   - `"hook"`: the shocking first line, shown big over the b-roll for the first `hook_dur` s (default 1.6). Always set it.
+   - `"chats"`: KakaoTalk-style cards, `{"chat1":{"name":"남편","msgs":[["them","..."],["me","..."]]}}`; show one with `"panel":"chat1"` on a segment. Use one for the key message moment of the story. No emoji (the fonts lack them).
+   - Subtitles are timed to the voice automatically (faster-whisper word timestamps; falls back to length-proportional timing).
+   - **No sound effects or background music in the file.** 레오 adds music from the Shorts audio picker in the app when they want; the upload API cannot attach it.
    - PiP face crop: 로또 `[360,620,420]`, 라떼 `[390,690,320]`.
    - Check 4 frames with `image_paths` before upload.
 8. **Upload.** Run `yt_upload.py out.mp4 meta.json 3`. The Short goes public 3 h later.

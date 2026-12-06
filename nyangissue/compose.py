@@ -83,6 +83,56 @@ def chart_png(ch,p,path):
 if cfg.get('chart'):
     for k in range(1,6): chart_png(cfg['chart'],k/5,f'ov2/chart{k}.png')
 for name,c in cfg.get('cards',{}).items(): card_png([tuple(x) for x in c['lines']],f'ov2/{name}.png',c.get('title'))
+def chat_png(ch,path):
+    # KakaoTalk-style chat card inside the b-roll box. ch={"name":"남편","msgs":[["them","..."],["me","..."]]}
+    im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
+    x0,y0,x1=70,BY+70,W-70  # below the credit line
+    d.rounded_rectangle([x0,y0,x1,BY+BH_-30],radius=34,fill=(178,199,217,250))
+    d.rounded_rectangle([x0,y0,x1,y0+80],radius=34,fill=(160,183,203,255)); d.rectangle([x0,y0+40,x1,y0+80],fill=(160,183,203,255))
+    d.text(((x0+x1)//2,y0+40),ch.get('name','카톡'),font=font(NK,38,800),fill=(30,30,40),anchor='mm')
+    y=y0+110; fm=font(NK,36,600)
+    for who,txt in ch['msgs']:
+        txt=''.join(c for c in txt if ord(c)<0x2600 or 0xAC00<=ord(c)<=0xD7A3 or 0x3130<=ord(c)<=0x318F)  # fonts lack emoji
+        t,_=wrap_fit(txt,NK,36,560,minsize=36,maxlines=4,w=600)
+        bb=d.multiline_textbbox((0,0),t,font=fm,spacing=8); bw,bh=bb[2]-bb[0]+44,bb[3]-bb[1]+34
+        if y+bh>BY+BH_-50: break
+        if who=='me':
+            bx=x1-30-bw; d.rounded_rectangle([bx,y,bx+bw,y+bh],radius=22,fill=(254,229,0))
+        else:
+            bx=x0+30; d.rounded_rectangle([bx,y,bx+bw,y+bh],radius=22,fill=(255,255,255))
+        d.multiline_text((bx+22,y+14),t,font=fm,fill=(25,25,25),spacing=8); y+=bh+22
+    im.save(path)
+def hook_png(txt,path):
+    im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
+    d.rectangle([BX,BY,BX+BW,BY+BH_],fill=(0,0,0,150))
+    t,f=wrap_fit(txt,BH,96,940,minsize=64,maxlines=3)
+    d.multiline_text((W//2,BY+BH_//2),t,font=f,fill=(255,230,60),anchor='mm',align='center',spacing=18,stroke_width=10,stroke_fill=(0,0,0))
+    im.save(path)
+for name,c in cfg.get('chats',{}).items(): chat_png(c,f'ov2/{name}.png')
+if cfg.get('hook'): hook_png(cfg['hook'],'ov2/hook.png')
+# word timestamps for subtitle sync (faster-whisper in the sandbox); falls back to char-proportional timing
+_wm=None
+def words_of(audio):
+    global _wm
+    try:
+        if _wm is None:
+            from faster_whisper import WhisperModel; _wm=WhisperModel('small',device='cpu',compute_type='int8')
+        segs,_=_wm.transcribe(audio,language='ko',word_timestamps=True)
+        return [(w.start,w.end,w.word.strip()) for sg in segs for w in sg.words if w.word.strip()]
+    except Exception as e:
+        print('whisper fallback',e); return []
+def sub_times(subs,audio,vd):
+    tot=sum(len(x.replace(' ','').replace('\n','')) for x in subs); ws=words_of(audio); out=[]; acc=0; prev=0.0
+    wl=sum(len(w[2]) for w in ws) or 1
+    for x in subs:
+        acc+=len(x.replace(' ','').replace('\n','')); target=acc/tot*wl; c=0; end=vd
+        if ws and acc<tot:
+            for st,en,tx in ws:
+                c+=len(tx)
+                if c>=target: end=min(en+0.05,vd); break
+        elif not ws: end=vd*acc/tot
+        out.append((prev,end)); prev=end
+    return out
 stamp=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(stamp)
 d.rectangle([0,190,W,420],fill=(18,22,44,255))
 d.text((W//2,330),'오늘의 냥줄평',font=font(BH,120),fill=(255,220,60),anchor='mm',stroke_width=12,stroke_fill=(40,30,60)); stamp.save('ov2/stamp.png')
@@ -110,10 +160,10 @@ for i,s in enumerate(segs):
         fl.append(f'[{bgi}:v]trim=0:{L:.3f},fps=30,format=rgba[bg{i}];[bg{i}][b{i}]overlay={BX}:{BY}[x{i}];[x{i}][pm{i}]overlay={PX}:{PY}[v{i}]')
     fl.append(f'[{ci}:a]atrim=0:{L:.3f},asetpts=PTS-STARTPTS,aresample=44100,aformat=channel_layouts=mono,loudnorm=I=-15:TP=-1.5:LRA=7[a{i}]')
     vlabels.append(f'[v{i}][a{i}]')
-    subs=s['subs']; tot=sum(len(x) for x in subs); acc=0
-    for j,x in enumerate(subs):
-        a=t+vd*acc/tot; acc+=len(x); b=t+vd*acc/tot; p=f'ov2/s{i}_{j}.png'
-        (fsub if s.get('full') else sub_png)(x,p); overl.append((p,a,b))
+    subs=s['subs']
+    for j,(x,(sa,sb)) in enumerate(zip(subs,sub_times(subs,s['voice'],vd))):
+        p=f'ov2/s{i}_{j}.png'; (fsub if s.get('full') else sub_png)(x,p); overl.append((p,t+sa,t+(L if j==len(subs)-1 else sb)))
+    if i==0 and cfg.get('hook'): overl.append(('ov2/hook.png',0,float(cfg.get('hook_dur',1.6))))
     if not s.get('full'):
         overl += [('ov2/ring.png',t,t+L),('ov2/frame.png',t,t+L),(f"ov2/tag_{s['who']}.png",t,t+L)]
     pn=s.get('panel')
@@ -122,8 +172,9 @@ for i,s in enumerate(segs):
     elif pn: overl.append((f'ov2/{pn}.png',t,t+L))
     t+=L
 fl.append(''.join(vlabels)+f'concat=n={len(segs)}:v=1:a=1[cv][ca]')
+amap='[ca]'
 hi=inp('-i','ov2/header.png'); fl.append(f'[cv][{hi}:v]overlay=0:0[h]'); cur='h'
 for k,(p,a,b) in enumerate(overl):
     oi=inp('-i',p); fl.append(f"[{cur}][{oi}:v]overlay=0:0:enable='between(t,{a:.3f},{b:.3f})'[o{k}]"); cur=f'o{k}'
-cmd=['ffmpeg','-y','-loglevel','error']+args+['-filter_complex',';'.join(fl),'-map',f'[{cur}]','-map','[ca]','-c:v','libx264','-preset','medium','-crf','19','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',out]
+cmd=['ffmpeg','-y','-loglevel','error']+args+['-filter_complex',';'.join(fl),'-map',f'[{cur}]','-map',amap,'-c:v','libx264','-preset','medium','-crf','19','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',out]
 print('total',round(t,2)); subprocess.run(cmd,check=True); print('ok')
