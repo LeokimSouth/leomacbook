@@ -40,9 +40,9 @@ A scheduled Claude session follows this file end to end. No step waits for 레�
 These are passed to the Higgsfield sandbox on the command line only for the call that needs them. The sandbox reaches pixabay.com and googleapis; this container's network is limited.
 
 ## Budget (레오 also uses Higgsfield credits personally: never drain them)
-- Schedule: Monday and Thursday only.
+- Schedule: Monday, Wednesday and Friday.
 - Balance floor: do not run if fewer than 500 credits remain. That reserve belongs to 레오.
-- Monthly cap: 500 credits for the pipeline. Track spend in the project-memory ledger.
+- Monthly cap: 750 credits for the pipeline. Track spend in the project-memory ledger.
 - Per episode: at most 60 credits.
   - Script 35–45 s. wan2_7 720p costs about 1.5 credits per second.
   - TTS is negligible.
