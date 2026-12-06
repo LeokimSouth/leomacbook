@@ -17,7 +17,7 @@ A scheduled Claude session follows this file end to end. No step waits for 레�
 - Target audience: women 40+.
 - Tone: juicy, provocative hooks. Lead with the shock in the first 2 seconds.
 - Weekly lineup:
-  - **Mon: 연애·결혼 사연.** Spicy stories going viral on Nate Pann, Blind and similar sites: cheating, in-laws, money fights between couples, office romance.
+  - **Mon: 연애·결혼 사연.** Spicy stories going viral on Nate Pann, Blind and similar sites: cheating, in-laws, money fights between couples, office romance. Favor 남편 이야기 (husband stories) and relatable stories 40+ women nod along to: housework, the husband's family, a husband's secret money, reaching for empathy ("우리 집 얘기 같다"). End with a question that invites comments, e.g. "여러분이라면?".
   - **Wed: 돈 이야기.** Real-estate and stock issues: price records, 청약 frenzy, a stock surge or crash, controversies.
   - **Fri: 그 주 최고 화제 이슈.** Entertainment, society or AI, whichever is the week's biggest.
 - Community-story rules:
