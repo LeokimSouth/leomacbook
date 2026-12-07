@@ -18,7 +18,8 @@ A scheduled Claude session follows this file end to end. No step waits for 레�
 - Main format, every episode: retell a **provocative viral community post**, the juicy, curiosity-hooking kind that people often suspect is made up (주작글). Typical: 불륜 (affairs), a husband's secret, 시댁 drama, wedding and divorce money, betrayal by a friend or coworker. Real b-roll (Pixabay) carries the story; the cats narrate in the round PiP.
   - Mix: about 70% affair, husband and in-law stories. The rest can be real estate or stocks as a "money fight" story, or a relatable empathy story ("우리 집 얘기 같다").
   - Structure:
-    1. Hook in the first 2 s, the shocking line.
+    0. **Fun first (레오 12-07: ep2 "하나도 재미 없다").** Pick stories with a real twist or an absurd turn, not a plain "is this cheating?" question. Concrete juicy numbers and quotes (돈 액수, 문자 한 줄) beat vague summaries. 로또 is sassy and opinionated the whole time (반말, 혼잣말 같은 촌철살인), not a neutral narrator. Every line must push the story forward; cut setup and caveats.
+    1. Hook in the first 2 s, the shocking line (start mid-story, with the twist teased).
     2. Setup.
     3. Twist.
     4. The writer's dilemma.
@@ -28,7 +29,7 @@ A scheduled Claude session follows this file end to end. No step waits for 레�
 - Community-story rules:
   - Retell in our own words. Never copy the post's sentences. Use at most one short quoted phrase.
   - Change or omit any detail that could identify a person: names, company, region, age plus job.
-  - Always frame it as unverified: "온라인 커뮤니티에 올라온 사연이에요, 진위는 확인되지 않았어요".
+  - Do NOT say or show "커뮤니티 사연이라 진위는..." in the video (레오 12-07: kills the hook). The "재구성, 진위 미확인, 각색" note goes only in the description.
   - Credit the platform only: "출처: 온라인 커뮤니티 사연 재구성".
   - Skip stories that involve minors, sexual violence, self-harm, or a named or easily identifiable person.
 - Money stories: facts and numbers only. No buy or sell advice. Add "투자 권유 아님".
