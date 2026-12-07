@@ -188,16 +188,25 @@ def sticker(who, mood, width):
 def rounded(w, h, r, fill, outline=None, wd=0):
     im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); ImageDraw.Draw(im).rounded_rectangle([0, 0, w - 1, h - 1], r, fill=fill, outline=outline, width=wd); return im
 
+def wrap_words(d, text, f, maxw):
+    # wrap at spaces only (Korean eojeol); a single over-long word falls back to char wrap
+    lines, cur = [], ''
+    for w in text.split(' '):
+        cand = (cur + ' ' + w).strip()
+        if cur and d.textlength(cand, font=f) > maxw: lines.append(cur); cur = w
+        else: cur = cand
+        while d.textlength(cur, font=f) > maxw:
+            k = len(cur)
+            while k > 1 and d.textlength(cur[:k], font=f) > maxw: k -= 1
+            lines.append(cur[:k]); cur = cur[k:]
+    lines.append(cur); return lines
+
 def card_img(c):
     if c['type'] == 'chat':
         f = font(46, 'noto'); fh = font(40, 'noto'); rows = []
         d = ImageDraw.Draw(Image.new('RGB', (1, 1)))
         for who, m in c['msgs']:
-            lines, cur = [], ''
-            for ch in m:
-                if d.textlength(cur + ch, font=f) > 560: lines.append(cur); cur = ch
-                else: cur += ch
-            lines.append(cur); rows.append((who, lines))
+            rows.append((who, wrap_words(d, m, f, 560)))
         h = 110 + sum(len(l) * 62 + 44 for _, l in rows) + 20
         im = rounded(860, h, 36, (186, 206, 224, 245)); dd = ImageDraw.Draw(im)
         dd.rounded_rectangle([0, 0, 859, 90], 36, fill=(160, 184, 206, 255)); dd.rectangle([0, 50, 859, 90], fill=(160, 184, 206, 255))
@@ -213,10 +222,7 @@ def card_img(c):
         return im
     if c['type'] == 'comment':
         f = font(52, 'noto'); d = ImageDraw.Draw(Image.new('RGB', (1, 1))); lines, cur = [], ''
-        for ch in c['text']:
-            if d.textlength(cur + ch, font=f) > 720: lines.append(cur); cur = ch
-            else: cur += ch
-        lines.append(cur); h = 150 + len(lines) * 70 + 70
+        lines = wrap_words(d, c['text'], f, 720); h = 150 + len(lines) * 70 + 70
         im = rounded(860, h, 30, (255, 255, 255, 250)); dd = ImageDraw.Draw(im)
         dd.rounded_rectangle([40, 36, 250, 96], 20, fill=ACC); dd.text((145, 66), c.get('label', 'BEST 댓글'), font=font(38, 'noto'), fill=(0, 0, 0), anchor='mm')
         for li, l in enumerate(lines): dd.text((50, 130 + li * 70), l, font=f, fill=(20, 20, 20))
