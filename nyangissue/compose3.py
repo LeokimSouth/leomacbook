@@ -6,7 +6,7 @@
 #       "segs":[{"voice","who":"lotto|latte","mood":"shock|judge|gossip|angry|laugh|nervous",
 #                "text","keys":[..],"broll":["file.mp4:offset",..],
 #                "card"?:{"type":"chat","name","msgs":[["them"|"me",txt]]} | {"type":"comment","text","likes"} |
-#                         {"type":"big","text"},
+#                         {"type":"big","text"}, "card_at"?: 0..1 fraction of the segment,
 #                "end"?:true}]}
 # Cat stickers: <cats_dir>/<who>_<mood>.png (transparent). Safe zones: text stays x<940, y<1560.
 import sys, os, json, math, subprocess, hashlib, random, tempfile
@@ -216,8 +216,9 @@ def frame(t):
             paste_scaled(fr, band, W / 2 + jx, y + i * 190, sc)
             paste_scaled(fr, li, W / 2 + jx, y + i * 190, sc)
     # card
-    if s.get('card_im') is not None and t >= s['t0'] + 0.1:
-        x = (t - s['t0'] - 0.1) / 0.2; sc = min(1, 0.7 + 0.3 * x) + (0.06 * math.sin(math.pi * min(1, x)) if x < 1 else 0)
+    ca = s['t0'] + 0.1 + (s['t1'] - s['t0']) * s.get('card_at', 0)
+    if s.get('card_im') is not None and t >= ca:
+        x = (t - ca) / 0.2; sc = min(1, 0.7 + 0.3 * x) + (0.06 * math.sin(math.pi * min(1, x)) if x < 1 else 0)
         paste_scaled(fr, s['card_im'], W / 2 - 30, 560, sc)
     # end layout
     if end:
