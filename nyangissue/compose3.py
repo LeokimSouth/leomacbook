@@ -89,29 +89,38 @@ for p in pieces[:-1]: acc_t += dur(p); cuts.append(acc_t)
 
 # ---------- assets ----------
 def text_img(txt, size, fill, stroke=10, keys=(), maxw=880, kind=None):
+    # Clean caption text: drawn at 2x and downsampled (smooth edges), letters spaced so
+    # outlines never cut into the neighbouring letter, ALL outlines drawn first and ALL
+    # fills on top (no outline over a fill), and only a centred soft glow, no offset shadow.
     words = txt.split(' ')
     while True:
         f = font(size, kind); d = ImageDraw.Draw(Image.new('RGBA', (1, 1)))
-        sp = d.textlength(' ', font=f); ws = [d.textlength(w, font=f) for w in words]
+        trk = stroke * 0.35; sp = d.textlength(' ', font=f) + trk
+        ws = [sum(d.textlength(ch, font=f) for ch in w) + trk * (len(w) - 1) for w in words]
         tw = sum(ws) + sp * (len(words) - 1)
         if tw + stroke * 2 <= maxw or size <= 50: break
         size -= 6
-    # text layer (fill + outline) on a padded canvas, then one soft drop shadow made
-    # from the whole layer's alpha so shadow and outline read as a single shape
-    P = 24; hh = int(size * 1.35)
-    txt = Image.new('RGBA', (int(tw + stroke * 2 + P * 2), hh + stroke * 2 + P * 2), (0, 0, 0, 0)); d = ImageDraw.Draw(txt)
-    keyw = set(w for kk in keys for w in kk.split(' '))
-    x = stroke + P
+    S = 2; P = 20; hh = int(size * 1.35)
+    Wd, Hd = int(tw + stroke * 2 + P * 2), hh + stroke * 2 + P * 2
+    f2 = font(size * S, kind)
+    keyset = {kw.strip('.,!?"\'…') for kk in keys for kw in kk.split(' ') if kw}
+    pos = []; x = stroke + P
     for w, wl in zip(words, ws):
-        hot = w.strip('.,!?"\'…') in {kw.strip('.,!?"\'…') for kw in keyw if kw}
-        d.text((x, stroke + P), w, font=f, fill=ACC + (255,) if hot else fill, stroke_width=stroke, stroke_fill=(0, 0, 0, 255))
+        col = ACC + (255,) if w.strip('.,!?"\'…') in keyset else fill
+        cx = x
+        for ch in w:
+            pos.append((cx, ch, col)); cx += d.textlength(ch, font=f) + trk
         x += wl + sp
-    a = txt.getchannel('A')
-    sh = Image.new('RGBA', txt.size, (0, 0, 0, 0))
-    sh.putalpha(a.point(lambda v: int(v * 0.55)).filter(ImageFilter.GaussianBlur(max(3, size // 22))))
-    im = Image.new('RGBA', txt.size, (0, 0, 0, 0))
-    im.alpha_composite(sh, (0, max(3, size // 25)))
-    im.alpha_composite(txt)
+    big = Image.new('RGBA', (Wd * S, Hd * S), (0, 0, 0, 0)); bd = ImageDraw.Draw(big)
+    for cx, ch, col in pos:
+        bd.text((cx * S, (stroke + P) * S), ch, font=f2, fill=(0, 0, 0, 255), stroke_width=stroke * S, stroke_fill=(0, 0, 0, 255))
+    for cx, ch, col in pos:
+        bd.text((cx * S, (stroke + P) * S), ch, font=f2, fill=col)
+    txt_l = big.resize((Wd, Hd), Image.LANCZOS)
+    glow = Image.new('RGBA', txt_l.size, (0, 0, 0, 0))
+    glow.putalpha(txt_l.getchannel('A').point(lambda v: int(v * 0.35)).filter(ImageFilter.GaussianBlur(max(4, size // 14))))
+    im = Image.new('RGBA', txt_l.size, (0, 0, 0, 0))
+    im.alpha_composite(glow); im.alpha_composite(txt_l)
     return im
 
 GLUE = ('수', '것', '거', '지', '때', '줄', '데', '뿐', '척', '듯', '만큼', '번', '살', '년', '명', '원', '건', '줘', '봐', '해', '돼')
@@ -297,7 +306,7 @@ endtitle = text_img('오늘의 냥줄평', 120, ACC + (255,), stroke=12, kind='b
 
 def paste_scaled(fr, im, cx, cy, sc, rot=0):
     if sc <= 0.01: return
-    if abs(sc - 1) > 0.01: im = im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))), Image.BILINEAR)
+    if abs(sc - 1) > 0.01: im = im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))), Image.LANCZOS)
     if rot: im = im.rotate(rot, expand=True, resample=Image.BILINEAR)
     fr.alpha_composite(im, (int(cx - im.width / 2), int(cy - im.height / 2)))
 
