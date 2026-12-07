@@ -100,7 +100,7 @@ def text_img(txt, size, fill, stroke=10, keys=(), maxw=880, kind=None):
     keyw = set(w for kk in keys for w in kk.split(' '))
     x = stroke + 10
     for w, wl in zip(words, ws):
-        hot = any(kw and kw in w for kw in keyw)
+        hot = w.strip('.,!?"\'…') in {kw.strip('.,!?"\'…') for kw in keyw if kw}
         d.text((x + 6, stroke + 8), w, font=f, fill=(0, 0, 0, 200), stroke_width=stroke, stroke_fill=(0, 0, 0, 200))
         d.text((x, stroke), w, font=f, fill=ACC + (255,) if hot else fill, stroke_width=stroke, stroke_fill=(0, 0, 0, 255))
         x += wl + sp
