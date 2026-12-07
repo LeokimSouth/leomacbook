@@ -96,14 +96,22 @@ def text_img(txt, size, fill, stroke=10, keys=(), maxw=880, kind=None):
         tw = sum(ws) + sp * (len(words) - 1)
         if tw + stroke * 2 <= maxw or size <= 50: break
         size -= 6
-    hh = int(size * 1.35); im = Image.new('RGBA', (int(tw + stroke * 2 + 20), hh + stroke * 2), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    # text layer (fill + outline) on a padded canvas, then one soft drop shadow made
+    # from the whole layer's alpha so shadow and outline read as a single shape
+    P = 24; hh = int(size * 1.35)
+    txt = Image.new('RGBA', (int(tw + stroke * 2 + P * 2), hh + stroke * 2 + P * 2), (0, 0, 0, 0)); d = ImageDraw.Draw(txt)
     keyw = set(w for kk in keys for w in kk.split(' '))
-    x = stroke + 10
+    x = stroke + P
     for w, wl in zip(words, ws):
         hot = w.strip('.,!?"\'…') in {kw.strip('.,!?"\'…') for kw in keyw if kw}
-        d.text((x + 6, stroke + 8), w, font=f, fill=(0, 0, 0, 200), stroke_width=stroke, stroke_fill=(0, 0, 0, 200))
-        d.text((x, stroke), w, font=f, fill=ACC + (255,) if hot else fill, stroke_width=stroke, stroke_fill=(0, 0, 0, 255))
+        d.text((x, stroke + P), w, font=f, fill=ACC + (255,) if hot else fill, stroke_width=stroke, stroke_fill=(0, 0, 0, 255))
         x += wl + sp
+    a = txt.getchannel('A')
+    sh = Image.new('RGBA', txt.size, (0, 0, 0, 0))
+    sh.putalpha(a.point(lambda v: int(v * 0.55)).filter(ImageFilter.GaussianBlur(max(3, size // 22))))
+    im = Image.new('RGBA', txt.size, (0, 0, 0, 0))
+    im.alpha_composite(sh, (0, max(3, size // 25)))
+    im.alpha_composite(txt)
     return im
 
 GLUE = ('수', '것', '거', '지', '때', '줄', '데', '뿐', '척', '듯', '만큼', '번', '살', '년', '명', '원', '건', '줘', '봐', '해', '돼')
@@ -272,6 +280,18 @@ pill = rounded(250, 70, 35, ACC + (255,)); ImageDraw.Draw(pill).text((125, 35), 
 tag = text_img(cfg.get('tag', ''), 44, (255, 255, 255, 255), stroke=5, kind='noto') if cfg.get('tag') else None
 hook_lines = [text_img(l, 150, (255, 255, 255, 255), stroke=14, keys=[l] if i == len(cfg['hook'].split('\n')) - 1 else [], maxw=980, kind='bh')
               for i, l in enumerate(cfg.get('hook', '').split('\n')) if l]
+def hook_block(lines, gap=14, pad=(50, 36)):
+    # all hook lines stacked and centred on ONE rounded panel (no overlapping per-line boxes);
+    # lines are cropped to their visible pixels so spacing and padding are even
+    if not lines: return Image.new('RGBA', (1, 1), (0, 0, 0, 0))
+    lines = [l.crop(l.getbbox()) for l in lines]
+    tw = max(l.width for l in lines); th = sum(l.height for l in lines) + gap * (len(lines) - 1)
+    im = Image.new('RGBA', (tw + pad[0] * 2, th + pad[1] * 2), (0, 0, 0, 0))
+    im.alpha_composite(rounded(im.width, im.height, 30, (0, 0, 0, 140)), (0, 0))
+    y = pad[1]
+    for l in lines: im.alpha_composite(l, ((im.width - l.width) // 2, y)); y += l.height + gap
+    return im
+HOOK_BLOCK = hook_block(hook_lines)
 HOOK_D = cfg.get('hook_dur', min(2.4, segs[0]['t1']))
 endtitle = text_img('오늘의 냥줄평', 120, ACC + (255,), stroke=12, kind='bh')
 
@@ -293,12 +313,8 @@ def frame(t):
     # hook
     if t < HOOK_D:
         x = t / 0.18; sc = 1.35 - 0.35 * min(1, x) + (0.05 * math.sin(min(1, x) * math.pi))
-        y = 640 - (len(hook_lines) - 1) * 95
-        for i, li in enumerate(hook_lines):
-            jx = (R.random() - 0.5) * 8 if t < 0.35 else 0
-            band = rounded(li.width + 40, li.height - 10, 18, (0, 0, 0, 150))
-            paste_scaled(fr, band, W / 2 + jx, y + i * 190, sc)
-            paste_scaled(fr, li, W / 2 + jx, y + i * 190, sc)
+        jx = (R.random() - 0.5) * 8 if t < 0.35 else 0
+        paste_scaled(fr, HOOK_BLOCK, W / 2 + jx, 640, sc)
     # card
     ca = s['t0'] + 0.1 + (s['t1'] - s['t0']) * s.get('card_at', 0)
     if s.get('card_im') is not None and t >= ca:
