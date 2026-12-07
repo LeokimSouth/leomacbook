@@ -36,6 +36,26 @@ A scheduled Claude session follows this file end to end. No step waits for 레�
 - On-screen cast: 로또 (narrator). 라떼 or 사랑 may add a one-line reaction ("헐...") when it fits.
 - B-roll must never show a real person as if they were the people in the story. Prefer hands, backs, silhouettes, places and objects (phone chat, wedding ring, car, apartment).
 
+## Schedule and formats (레오, 12-07, latest; overrides older lines above)
+- Every day one Short, public 12:00 KST. Goal: YouTube monetization within 1–2 months.
+- **Mon/Wed/Fri = 냥썰.** Story from the Nate Pann ranking (https://pann.nate.com/talk/ranking). WebFetch is blocked by robots: read it with the built-in browser tools on 레오's Mac. Lip-sync cats (wan2_7), ~55 credits. Description source: "출처: 네이트판 사연 재구성".
+- **Tue/Thu/Sat/Sun = 외국썰.** A fun viral overseas post (Reddit AITA etc., found via news write-ups), retold in Korean with the background a Korean viewer needs (what the brand/site is). No lip-sync: cat stills with slow zoom/drift as the PiP clip, narration Hana `c25f78a0-714e-42af-8da3-a399cef94968` (elevenlabs) at atempo 1.3 (fast, clear diction), 라떼 reactions Cody. ~1–2 credits. Template: sandbox `~/f1`.
+- Do NOT re-upload or stitch other people's reels/videos (reused content + copyright).
+
+## Thumbnails (레오 12-07: must pop)
+- `thumb2.py spec.json out.jpg`; styles `bomb` (yellow), `red` (b-roll + red), `black` (neon). `{word}` = accent colour. ≤ 6 chars per big line, 2 lines.
+- Reaction cutouts (reuse, 0 credits): `~/cats/lotto_shock.png`, `lotto_judge.png`, `latte_shock.png`.
+- 레오 chose: rotate bomb → red → black, log `thumb` per episode, after 2–3 weeks keep the style with the best views.
+- Set via `yt_up2.py video meta ~/.sec/tok.json publishAt thumb.jpg`. Needs the 썰냥이 channel phone-verified (youtube.com/verify); otherwise it logs THUMBNAIL FAILED and the upload still stands.
+
+## Analytics loop
+- Every run: Data API views/likes/comments per video into `episodes.json` (`stats`).
+- Pick topics, hooks and lengths that beat the channel median; drop what lags.
+- Sunday: short weekly report to 레오 + add 1–3 bullets to "Learnings" below.
+
+## Learnings
+- (12-07) ep2 plain "is this cheating?" story judged boring by 레오: need twist/absurd stories and a sassy narrator.
+
 ## Steps
 1. **Topic.** Run WebSearch on today's Korean buzz (entertainment, IT/AI, society, economy). Pick one that passes the rules and was not used before (see `episodes.json`).
 2. **Script.** Write 5–7 lines. Each clip must be ≤ 15 s after 1.25× speed.
@@ -57,7 +77,7 @@ A scheduled Claude session follows this file end to end. No step waits for 레�
    - Sound effects are OK, only from 레오's own library 효과음모음2, copied once to sandbox `~/sfx/<name>.wav` (index `~/sfx/index.txt`). Per segment: `"sfx":"name"` (+ `"sfx_at"` seconds) or `"sfx":[["name",0.2],...]`. Use 1–3 per Short at story beats (hook, reveal), not under every line. Missing files are skipped.
    - PiP face crop: 로또 `[360,620,420]`, 라떼 `[390,690,320]`.
    - Check 4 frames with `image_paths` before upload.
-8. **Upload.** Run `yt_upload.py out.mp4 meta.json 3`. The Short goes public 3 h later.
+8. **Upload.** Run `yt_up2.py out.mp4 meta.json ~/.sec/tok.json <publishAt UTC, 03:00Z = 12:00 KST> thumb.jpg`.
    - The description must include: sources, "영상: Pixabay (작가명)", and "#썰냥이 #Shorts".
 9. **Report.** Post the link and the publish time (KST) to 레오. Append the episode to `episodes.json`.
 
