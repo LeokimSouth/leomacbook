@@ -21,12 +21,30 @@
   "url": "https://youtube.com/shorts/0xQ-IySA-WQ",
   "publishAt": "2026-12-09 12:00 KST",
   "credits": 57,
-  "thumbnail": "failed: channel needs verification",
+  "thumbnail": "bomb",
   "pixabay": [
    89894,
    34767,
    11722,
    846
+  ],
+  "format": "냥썰"
+ },
+ {
+  "date": "2026-12-08",
+  "title": "모카 '한 모금' 남겨달랬다가 이혼 위기?!",
+  "type": "foreign/couple (Reddit AITA via news)",
+  "format": "외국썰",
+  "url": "https://youtube.com/shorts/-2vyWqac5k8",
+  "publishAt": "2026-12-08 12:00 KST",
+  "credits": 1.5,
+  "thumbnail": "red",
+  "pixabay": [
+   74909,
+   46989,
+   3176,
+   149980,
+   347826
   ]
  }
 ]
