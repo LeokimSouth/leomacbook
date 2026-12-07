@@ -107,7 +107,8 @@ def text_img(txt, size, fill, stroke=10, keys=(), maxw=880, kind=None):
     return im
 
 GLUE = ('수', '것', '거', '지', '때', '줄', '데', '뿐', '척', '듯', '만큼', '번', '살', '년', '명', '원', '건', '줘', '봐', '해', '돼')
-PRE = ('안', '못', '또', '딱', '좀', '잘', '더', '다', '꼭', '이', '그', '저', '왜', '니', '네', '내', '넌', '난', '딸', '그냥', '너무', '진짜', '완전')
+PRE = ('안', '못', '또', '딱', '좀', '잘', '더', '다', '꼭', '이', '그', '저', '왜', '니', '네', '내', '넌', '난', '딸', '그냥', '너무', '진짜', '완전',
+       '한', '두', '세', '몇', '첫', '새', '온', '모든', '전부', '매일', '무조건', '아주', '제일', '가장')
 def chunks(txt, maxc=11):
     # Korean subtitle chunks by eojeol (space-separated words): never split a word,
     # hard break after . ! ? …, break after a comma, keep dependent nouns/aux verbs with
@@ -117,7 +118,7 @@ def chunks(txt, maxc=11):
     L = lambda a: len(' '.join(a))
     for w in ws:
         b = w.strip(P)
-        back = cur and (b in GLUE or b.startswith('뿐'))
+        back = cur and (b in GLUE or b.startswith(('뿐', '편이', '거야', '거냐', '거지', '것', '수가', '수도', '줄')))
         fwd = cur and cur[-1].strip(P) in PRE and not cur[-1].endswith(tuple(P))
         fits_phrase = L(cur + [w]) <= maxc + 3 and w.endswith(tuple(P))
         if cur and not back and not fwd and not fits_phrase and L(cur + [w]) > maxc:
