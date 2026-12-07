@@ -96,3 +96,19 @@ These are passed to the Higgsfield sandbox on the command line only for the call
   - TTS is negligible.
   - Use Pixabay or Pillow graphics for b-roll, never Higgsfield video.
   - No retries unless a clip is broken.
+
+## v3 production (2026-12-07, current)
+- No lip-sync on any day. Renderer: `compose3.py cfg.json out.mp4` (template: sandbox ~/ep3v/cfg.json, ~/f2/cfg.json).
+- Voices: Higgsfield `elevenlabs_v4`, `dialogue=[{text, voice_type:"preset", voice_id}]`.
+  로또 = Hana c25f78a0-714e-42af-8da3-a399cef94968, 라떼 = Evan f7a46aa0-183a-5327-b554-e71d8c0071bb.
+  Each line: `vnorm.sh raw.mp3 wN.mp3 1.2` (trim silence, 1.2x, gain to about -16 dB mean; loudnorm fails on short clips).
+- Script, 45-60 s: hook line with the punchline in the first 3 s → setup → conflict → twist →
+  best comment (comment card) → "여러분이 판결해 줘" question → 냥줄평 + "흥. 썰냥이 끝."
+  No filler, concrete numbers and quotes, no "진위는…" line in the video (description only).
+- Subtitles: chunked by 어절 (never split a word), break after . ! ? and commas, dependent nouns
+  (수/것/거/지/뿐…) stay with the word before, short adverbs (안/못/또/딱…) stay with the word after,
+  no 1-2 char orphans, long chunks wrap to two lines. Timing comes from faster-whisper word
+  timestamps aligned to the script; `out.mp4.sync.json` records each line's match ratio and chunk
+  start times. Check it after every render: a match below 0.6 means the voice misread the script
+  (regenerate that line). `STRICT_SYNC=1` makes the render fail instead of warn.
+- The sandbox has 1 CPU: a 60 s render takes about 5-6 min. Run in background.

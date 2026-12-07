@@ -106,15 +106,72 @@ def text_img(txt, size, fill, stroke=10, keys=(), maxw=880, kind=None):
         x += wl + sp
     return im
 
-def chunks(txt, maxc=10):
-    out, cur = [], ''
-    for w in txt.split(' '):
-        if cur and len(cur) + 1 + len(w) > maxc: out.append(cur); cur = w
-        else: cur = (cur + ' ' + w).strip()
-        if cur.endswith(('.', '!', '?', ',')) and len(cur) >= 5: out.append(cur); cur = ''
+GLUE = ('수', '것', '거', '지', '때', '줄', '데', '뿐', '척', '듯', '만큼', '번', '살', '년', '명', '원', '건', '줘', '봐', '해', '돼')
+PRE = ('안', '못', '또', '딱', '좀', '잘', '더', '다', '꼭', '이', '그', '저', '왜', '니', '네', '내', '넌', '난', '딸', '그냥', '너무', '진짜', '완전')
+def chunks(txt, maxc=11):
+    # Korean subtitle chunks by eojeol (space-separated words): never split a word,
+    # hard break after . ! ? …, break after a comma, keep dependent nouns/aux verbs with
+    # the word before, keep short adverbs/determiners with the word after, no 1-2 char orphans.
+    P = '.,!?…"\''
+    ws = txt.split(); out, cur = [], []
+    L = lambda a: len(' '.join(a))
+    for w in ws:
+        b = w.strip(P)
+        back = cur and (b in GLUE or b.startswith('뿐'))
+        fwd = cur and cur[-1].strip(P) in PRE and not cur[-1].endswith(tuple(P))
+        fits_phrase = L(cur + [w]) <= maxc + 3 and w.endswith(tuple(P))
+        if cur and not back and not fwd and not fits_phrase and L(cur + [w]) > maxc:
+            out.append(cur); cur = []
+        cur.append(w)
+        last = w.rstrip('"\'')
+        if last.endswith(('.', '!', '?', '…')) or (last.endswith(',') and L(cur) >= 4):
+            out.append(cur); cur = []
     if cur: out.append(cur)
+    res = []
+    for c in out:
+        if res and len(' '.join(c).strip(P)) <= 2 and not res[-1][-1].endswith(('.', '!', '?', '…', ',')):
+            if len(res[-1]) >= 2: c = [res[-1].pop()] + c
+            else: res[-1] += c; continue
+        res.append(c)
+    return [' '.join(c) for c in res]
+
+def cap_img(txt, size, keys):
+    # one line if it fits at >= 84 px, else two balanced lines split at a space
+    ws = txt.split(' ')
+    one = text_img(txt, size, (255, 255, 255, 255), keys=keys)
+    if one.height >= int(84 * 1.35) or len(ws) < 2: return one
+    best = min(range(1, len(ws)), key=lambda i: abs(len(' '.join(ws[:i])) - len(' '.join(ws[i:]))))
+    l1 = text_img(' '.join(ws[:best]), size, (255, 255, 255, 255), keys=keys)
+    l2 = text_img(' '.join(ws[best:]), size, (255, 255, 255, 255), keys=keys)
+    im = Image.new('RGBA', (max(l1.width, l2.width), l1.height + l2.height - 30), (0, 0, 0, 0))
+    im.alpha_composite(l1, ((im.width - l1.width) // 2, 0)); im.alpha_composite(l2, ((im.width - l2.width) // 2, l1.height - 30))
+    return im
+
+_WM = None
+def word_times(path):
+    """faster-whisper word timestamps -> list of (char, t_start, t_end) for non-space chars."""
+    global _WM
+    from faster_whisper import WhisperModel
+    if _WM is None: _WM = WhisperModel('small', device='cpu', compute_type='int8')
+    segs_, _ = _WM.transcribe(path, language='ko', word_timestamps=True, beam_size=5, vad_filter=False)
+    out = []
+    for sg in segs_:
+        for wd in sg.words or []:
+            cs = [ch for ch in wd.word if ch.strip() and ch not in '.,!?…"\'']
+            for k, ch in enumerate(cs):
+                a = wd.start + (wd.end - wd.start) * k / max(1, len(cs))
+                out.append((ch, a, wd.start + (wd.end - wd.start) * (k + 1) / max(1, len(cs))))
     return out
 
+def align(script_chars, heard):
+    """Map each script char to a time using difflib alignment with the heard chars; interpolate gaps."""
+    import difflib
+    hs = ''.join(h[0] for h in heard)
+    sm = difflib.SequenceMatcher(None, script_chars, hs, autojunk=False)
+    tm = [None] * len(script_chars); matched = 0
+    for a, b, n in sm.get_matching_blocks():
+        for k in range(n): tm[a + k] = heard[b + k][1]; matched += 1
+    return tm, matched / max(1, len(script_chars))
 def sticker(who, mood, width):
     p = f'{CATS}/{who}_{mood}.png'
     if not os.path.exists(p): p = f'{CATS}/{who}_shock.png'
@@ -170,16 +227,36 @@ def card_img(c):
     return im.rotate(6, expand=True, resample=Image.BICUBIC)
 
 # precompute per segment
+SYNC = []
 for s in segs:
     s['chunks'] = []
-    cs = chunks(s['text']); tot = sum(len(c) for c in cs); tt = s['t0']
+    cs = chunks(s['text']); dseg = s['t1'] - s['t0']
+    flat = [ch for c in cs for ch in c if ch.strip() and ch not in '.,!?…"\'']
+    try:
+        heard = word_times(s['voice']); tm, ratio = align(''.join(flat), heard)
+    except Exception as e:
+        print('ALIGN FAILED', s['voice'], e, file=sys.stderr); tm, ratio = [None] * len(flat), 0
+    # fill unmatched chars by linear interpolation between known anchors (0 at start, dseg at end)
+    known = [(-1, 0.0)] + [(i, v) for i, v in enumerate(tm) if v is not None] + [(len(flat), dseg)]
+    for (i0, v0), (i1, v1) in zip(known, known[1:]):
+        for i in range(i0 + 1, i1): tm[i] = v0 + (v1 - v0) * (i - i0) / (i1 - i0)
+    starts, k = [], 0
     for c in cs:
-        d = (s['t1'] - s['t0']) * len(c) / tot
-        s['chunks'].append((tt, tt + d, text_img(c, 100 if not s.get('end') else 92, (255, 255, 255, 255), keys=s.get('keys', []))))
-        tt += d
+        starts.append(min(dseg - 0.15, max(0.0, tm[k] - 0.05)) if k < len(tm) else dseg); k += sum(1 for ch in c if ch.strip() and ch not in '.,!?…"\'')
+    starts[0] = 0.0
+    for j in range(1, len(starts)): starts[j] = max(starts[j], starts[j - 1] + 0.25)
+    SYNC.append({'voice': s['voice'], 'match': round(ratio, 2), 'chunks': [(round(a, 2), c) for a, c in zip(starts, cs)]})
+    for j, c in enumerate(cs):
+        a = s['t0'] + starts[j]; b = s['t0'] + (starts[j + 1] if j + 1 < len(cs) else dseg)
+        s['chunks'].append((a, b, cap_img(c, 100 if not s.get('end') else 92, s.get('keys', []))))
     w = 800 if s.get('end') else TH['cat_w']
     s['stk'] = sticker(s['who'], s.get('mood', 'shock'), w)
     s['card_im'] = card_img(s['card']) if s.get('card') else None
+
+json.dump(SYNC, open(OUT + '.sync.json', 'w'), ensure_ascii=False, indent=1)
+bad = [x['voice'] for x in SYNC if x['match'] < 0.6]
+if bad: print('SYNC WARNING: low transcript match', bad, file=sys.stderr)
+if bad and os.environ.get('STRICT_SYNC'): sys.exit('sync check failed')
 
 shade = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(shade)
 for y in range(0, 300): sd.line([(0, y), (W, y)], fill=(0, 0, 0, int(150 * (1 - y / 300))))
