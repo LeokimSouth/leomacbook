@@ -28,7 +28,8 @@
    11722,
    846
   ],
-  "format": "냥썰"
+  "format": "냥썰",
+  "status": "replaced 2026-12-07 by v3 remake; set private (not deleted)"
  },
  {
   "date": "2026-12-08",
@@ -45,6 +46,38 @@
    3176,
    149980,
    347826
-  ]
+  ],
+  "status": "replaced 2026-12-07 by v3 remake; set private (not deleted)"
+ },
+ {
+  "date": "2026-12-08",
+  "title": "임신 9개월 아내, 모카 '한 모금' 때문에 이혼?!",
+  "type": "foreign/couple (Reddit AITA via news)",
+  "format": "외국썰 v3",
+  "url": "https://youtube.com/shorts/qAUT4EyWk6g",
+  "publishAt": "2026-12-08 12:00 KST",
+  "credits": 3,
+  "thumbnail": "red",
+  "pixabay": [
+   74909,
+   46989,
+   3176,
+   149980,
+   347826,
+   136699,
+   27230
+  ],
+  "voice": "elevenlabs_v4 Hana/Evan"
+ },
+ {
+  "date": "2026-12-09",
+  "title": "50대 유부녀의 질문 \"애인 어떻게 끊죠?\"",
+  "type": "nate pann (375756869)",
+  "format": "냥썰 v3",
+  "url": "https://youtube.com/shorts/OxFOWEiua1U",
+  "publishAt": "2026-12-09 12:00 KST",
+  "credits": 4,
+  "thumbnail": "bomb",
+  "voice": "elevenlabs_v4 Hana/Evan"
  }
 ]
