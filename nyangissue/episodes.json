@@ -17,6 +17,11 @@
     "views": 439,
     "likes": 5,
     "comments": 0
+   },
+   "2026-12-09": {
+    "views": 662,
+    "likes": 5,
+    "comments": 0
    }
   }
  },
@@ -74,7 +79,14 @@
    136699,
    27230
   ],
-  "voice": "elevenlabs_v4 Hana/Evan"
+  "voice": "elevenlabs_v4 Hana/Evan",
+  "stats": {
+   "2026-12-09": {
+    "views": 1177,
+    "likes": 11,
+    "comments": 1
+   }
+  }
  },
  {
   "date": "2026-12-09",
