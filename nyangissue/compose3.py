@@ -133,11 +133,13 @@ def chunks(txt, maxc=11):
     P = '.,!?…"\''
     ws = txt.split(); out, cur = [], []
     L = lambda a: len(' '.join(a))
-    for w in ws:
+    for wi, w in enumerate(ws):
         b = w.strip(P)
+        nx = ws[wi + 1] if wi + 1 < len(ws) else ''
         back = cur and (b in GLUE or b.startswith(('뿐', '편이', '거야', '거냐', '거지', '것', '수가', '수도', '줄')))
         fwd = cur and cur[-1].strip(P) in PRE and not cur[-1].endswith(tuple(P))
-        fits_phrase = L(cur + [w]) <= maxc + 3 and w.endswith(tuple(P))
+        fits_phrase = w.endswith(tuple(P)) and L(cur + [w]) <= maxc + (6 if len(b) <= 4 else 3)
+        if b in PRE and nx.endswith(tuple(P)) and L(cur + [w, nx]) <= maxc + 6: fits_phrase = True
         if cur and not back and not fwd and not fits_phrase and L(cur + [w]) > maxc:
             out.append(cur); cur = []
         cur.append(w)

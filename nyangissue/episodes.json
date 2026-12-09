@@ -22,6 +22,11 @@
     "views": 662,
     "likes": 5,
     "comments": 0
+   },
+   "2026-12-10": {
+    "views": 683,
+    "likes": 5,
+    "comments": 0
    }
   }
  },
@@ -85,6 +90,11 @@
     "views": 1177,
     "likes": 11,
     "comments": 1
+   },
+   "2026-12-10": {
+    "views": 1186,
+    "likes": 11,
+    "comments": 1
    }
   }
  },
@@ -97,6 +107,35 @@
   "publishAt": "2026-12-09 12:00 KST",
   "credits": 4,
   "thumbnail": "bomb",
-  "voice": "elevenlabs_v4 Hana/Evan"
+  "voice": "elevenlabs_v4 Hana/Evan",
+  "stats": {
+   "2026-12-10": {
+    "views": 1222,
+    "likes": 3,
+    "comments": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-10",
+  "title": "생일 선물 없다고 \"365일 동안 뭐 했어?\" 한 남편",
+  "type": "foreign/couple (Reddit AITA via news: financial control)",
+  "format": "외국썰 v3",
+  "hook": "생일 선물 없다고 365일 뭐 했어?",
+  "url": "https://youtube.com/shorts/XDXVwtGBaDA",
+  "publishAt": "2026-12-10 12:00 KST",
+  "credits": 2.8,
+  "thumbnail": "black",
+  "pixabay": [
+   146578,
+   178648,
+   1046,
+   1019,
+   3928,
+   129887,
+   3174
+  ],
+  "voice": "elevenlabs_v4 Hana/Evan",
+  "length_s": 59.5
  }
 ]
