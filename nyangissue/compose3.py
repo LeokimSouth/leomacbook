@@ -137,10 +137,11 @@ def chunks(txt, maxc=11):
         b = w.strip(P)
         nx = ws[wi + 1] if wi + 1 < len(ws) else ''
         back = cur and (b in GLUE or b.startswith(('뿐', '편이', '거야', '거냐', '거지', '것', '수가', '수도', '줄')))
-        fwd = cur and cur[-1].strip(P) in PRE and not cur[-1].endswith(tuple(P))
-        fits_phrase = w.endswith(tuple(P)) and L(cur + [w]) <= maxc + (6 if len(b) <= 4 else 3)
+        fwd = cur and (cur[-1].strip(P) in PRE or cur[-1][:1].isdigit()) and not cur[-1].endswith(tuple(P))
+        fits_phrase = w.endswith(tuple(P)) and L(cur + [w]) <= maxc + (8 if len(b) <= 2 else 6 if len(b) <= 4 else 3)
         if b in PRE and nx.endswith(tuple(P)) and L(cur + [w, nx]) <= maxc + 6: fits_phrase = True
-        if cur and not back and not fwd and not fits_phrase and L(cur + [w]) > maxc:
+        glued = (back or fwd) and L(cur + [w]) <= maxc + 5
+        if cur and not glued and not fits_phrase and L(cur + [w]) > maxc:
             out.append(cur); cur = []
         cur.append(w)
         last = w.rstrip('"\'')
@@ -159,7 +160,10 @@ def cap_img(txt, size, keys):
     # one line if it fits at >= 84 px, else two balanced lines split at a space
     ws = txt.split(' ')
     one = text_img(txt, size, (255, 255, 255, 255), keys=keys)
-    if one.height >= int(84 * 1.35) or len(ws) < 2: return one
+    # text_img shrinks long lines; keep one line only while the glyph height stays >= 84% of size
+    bb = one.getchannel('A').point(lambda v: 255 if v > 128 else 0).getbbox()
+    glyph_h = (bb[3] - bb[1]) if bb else size
+    if glyph_h >= size * 0.84 + 20 or len(ws) < 2: return one
     best = min(range(1, len(ws)), key=lambda i: abs(len(' '.join(ws[:i])) - len(' '.join(ws[i:]))))
     l1 = text_img(' '.join(ws[:best]), size, (255, 255, 255, 255), keys=keys)
     l2 = text_img(' '.join(ws[best:]), size, (255, 255, 255, 255), keys=keys)
@@ -350,6 +354,7 @@ def frame(t):
             if a <= t < b + (GAP if s is not segs[-1] else 0.4):
                 x = (t - a) / 0.1; sc = 0.82 + 0.18 * min(1, x) + (0.06 * math.sin(math.pi * min(1, x)) if x < 1 else 0)
                 cy = 1420 if end else TH['cap_y']
+                cy -= max(0, im.height - 200) / 2  # two-line captions grow upward, away from the sticker
                 paste_scaled(fr, im, 490 if not end else W / 2, cy, sc)
                 break
     # cut flash at segment starts

@@ -27,6 +27,11 @@
     "views": 683,
     "likes": 5,
     "comments": 0
+   },
+   "2026-12-11": {
+    "views": 683,
+    "likes": 5,
+    "comments": 0
    }
   }
  },
@@ -95,6 +100,11 @@
     "views": 1186,
     "likes": 11,
     "comments": 1
+   },
+   "2026-12-11": {
+    "views": 1192,
+    "likes": 11,
+    "comments": 1
    }
   }
  },
@@ -111,6 +121,11 @@
   "stats": {
    "2026-12-10": {
     "views": 1222,
+    "likes": 3,
+    "comments": 0
+   },
+   "2026-12-11": {
+    "views": 1231,
     "likes": 3,
     "comments": 0
    }
@@ -136,6 +151,35 @@
    3174
   ],
   "voice": "elevenlabs_v4 Hana/Evan",
-  "length_s": 59.5
+  "length_s": 59.5,
+  "stats": {
+   "2026-12-11": {
+    "views": 110,
+    "likes": 2,
+    "comments": 0
+   }
+  }
+ },
+ {
+  "date": "2026-12-11",
+  "title": "결혼 지원금 \"오빠는 2억, 넌 1억\" 이유가 오빤 남자라서?",
+  "type": "nate pann (375763706) family money/fairness",
+  "format": "냥썰 v3",
+  "hook": "오빠는 2억, 나는 1억 / 오빤 남자잖아",
+  "url": "https://youtube.com/shorts/y7uiEUgSLd4",
+  "publishAt": "2026-12-11 12:00 KST",
+  "credits": 3.0,
+  "thumbnail": "bomb",
+  "pixabay": [
+   35575,
+   7128,
+   50622,
+   49280,
+   120483,
+   61193,
+   9490
+  ],
+  "voice": "elevenlabs_v4 Hana/Evan",
+  "length_s": 56.1
  }
 ]
