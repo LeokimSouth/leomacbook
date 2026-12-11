@@ -32,6 +32,11 @@
     "views": 683,
     "likes": 5,
     "comments": 0
+   },
+   "2026-12-12": {
+    "views": 684,
+    "likes": 5,
+    "comments": 0
    }
   }
  },
@@ -105,6 +110,11 @@
     "views": 1192,
     "likes": 11,
     "comments": 1
+   },
+   "2026-12-12": {
+    "views": 1192,
+    "likes": 11,
+    "comments": 1
    }
   }
  },
@@ -126,6 +136,11 @@
    },
    "2026-12-11": {
     "views": 1231,
+    "likes": 3,
+    "comments": 0
+   },
+   "2026-12-12": {
+    "views": 1234,
     "likes": 3,
     "comments": 0
    }
@@ -157,6 +172,11 @@
     "views": 110,
     "likes": 2,
     "comments": 0
+   },
+   "2026-12-12": {
+    "views": 142,
+    "likes": 2,
+    "comments": 0
    }
   }
  },
@@ -180,6 +200,35 @@
    9490
   ],
   "voice": "elevenlabs_v4 Hana/Evan",
-  "length_s": 56.1
+  "length_s": 56.1,
+  "stats": {
+   "2026-12-12": {
+    "views": 964,
+    "likes": 3,
+    "comments": 2
+   }
+  }
+ },
+ {
+  "date": "2026-12-12",
+  "title": "2천만 원 보탠 삼촌이 결혼식 망친 범인?",
+  "type": "reddit AITA (uncle 15K vs 50K wedding, via PEOPLE write-up) family money",
+  "format": "외국썰 v3 + cute style (Jua font, word-pop captions)",
+  "hook": "2천만 원 보탠 삼촌이 왜 '결혼식 망친 범인'? (question hook)",
+  "url": "https://youtube.com/shorts/GiBDTnpZiN4",
+  "publishAt": "2026-12-12 12:00 KST",
+  "credits": 3.2,
+  "thumbnail": "red",
+  "pixabay": [
+   35575,
+   20857,
+   29338,
+   14628,
+   142647,
+   12922,
+   222830
+  ],
+  "voice": "elevenlabs_v4 Hana/Evan",
+  "length_s": 59.0
  }
 ]

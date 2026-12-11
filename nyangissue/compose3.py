@@ -15,6 +15,11 @@ W, H, FPS = 1080, 1920, 30
 cfg = json.load(open(sys.argv[1])); OUT = sys.argv[2]
 HOME = os.path.expanduser('~')
 FB = os.path.join(HOME, '.fonts/BlackHanSans.ttf'); FN = os.path.join(HOME, '.fonts/NotoSansKR.ttf')
+FJ = os.path.join(HOME, '.fonts/cute/Jua-Regular.ttf')
+# style 'cute' (12-12, after 레오's feedback 'too gothic / AI-looking'): rounded Jua font, dark-plum outline,
+# captions pop in word by word with overshoot, key words wobble. 'classic' = old v3 look.
+CUTE = cfg.get('style', 'cute') == 'cute' and os.path.exists(FJ)
+EDGE = (52, 30, 74, 255) if CUTE else (0, 0, 0, 255)
 CATS = os.path.expanduser(cfg.get('cats_dir', '~/cats'))
 TMP = tempfile.mkdtemp(prefix='c3_')
 seed = cfg.get('seed') or int(hashlib.md5(cfg['title'].encode()).hexdigest()[:8], 16)
@@ -30,6 +35,7 @@ TH = dict(acc=R.choice(ACCENTS), cap_y=R.choice([960, 1000, 1040]), cat_x=R.choi
 ACC = TH['acc']
 
 def font(sz, kind=None):
+    if CUTE: return ImageFont.truetype(FJ, sz)
     kind = kind or TH['capfont']
     if kind == 'noto':
         f = ImageFont.truetype(FN, sz)
@@ -113,7 +119,7 @@ def text_img(txt, size, fill, stroke=10, keys=(), maxw=880, kind=None):
         x += wl + sp
     big = Image.new('RGBA', (Wd * S, Hd * S), (0, 0, 0, 0)); bd = ImageDraw.Draw(big)
     for cx, ch, col in pos:
-        bd.text((cx * S, (stroke + P) * S), ch, font=f2, fill=(0, 0, 0, 255), stroke_width=stroke * S, stroke_fill=(0, 0, 0, 255))
+        bd.text((cx * S, (stroke + P) * S), ch, font=f2, fill=EDGE, stroke_width=stroke * S, stroke_fill=EDGE)
     for cx, ch, col in pos:
         bd.text((cx * S, (stroke + P) * S), ch, font=f2, fill=col)
     txt_l = big.resize((Wd, Hd), Image.LANCZOS)
@@ -170,6 +176,33 @@ def cap_img(txt, size, keys):
     im = Image.new('RGBA', (max(l1.width, l2.width), l1.height + l2.height - 30), (0, 0, 0, 0))
     im.alpha_composite(l1, ((im.width - l1.width) // 2, 0)); im.alpha_composite(l2, ((im.width - l2.width) // 2, l1.height - 30))
     return im
+
+def cap_words(txt, size, keys):
+    # same line breaking as cap_img, but each word is its own image so it can pop in on its own
+    ws = txt.split(' ')
+    full = cap_img(txt, size, keys)
+    one = text_img(txt, size, (255, 255, 255, 255), keys=keys)
+    lines = [ws] if (one.width == full.width and one.height == full.height) or len(ws) < 2 else None
+    if lines is None:
+        best = min(range(1, len(ws)), key=lambda i: abs(len(' '.join(ws[:i])) - len(' '.join(ws[i:]))))
+        lines = [ws[:best], ws[best:]]
+    keyset = {kw.strip('.,!?"\'…') for kk in keys for kw in kk.split(' ') if kw}
+    out = []; y = 0; Wt = 0; rows = []
+    for ln in lines:
+        lim = text_img(' '.join(ln), size, (255, 255, 255, 255), keys=keys)
+        sz = size if lim.width < 870 else max(50, int(size * 870 / lim.width))
+        ims = [text_img(w, sz, (255, 255, 255, 255), keys=keys) for w in ln]
+        ov = 2 * (10 + 20) - 52  # word images overlap their padding; leaves a normal word space between outlines
+        lw = sum(i.width for i in ims) - ov * (len(ims) - 1)
+        rows.append((ims, lw, ln)); Wt = max(Wt, lw)
+    y = 0
+    for ims, lw, ln in rows:
+        x = (Wt - lw) / 2
+        for im, w in zip(ims, ln):
+            out.append((im, x + im.width / 2, y + im.height / 2, w.strip('.,!?"\'…') in keyset)); x += im.width - ov
+        y += ims[0].height - 30
+    Ht = y + 30
+    return dict(words=out, w=Wt, h=Ht, full=full)
 
 _WM = None
 def word_times(path):
@@ -278,7 +311,7 @@ for s in segs:
     SYNC.append({'voice': s['voice'], 'match': round(ratio, 2), 'chunks': [(round(a, 2), c) for a, c in zip(starts, cs)]})
     for j, c in enumerate(cs):
         a = s['t0'] + starts[j]; b = s['t0'] + (starts[j + 1] if j + 1 < len(cs) else dseg)
-        s['chunks'].append((a, b, cap_img(c, 100 if not s.get('end') else 92, s.get('keys', []))))
+        s['chunks'].append((a, b, cap_words(c, 100 if not s.get('end') else 92, s.get('keys', [])) if CUTE else cap_img(c, 100 if not s.get('end') else 92, s.get('keys', []))))
     w = 800 if s.get('end') else TH['cat_w']
     s['stk'] = sticker(s['who'], s.get('mood', 'shock'), w)
     s['card_im'] = card_img(s['card']) if s.get('card') else None
@@ -352,6 +385,21 @@ def frame(t):
     if t >= HOOK_D or segs.index(s) > 0:
         for a, b, im in s['chunks']:
             if a <= t < b + (GAP if s is not segs[-1] else 0.4):
+                if CUTE:
+                    cxm = 490 if not end else W / 2; cym = (1420 if end else TH['cap_y']) - max(0, im['h'] - 200) / 2
+                    n = len(im['words']); dt = min(0.09, max(0.03, (b - a) * 0.4 / max(1, n)))
+                    for k, (wi, ox, oy, key) in enumerate(im['words']):
+                        p = (t - a - k * dt) / 0.2
+                        if p <= 0: continue
+                        e = 1 - (1 - min(1, p)) ** 3
+                        sc = 0.35 + 0.65 * e + (0.16 * math.sin(math.pi * p) if p < 1 else 0)
+                        dy = -26 * math.sin(math.pi * p) if p < 1 else 0
+                        rot = 0
+                        if key and p >= 1:
+                            q = t - a - k * dt - 0.2
+                            sc *= 1 + 0.05 * math.sin(q * 13) * math.exp(-q * 1.2); rot = 3 * math.sin(q * 17) * math.exp(-q * 1.5)
+                        paste_scaled(fr, wi, cxm - im['w'] / 2 + ox, cym - im['h'] / 2 + oy + dy, sc, rot=rot)
+                    break
                 x = (t - a) / 0.1; sc = 0.82 + 0.18 * min(1, x) + (0.06 * math.sin(math.pi * min(1, x)) if x < 1 else 0)
                 cy = 1420 if end else TH['cap_y']
                 cy -= max(0, im.height - 200) / 2  # two-line captions grow upward, away from the sticker
