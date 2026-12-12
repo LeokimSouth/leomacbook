@@ -181,9 +181,16 @@ body{background:#05141a!important}
 #game .meters{left:224px;right:auto;bottom:8px;width:282px;gap:3px}
 #game .meter{height:9px;border-width:2px}
 #game .meter span{font-size:8px;top:-2px;left:4px}
-#game .meter.rope{height:30px;border:0!important;background:url(ui/rope.png) center/100% 100%;overflow:visible}
-#game .meter.rope i{left:10px;top:9px;bottom:9px;max-width:calc(100% - 20px);border-radius:0}
-#game .meter.rope span{top:-1px;left:14px}
+#game .meters{left:226px;width:236px;bottom:4px;gap:0}
+#game #mProg{height:12px;margin:0 27px 1px 34px;background:#2a1a10;border:2px solid #2a0f20;box-shadow:0 0 0 1px #c98a4a}
+#game #mProg i{border-radius:0;background:linear-gradient(#b6f5bf 0 35%,#4fc46a 35% 80%,#2f8a45 80%)}
+#game #mProg span{top:0;left:4px;font-size:8px;line-height:8px}
+#game .meter.rope{width:236px;height:41px;border:0!important;background:none;overflow:visible}
+#game .meter.rope::after{content:'';position:absolute;inset:0;background:url(ui/rope.png) 0 0/100% 100% no-repeat;image-rendering:pixelated;pointer-events:none;z-index:1}
+#game .rin{position:absolute;left:34px;top:11px;width:175px;height:19px;background:#2a1a10}
+#game .meter.rope i{position:absolute;left:0;top:0;bottom:0;width:0;max-width:100%;border-radius:0;background:linear-gradient(#fff3a8 0 30%,#f0b030 30% 78%,#b8741a 78%)}
+#game #mTen.hot i{background:linear-gradient(#ffb0a0 0 30%,#e03a3a 30% 78%,#9a1a1a 78%)}
+#game .meter.rope span{z-index:2;top:15px;left:40px;font-size:8px;line-height:10px;text-shadow:1px 1px 0 #000,-1px 0 0 #000}
 #game .betrow{position:absolute;right:6px;top:156px;width:120px;padding:4px 5px;gap:3px;font-size:9px;background:#fff4dfee;box-shadow:3px 3px 0 #0006}
 #game .betrow button{font-size:9px;padding:2px 4px!important;min-height:0;box-shadow:0 2px 0 #2a0f20!important}
 #game .bl{font-size:9px}#game .bt small{display:none}#game .bt{flex-basis:100%}
@@ -194,6 +201,40 @@ body{background:#05141a!important}
 #bag .gear{gap:4px}#bag .gear div{font-size:10px;padding:4px 6px}#bag .gear b{font-size:12px}
 #bag .relics{grid-template-columns:repeat(2,minmax(0,1fr))}#bag .relic{font-size:9px;padding:4px}#bag .relic b{font-size:11px}
 #bag .note{font-size:9px}
+/* ===== v0.13 precise HUD ===== */
+body,button,p,div,span,b{word-break:keep-all;overflow-wrap:break-word}
+#game{font-family:'Galmuri11','Jua',sans-serif}
+.px9{font-family:'Galmuri9',sans-serif;font-size:10px;line-height:12px}
+.hs-w{position:absolute;left:52px;top:45px;font:12px/14px 'Galmuri11',sans-serif;color:#fff4df;text-shadow:1px 1px 0 #2a1408,-1px 0 0 #2a1408,0 -1px 0 #2a1408}
+.hs-w b{font:400 15px/15px 'Galmuri14',sans-serif;color:#fff4df;margin-right:1px}
+.hs-c{position:absolute;left:38px;right:24px;top:64px;height:20px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;overflow:hidden}
+.hs-c .coin{width:13px;height:13px;flex:none}
+.hs-c b{font:400 15px/15px 'Galmuri14',sans-serif;color:#ffe08a;text-shadow:1px 1px 0 #2a1408,-1px 0 0 #2a1408,0 -1px 0 #2a1408,0 1px 0 #2a1408}
+.hs-k{position:absolute;left:30px;top:89px;width:92px;font:10px/12px 'Galmuri9',sans-serif;color:#f3dcb8;text-shadow:1px 1px 0 #2a1408;white-space:nowrap}
+.hs-k b{font-weight:400;color:#ffe08a}
+.hnote{padding:0}
+.hnote span{position:absolute;left:10px;right:10px;top:20px;font:10px/12px 'Galmuri9',sans-serif;color:#6a4a30;white-space:nowrap}
+.hnote b{position:absolute;left:10px;right:10px;top:35px;font:400 22px/24px 'Galmuri14',sans-serif;white-space:nowrap}
+.wbtn,#game #msg{background:none!important;border-style:solid!important;border-color:transparent!important;border-image:url(ui/dlg.png) 30 fill/9px stretch!important}
+.wbtn{border-width:9px!important;padding:2px 6px!important;font:12px/14px 'Galmuri11',sans-serif!important;min-width:44px}
+#game #msg{left:6px;bottom:6px;width:214px;height:48px;padding:3px 6px!important;border-width:9px!important;font:10px/12px 'Galmuri9',sans-serif;display:flex;align-items:center;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+#game .meter span,#game .meter.rope span{font:8px/9px 'Galmuri7',sans-serif;color:#fff;text-shadow:1px 1px 0 #000,-1px 0 0 #000,0 -1px 0 #000}
+#game #mProg span{left:auto;right:3px;top:0}
+#game .meter.rope span{left:auto;right:33px;top:16px}
+#game .combo{font:10px/12px 'Galmuri9',sans-serif;padding:2px 6px;border:2px solid #2a0f20;white-space:nowrap}
+#game .duelbar{font:10px/12px 'Galmuri9',sans-serif;padding:3px 8px;border:2px solid #2a0f20;white-space:nowrap}
+#game .banner{font:400 15px/18px 'Galmuri14',sans-serif;padding:4px 12px}
+#game #act{font:400 15px/18px 'Galmuri14',sans-serif}
+#game .betrow{display:block;right:6px;top:170px;width:132px;padding:5px 6px 6px;border:2px solid #4a2c1a;background:#fff4df}
+#game .betrow .bh{display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap}
+#game .betrow .bh b{font:400 12px/14px 'Galmuri11',sans-serif;color:#4a2c1a}
+#game .betrow .bh small{font:8px/9px 'Galmuri7',sans-serif;color:#c0561f}
+#game .betrow .bamt{font:8px/10px 'Galmuri7',sans-serif;color:#8a6a50;text-align:right;margin-top:3px;white-space:nowrap;overflow:hidden}#game .betrow .bamt b{font-weight:400;color:#c0561f}
+#game .betrow .bsub{font:8px/10px 'Galmuri7',sans-serif;color:#8a6a50;margin:1px 0 4px}
+#game .betrow .bopts{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+#game .betrow .bst{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:3px;align-items:center;margin-top:4px}
+#game .betrow .bst span{font:8px/9px 'Galmuri7',sans-serif;color:#8a6a50}
+#game .betrow button{font:10px/12px 'Galmuri9',sans-serif!important;padding:2px 0!important;white-space:nowrap;text-align:center;border-width:2px}
 @media(orientation:portrait) and (max-width:700px){#game::after{content:'가로로 돌리면 더 크게 보여요';position:absolute;left:0;right:0;top:-14px;text-align:center;font-size:9px;color:#bcd8dc}}
 </style>
 </head>
@@ -202,7 +243,7 @@ body{background:#05141a!important}
   <div id="scene" aria-label="낚시 장면"></div>
   <div class="dim" id="dim"></div>
   <div class="flash" id="flash"></div>
-  <div class="hsign"><div class="hs-in"><div class="hs-w"><span>주차</span><b id="sWeek">1주</b></div><div class="hs-c"><i class="coin"></i><b id="sCoins">0</b></div><div class="hs-k">캐스팅 <b id="sCasts">10</b></div></div></div>
+  <div class="hsign"><div class="hs-w"><b id="sWeek">1주</b>차</div><div class="hs-c"><i class="coin"></i><b id="sCoins">0</b></div><div class="hs-k">캐스팅 <b id="sCasts">10</b></div></div>
   <div class="hnote"><span>이번 주 집세</span><b id="sRent">20</b></div>
   <div class="hshelf" id="shelf" title="유물 보기"></div>
   <div class="hbtns"><button id="dexBtn" class="wbtn">도감</button><button id="bagBtn" class="wbtn">가방</button></div>
@@ -214,7 +255,7 @@ body{background:#05141a!important}
   <p id="msg" aria-live="polite"></p>
   <div class="meters" id="meters">
     <div class="meter" id="mProg"><i></i><span>끌어올리기</span></div>
-    <div class="meter rope" id="mTen"><i></i><span>줄 텐션</span></div>
+    <div class="meter rope" id="mTen"><div class="rin"><i></i></div><span>줄 텐션</span></div>
   </div>
   <button id="act">던지기</button>
   <aside id="bag">
@@ -487,6 +528,7 @@ function bgTex(sc,a){
 }
 function cloudTex(sc){if(sc.textures.exists('cloud'))return;const r=['....wwww......','..wwwwwwww.ww.','.wwwwwwwwwwwww','wwwwwwwwwwwwww','.bbbbbbbbbbbb.'];pixTex(sc,'cloud',r,{w:'#ffffff',b:'#e4eef6'})}
 function miscTex(sc){
+  if(!sc.textures.exists('bird'))pixTex(sc,'bird',['k.....k','.k...k.','..k.k..','...k...'],{k:'#2a2a33'});
   if(sc.textures.exists('px'))return;
   const g=sc.make.graphics({x:0,y:0,add:false});g.fillStyle(0xffffff);g.fillRect(0,0,2,2);g.generateTexture('px',2,2);g.destroy();
   pixTex(sc,'bob',['.r.','.r.','rrr','rrr','www','www','.w.'],{r:'#ff4d4d',w:'#ffffff'});
@@ -504,15 +546,36 @@ function catTex(sc){
 }
 let ST=null;const ZM=360/260,VX=200-320/ZM;
 // 지역별 고양이 자리 (월드 좌표, 발 위치)
-const CATPOS=[[72,186],[66,182],[80,178]],CATS=.8;
+const CATPOS=[[72,186],[66,182],[80,178]],CATS=.8,SKY=[203,205,184];
+const WATER_FRAG=`
+precision mediump float;
+uniform sampler2D uMainSampler;
+uniform float uTime;
+varying vec2 outTexCoord;
+void main(){
+  vec2 uv=outTexCoord;
+  float d=clamp((uv.y-0.25)*1.6,0.2,1.0);
+  float ox=sin(uv.y*260.0+uTime*2.2)*0.0032*d+sin(uv.y*90.0-uTime*1.3)*0.0018*d;
+  float oy=sin(uv.x*120.0+uTime*1.7)*0.0012*d;
+  vec4 c=texture2D(uMainSampler,uv+vec2(ox,oy));
+  float s1=sin(uv.x*95.0+uTime*1.9+sin(uv.y*40.0+uTime*.7)*3.0);float s2=sin(uv.y*310.0-uTime*2.4+uv.x*25.0);float gl=pow(max(0.0,s1*s2),10.0)*0.38*d;
+  c.rgb+=gl*c.a;
+  gl_FragColor=c;
+}`;
+class WaterFX extends Phaser.Renderer.WebGL.Pipelines.PostFXPipeline{
+  constructor(game){super({game,name:'WaterFX',fragShader:WATER_FRAG})}
+  onDraw(rt){this.set1f('uTime',this.game.loop.time/1000);this.bindAndDraw(rt)}
+}
 class Stage extends Phaser.Scene{
   constructor(){super('stage')}
-  preload(){[0,1,2].forEach(i=>this.load.image('pbg'+i,`ui/bg${i}.png`));this.load.spritesheet('fishS','fishsheet.png',{frameWidth:96,frameHeight:96});['cat','dad'].forEach(w=>['idle','cast','win'].forEach(p=>this.load.image(`${w}_${p}`,`chars/${w}_${p}.png`)))}
+  preload(){[0,1,2].forEach(i=>{this.load.image('pbg'+i,`ui/bg${i}.png`);this.load.image('wl'+i,`ui/wl${i}.png`)});this.load.spritesheet('fishS','fishsheet.png',{frameWidth:96,frameHeight:96});['cat','dad'].forEach(w=>['idle','cast','win'].forEach(p=>this.load.image(`${w}_${p}`,`chars/${w}_${p}.png`)))}
   create(){
     ST=this;const cam=this.cameras.main;cam.setZoom(ZM);cam.centerOn(200,108);
     miscTex(this);cloudTex(this);catTex(this);
     this.bg=this.add.image(VX,-22,'pbg0').setOrigin(0).setScale(1/ZM).setDepth(0);
     this.clouds=[];
+    this.water=this.add.image(VX,-22,'wl0').setOrigin(0).setScale(1/ZM).setDepth(.5);if(this.renderer.pipelines)this.water.setPostPipeline('WaterFX');
+    this.amb=this.add.container(0,0).setDepth(3);
     this.deco=this.add.container(0,0).setDepth(2);
     this.rayC=this.add.container(0,0).setDepth(3);
     this.dadC=this.add.container(0,0).setDepth(4);
@@ -526,10 +589,15 @@ class Stage extends Phaser.Scene{
     this.dadB=this.add.text(0,0,'',{fontFamily:'Galmuri11, Jua, sans-serif',fontSize:'10px',color:'#3b1f2b',backgroundColor:'#ffffff',padding:{x:6,y:4}}).setDepth(10).setVisible(false).setResolution(3);
     this.splashE=this.add.particles(0,0,'px',{speed:{min:60,max:150},angle:{min:200,max:340},gravityY:380,lifespan:{min:500,max:900},scale:{start:2.2,end:.4},emitting:false}).setDepth(8);
     this.spkE=this.add.particles(0,0,'star',{speed:{min:10,max:60},lifespan:{min:400,max:1000},scale:{start:1.6,end:0},alpha:{start:1,end:0},emitting:false}).setDepth(9);
-    this.sparkW=[];for(let i=0;i<14;i++){const s=this.add.rectangle(Phaser.Math.Between(130,395),Phaser.Math.Between(110,250),4,2,0xffffff,.5).setDepth(2);this.tweens.add({targets:s,alpha:{from:0,to:.7},x:'+=10',duration:Phaser.Math.Between(900,1800),yoyo:true,repeat:-1,delay:Phaser.Math.Between(0,1500)});this.sparkW.push(s)}
+    this.sparkW=[];for(let k=0;k<22;k++){const st=this.add.image(0,0,'star').setScale(.7).setDepth(2).setAlpha(0);st.reset=()=>{const sx=Phaser.Math.Between(230,630),sy=Phaser.Math.Between(SKY[G?G.area:0]+12,350);st.setPosition(VX+sx/ZM,sy/ZM-22)};st.reset();this.tweens.add({targets:st,alpha:{from:0,to:.9},scale:{from:.3,to:.8},duration:Phaser.Math.Between(500,900),yoyo:true,repeat:-1,repeatDelay:Phaser.Math.Between(600,2600),delay:Phaser.Math.Between(0,3000),onRepeat:()=>st.reset()});this.sparkW.push(st)}
+    this.pollen=this.add.particles(0,0,'px',{x:{min:VX,max:VX+462},y:{min:0,max:238},lifespan:7000,speedX:{min:-7,max:9},speedY:{min:-10,max:-3},scale:{start:.55,end:.25},alpha:{start:.85,end:0},frequency:260,tint:[0xfff6c8,0xffe08a,0xffffff]}).setDepth(9);
+    this.birds=[0,1,2].map(k=>{const b=this.add.image(-40,0,'bird').setDepth(1.5).setScale(.7).setAlpha(.65);b.go=()=>{b.x=VX-20-Math.random()*200;b.y=-4+Math.random()*60;b.spd=14+Math.random()*12};b.go();b.x+=Math.random()*400;this.tweens.add({targets:b,scaleY:{from:.7,to:-.4},duration:220+k*40,yoyo:true,repeat:-1});return b});
+    this.ripT=0;
     boot();
   }
   update(t,dt){
+    this.birds&&this.birds.forEach(b=>{b.x+=b.spd*dt/1000;b.y+=Math.sin(t/700+b.spd)*.05;if(b.x>VX+480)b.go()});
+    if(typeof phase!=='undefined'&&phase==='wait'&&this.bob.visible){this.ripT-=dt;if(this.ripT<=0){this.ripT=1100;const r=this.add.ellipse(this.bob.x,this.bob.y+2,8,3).setStrokeStyle(1,0xffffff,.8).setDepth(7);this.tweens.add({targets:r,scaleX:4,scaleY:3,alpha:0,duration:1400,onComplete:()=>r.destroy()})}}
     this.clouds.forEach(c=>{c.x+=c.spd*dt/1000;if(c.x>460)c.x=-70});
     const g=this.gfx;g.clear();
     if(this.bob.visible&&this.rod){g.lineStyle(1.5,0xfdf3e1);const r=this.rod,x=this.bob.x,y=this.bob.y-8;const cv=new Phaser.Curves.QuadraticBezier(new Phaser.Math.Vector2(r.tx,r.ty),new Phaser.Math.Vector2((r.tx+x)/2,Math.max(r.ty,y)-6),new Phaser.Math.Vector2(x,y));cv.draw(g,16)}
@@ -539,6 +607,9 @@ function drawScene(){
   if(!ST)return;const sc=ST,a=G.area,boat=a>=2;
   const painted=sc.textures.exists('pbg'+a);
   if(painted)sc.bg.setTexture('pbg'+a).setPosition(VX,-22).setScale(1/ZM);else sc.bg.setTexture(bgTex(sc,a)).setPosition(0,-22).setScale(2);
+  
+  if(sc.water){sc.water.setVisible(painted&&sc.textures.exists('wl'+a));if(sc.water.visible)sc.water.setTexture('wl'+a)}
+  if(sc.sparkW)sc.sparkW.forEach(st=>st.reset());if(sc.pollen)sc.pollen.setParticleTint([[0xfff6c8,0xffe08a],[0xffffff,0xd8f0ff],[0xffffff,0xe0f6ff]][a][0]);
   sc.deco.removeAll(true);sc.dadC.removeAll(true);sc.dadRod=null;
   if(a===0&&!painted){[[220,170,40],[244,172,52],[380,170,44],[392,166,34]].forEach(([x,y],i)=>{const r=sc.add.image(x,y,'reed').setOrigin(.5,1).setScale(3);sc.deco.add(r);sc.tweens.add({targets:r,angle:{from:-5,to:5},duration:1500+i*300,yoyo:true,repeat:-1,ease:'Sine.inOut'})})}
   if(a===1&&!painted){[[226,172]].forEach(([x,y])=>{const r=sc.add.image(x,y,'reed').setOrigin(.5,1).setScale(3);sc.deco.add(r);sc.tweens.add({targets:r,angle:{from:-4,to:4},duration:1700,yoyo:true,repeat:-1})})}
@@ -553,6 +624,7 @@ function drawScene(){
   else if(boat){const b=sc.add.image(80,140,'boat').setOrigin(.5,1).setScale(4.2);sc.catC.addAt(b,0);sc.catC.setPosition(0,0);sc.cat.setScale(1).setPosition(74,124)}
   else sc.cat.setScale(1).setPosition(58,104);
   sc.cat.y0=sc.cat.y;
+  if(sc.breath)sc.breath.stop();sc.breath=sc.tweens.add({targets:sc.cat,scaleY:sc.cat.scaleY*1.025,duration:1100,yoyo:true,repeat:-1,ease:'Sine.inOut'});
   setRod(0);face('idle');
 }
 const TIP={cat_idle:[34,-49],cat_cast:[35,-54],cat_win:[25,-63]};
@@ -585,7 +657,8 @@ function boot(){newRun();requestAnimationFrame(loop)}
 function banner(t,tier){const b=$('banner');b.textContent=t;b.style.background=tier==null?'#fdf3e1':TIER[tier].c==='rainbow'?'linear-gradient(90deg,#ff8a8a,#ffe14d,#7fdc8f,#5cc8ff,#c77dff)':TIER[tier].c;b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}
 function flash(c){const f=$('flash');f.style.background=c;f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
 function shake(){const s=$('stage');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake')}
-const say=t=>$('msg').textContent=t;
+function shrink(el,box,max,min){let f=max;el.style.fontSize=f+'px';while(f>min&&box.scrollWidth>box.clientWidth){f--;el.style.fontSize=f+'px'}}
+const say=t=>{const m=$('msg');m.textContent=t;m.style.fontSize='10px';m.style.lineHeight='12px';if(m.scrollHeight>m.clientHeight+1){m.style.fontSize='9px';m.style.lineHeight='10px'}};
 const jo=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xAC00;return w+(c>=0&&c<11172&&c%28?a:b)};
 function dim(on,c='#000'){const d=$('dim');d.style.background=c;d.style.opacity=on?.55:0}
 function confetti(n,cols){const box=$('cardIn');for(let i=0;i<n;i++){const e=document.createElement('i');e.className='cf';e.style.left=Math.random()*100+'%';e.style.background=cols[i%cols.length];e.style.animationDelay=Math.random()*.6+'s';e.style.animationDuration=1.2+Math.random()*1.2+'s';box.append(e)}}
@@ -632,7 +705,7 @@ function hook(){
   const f=chest?['chest','#8a5a2b',0,0,2,'']:pickFish(),tier=f[4];
   F.tier=tier;F.chest=chest;F.fish=f;
   F.str=(1+tier*.35)*(1.6**G.area)*(chest?1.2:1)*(f[5].includes('big')?1.15:1);
-  F.prog=has('net')?40:20;F.ten=0;F.hold=false;F.pat=chest?'norm':patOf(f);F.ev=null;F.nextEv=performance.now()+1800+Math.random()*900;F.perf=0;
+  F.prog=has('net')?40:20;F.ten=0;F.hold=false;F.pat=chest?'norm':patOf(f);F.ev=null;F.nextEv=performance.now()+1800+Math.random()*900;F.perf=0;F.rt=0;F.tired=false;
   phase='reveal';
   const tc=TIER[tier].c==='rainbow'?'#ffe14d':TIER[tier].c;
   shadowTint(tier>=2?tc:'#000');
@@ -678,7 +751,8 @@ function reelTick(dt,now){
     if(F.pat==='rock'){noProg=true;noDecay=true;extra=70*tw}
     if(F.pat==='ink')extra=25*tw;
   }
-  if(F.hold){if(!noProg)F.prog+=34*Math.min(r,2.2)*dt;F.ten+=(38/Math.max(r,.35)/L+(act?extra/L:0))*dt}
+  F.rt+=dt;const tire=F.rt>12?Math.max(.4,1-(F.rt-12)*.05):1;if(tire<1&&!F.tired){F.tired=true;bubble('지쳐간다!',900)}
+  if(F.hold){if(!noProg)F.prog+=34*Math.min(r,2.2)*dt;F.ten+=(38/Math.max(r,.35)/L+(act?extra/L:0))*tire*dt}
   else{F.ten-=75*dt;if(!noDecay)F.prog-=(5+2.4*Math.min(F.str,4))*dt}
   F.ten=Math.max(0,F.ten);
   if(F.ten>=100){
@@ -691,7 +765,7 @@ function reelTick(dt,now){
   shadowAt(sx,sy+6);shadowShow(!(act&&F.pat==='jump'));
   setRod(Math.min(1,F.ten/100));setBob(sx,sy-4);
   $('mProg').firstElementChild.style.width=F.prog+'%';
-  $('mTen').firstElementChild.style.width=Math.min(100,F.ten)+'%';
+  $('mTen').querySelector('i').style.width=Math.min(100,F.ten)+'%';
   $('mTen').classList.toggle('hot',F.ten>70);
   if(F.hold&&Math.random()<dt*14)sfx.click();
 }
@@ -793,7 +867,7 @@ const BETM={1:2,2:5,3:15};
 function betUI(){
   const b=$('betrow');if(!b)return;const on=phase==='idle'&&G.casts>0;
   const st=stake();
-  b.innerHTML=`<span class="bl bt">등급 맞히기 <small>다음 물고기가 고른 등급 이상이면 판돈 ${st}의 배수를 받아요</small></span>${[[0,'안 걸기'],[1,'고급 이상 x2'],[2,'희귀 이상 x5'],[3,'영웅 이상 x15']].map(([k,l])=>`<button data-b="${k}" aria-pressed="${(G.betSel||0)===k}" ${on?'':'disabled'}>${l}</button>`).join('')}<span class="bl">판돈</span>${[10,25,50].map(p=>`<button data-p="${p}" aria-pressed="${(G.betPct||10)===p}" ${on?'':'disabled'}>${p}%</button>`).join('')}`;
+  b.innerHTML=`<div class="bh"><b>등급 맞히기</b></div><div class="bsub">고른 등급 이상이 낚이면 배수만큼!</div><div class="bopts">${[[0,'안 걸기'],[1,'고급+ x2'],[2,'희귀+ x5'],[3,'영웅+ x15']].map(([k,l])=>`<button data-b="${k}" aria-pressed="${(G.betSel||0)===k}" ${on?'':'disabled'}>${l}</button>`).join('')}</div><div class="bst"><span>판돈</span>${[10,25,50].map(p=>`<button data-p="${p}" aria-pressed="${(G.betPct||10)===p}" ${on?'':'disabled'}>${p}%</button>`).join('')}</div><div class="bamt">걸 돈 <b>${st}</b>코인</div>`;
   b.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{G.betSel=+x.dataset.b;betUI()});
   b.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>{G.betPct=+x.dataset.p;betUI()});
 }
@@ -920,6 +994,7 @@ function render(){
   $('sCasts').textContent=`${G.casts} / ${castsMax()}`;
   $('sCoins').textContent=G.coins;
   $('sRent').textContent=rentOf(G.week);
+  shrink($('sCoins'),$('sCoins').parentElement,15,9);shrink($('sRent'),$('sRent'),22,12);
   const a=$('act');a.className='';
   a.textContent={idle:G.casts>0?'던지기':'한 주 끝!',wait:'기다리는 중…',bite:'지금! 탭!',reveal:'두근두근…',reel:F.hold?'감는 중!':'꾹 눌러서 감기',result:'계속',dad:'아빠 차례…',chest:'상자 여는 중',end:'…!'}[phase];
   if(phase==='bite')a.classList.add('hook');if(phase==='reel')a.classList.add('reel');
@@ -967,7 +1042,7 @@ $('card').addEventListener('pointerdown',e=>{e.preventDefault();if(phase==='resu
 $('dexBtn').onclick=openDex;
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.tp').forEach(p=>p.classList.toggle('on',p.id===b.dataset.t))});
 $('act').addEventListener('contextmenu',e=>e.preventDefault());
-new Phaser.Game({type:Phaser.AUTO,parent:'scene',width:640,height:360,pixelArt:true,backgroundColor:'#000000',scale:{mode:Phaser.Scale.NONE},scene:[Stage]});
+new Phaser.Game({type:Phaser.AUTO,parent:'scene',width:640,height:360,pixelArt:true,backgroundColor:'#000000',scale:{mode:Phaser.Scale.NONE},pipeline:{WaterFX},scene:[Stage]});
 function fit(){const g=$('game'),k=Math.min(innerWidth/640,innerHeight/360);g.style.transform=`translate(${(innerWidth-640*k)/2}px,${(innerHeight-360*k)/2}px) scale(${k})`}addEventListener('resize',fit);fit();
 $('bagBtn').onclick=()=>$('bag').classList.add('open');$('bagX').onclick=()=>$('bag').classList.remove('open');$('shelf').onclick=()=>{$('bag').classList.add('open');document.querySelector('.tabs button[data-t=tRelic]').click()};$('duelHud').onclick=()=>startDuel();
 }
