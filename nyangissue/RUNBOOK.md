@@ -150,3 +150,23 @@ Choices offered: A (font + motion only), B (KakaoTalk re-enactment), C (cat webt
   - The hook question appears in the dark band under the chat (compose3 does this automatically when segment 1 is a chat).
   - No b-roll in the first 3 s.
 - **Track.** Check stayed-to-watch with 레오 once a week (the API does not expose it). The target is 60%+.
+
+## 해외 상식·역사 format (레오 12-13: replaces ALL 외국썰 days, Tue/Thu/Sat/Sun)
+- **Topic.** A surprising fact or piece of history about another country, framed as a question a Korean viewer has never thought about.
+  - Examples: "프랑스엔 왜 부자가 많을까", "일본 편의점은 왜 화장실을 빌려줄까", "스위스는 왜 전쟁을 안 할까".
+  - Pick topics people search for and argue about. Use money, daily life and "알고 보니" angles; the audience is women 40+.
+  - Avoid politics opinions, war gore and anything about identifiable private people.
+- **Facts.** Verify every number and claim with 2 or more independent reliable sources (official statistics, major news, encyclopedias), and list them in the description.
+  - If a claim cannot be verified, drop it. Never present a community post's claim as fact.
+  - A community post may supply only the question.
+- **Structure (35–40 s, 6 lines).**
+  1. Chat-first: 로또's question as a bubble at 0.0 s (`chat_name` "로또", side `them`). The hook appears under the chat. 로또 narrates the question in a sassy tone.
+  2. 라떼 answers, starting with the surprising core answer.
+  3. and 4. 라떼 gives 2 concrete facts with numbers on faceless b-roll. Use a `card` `{"type":"big","text":"<number>"}` for the key number.
+  5. The twist or "알고 보니" detail, plus a question for comments.
+  6. 로또's 냥줄평 + "흥. 썰냥이 끝."
+- **Voices.** 라떼 (Evan) does most explaining here; keep him audible (vnorm).
+- **Metadata.**
+  - Title: the question plus a hint of the answer.
+  - Description: sources, plus "자료화면: Pixabay".
+  - Hashtags: #썰냥이 #해외상식 #알고보니.
