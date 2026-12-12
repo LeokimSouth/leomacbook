@@ -133,3 +133,12 @@ Choices offered: A (font + motion only), B (KakaoTalk re-enactment), C (cat webt
 - **Rendering and QA.**
   - Render with `size:"xl"` in the background (~2–3 min).
   - For QA, upload the mp4 and run Higgsfield `video_analysis_create` (mode `glance`) with a strict QA prompt about overlaps, cut-off text, word spacing and faces. Also run the numeric caption-gap check.
+
+## Analytics (connected 12-13)
+- **Setup.** The token has the `yt-analytics.readonly` scope, and the YouTube Analytics API is enabled in the GCP project.
+- **Command.** `python3 ~/bin/yt_analytics.py START END` prints, per video: views, average view duration (s), average % viewed, likes and subscribers gained. It also prints traffic sources. Data lags about 2 days.
+- **Not available.** The API does not expose the Shorts "swiped away" rate.
+- **Baseline (12-05..12-12).**
+  - 99% of traffic comes from the Shorts feed.
+  - v3 episodes are viewed 77–85% on average (mocha 82%, 애인 77%, 오빠 2억 79%); the old ep1 was 54%.
+  - 365일 남편 had 96% but only 128 views, so reach is not explained by retention alone.
