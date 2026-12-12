@@ -109,12 +109,20 @@ section+section{margin-top:12px}
 .dexg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
 .dc{background:var(--card);border:2px solid;border-radius:12px;padding:4px;text-align:center;display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--soft)}
 .dc b{font-weight:400;font-size:14px;color:var(--ink)}.dc.no{opacity:.5}
+.gam{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:8px}.gam button{min-height:52px}.gam .keep{background:var(--card)}.gam .bet{background:#ffe14d;color:#2a1a08;line-height:1.15}.gam small{display:block;font-size:12px}
+.sus svg{animation:sus .18s infinite alternate}@keyframes sus{from{transform:translateX(-3px) rotate(-3deg)}to{transform:translateX(3px) rotate(3deg)}}
+.pbar{height:10px;background:#0006;border-radius:9px;overflow:hidden;margin-top:8px}.pbar i{display:block;height:100%;background:#ffe14d;animation:pb 1.5s linear forwards}@keyframes pb{from{width:0}to{width:100%}}
+.betrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--deep);border-radius:14px;padding:8px}
+.betrow button{background:var(--card);min-height:38px;padding:4px 10px;font-size:14px}.betrow button[aria-pressed=true]{background:#ffe14d;color:#2a1a08}
+.bl{font-size:14px;color:var(--soft)}.bl small{color:var(--sand);font-size:13px}
+.netbox{text-align:center}.shakeit svg{animation:sus .12s infinite alternate}
+.ghost{background:var(--card)}
 footer{color:var(--soft);font-size:14px;padding:0 16px 20px;max-width:1240px;margin:auto}
-@media(prefers-reduced-motion:reduce){.calc div{animation:none;opacity:1}.stage.shake,.banner.on,.card>div,#act.hook,.flash.on{animation:none}.banner.on{opacity:1}}
+@media(prefers-reduced-motion:reduce){.sus svg,.shakeit svg{animation:none}.calc div{animation:none;opacity:1}.stage.shake,.banner.on,.card>div,#act.hook,.flash.on{animation:none}.banner.on{opacity:1}}
 </style>
 </head>
 <body>
-<div class="top"><h1>냥이 운빨 낚시</h1><div class="tb"><span class="note">v0.4</span><button id="dexBtn">도감</button></div></div>
+<div class="top"><h1>냥이 운빨 낚시</h1><div class="tb"><span class="note">v0.5</span><button id="dexBtn">도감</button></div></div>
 <div class="wrap">
   <div class="stats">
     <div class="stat"><span>주차</span><b id="sWeek">1주</b></div>
@@ -138,6 +146,7 @@ footer{color:var(--soft);font-size:14px;padding:0 16px 20px;max-width:1240px;mar
       </div>
       <div class="ctrl">
         <button id="act">던지기</button>
+        <div class="betrow" id="betrow"></div>
       </div>
       <p id="msg" aria-live="polite"></p>
     </div>
@@ -219,7 +228,8 @@ const RELICS={
   seven:{n:'행운의 7',d:'매주 7번째 챔질은 영웅 이상',r:2},
   twin:{n:'쌍걸이 바늘',d:'20% 확률로 한 마리 더 (2배)',r:2},
   tooth:{n:'황금 이빨',d:'영웅 이상 물고기 3배',r:2},
-  crown:{n:'고양이 왕관',d:'콤보 5 이상이면 모든 가치 2배',r:2}
+  crown:{n:'고양이 왕관',d:'콤보 5 이상이면 모든 가치 2배',r:2},
+  gambler:{n:'수달의 행운 동전',d:'미끼로 걸기 성공 확률 +10%',r:1}
 };
 const STORY={
   intro:'고양이 마을 냥포구에 사는 <em>치즈</em>. 아빠는 소문난 <em>낚시광</em>이에요.<br><br>"전설의 물고기를 낚기 전엔 안 돌아온다냥!" 아빠는 빚을 내서 산 배를 타고 바다로 떠났고, 집에는 엄마와 동생 셋만 남았어요.<br><br>집주인 <em>뚱냥 사장</em>은 매주 집세를 받으러 와요. "이번 주도 못 내면 방 빼라냥."<br><br>치즈는 아빠가 두고 간 낡은 낚싯대를 들었어요. 가족을 지키고, 언젠가 바다로 나가 아빠를 데려오기로요.',
@@ -368,7 +378,7 @@ function act(){
   else if(phase==='result')closeCard();
 }
 function castLine(){
-  G.casts--;phase='wait';sfx.cast();setRod(0);
+  G.casts--;placeBet();phase='wait';sfx.cast();setRod(0);
   F.bx=230+Math.random()*120;F.by=150+Math.random()*50;
   const now=performance.now();
   F.biteAt=now+1300+Math.random()*2600;
@@ -377,7 +387,7 @@ function castLine(){
   splash(F.bx,F.by,null);face('focus');
   render();say('기다려요… 살짝 톡톡은 속임수예요!');
 }
-function miss(t,b){stopReel();phase='idle';sfx.snap();G.lastV=0;face('sad',1700);bubble(['흑…','아깝다!','으앙','안 돼!'][Math.floor(Math.random()*4)]);const had=G.combo;G.combo=has('keep')?Math.floor(G.combo/2):0;say(t+(had>1?` 콤보 ${had}이 ${G.combo?G.combo+'로 줄었어요':'끊겼어요'}.`:''));banner(b||'놓쳤다…',null);afterCast()}
+function miss(t,b){stopReel();phase='idle';sfx.snap();if(G.bet)settleBet(null);G.lastV=0;face('sad',1700);bubble(['흑…','아깝다!','으앙','안 돼!'][Math.floor(Math.random()*4)]);const had=G.combo;G.combo=has('keep')?Math.floor(G.combo/2):0;say(t+(had>1?` ${had}연속 콤보가 ${G.combo?G.combo+'로 줄었어요':'끊겼어요'}.`:''));banner(b||'놓쳤다…',null);afterCast()}
 function early(){$('excl').setAttribute('opacity',0);miss('앗, 너무 일찍 챘어요. 물고기가 도망갔어요.','너무 빨라요!')}
 function rollTier(){
   const b=G.gear.bait;
@@ -409,6 +419,7 @@ function hook(){
   else if(tier===3){splash(F.bx,F.by,3);sfx.tier(3);banner('영웅 물보라!!!',3);flash('#ffd23f');shake();jump(2);face('shock');bubble('대박!!',1600);rays(F.bx,F.by,3,1500);sparkles(F.bx,F.by,'#fff6c8',18)}
   else{dim(true,'#000');face('shock');bubble('…!?',600);sfx.hush();
     setTimeout(()=>{splash(F.bx,F.by,4);sfx.tier(4);sfx.fan();banner('전설 물보라!!!!',4);flash('#ffffff');shake();jump(4,20);face('legend');bubble('냐아아아!!',2000);rays(F.bx,F.by,4,2200);sparkles(F.bx,F.by,'#ffffff',24);setTimeout(()=>dim(false),1500)},600)}
+  settleBet(chest?2:tier);
   say(chest?'뭔가 무거운 게 걸렸어요… 상자일까요?':`${TIER[tier].n} 등급이에요! 꾹 눌러 감고, 텐션이 빨개지면 손을 떼세요.`);
   render();
   setTimeout(()=>{phase='reel';F.hold=PD;$('meters').classList.add('on');$('shadow').setAttribute('opacity',1);render()},d);
@@ -460,18 +471,95 @@ function land(){
   v=Math.round(v);G.coins+=v;G.combo++;G.lastV=v;
   const tc=TIER[tier].c==='rainbow'?'#ffe14d':TIER[tier].c;
   $('cardIn').style.borderColor=shiny?'#ff7ab0':tc;$('cardIn').className=shiny?'shinyc':'';
-  $('cardIn').innerHTML=`<p class="note" style="margin:0;color:${tc};font-size:16px">${TIER[tier].n}${giant?' · 거대':''}${shiny?' · 반짝이':''}${first?' · 새 종!':''}</p>${fishSVG(f,giant?230:200,giant?132:116)}<h3>${name}</h3><p class="note" style="margin:0">${tags.split(' ').filter(t=>TAGN[t]).map(t=>TAGN[t]).join(' · ')}</p>${isRec?'<span class="rec">신기록!</span>':''}<div class="calc">${L.map((l,i)=>`<div style="animation-delay:${i*.18}s"><span>${l[0]}</span><b>${l[1]}</b></div>`).join('')}</div><div class="val" id="valN">+0</div><p class="note" style="margin:4px 0 0">탭해서 계속</p>`;
-  $('card').classList.add('on');phase='result';
+  $('cardIn').innerHTML=`<p class="note" style="margin:0;color:${tc};font-size:16px">${TIER[tier].n}${giant?' · 거대':''}${shiny?' · 반짝이':''}${first?' · 새 종!':''}</p>${fishSVG(f,giant?230:200,giant?132:116)}<h3>${name}</h3><p class="note" style="margin:0">${tags.split(' ').filter(t=>TAGN[t]).map(t=>TAGN[t]).join(' · ')}</p>${isRec?'<span class="rec">신기록!</span>':''}<div class="calc">${L.map((l,i)=>`<div style="animation-delay:${i*.18}s"><span>${l[0]}</span><b>${l[1]}</b></div>`).join('')}</div><div class="val" id="valN">+0</div><p class="note tapn" style="margin:4px 0 0">탭해서 계속</p>`;
+  $('card').classList.add('on');phase='result';F.cur={f,v};
   const t0=performance.now(),dur=400+L.length*180;
-  (function cnt(t){const k=Math.min(1,(t-t0)/dur);$('valN').textContent='+'+Math.round(v*k)+' 코인';if(k<1)requestAnimationFrame(cnt);else if(L.length>2)sfx.tier(Math.min(4,L.length-2))})(t0);
+  (function cnt(t){const k=Math.min(1,(t-t0)/dur),ve=$('valN');if(!ve)return;ve.textContent='+'+Math.round(v*k)+' 코인';if(k<1)requestAnimationFrame(cnt);else if(L.length>2)sfx.tier(Math.min(4,L.length-2))})(t0);
   if(tier>=3||shiny||giant){flash(shiny?'#ff7ab0':'#ffd23f');shake();confetti(tier===4||shiny?60:36,shiny?['#ff7ab0','#ffe14d','#7fdc8f','#5cc8ff','#c77dff']:['#ffd23f','#fff6c8','#ff7a59'])}
   $('cardIn').style.boxShadow=tier>=2||shiny?`0 0 ${tier*10+(shiny?30:0)}px ${shiny?'#ff7ab0':tc}`:'none';
   if(tags.includes('junk')){face('yuck',1800);bubble('으엑…')}
   else if(tier>=3||shiny||giant){face('legend',2200);jump(3,16);bubble(shiny?'반짝반짝!':giant?'엄청 커!':'최고야!',2000)}
   else{face('happy',1500);bubble(['잡았다!','좋아!','냠냠','헤헤'][Math.floor(Math.random()*4)])}
   say(`${mx?name+' '+size+'cm를':jo(name,'을','를')} 낚았어요! +${v}코인`);
+  render();gambleUI();
+}
+function gambleUI(){
+  const c=F.cur,t=c.f[4];if(!c||c.f[5].includes('junk')||t>=4)return;
+  const pct=[60,50,40,30][t]+(has('gambler')?10:0);
+  const g=document.createElement('div');g.className='gam';
+  g.innerHTML=`<button class="keep">챙기기 +${c.v}</button><button class="bet">미끼로 걸기 ${pct}%<small>성공하면 ${TIER[t+1].n} 등급, 실패하면 0</small></button>`;
+  $('cardIn').append(g);const n=$('cardIn').querySelector('.tapn');if(n)n.textContent='더 큰 놈을 노려볼까요?';
+  g.querySelector('.keep').addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();closeCard()});
+  g.querySelector('.bet').addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();doBait(pct)});
+}
+function doBait(pct){
+  if(phase!=='result')return;
+  const c=F.cur,t=c.f[4];phase='gamble';G.coins-=c.v;G.lastV=0;render();
+  $('cardIn').style.boxShadow='none';
+  $('cardIn').innerHTML=`<p class="note" style="margin:0">${jo(c.f[0],'을','를')} 미끼로 던졌어요…</p><div class="sus">${fishSVG(c.f,150,88)}</div><h3>두근… 두근…</h3><div class="val">${c.v} 코인 걸림</div><div class="pbar"><i></i></div>`;
+  face('focus');bubble('제발…',1800);
+  [0,350,650,900,1100,1250].forEach((d,i)=>setTimeout(()=>tone(300+i*80,.08,'triangle',.1),d));
+  setTimeout(()=>{
+    if(Math.random()*100<pct){
+      const nt=t+1,pool=AREAS[G.area].fish.filter(f=>f[4]===nt&&f[5]!=='lamp'),nf=pool[Math.floor(Math.random()*pool.length)];
+      const nv=Math.round(c.v*TIER[nt].v/TIER[t].v*(.8+.6*Math.random()));
+      G.coins+=nv;G.lastV=nv;const key=G.area+':'+nf[0];G.seen[key]=true;G.count[key]=(G.count[key]||0)+1;
+      F.cur={f:nf,v:nv};phase='result';
+      const tc=TIER[nt].c==='rainbow'?'#ffe14d':TIER[nt].c;
+      $('cardIn').style.borderColor=tc;$('cardIn').style.boxShadow=`0 0 ${nt*12}px ${tc}`;
+      $('cardIn').innerHTML=`<p class="note" style="margin:0;color:${tc};font-size:18px">대성공! ${TIER[nt].n} 등급</p>${fishSVG(nf,200,116)}<h3>${nf[0]}</h3><p class="note" style="margin:0">${c.f[0]} 미끼에 더 큰 놈이 걸렸어요</p><div class="val">+${nv} 코인</div><p class="note tapn" style="margin:4px 0 0">탭해서 계속</p>`;
+      sfx.tier(nt);sfx.fan();flash(tc);shake();jump(3,16);face('legend',2000);bubble('대박!!',1800);confetti(40,['#ffd23f','#fff6c8','#ff7a59',tc]);
+      say(`미끼 작전 성공! ${jo(nf[0],'이','가')} 걸렸어요. +${nv}코인`);
+      gambleUI();
+    }else{
+      phase='result';
+      $('cardIn').style.borderColor='#7a6a7a';
+      $('cardIn').innerHTML=`<p class="note" style="margin:0">실패…</p><svg viewBox="0 0 120 70" width="200" height="116"><path d="M60 0 V30" stroke="#fdf3e1" stroke-width="2"/><path d="M60 30 l-6 6 M60 30 l6 4" stroke="#fdf3e1" stroke-width="2"/><g opacity=".5" transform="translate(40 30) scale(.6)">${fishSVG(c.f,120,70).replace(/<\/?svg[^>]*>/g,'')}</g></svg><h3>줄이 끊어졌어요</h3><div class="val" style="color:#ff9fd0">-${c.v} 코인</div><p class="note tapn" style="margin:4px 0 0">탭해서 계속</p>`;
+      sfx.snap();shake();face('sad',2200);bubble('으아앙…',1800);
+      say(`미끼 작전 실패. ${jo(c.f[0],'과','와')} ${c.v}코인이 날아갔어요.`);
+    }
+    render();
+  },1500);
+}
+const BETM={1:2,2:5,3:15};
+function betUI(){
+  const b=$('betrow');if(!b)return;const on=phase==='idle'&&G.casts>0;
+  const st=stake();
+  b.innerHTML=`<span class="bl">수달 내기 <small>판돈 ${st}</small></span>${[[0,'안 걸기'],[1,'고급+ x2'],[2,'희귀+ x5'],[3,'영웅+ x15']].map(([k,l])=>`<button data-b="${k}" aria-pressed="${(G.betSel||0)===k}" ${on?'':'disabled'}>${l}</button>`).join('')}<span class="bl">걸 돈</span>${[10,25,50].map(p=>`<button data-p="${p}" aria-pressed="${(G.betPct||10)===p}" ${on?'':'disabled'}>${p}%</button>`).join('')}`;
+  b.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{G.betSel=+x.dataset.b;betUI()});
+  b.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>{G.betPct=+x.dataset.p;betUI()});
+}
+const stake=()=>Math.max(5,Math.floor(G.coins*(G.betPct||10)/100));
+function placeBet(){
+  G.bet=null;if(!G.betSel)return;const s=stake();if(G.coins<s){say('판돈이 모자라서 이번엔 내기를 못 해요.');return}
+  G.coins-=s;G.bet={t:G.betSel,s};
+}
+function settleBet(tier){
+  const b=G.bet;if(!b)return;G.bet=null;
+  if(tier!=null&&tier>=b.t){const w=b.s*BETM[b.t];G.coins+=w;setTimeout(()=>{banner(`내기 성공! +${w}`,3);sfx.fan();bubble('수달 아저씨 고마워!',1600)},tier>=3?1600:750)}
+  else setTimeout(()=>{banner(`수달이 판돈 ${b.s}을 챙겼어요`,null)},tier!=null&&tier>=3?1600:750);
   render();
 }
+function openNet(){
+  const p=netPrice();if(G.coins<p)return;G.coins-=p;G.gachaN=(G.gachaN||0)+1;render();
+  modal(`<h2>수상한 그물</h2><div class="netbox shakeit"><svg viewBox="0 0 120 90" width="160" height="120"><path d="M10 20 Q60 100 110 20" fill="#8a7a5a" opacity=".4" stroke="#5a3a1f" stroke-width="3"/><path d="M25 30 L95 30 M35 50 L85 50 M45 68 L75 68 M30 22 L60 85 M90 22 L60 85 M60 22 V85" stroke="#5a3a1f" stroke-width="2"/></svg></div><p style="text-align:center">뭐가 들었을까…</p>`);
+  [0,250,500,750,950].forEach((d,i)=>setTimeout(()=>tone(400+i*120,.08,'square',.06),d));
+  setTimeout(()=>{
+    const r=Math.random();let h,t=0;
+    if(r<.3)h=['꽝!','해초 한 줌이 들어 있었어요.',0];
+    else if(r<.55){const c=Math.round(p*.6);G.coins+=c;h=['동전 몇 닢',`+${c} 코인`,1]}
+    else if(r<.7){const c=p*2;G.coins+=c;h=['두둑한 지갑!',`+${c} 코인`,2]}
+    else if(r<.75){const c=p*10;G.coins+=c;h=['잭팟!!! 해적의 보물',`+${c} 코인`,4]}
+    else if(r<.93){const k=offerRelics()[0];if(k){G.relics.push(k);h=['유물 발견!',`${RELICS[k].n}: ${RELICS[k].d}`,3]}else{G.coins+=p*2;h=['두둑한 지갑!',`+${p*2} 코인`,2]}}
+    else{const ks=Object.keys(GEAR).filter(k=>G.gear[k]<GEAR[k].price.length);if(ks.length){const k=ks[Math.floor(Math.random()*ks.length)];G.gear[k]++;h=['장비 업그레이드!',`${GEAR[k].n}: ${GEAR[k].lv[G.gear[k]]}`,3]}else{G.coins+=p*2;h=['두둑한 지갑!',`+${p*2} 코인`,2]}}
+    t=h[2];sfx.tier(t);if(t>=3){sfx.fan();flash(t===4?'#ffffff':'#ffd23f')}
+    const tc=TIER[t].c==='rainbow'?'#ffe14d':TIER[t].c;render();
+    const np=netPrice();
+    modal(`<h2 style="color:${tc}">${h[0]}</h2><p class="story" style="text-align:center;border:2px solid ${tc}">${h[1]}</p><div class="row"><span class="note">코인 ${G.coins}</span><span><button class="ghost" id="netAgain" ${G.coins<np?'disabled':''}>한 번 더 ${np}코인</button> <button class="go" id="netBack">가게로</button></span></div>`);
+    $('netAgain').onclick=openNet;$('netBack').onclick=shop;
+  },1300);
+}
+const netPrice=()=>Math.round(15*AREAS[G.unlocked].mult*(1+.5*(G.gachaN||0)));
 function offerRelics(){
   const pool=Object.keys(RELICS).filter(k=>!has(k)),out=[];
   while(out.length<3&&pool.length){const r=Math.random()*100,want=r<10?2:r<40?1:0;let c=pool.filter(k=>RELICS[k].r===want);if(!c.length)c=pool;const k=c[Math.floor(Math.random()*c.length)];out.push(k);pool.splice(pool.indexOf(k),1)}
@@ -537,15 +625,17 @@ function shop(){
   for(const k in GEAR){const g=GEAR[k],l=G.gear[k];if(l<g.price.length)it.push({k,kind:g.n+' 업그레이드',n:g.lv[l+1],d:`${g.d} 향상 (지금: ${g.lv[l]})`,p:g.price[l]})}
   const nx=G.unlocked+1;
   if(nx<AREAS.length)it.push({k:'area',kind:'새 낚시터',n:AREAS[nx].n+' 진출',d:`물고기 ${AREAS[nx].fish.length}종, 가치 ${AREAS[nx].mult}배. 대신 힘이 세요.`,p:areaPrice(nx),ticket:true});
+  it.push({k:'net',kind:'뽑기',n:'수상한 그물',d:'꽝부터 10배 잭팟, 유물, 장비까지. 살수록 비싸져요.',p:netPrice(),ticket:true});
   modal(`<h2>낚시 가게</h2><div class="row" style="margin:0"><span>코인 <b style="color:var(--sand);font-weight:400;font-size:24px">${G.coins}</b></span><span class="note">이번 주 집세 ${rentOf(G.week)}</span></div>
   <div class="shop">${it.map((o,i)=>`<div class="item${o.ticket?' ticket':''}"><span class="kind">${o.kind}</span><b>${o.n}</b><p>${o.d}</p><button data-i="${i}" ${G.coins<o.p?'disabled':''}>${o.p}코인</button></div>`).join('')}</div>
   <div class="row"><span class="note">돈을 다 쓰면 이번 주 집세가 위험할 수 있어요.</span><button class="go" id="sail">${G.week}주차 시작</button></div>`);
   document.querySelectorAll('.item button').forEach(b=>b.onclick=()=>{
     const o=it[+b.dataset.i];if(G.coins<o.p)return;G.coins-=o.p;
+    if(o.k==='net'){G.coins+=o.p;return openNet()}
     if(o.k==='area'){G.unlocked++;G.area=G.unlocked;drawScene();render();story(AREAS[G.area].n,STORY[G.area],'가게로 돌아가기',shop);return}
     G.gear[o.k]++;render();shop();
   });
-  $('sail').onclick=()=>{closeModal();G.ended=false;G.casts=castsMax();G.hooks=0;G.whisker=false;G.duelWeek=false;phase='idle';render();say(`${G.week}주차 시작! 이번 주 집세는 ${rentOf(G.week)}코인이에요.`)};
+  $('sail').onclick=()=>{closeModal();G.ended=false;G.casts=castsMax();G.hooks=0;G.whisker=false;G.duelWeek=false;G.gachaN=0;phase='idle';render();say(`${G.week}주차 시작! 이번 주 집세는 ${rentOf(G.week)}코인이에요.`)};
 }
 function win(D){
   try{localStorage.setItem('nyangWin4',G.week)}catch(e){}
@@ -572,6 +662,7 @@ function render(){
   const A=AREAS[G.area];
   const D=G.duel,db=$('duelbar');db.style.display=D?'block':'none';if(D)db.innerHTML=`<b>치즈 ${D.me}</b> : <b>${D.dad} 아빠</b> · ${Math.min(5,D.r+1)}/5`;
   if(G.area===2&&!G.duel&&!G.duelWeek&&G.casts===castsMax()&&phase==='idle'){$('areas').insertAdjacentHTML('beforeend','<button class="go" id="duelBtn">아빠에게 도전!</button>');$('duelBtn').onclick=startDuel}
+  betUI();
   const cb=$('combo');cb.style.display=G.combo>0?'block':'none';cb.textContent=`콤보 ${G.combo} · x${comboMul().toFixed(1)}`;cb.classList.toggle('hotc',G.combo>=5);
 }
 function loop(ts){
