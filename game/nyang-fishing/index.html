@@ -155,7 +155,7 @@ aside,.betrow{border:3px solid #4a2c1a;box-shadow:6px 6px 0 #0a1c24}
 <body>
 <header class="top">
   <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#ffc94d" stroke="#5a2340" stroke-width="3"/><path d="M12 26 Q20 16 30 22 L38 16 V32 L30 26 Q20 34 12 26Z" fill="#ff7a59" stroke="#5a2340" stroke-width="2.5"/><circle cx="17" cy="24" r="2" fill="#5a2340"/></svg><h1>냥이 운빨 낚시</h1></div>
-  <div class="tb"><span class="ver">v0.10 · 유물 64종</span><button id="dexBtn" class="chunk">도감</button></div>
+  <div class="tb"><span class="ver">v0.11 · 물고기 싸움 패턴</span><button id="dexBtn" class="chunk">도감</button></div>
 </header>
 <div class="wrap">
   <div>
@@ -329,10 +329,21 @@ const sfx={cast:()=>tone(500,.25,'sine',.1,-300),nib:()=>tone(300,.06,'triangle'
 /* drawing */
 // 물고기 그림: fishsheet.png (96px 칸, 8열, AREAS 순서 + 상자)
 let SPR=null;
+function sprIdx(n){if(!SPR){SPR={};[...AREAS.flatMap(a=>a.fish.map(x=>x[0])),'chest'].forEach((k,i)=>SPR[k]=i)}return SPR[n]}
+// 물고기 싸움 패턴
+const PAT={
+  norm:{n:'',h:'',gap:[1100,2400],warn:0,act:[450,800]},
+  jump:{n:'점프!',h:'점프하는 놈! 물 위로 뛰어오르면 손을 떼세요.',gap:[1700,2800],warn:450,act:[800,800]},
+  zig:{n:'휙!',h:'좌우로 도망쳐요! 휙 달릴 때는 손을 떼세요.',gap:[1000,1800],warn:300,act:[550,550]},
+  rock:{n:'바위에 숨었다!',h:'바위에 숨어요! 숨어 있을 땐 감아도 소용없어요.',gap:[1500,2500],warn:300,act:[1300,1300]},
+  ink:{n:'먹물!',h:'먹물을 뿜어요! 어두워져도 침착하게.',gap:[2200,3300],warn:300,act:[1500,1500]},
+  junk:{n:'',h:'',gap:[99999,99999],warn:0,act:[0,0]}
+};
+function patOf(f){const [name,,,,tier,tags]=f;if(tags.includes('junk'))return'junk';if(tags.includes('long'))return'zig';if(tags.includes('crust')||tags.includes('shell'))return'rock';if(tags.includes('squid'))return'ink';if(tags.includes('big')||tier>=3)return'jump';if(tier===0)return'norm';let h=0;for(const c of name)h+=c.charCodeAt(0);return['norm','jump','zig'][h%3]}
+const rnd=(a,b)=>a+Math.random()*(b-a);
 function fishSVG(f,w=120,h=70){
   const [name,color,,,tier,tags]=f,S=`<svg viewBox="0 0 120 70" width="${w}" height="${h}">`,K='#14202a';
-  if(!SPR){SPR={};[...AREAS.flatMap(a=>a.fish.map(x=>x[0])),'chest'].forEach((n,i)=>SPR[n]=i)}
-  const si=SPR[name];if(si!=null){const cx=(si%8)*96+48,cy=(si/8|0)*96+48,k=70/90;return S+`<defs><clipPath id="fc${si}"><rect x="22.6" y="0" width="74.7" height="70"/></clipPath></defs><image href="fishsheet.png" x="${60-cx*k}" y="${35-cy*k}" width="${768*k}" height="${576*k}" clip-path="url(#fc${si})" style="image-rendering:pixelated"/></svg>`}
+  const si=sprIdx(name);if(si!=null){const cx=(si%8)*96+48,cy=(si/8|0)*96+48,k=70/90;return S+`<defs><clipPath id="fc${si}"><rect x="22.6" y="0" width="74.7" height="70"/></clipPath></defs><image href="fishsheet.png" x="${60-cx*k}" y="${35-cy*k}" width="${768*k}" height="${576*k}" clip-path="url(#fc${si})" style="image-rendering:pixelated"/></svg>`}
   const sp=tier>=3?'<path d="M50 4 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3z" fill="#fff6c8"/>':'';
   if(tags.includes('lamp'))return S+`<circle cx="60" cy="38" r="28" fill="#ffd23f" opacity=".35"/><rect x="48" y="24" width="24" height="30" rx="5" fill="#ffe680" stroke="#5a3a1f" stroke-width="3"/><path d="M50 24 Q60 6 70 24" stroke="#5a3a1f" stroke-width="3" fill="none"/><circle cx="60" cy="39" r="7" fill="#fff6c8"/></svg>`;
   if(name==='chest')return S+`<rect x="30" y="28" width="60" height="34" rx="4" fill="#8a5a2b" stroke="#3b2410" stroke-width="3"/><path d="M30 34 Q60 6 90 34" fill="#a8743a" stroke="#3b2410" stroke-width="3"/><rect x="55" y="34" width="10" height="12" fill="#ffd23f"/></svg>`;
@@ -459,7 +470,7 @@ function catTex(sc){
 let ST=null;
 class Stage extends Phaser.Scene{
   constructor(){super('stage')}
-  preload(){['cat','dad'].forEach(w=>['idle','cast','win'].forEach(p=>this.load.image(`${w}_${p}`,`chars/${w}_${p}.png`)))}
+  preload(){this.load.spritesheet('fishS','fishsheet.png',{frameWidth:96,frameHeight:96});['cat','dad'].forEach(w=>['idle','cast','win'].forEach(p=>this.load.image(`${w}_${p}`,`chars/${w}_${p}.png`)))}
   create(){
     ST=this;this.cameras.main.setScroll(0,-22);
     miscTex(this);cloudTex(this);catTex(this);
@@ -527,6 +538,8 @@ let faceT,bubT;
 function face(m,ms){if(!ST||!ST.cat)return;const P=(m==='happy'||(m==='legend'&&phase!=='reveal'&&phase!=='reel'))?'win':(m==='cast'||m==='wow'||m==='shock'||m==='legend')?'cast':'idle';ST.cat.setTexture('cat_'+P);setRod(0);clearTimeout(faceT);if(ms)faceT=setTimeout(()=>face(phase==='wait'?'focus':'idle'),ms)}
 function bubble(t,ms=1500){if(!ST)return;const b=ST.bub;b.setText(t).setPosition(ST.cat.x+30,ST.cat.y-78).setVisible(true);clearTimeout(bubT);bubT=setTimeout(()=>b.setVisible(false),ms)}
 function jump(n=1,h=14){if(!ST)return;const c=ST.cat;ST.tweens.killTweensOf(c);c.y=c.y0;ST.tweens.add({targets:c,y:c.y0-h,duration:170,yoyo:true,repeat:n-1,ease:'Quad.out',onComplete:()=>c.y=c.y0})}
+function popText(x,y,t,c='#ffffff'){if(!ST)return;const tx=ST.add.text(x,y,t,{fontFamily:'Galmuri14, Jua, sans-serif',fontSize:'18px',color:c,stroke:'#3b1f2b',strokeThickness:5}).setOrigin(.5).setDepth(11).setResolution(2);ST.tweens.add({targets:tx,y:y-28,alpha:{from:1,to:0},duration:900,ease:'Quad.out',onComplete:()=>tx.destroy()})}
+function fishJump(x,y,name,ms){if(!ST)return;const i=sprIdx(name);if(i==null)return;const im=ST.add.image(x,y,'fishS',i).setScale(.6).setDepth(8);splash(x,y,null);ST.tweens.add({targets:im,y:y-70,angle:{from:-25,to:25},duration:ms/2,yoyo:true,ease:'Quad.out',onComplete:()=>{splash(x,y,null);im.destroy()}})}
 function dadSay(t,ms=1800){if(!ST)return;if(ST.dad&&ST.dad.active){ST.dad.setTexture('dad_cast');clearTimeout(ST.dad._t);ST.dad._t=setTimeout(()=>ST.dad.active&&ST.dad.setTexture('dad_idle'),ms)}const b=ST.dadB;b.setText(t).setPosition(236,150).setVisible(true);clearTimeout(b._t);b._t=setTimeout(()=>b.setVisible(false),ms)}
 function boot(){newRun();requestAnimationFrame(loop)}
 
@@ -580,7 +593,7 @@ function hook(){
   const f=chest?['chest','#8a5a2b',0,0,2,'']:pickFish(),tier=f[4];
   F.tier=tier;F.chest=chest;F.fish=f;
   F.str=(1+tier*.35)*(1.6**G.area)*(chest?1.2:1)*(f[5].includes('big')?1.15:1);
-  F.prog=has('net')?40:20;F.ten=0;F.hold=false;F.thrash=0;F.nextThrash=performance.now()+2000+Math.random()*900;
+  F.prog=has('net')?40:20;F.ten=0;F.hold=false;F.pat=chest?'norm':patOf(f);F.ev=null;F.nextEv=performance.now()+1800+Math.random()*900;F.perf=0;
   phase='reveal';
   const tc=TIER[tier].c==='rainbow'?'#ffe14d':TIER[tier].c;
   shadowTint(tier>=2?tc:'#000');
@@ -593,31 +606,57 @@ function hook(){
   else{dim(true,'#000');face('shock');bubble('…!?',600);sfx.hush();
     setTimeout(()=>{splash(F.bx,F.by,4);sfx.tier(4);sfx.fan();banner('전설 물보라!!!!',4);flash('#ffffff');shake();jump(4,20);face('legend');bubble('냐아아아!!',2000);rays(F.bx,F.by,4,2200);sparkles(F.bx,F.by,'#ffffff',24);setTimeout(()=>dim(false),1500)},600)}
   settleBet(chest?2:tier);
-  say(chest?'뭔가 무거운 게 걸렸어요… 상자일까요?':`${TIER[tier].n} 등급이에요! 꾹 눌러 감고, 텐션이 빨개지면 손을 떼세요.`);
+  say(chest?'뭔가 무거운 게 걸렸어요… 상자일까요?':PAT[F.pat].h?`${TIER[tier].n} 등급! ${PAT[F.pat].h}`:`${TIER[tier].n} 등급이에요! 꾹 눌러 감고, 텐션이 빨개지면 손을 떼세요.`);
   render();
   setTimeout(()=>{phase='reel';F.hold=PD;$('meters').classList.add('on');shadowShow(true);render()},d);
 }
 function reelTick(dt,now){
-  const r=ROD[G.gear.rod]*(has('quick')?1.35:1)/F.str,L=LINE[G.gear.line]*(has('shell')?1.33:1),tw=has('calm')?.5:1;
-  if(now>F.nextThrash){F.thrash=now+450+Math.random()*350;F.nextThrash=now+1100+Math.random()*1300;shake()}
-  const th=now<F.thrash;
-  if(F.hold){F.prog+=34*Math.min(r,2.2)*dt;F.ten+=(38/Math.max(r,.35)/L+(th?75*tw/L:0))*dt}
-  else{F.ten-=75*dt;F.prog-=(5+2.4*Math.min(F.str,4))*dt}
+  const r=ROD[G.gear.rod]*(has('quick')?1.35:1)/F.str,L=LINE[G.gear.line]*(has('shell')?1.33:1),tw=has('calm')?.5:1,P=PAT[F.pat];
+  const t=now/1000;let sx=F.bx-(F.prog/100)*(F.bx-150),sy=F.by+Math.cos(t*3)*4;
+  // 패턴 이벤트: 예고(warn) → 행동(act) → 끝
+  if(!F.ev&&now>F.nextEv){F.ev={ph:P.warn?'warn':'act',t0:now,held:false,maxT:F.ten,dir:Math.random()<.5?-1:1};if(P.warn){exclShow(true,sx,sy);tone(880,.06,'square',.05)}else startAct()}
+  function startAct(){const e=F.ev;e.ph='act';e.t0=now;e.len=rnd(P.act[0],P.act[1]);exclShow(false);
+    if(F.pat==='norm')shake();
+    if(F.pat==='jump'){fishJump(sx,sy,F.fish[0],e.len);sfx.snap()}
+    if(F.pat==='zig'){shake();tone(300,.12,'sawtooth',.04)}
+    if(F.pat==='rock'){tone(140,.2,'square',.05)}
+    if(F.pat==='ink'){dim(true,'#0a0a1a');$('meters').style.opacity=.15}
+    if(P.n)popText(sx,sy-40,P.n,F.pat==='jump'?'#ffd23f':'#ffffff')}
+  const e=F.ev;let act=false,ef=0;
+  if(e){if(e.ph==='warn'&&now-e.t0>P.warn)startAct();
+    if(e.ph==='act'){act=true;ef=(now-e.t0)/e.len;if(F.hold)e.held=true;e.maxT=Math.max(e.maxT,F.ten);
+      if(ef>=1){act=false;
+        const ok=F.pat==='ink'?e.maxT<85:F.pat==='norm'?false:!e.held;
+        if(F.pat==='ink'){dim(false);$('meters').style.opacity=''}
+        if(ok){F.perf++;F.prog=Math.min(99,F.prog+6);sparkles(sx,sy,'#fff6c8',8);bubble(['좋아!','버텼다!','손맛!'][F.perf%3],700);tone(1046,.08,'triangle',.06)}
+        F.ev=null;F.nextEv=now+rnd(P.gap[0],P.gap[1])}}}
+  // 패턴별 효과
+  let extra=0,noProg=false,noDecay=false;
+  if(act){
+    if(F.pat==='norm')extra=75*tw;
+    if(F.pat==='jump')extra=170*tw;
+    if(F.pat==='zig'){extra=120*tw;sx+=Math.sin(ef*Math.PI)*e.dir*70}
+    if(F.pat==='rock'){noProg=true;noDecay=true;extra=70*tw}
+    if(F.pat==='ink')extra=25*tw;
+  }
+  if(F.hold){if(!noProg)F.prog+=34*Math.min(r,2.2)*dt;F.ten+=(38/Math.max(r,.35)/L+(act?extra/L:0))*dt}
+  else{F.ten-=75*dt;if(!noDecay)F.prog-=(5+2.4*Math.min(F.str,4))*dt}
   F.ten=Math.max(0,F.ten);
   if(F.ten>=100){
     if(has('whisker')&&!G.whisker){G.whisker=true;F.ten=60;banner('질긴 수염이 버텼다!',2)}
-    else return miss(`줄이 끊어졌어요! ${F.chest?'상자':TIER[F.tier].n+' 물고기'}를 놓쳤어요.`);
+    else{endEv();return miss(`줄이 끊어졌어요! ${F.chest?'상자':TIER[F.tier].n+' 물고기'}를 놓쳤어요.`)}
   }
-  if(F.prog<=0)return miss('물고기가 도망갔어요. 너무 오래 쉬었어요.');
-  if(F.prog>=100)return land();
-  const t=now/1000,sx=F.bx-(F.prog/100)*(F.bx-150)+Math.sin(t*(th?18:5))*(th?10:4),sy=F.by+Math.cos(t*3)*4;
-  shadowAt(sx,sy+6);
+  if(F.prog<=0){endEv();return miss('물고기가 도망갔어요. 너무 오래 쉬었어요.')}
+  if(F.prog>=100){endEv();return land()}
+  const wig=act&&F.pat!=='rock'?10:4;sx+=Math.sin(t*(act?18:5))*wig;
+  shadowAt(sx,sy+6);shadowShow(!(act&&F.pat==='jump'));
   setRod(Math.min(1,F.ten/100));setBob(sx,sy-4);
   $('mProg').firstElementChild.style.width=F.prog+'%';
   $('mTen').firstElementChild.style.width=Math.min(100,F.ten)+'%';
   $('mTen').classList.toggle('hot',F.ten>70);
   if(F.hold&&Math.random()<dt*14)sfx.click();
 }
+function endEv(){if(F.ev&&F.pat==='ink'){dim(false);$('meters').style.opacity=''}F.ev=null;exclShow(false)}
 function stopReel(){$('meters').classList.remove('on');shadowShow(false);setRod(0);setBob(0,0,false);F.hold=false}
 const comboMul=()=>Math.min(has('combo')?3:2,1+(has('combo')?.2:.1)*G.combo);
 function land(){
@@ -641,6 +680,7 @@ function land(){
   mul(has('crown')&&G.combo>=5,'고양이 왕관',2);mul(has('paw'),'행운 발바닥',1.25);
   mul(has('twin')&&Math.random()<.2,'쌍걸이! 한 마리 더',2);
   const junk=tags.includes('junk');
+  if(F.perf)mul(true,`손맛 보너스 (완벽 ${F.perf}번)`,+(1+.15*F.perf).toFixed(2));
   mul(has('dew')&&G.hooks===1,'아침 이슬',3);mul(has('dusk')&&G.casts===0,'노을 방울',4);
   mul(has('pebble')&&G.area===0,'하천 조약돌',2);mul(has('feather')&&G.area===1,'강바람 깃털',2);mul(has('conch')&&G.area===2,'바다 소라',1.5);
   mul(has('plain')&&tier===0&&!junk,'평범의 미학',3);mul(has('stamp')&&tier===1,'고급 도장',2);mul(has('marble')&&tier===2,'보라 구슬',2);mul(has('lscale')&&tier===4,'전설의 비늘',3);
