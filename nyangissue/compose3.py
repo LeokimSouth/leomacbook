@@ -303,6 +303,7 @@ for s in segs:
     known = [(-1, 0.0)] + [(i, v) for i, v in enumerate(tm) if v is not None] + [(len(flat), dseg)]
     for (i0, v0), (i1, v1) in zip(known, known[1:]):
         for i in range(i0 + 1, i1): tm[i] = v0 + (v1 - v0) * (i - i0) / (i1 - i0)
+    s['_flat'] = ''.join(flat); s['_tm'] = tm
     starts, k = [], 0
     for c in cs:
         starts.append(min(dseg - 0.15, max(0.0, tm[k] - 0.05)) if k < len(tm) else dseg); k += sum(1 for ch in c if ch.strip() and ch not in '.,!?…"\'')
@@ -320,6 +321,87 @@ json.dump(SYNC, open(OUT + '.sync.json', 'w'), ensure_ascii=False, indent=1)
 bad = [x['voice'] for x in SYNC if x['match'] < 0.6]
 if bad: print('SYNC WARNING: low transcript match', bad, file=sys.stderr)
 if bad and os.environ.get('STRICT_SYNC'): sys.exit('sync check failed')
+
+# ---------- KakaoTalk re-enactment (레오 picked layout B on 12-12) ----------
+# seg "chat": [[side, text, on], ...]  side = them | me | typing | sys; on = words of the narration at which
+# the bubble appears (or a number 0..1 = fraction of the segment); optional 4th item = sender name. Consecutive chat segments share one
+# conversation; "chat_new": true starts a fresh one; "chat_name" sets the title (else cfg "chat_name").
+# Segments with "chat_keep": true show the conversation without adding messages.
+KBG = (178, 199, 217, 255); CH_TOP, CH_BOT = 236, 1130
+def bubble(side, text, name=''):
+    f = font(50); d = ImageDraw.Draw(Image.new('RGB', (1, 1)))
+    if side == 'sys':
+        tw = d.textlength(text, font=font(36)); im = rounded(int(tw) + 60, 60, 30, (60, 80, 100, 150))
+        ImageDraw.Draw(im).text((im.width // 2, 30), text, font=font(36), fill=(255, 255, 255), anchor='mm'); return im
+    if side == 'typing':
+        lines = ['   ']
+    else:
+        lines = wrap_words(d, text, f, 600)
+    tw = max(d.textlength(l, font=f) for l in lines); bw, bh = int(tw + 52), len(lines) * 66 + 30
+    if side == 'typing': bw = 150
+    av = 0 if side == 'me' else 96; nh = 46 if (side != 'me' and name) else 0
+    im = Image.new('RGBA', (av + bw, nh + bh), (0, 0, 0, 0)); dd = ImageDraw.Draw(im)
+    col = (254, 229, 0, 255) if side == 'me' else (255, 255, 255, 255)
+    if side != 'me':
+        dd.rounded_rectangle([0, 0, 80, 80], 30, fill=(150, 175, 200, 255))
+        if name: dd.text((40, 40), name[:1], font=font(40), fill=(255, 255, 255), anchor='mm'); dd.text((av, 2), name, font=font(34), fill=(70, 80, 90))
+    dd.rounded_rectangle([av, nh, av + bw, nh + bh], 28, fill=col)
+    for li, l in enumerate(lines): dd.text((av + 26, nh + 14 + li * 66), l, font=f, fill=(25, 25, 25))
+    return im
+def chat_at(s, on):
+    if isinstance(on, (int, float)): return s['t0'] + (s['t1'] - s['t0']) * on
+    key = ''.join(ch for ch in str(on) if ch.strip() and ch not in '.,!?…"\'')
+    i = s['_flat'].find(key) if key else -1
+    return s['t0'] + (s['_tm'][i] if i >= 0 and s['_tm'][i] is not None else 0.0)
+CHAT = []; run = -1; prev_chat = False
+for s in segs:
+    has = bool(s.get('chat')) or s.get('chat_keep')
+    if has and (not prev_chat or s.get('chat_new')): run += 1
+    if has:
+        s['chat_run'] = run; s['chat_title'] = s.get('chat_name') or cfg.get('chat_name', '')
+        for m in s.get('chat', []):
+            side, text = m[0], m[1]; on = m[2] if len(m) > 2 else 0
+            nm = (m[3] if len(m) > 3 else s['chat_title']) if side in ('them', 'typing') else ''
+            CHAT.append(dict(run=run, t=chat_at(s, on), side=side, im=bubble(side, text, nm), title=s['chat_title']))
+    prev_chat = has
+CHAT.sort(key=lambda m: m['t'])
+def chat_layer(t, s):
+    run = s['chat_run']; ms = [m for m in CHAT if m['run'] == run and m['t'] <= t]
+    # a typing bubble disappears once a later message arrives
+    ms = [m for i, m in enumerate(ms) if not (m['side'] == 'typing' and any(n['t'] > m['t'] for n in ms[i + 1:]))]
+    lay = Image.new('RGBA', (W, H), KBG); d = ImageDraw.Draw(lay)
+    d.rectangle([0, 0, W, CH_TOP - 10], fill=(166, 188, 208, 255))
+    d.text((W // 2, CH_TOP - 58), s['chat_title'], font=font(52), fill=(30, 30, 40), anchor='mm')
+    d.text((60, CH_TOP - 58), '<', font=font(56), fill=(30, 30, 40), anchor='mm')
+    y = CH_BOT
+    for m in reversed(ms):
+        e = min(1, (t - m['t']) / 0.18); e = 1 - (1 - e) ** 3
+        im = m['im']; h = im.height * e
+        y -= h
+        if y + im.height < CH_TOP: break
+        sc = 0.85 + 0.15 * e
+        if m['side'] == 'typing':
+            im = im.copy(); dd = ImageDraw.Draw(im); bx = im.width - 150 + 40; by = im.height - 48
+            for k in range(3):
+                a = 0.5 + 0.5 * math.sin(t * 8 - k * 0.9)
+                dd.ellipse([bx + k * 30, by - 8 - 6 * a, bx + k * 30 + 16, by + 8 - 6 * a], fill=(150, 150, 150, 255))
+        if m['side'] == 'me': x = W - 50 - im.width
+        elif m['side'] == 'sys': x = (W - im.width) // 2
+        else: x = 40
+        if sc < 0.999: im = im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))), Image.LANCZOS)
+        if m['side'] == 'me': x = W - 50 - im.width
+        if y >= CH_TOP - im.height: lay.alpha_composite(im, (int(x), int(y)))
+        y -= 24
+    d.rectangle([0, CH_TOP - 10, W, CH_TOP], fill=(166, 188, 208, 255))
+    # input bar closes the chat area so the captions below read as a separate layer
+    d.rectangle([0, CH_BOT + 6, W, CH_BOT + 76], fill=(255, 255, 255, 255))
+    d.rounded_rectangle([30, CH_BOT + 16, W - 150, CH_BOT + 66], 25, fill=(238, 238, 238, 255))
+    d.rounded_rectangle([W - 130, CH_BOT + 16, W - 30, CH_BOT + 66], 25, fill=(254, 229, 0, 255))
+    d.rectangle([0, CH_BOT + 76, W, H], fill=(40, 44, 60, 255))
+    lay.alpha_composite(Image.new('RGBA', (W, CH_TOP - 10), (166, 188, 208, 255)), (0, 0))
+    d.text((W // 2, CH_TOP - 58), s['chat_title'], font=font(52), fill=(30, 30, 40), anchor='mm')
+    d.text((60, CH_TOP - 58), '<', font=font(56), fill=(30, 30, 40), anchor='mm')
+    return lay
 
 shade = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(shade)
 for y in range(0, 300): sd.line([(0, y), (W, y)], fill=(0, 0, 0, int(150 * (1 - y / 300))))
@@ -353,7 +435,9 @@ def frame(t):
     fr = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     s = next((x for x in segs if x['t0'] <= t < x['t1'] + GAP), segs[-1])
     end = s.get('end')
-    if not end: fr.alpha_composite(shade)
+    chat = s.get('chat_run') is not None and not end
+    if chat: fr.alpha_composite(chat_layer(t, s))
+    elif not end: fr.alpha_composite(shade)
     # progress bar + brand
     ImageDraw.Draw(fr).rectangle([0, 0, int(W * min(1, t / T)), 9], fill=ACC + (255,))
     fr.alpha_composite(pill, (40, 50))
@@ -380,13 +464,14 @@ def frame(t):
         x = (t - s['t0']) / 0.25 if fresh else 1
         sc = (0.4 + 0.6 * min(1, x) + (0.12 * math.sin(math.pi * min(1, x)) if x < 1 else 0))
         stk = s['stk']; cy = 1560 - stk.height / 2 + 6 * math.sin(t * 4.2)
-        paste_scaled(fr, stk, TH['cat_x'], cy, sc, rot=2.5 * math.sin(t * 2.6))
+        if chat: sc *= 0.45; cy = 1690 + 6 * math.sin(t * 4.2)  # small, below the captions
+        paste_scaled(fr, stk, TH['cat_x'] if not chat else 170, cy, sc, rot=2.5 * math.sin(t * 2.6))
     # captions
     if t >= HOOK_D or segs.index(s) > 0:
         for a, b, im in s['chunks']:
             if a <= t < b + (GAP if s is not segs[-1] else 0.4):
                 if CUTE:
-                    cxm = 490 if not end else W / 2; cym = (1420 if end else TH['cap_y']) - max(0, im['h'] - 200) / 2
+                    cxm = 490 if not (end or chat) else W / 2; cym = (CH_BOT + 86 + im['h'] / 2) if chat else (1420 if end else TH['cap_y']) - max(0, im['h'] - 200) / 2  # chat: captions start below the chat area
                     n = len(im['words']); dt = min(0.09, max(0.03, (b - a) * 0.4 / max(1, n)))
                     for k, (wi, ox, oy, key) in enumerate(im['words']):
                         p = (t - a - k * dt) / 0.2

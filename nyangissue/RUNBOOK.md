@@ -112,3 +112,24 @@ These are passed to the Higgsfield sandbox on the command line only for the call
   start times. Check it after every render: a match below 0.6 means the voice misread the script
   (regenerate that line). `STRICT_SYNC=1` makes the render fail instead of warn.
 - The sandbox has 1 CPU: a 60 s render takes about 5-6 min. Run in background.
+
+## Layout B: KakaoTalk re-enactment (레오 picked 12-12, default from 12-13)
+레오 12-11: captions looked gothic/AI-made and the story was not intriguing because it was text over stock footage.
+Choices offered: A (font + motion only), B (KakaoTalk re-enactment), C (cat webtoon panels). 레오 picked **B**.
+
+- **Style.** `"style": "cute"` is the default in compose3. It uses the Jua font (sandbox `~/.fonts/cute/Jua-Regular.ttf`) with a plum outline. Captions pop in word by word with overshoot, and key words wobble.
+- **Chat screen.** Put the story's key dialogue in chat segments (`"chat": [[side, text, on, name?], ...]`).
+  - `side` is one of `them`, `me` (yellow, right), `typing` ("…" dots) or `sys` (centre notice such as "OO님이 나갔습니다").
+  - `on` is the narration words at which the bubble appears, or a number from 0 to 1.
+  - `cfg "chat_name"` sets the room title (for example "우리 가족 (3)"). `"chat_new"` starts a new room, and `"chat_keep"` keeps the screen showing without adding messages.
+  - While the chat screen is up, the b-roll is hidden. A KakaoTalk input bar closes the chat area at y≈1130; the captions sit in the dark band below it, and the narrator sticker shrinks to the bottom-left.
+- **Structure.**
+  - Lines 1–2: question hook over b-roll.
+  - The middle 3–4 lines: chat screen. Bubbles re-enact the quotes; end a chat beat on a `typing` bubble as a cliffhanger where the story allows.
+  - Then the best comment card, the judgment question and 냥줄평 over b-roll.
+- **Rules.**
+  - Bubble text is our own retelling: short, natural Korean, no real names or handles.
+  - Do not also use a `card` in a chat segment.
+- **Rendering and QA.**
+  - Render with `size:"xl"` in the background (~2–3 min).
+  - For QA, upload the mp4 and run Higgsfield `video_analysis_create` (mode `glance`) with a strict QA prompt about overlaps, cut-off text, word spacing and faces. Also run the numeric caption-gap check.
