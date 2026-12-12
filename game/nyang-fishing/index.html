@@ -43,9 +43,9 @@ main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;p
 #mProg i{background:#7fdc8f}
 #mTen i{background:#ffcf5a}
 #mTen.hot i{background:#ff4d4d}
-.card{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#04182099;padding:12px}
+.card{position:fixed;inset:0;z-index:8;display:none;align-items:center;justify-content:center;background:#041820cc;padding:12px}
 .card.on{display:flex}
-.card>div{background:var(--bg);border:3px solid var(--sand);border-radius:20px;padding:14px 20px;text-align:center;width:min(360px,100%);animation:pop .45s}
+.card>div{max-height:100%;overflow-y:auto;background:var(--bg);border:3px solid var(--sand);border-radius:20px;padding:14px 20px;text-align:center;width:min(360px,100%);animation:pop .45s}
 @keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
 .card h3{margin:0;font-weight:400;font-size:28px}
 .card .size{font-size:20px;color:var(--soft)}
@@ -70,7 +70,7 @@ section+section{margin-top:12px}
 .relic{background:#3b2a5c;border-radius:12px;padding:6px 10px;font-size:14px}
 .relic b{font-weight:400;color:#e5c8ff;display:block;font-size:16px}
 .note{font-size:14px;color:var(--soft)}
-.dex{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:4px}
 .dex span{background:var(--card);border-radius:10px;padding:4px;text-align:center;font-size:13px;line-height:1.2}
 .dex span.no{opacity:.35}
 .modal{position:fixed;inset:0;background:#041820dd;display:none;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto;z-index:9}
@@ -93,12 +93,18 @@ section+section{margin-top:12px}
 .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:12px 0}
 .pick button{background:#3b2a5c;text-align:left;padding:12px;border-radius:16px}
 .pick b{font-weight:400;color:#e5c8ff;display:block;font-size:19px}
+.calc{margin:6px 0;font-size:15px}.calc div{display:flex;justify-content:space-between;opacity:0;animation:cin .3s forwards}.calc b{font-weight:400;color:var(--sand)}
+@keyframes cin{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.shinyc{background:linear-gradient(135deg,#3b2a5c,#0f3442 40%,#4a2a4a)!important}
+.combo{position:absolute;left:10px;top:10px;background:#000a;border-radius:999px;padding:4px 12px;font-size:16px;color:#ffe14d;display:none}
+.combo.hotc{background:#ff7a59;color:#2a0f08}
+.pick button{border:2px solid transparent}.rr{display:block;font-size:13px}
 footer{color:var(--soft);font-size:14px;padding:0 16px 20px;max-width:1240px;margin:auto}
-@media(prefers-reduced-motion:reduce){.stage.shake,.banner.on,.card>div,#act.hook,.flash.on{animation:none}.banner.on{opacity:1}}
+@media(prefers-reduced-motion:reduce){.calc div{animation:none;opacity:1}.stage.shake,.banner.on,.card>div,#act.hook,.flash.on{animation:none}.banner.on{opacity:1}}
 </style>
 </head>
 <body>
-<div class="top"><h1>냥이 운빨 낚시</h1><p class="note">프로토타입 v0.2</p></div>
+<div class="top"><h1>냥이 운빨 낚시</h1><p class="note">프로토타입 v0.3</p></div>
 <div class="wrap">
   <div class="stats">
     <div class="stat"><span>주차</span><b id="sWeek">1주</b></div>
@@ -116,6 +122,7 @@ footer{color:var(--soft);font-size:14px;padding:0 16px 20px;max-width:1240px;mar
           <div class="meter" id="mProg"><i></i><span>끌어올리기</span></div>
           <div class="meter" id="mTen"><i></i><span>줄 텐션</span></div>
         </div>
+        <div class="combo" id="combo"></div>
         <div class="card" id="card"><div id="cardIn"></div></div>
       </div>
       <div class="ctrl">
@@ -145,32 +152,68 @@ const TIER=[
   {n:'전설',c:'rainbow',v:100}
 ];
 const AREAS=[
-  {n:'동네 하천',mult:1,price:0,sky:['#ffd9a8','#ffe9cf'],water:['#5fb3a8','#2f7f78'],land:'#7fb069',
-   fish:[['송사리','#cfd9c6',3,7],['피라미','#a8c4d6',8,16],['붕어','#b8955a',15,35],['메기','#6b6152',30,70],['황금붕어','#ffc531',20,40]]},
-  {n:'큰 강',mult:3,price:60,sky:['#bfe3ff','#e9f6ff'],water:['#3f8fc0','#1f5f8a'],land:'#9cc58a',
-   fish:[['누치','#c9c2a8',20,45],['잉어','#c98a4a',30,80],['쏘가리','#c9a24a',25,55],['민물장어','#4a4a3a',50,110],['철갑상어','#7d8a99',90,200]]},
-  {n:'푸른 바다',mult:8,price:300,sky:['#8fd3ff','#dff4ff'],water:['#2276b8','#0d3f73'],land:'#e8d39a',
-   fish:[['전갱이','#a9c2cf',20,40],['고등어','#4f8fb0',30,50],['참돔','#ff8a8a',40,90],['방어','#5a7fa6',60,120],['청새치','#2f5fa0',180,400]]},
-  {n:'심해',mult:20,price:1200,sky:['#1a2a4a','#2a3f66'],water:['#0d1f3f','#02060f'],land:'#3a3a4a',
-   fish:[['초롱아귀','#5a4a6a',10,40],['은갈치','#d9e2ec',100,200],['대왕오징어','#c0504d',300,1200],['산갈치','#e8e8ff',300,800],['아빠의 등불','#ffd23f',0,0]]}
+  {n:'동네 하천',mult:1,price:0,sky:['#ffd9a8','#ffe9cf'],water:['#5fb3a8','#2f7f78'],land:'#7fb069',fish:[
+   ['송사리','#cfd9c6',3,7,0,'small'],['피라미','#a8c4d6',8,16,0,'small'],['버들치','#b5b09a',6,12,0,'small'],['빈 깡통','#b0b8c0',0,0,0,'junk'],['헌 장화','#8a7358',0,0,0,'junk'],
+   ['붕어','#b8955a',15,35,1,''],['납자루','#c9a0c9',5,10,1,'small'],['민물새우','#d9b38c',3,8,1,'crust small'],['미꾸라지','#8a7a5a',10,20,1,'long'],
+   ['메기','#6b6152',30,70,2,'big'],['동자개','#c9a24a',15,30,2,''],['가재','#c0504d',8,15,2,'crust'],
+   ['쏘가리','#d8b25a',25,55,3,'big'],['황금붕어','#ffc531',20,40,4,'gold']]},
+  {n:'큰 강',mult:3,price:60,sky:['#bfe3ff','#e9f6ff'],water:['#3f8fc0','#1f5f8a'],land:'#9cc58a',fish:[
+   ['누치','#c9c2a8',20,45,0,''],['끄리','#9fb0c8',20,35,0,''],['모래무지','#d6c7a0',10,20,0,'small'],['찢어진 우산','#5a5a7a',0,0,0,'junk'],
+   ['잉어','#c98a4a',30,80,1,'big'],['강준치','#c0c8d0',40,90,1,'long'],['참게','#6b5a3a',6,12,1,'crust'],['뱀장어','#4a4a3a',40,90,1,'long'],
+   ['꺽지','#7a8a5a',10,25,2,''],['자라','#6a7a4a',15,35,2,'shell'],['대농갱이','#b89a6a',20,40,2,''],
+   ['무태장어','#3a3a2a',100,200,3,'long big'],['철갑상어','#7d8a99',90,200,3,'big'],['황금잉어','#ffc531',50,100,4,'gold big']]},
+  {n:'푸른 바다',mult:8,price:300,sky:['#8fd3ff','#dff4ff'],water:['#2276b8','#0d3f73'],land:'#e8d39a',fish:[
+   ['전갱이','#a9c2cf',20,40,0,''],['고등어','#4f8fb0',30,50,0,''],['멸치 떼','#c0d0dc',5,12,0,'small'],['미역','#3f6a3a',0,0,0,'junk'],['불가사리','#ff9a5a',10,25,0,'junk'],
+   ['우럭','#5a5a5a',20,45,1,''],['광어','#a08a6a',30,70,1,'big'],['꽃게','#5a7aa0',10,20,1,'crust'],['갑오징어','#d9c0a0',15,30,1,'squid'],
+   ['참돔','#ff8a8a',40,90,2,''],['문어','#c0504d',40,120,2,'squid'],['방어','#5a7fa6',60,120,2,'big'],
+   ['참치','#2f4f7f',100,300,3,'big'],['청새치','#2f5fa0',180,400,3,'big long'],['고래상어','#4a6a8a',500,1200,4,'big'],['무지개 돔','#ff7ab0',40,80,4,'gold']]},
+  {n:'심해',mult:20,price:1200,sky:['#1a2a4a','#2a3f66'],water:['#0d1f3f','#02060f'],land:'#3a3a4a',fish:[
+   ['앨퉁이','#9fb0d0',3,8,0,'small glow'],['심해 새우','#ff6a5a',5,15,0,'crust small'],['초롱아귀','#5a4a6a',10,40,0,'glow'],['가라앉은 닻','#6a6a6a',0,0,0,'junk'],
+   ['은갈치','#d9e2ec',100,200,1,'long'],['투명 문어','#e0e8ff',20,60,1,'squid'],['심해 게','#c06050',20,50,1,'crust'],
+   ['대왕오징어','#c0504d',300,1200,2,'squid big'],['블롭피시','#ffb0b0',20,30,2,''],
+   ['산갈치','#e8e8ff',300,800,3,'long big'],['실러캔스','#3a4a6a',100,200,3,'big'],
+   ['심해의 왕','#ffd23f',200,500,4,'gold big glow'],['아빠의 등불','#ffd23f',0,0,4,'lamp']]}
 ];
+const TAGN={small:'작은',big:'큰',long:'긴',crust:'갑각류',squid:'연체',shell:'껍질',junk:'잡동사니',gold:'황금',glow:'발광'};
 const GEAR={
   rod:{n:'낚싯대',d:'감는 힘',lv:['아빠의 낡은 대','대나무 대','카본 대','바다 대','전설의 대'],price:[15,45,150,500]},
   line:{n:'낚싯줄',d:'텐션 버팀',lv:['무명실','나일론','합사','강철 합사','용 수염'],price:[12,40,130,450]},
   bob:{n:'찌',d:'챔질 시간',lv:['나무 찌','깃털 찌','형광 찌','전자 찌'],price:[10,35,120]},
   bait:{n:'미끼',d:'희귀 확률',lv:['밥알','지렁이','새우','오징어 살','반짝 루어'],price:[20,70,220,700]}
 };
+const RR=[{n:'일반',c:'#9fd8ff'},{n:'희귀',c:'#d6a8ff'},{n:'전설',c:'#ffd23f'}];
 const RELICS={
-  bell:{n:'아빠의 낡은 방울',d:'전설 확률 2배'},
-  whisker:{n:'질긴 수염',d:'주마다 한 번, 줄이 끊어질 때 버텨요'},
-  paw:{n:'행운 발바닥',d:'판매가 +20%'},
-  shell:{n:'거북 등껍질',d:'텐션이 25% 천천히 올라요'},
-  compass:{n:'수염 나침반',d:'매주 첫 챔질은 희귀 이상'},
-  wallet:{n:'비늘 지갑',d:'집세 10% 할인'},
-  clam:{n:'빛나는 조개',d:'신기록이면 판매가 2배'},
-  net:{n:'작은 뜰채',d:'릴 감기를 +20% 앞서 시작'},
-  cushion:{n:'푹신한 방석',d:'주마다 캐스팅 +2'},
-  eye:{n:'고양이 눈',d:'챔질 시간 +0.25초'}
+  small:{n:'송사리 부적',d:'작은 물고기 가치 2배',r:0},
+  big:{n:'거인의 갈고리',d:'큰 물고기 가치 1.5배',r:0},
+  long:{n:'장어 덫',d:'긴 물고기 가치 2배',r:0},
+  crust:{n:'게 집게',d:'갑각류 가치 2.5배',r:0},
+  squid:{n:'먹물 병',d:'연체동물 가치 2.5배',r:0},
+  junk:{n:'고물상 명함',d:'잡동사니 가치 15배',r:0},
+  keep:{n:'오뚝이 인형',d:'놓쳐도 콤보가 절반 남아요',r:0},
+  paw:{n:'행운 발바닥',d:'모든 판매가 +25%',r:0},
+  clam:{n:'빛나는 조개',d:'신기록이면 2배',r:0},
+  compass:{n:'수염 나침반',d:'매주 첫 챔질은 희귀 이상',r:0},
+  whisker:{n:'질긴 수염',d:'주마다 한 번 줄 끊김을 버텨요',r:0},
+  shell:{n:'거북 등껍질',d:'텐션이 25% 천천히 올라요',r:0},
+  net:{n:'작은 뜰채',d:'감기를 20% 앞서 시작',r:0},
+  eye:{n:'고양이 눈',d:'챔질 시간 +0.25초',r:0},
+  dex:{n:'도감 수집가',d:'이번 판에 처음 낚는 종은 3배',r:0},
+  quick:{n:'번개 릴',d:'감는 속도 +35%',r:0},
+  calm:{n:'잔잔한 물',d:'물고기 몸부림이 절반',r:0},
+  shiny:{n:'반짝 비늘',d:'반짝이 변이 확률 3배',r:1},
+  giant:{n:'거인의 저울',d:'거대 변이 확률 3배',r:1},
+  combo:{n:'리듬 방울',d:'콤보 배수 2배로 빨리 쌓이고, 최대 x3',r:1},
+  bell:{n:'아빠의 낡은 방울',d:'전설 확률 2배',r:1},
+  cushion:{n:'푹신한 방석',d:'주마다 캐스팅 +2',r:1},
+  wallet:{n:'비늘 지갑',d:'집세 15% 할인',r:1},
+  piggy:{n:'돼지 저금통',d:'집세 내고 남은 코인에 15% 이자',r:1},
+  set:{n:'세 마리 꼬치',d:'같은 종을 3마리째 낚을 때마다 4배',r:1},
+  cloud:{n:'비구름 부적',d:'일반 등급이 절반만 나와요',r:1},
+  map:{n:'아빠의 지도',d:'다음 낚시터 통행권 반값',r:1},
+  seven:{n:'행운의 7',d:'매주 7번째 챔질은 영웅 이상',r:2},
+  twin:{n:'쌍걸이 바늘',d:'20% 확률로 한 마리 더 (2배)',r:2},
+  tooth:{n:'황금 이빨',d:'영웅 이상 물고기 3배',r:2},
+  crown:{n:'고양이 왕관',d:'콤보 5 이상이면 모든 가치 2배',r:2}
 };
 const STORY={
   intro:'고양이 마을 냥포구에 사는 <em>치즈</em>. 어부였던 아빠는 석 달 전 바다로 나간 뒤 돌아오지 않았어요.<br><br>아빠가 배를 사느라 진 빚 때문에 집주인 <em>뚱냥 사장</em>이 매주 집세를 받으러 와요. "이번 주도 못 내면 방 빼라냥."<br><br>엄마는 앓아누웠고 동생 셋은 배가 고파요. 치즈는 아빠의 낡은 낚싯대를 들고 동네 하천으로 향했어요.',
@@ -184,10 +227,10 @@ const SIB=['막내: "형아, 오늘은 큰 거 잡아와!"','둘째: "엄마가 
 const RENT=[20,35,55,85,130,190,280,400,560,780,1050,1400];
 const ROD=[1,1.45,2.1,3,4.4],LINE=[1,1.3,1.7,2.2,2.9],BOB=[.6,.75,.9,1.05];
 let G,F={tip:{x:0,y:0}},phase='idle',last=0,records={};
-try{records=JSON.parse(localStorage.getItem('nyangRec2')||'{}')}catch(e){}
+try{records=JSON.parse(localStorage.getItem('nyangRec3')||'{}')}catch(e){}
 const has=k=>G.relics.includes(k);
 const castsMax=()=>10+(has('cushion')?2:0);
-const rentOf=w=>{const r=w<=RENT.length?RENT[w-1]:Math.round(RENT[RENT.length-1]*1.35**(w-RENT.length));return has('wallet')?Math.round(r*.9):r};
+const rentOf=w=>{const r=w<=RENT.length?RENT[w-1]:Math.round(RENT[RENT.length-1]*1.35**(w-RENT.length));return has('wallet')?Math.round(r*.85):r};
 
 /* sound */
 let AC;
@@ -197,11 +240,31 @@ const sfx={cast:()=>tone(500,.25,'sine',.1,-300),nib:()=>tone(300,.06,'triangle'
   snap:()=>tone(200,.35,'sawtooth',.12,-150),got:()=>{[784,988,1175].forEach((f,i)=>setTimeout(()=>tone(f,.2,'triangle',.12),i*80))},click:()=>tone(1400,.02,'square',.03)};
 
 /* drawing */
-function fishSVG(name,color,tier,w=120,h=70){
-  if(name==='아빠의 등불')return `<svg viewBox="0 0 120 70" width="${w}" height="${h}"><circle cx="60" cy="38" r="26" fill="#ffd23f" opacity=".35"/><rect x="48" y="24" width="24" height="30" rx="5" fill="#ffe680" stroke="#5a3a1f" stroke-width="3"/><path d="M50 24 Q60 6 70 24" stroke="#5a3a1f" stroke-width="3" fill="none"/><circle cx="60" cy="39" r="7" fill="#fff6c8"/></svg>`;
-  if(name==='대왕오징어')return `<svg viewBox="0 0 120 70" width="${w}" height="${h}"><path d="M10 35 Q30 10 70 20 L100 35 L70 50 Q30 60 10 35Z" fill="${color}" stroke="#2a1010" stroke-width="3"/><path d="M100 35 q10 -10 18 -6 M100 35 q12 0 18 8 M100 35 q8 8 12 18" stroke="${color}" stroke-width="4" fill="none"/><circle cx="78" cy="30" r="5" fill="#fff"/><circle cx="79" cy="30" r="2.5" fill="#111"/></svg>`;
-  const ry=/갈치|장어|송사리/.test(name)?8:/아귀/.test(name)?20:14;
-  return `<svg viewBox="0 0 120 70" width="${w}" height="${h}"><path d="M88 35 L114 16 V54 Z" fill="${color}" stroke="#14202a" stroke-width="3"/><ellipse cx="52" cy="35" rx="40" ry="${ry}" fill="${color}" stroke="#14202a" stroke-width="3"/>${/아귀/.test(name)?'<path d="M30 20 Q24 2 14 8" stroke="#14202a" stroke-width="2" fill="none"/><circle cx="14" cy="8" r="4" fill="#fff6a0"/>':''}${tier>=3?'<path d="M50 4 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3z" fill="#fff6c8"/>':''}<path d="M60 ${38-ry} Q68 35 60 ${32+ry}" stroke="#14202a" stroke-width="2" fill="none" opacity=".5"/><circle cx="26" cy="31" r="4" fill="#14202a"/></svg>`;
+function fishSVG(f,w=120,h=70){
+  const [name,color,,,tier,tags]=f,S=`<svg viewBox="0 0 120 70" width="${w}" height="${h}">`,K='#14202a';
+  const sp=tier>=3?'<path d="M50 4 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3z" fill="#fff6c8"/>':'';
+  if(tags.includes('lamp'))return S+`<circle cx="60" cy="38" r="28" fill="#ffd23f" opacity=".35"/><rect x="48" y="24" width="24" height="30" rx="5" fill="#ffe680" stroke="#5a3a1f" stroke-width="3"/><path d="M50 24 Q60 6 70 24" stroke="#5a3a1f" stroke-width="3" fill="none"/><circle cx="60" cy="39" r="7" fill="#fff6c8"/></svg>`;
+  if(name==='chest')return S+`<rect x="30" y="28" width="60" height="34" rx="4" fill="#8a5a2b" stroke="#3b2410" stroke-width="3"/><path d="M30 34 Q60 6 90 34" fill="#a8743a" stroke="#3b2410" stroke-width="3"/><rect x="55" y="34" width="10" height="12" fill="#ffd23f"/></svg>`;
+  if(tags.includes('junk')){
+    if(/장화/.test(name))return S+`<path d="M40 8 H60 V38 H82 Q92 38 92 50 V58 H34 V38 Z" fill="${color}" stroke="${K}" stroke-width="3"/></svg>`;
+    if(/깡통/.test(name))return S+`<rect x="40" y="14" width="40" height="44" rx="4" fill="${color}" stroke="${K}" stroke-width="3"/><rect x="40" y="26" width="40" height="14" fill="#ff7a59"/></svg>`;
+    if(/우산/.test(name))return S+`<path d="M20 36 Q60 -6 100 36 Z" fill="${color}" stroke="${K}" stroke-width="3"/><path d="M60 36 V60 Q60 66 54 64" stroke="${K}" stroke-width="3" fill="none"/><path d="M45 20 l10 12" stroke="#fdf3e1" stroke-width="2"/></svg>`;
+    if(/불가사리/.test(name))return S+`<path d="M60 6 L68 28 L92 28 L72 42 L80 64 L60 50 L40 64 L48 42 L28 28 L52 28Z" fill="${color}" stroke="${K}" stroke-width="3"/></svg>`;
+    if(/닻/.test(name))return S+`<path d="M60 10 V60 M40 24 H80 M30 46 Q60 76 90 46" stroke="${color}" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="60" cy="10" r="6" fill="none" stroke="${color}" stroke-width="4"/></svg>`;
+    return S+`<path d="M40 66 Q30 46 44 34 Q56 20 44 4 M60 66 Q52 46 64 32 Q74 18 64 4 M80 66 Q72 48 82 36" stroke="${color}" stroke-width="8" fill="none" stroke-linecap="round"/></svg>`;
+  }
+  if(tags.includes('crust')){
+    if(/새우/.test(name))return S+`<path d="M90 30 Q90 60 50 58 Q24 56 22 40 L36 40 Q40 48 54 46 Q76 44 74 30 Z" fill="${color}" stroke="${K}" stroke-width="3"/><path d="M88 28 q14 -14 26 -16 M86 30 q16 -4 28 0" stroke="${K}" stroke-width="2" fill="none"/><circle cx="82" cy="32" r="3" fill="${K}"/></svg>`;
+    return S+`<ellipse cx="60" cy="42" rx="30" ry="18" fill="${color}" stroke="${K}" stroke-width="3"/><path d="M34 34 Q18 20 22 10 Q32 14 30 24 M86 34 Q102 20 98 10 Q88 14 90 24" stroke="${K}" stroke-width="3" fill="${color}"/><path d="M34 52 l-12 10 M40 56 l-8 12 M86 52 l12 10 M80 56 l8 12" stroke="${K}" stroke-width="3"/><circle cx="52" cy="30" r="4" fill="${K}"/><circle cx="68" cy="30" r="4" fill="${K}"/>${sp}</svg>`;
+  }
+  if(tags.includes('squid')){
+    if(/문어/.test(name))return S+`<ellipse cx="60" cy="28" rx="24" ry="22" fill="${color}" stroke="${K}" stroke-width="3" opacity="${/투명/.test(name)?.6:1}"/><path d="M40 44 q-8 14 -20 16 M50 48 q-4 14 -10 20 M60 50 v20 M70 48 q4 14 10 20 M80 44 q8 14 20 16" stroke="${color}" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="52" cy="28" r="4" fill="${K}"/><circle cx="68" cy="28" r="4" fill="${K}"/></svg>`;
+    return S+`<path d="M10 35 Q30 10 70 20 L100 35 L70 50 Q30 60 10 35Z" fill="${color}" stroke="${K}" stroke-width="3"/><path d="M100 35 q10 -10 18 -6 M100 35 q12 0 18 8 M100 35 q8 8 12 18" stroke="${color}" stroke-width="4" fill="none"/><circle cx="78" cy="30" r="5" fill="#fff"/><circle cx="79" cy="30" r="2.5" fill="#111"/>${sp}</svg>`;
+  }
+  if(tags.includes('shell'))return S+`<ellipse cx="60" cy="40" rx="34" ry="22" fill="${color}" stroke="${K}" stroke-width="3"/><path d="M40 30 L60 22 L80 30 L80 48 L60 56 L40 48Z" fill="none" stroke="${K}" stroke-width="2" opacity=".6"/><circle cx="100" cy="36" r="9" fill="#9aa86a" stroke="${K}" stroke-width="3"/><circle cx="103" cy="34" r="2" fill="${K}"/></svg>`;
+  const long=tags.includes('long'),ry=long?8:tags.includes('big')?16:/아귀|블롭/.test(name)?20:tags.includes('small')?9:13,rx=long?50:40,cx=long?58:52;
+  const glow=tags.includes('glow')?`<path d="M${cx-rx+16} ${35-ry} Q${cx-rx+8} 2 ${cx-rx} 8" stroke="${K}" stroke-width="2" fill="none"/><circle cx="${cx-rx}" cy="8" r="5" fill="#fff6a0"><animate attributeName="opacity" values="1;.4;1" dur="1.2s" repeatCount="indefinite"/></circle>`:'';
+  return S+`<path d="M${cx+rx-6} 35 L116 ${35-ry-4} V${35+ry+4} Z" fill="${color}" stroke="${K}" stroke-width="3"/><ellipse cx="${cx}" cy="35" rx="${rx}" ry="${ry}" fill="${color}" stroke="${K}" stroke-width="3"/>${glow}${sp}<path d="M${cx+6} ${38-ry} Q${cx+14} 35 ${cx+6} ${32+ry}" stroke="${K}" stroke-width="2" fill="none" opacity=".5"/><circle cx="${cx-rx+14}" cy="31" r="4" fill="${K}"/></svg>`;
 }
 function drawScene(){
   const A=AREAS[G.area],deep=G.area===3,boat=G.area>=2;
@@ -252,7 +315,7 @@ const say=t=>$('msg').textContent=t;
 
 /* game flow */
 function newRun(){
-  G={week:1,coins:0,area:0,unlocked:0,gear:{rod:0,line:0,bob:0,bait:0},relics:[],seen:{},firstHook:true,whisker:false,ended:false};
+  G={week:1,coins:0,area:0,unlocked:0,gear:{rod:0,line:0,bob:0,bait:0},relics:[],seen:{},count:{},combo:0,hooks:0,whisker:false,ended:false};
   G.casts=castsMax();phase='idle';drawScene();render();
   story('치즈의 낚시',STORY.intro,'낚시하러 가기',()=>say('던지기를 누르고, 찌가 크게 잠기며 "!"가 뜨면 탭하세요.'));
 }
@@ -272,40 +335,48 @@ function castLine(){
   splash(F.bx,F.by,null);
   render();say('기다려요… 살짝 톡톡은 속임수예요!');
 }
-function early(){phase='idle';sfx.snap();setBob(0,0,false);say('앗, 너무 일찍 챘어요. 물고기가 도망갔어요.');banner('너무 빨라요!',null);afterCast()}
+function miss(t,b){stopReel();phase='idle';sfx.snap();const had=G.combo;G.combo=has('keep')?Math.floor(G.combo/2):0;say(t+(had>1?` 콤보 ${had}이 ${G.combo?G.combo+'로 줄었어요':'끊겼어요'}.`:''));banner(b||'놓쳤다…',null);afterCast()}
+function early(){$('excl').setAttribute('opacity',0);miss('앗, 너무 일찍 챘어요. 물고기가 도망갔어요.','너무 빨라요!')}
 function rollTier(){
-  if(G.area===3&&Math.random()<.1)return 4;
   const b=G.gear.bait;
-  const w=[55-7*b,27+b,12+2.5*b,5+2.2*b,(1+b)*(has('bell')?2:1)];
-  if(has('compass')&&G.firstHook){w[0]=0;w[1]=0}
+  const w=[(55-7*b)*(has('cloud')?.5:1),27+b,12+2.5*b,5+2.2*b,(1+b)*(has('bell')?2:1)];
+  if(has('compass')&&G.hooks===1){w[0]=0;w[1]=0}
+  if(has('seven')&&G.hooks===7){w[0]=w[1]=w[2]=0}
   const s=w.reduce((a,x)=>a+x,0);let r=Math.random()*s;for(let i=0;i<5;i++){if((r-=w[i])<0)return i}return 0;
 }
+function pickFish(){
+  const A=AREAS[G.area];
+  if(G.area===3&&Math.random()<.08)return A.fish.find(f=>f[5]==='lamp');
+  const t=rollTier(),pool=A.fish.filter(f=>f[4]===t&&f[5]!=='lamp');
+  return pool[Math.floor(Math.random()*pool.length)];
+}
 function hook(){
-  $('excl').setAttribute('opacity',0);
-  const chest=Math.random()<.06,tier=chest?2:rollTier();G.firstHook=false;
-  F.tier=tier;F.chest=chest;F.fish=chest?['chest']:AREAS[G.area].fish[tier];
-  F.str=(1+tier*.35)*(1.6**G.area)*(chest?1.2:1);
+  $('excl').setAttribute('opacity',0);G.hooks++;
+  const chest=Math.random()<.06;
+  const f=chest?['chest','#8a5a2b',0,0,2,'']:pickFish(),tier=f[4];
+  F.tier=tier;F.chest=chest;F.fish=f;
+  F.str=(1+tier*.35)*(1.6**G.area)*(chest?1.2:1)*(f[5].includes('big')?1.15:1);
   F.prog=has('net')?40:20;F.ten=0;F.hold=false;F.thrash=0;F.nextThrash=performance.now()+2000+Math.random()*900;
   phase='reveal';
   splash(F.bx,F.by,tier);sfx.tier(tier);
   if(chest){banner('반짝이는 무언가가 걸렸다!',4);flash('#fff6c8')}
   else{banner(`${TIER[tier].n} 물보라!`,tier);if(tier>=3){flash(tier===4?'#ffffff':'#ffd23f');shake()}}
-  say(chest?'뭔가 무거운 게 걸렸어요… 상자일까요?':`${TIER[tier].n} 등급이에요! 버튼을 꾹 눌러 감고, 텐션이 빨개지면 손을 떼세요.`);
+  say(chest?'뭔가 무거운 게 걸렸어요… 상자일까요?':`${TIER[tier].n} 등급이에요! 꾹 눌러 감고, 텐션이 빨개지면 손을 떼세요.`);
   render();
-  setTimeout(()=>{phase='reel';$('meters').classList.add('on');$('shadow').setAttribute('opacity',1);render()},tier>=3?1300:800);
+  setTimeout(()=>{phase='reel';F.hold=PD;$('meters').classList.add('on');$('shadow').setAttribute('opacity',1);render()},tier>=3?1300:800);
 }
 function reelTick(dt,now){
-  const r=ROD[G.gear.rod]/F.str,L=LINE[G.gear.line]*(has('shell')?1.33:1);
+  const r=ROD[G.gear.rod]*(has('quick')?1.35:1)/F.str,L=LINE[G.gear.line]*(has('shell')?1.33:1),tw=has('calm')?.5:1;
   if(now>F.nextThrash){F.thrash=now+450+Math.random()*350;F.nextThrash=now+1100+Math.random()*1300;shake()}
   const th=now<F.thrash;
-  if(F.hold){F.prog+=34*Math.min(r,2.2)*dt;F.ten+=(38/Math.max(r,.35)/L+(th?75/L:0))*dt}
+  if(F.hold){F.prog+=34*Math.min(r,2.2)*dt;F.ten+=(38/Math.max(r,.35)/L+(th?75*tw/L:0))*dt}
   else{F.ten-=75*dt;F.prog-=(5+2.4*Math.min(F.str,4))*dt}
   F.ten=Math.max(0,F.ten);
   if(F.ten>=100){
     if(has('whisker')&&!G.whisker){G.whisker=true;F.ten=60;banner('질긴 수염이 버텼다!',2)}
-    else return lose(`줄이 끊어졌어요! ${F.chest?'상자':TIER[F.tier].n+' 물고기'}를 놓쳤어요.`);
+    else return miss(`줄이 끊어졌어요! ${F.chest?'상자':TIER[F.tier].n+' 물고기'}를 놓쳤어요.`);
   }
-  if(F.prog<=0)return lose('물고기가 도망갔어요. 너무 오래 쉬었어요.');
+  if(F.prog<=0)return miss('물고기가 도망갔어요. 너무 오래 쉬었어요.');
   if(F.prog>=100)return land();
   const t=now/1000,sx=F.bx-(F.prog/100)*(F.bx-150)+Math.sin(t*(th?18:5))*(th?10:4),sy=F.by+Math.cos(t*3)*4;
   $('shadow').setAttribute('transform',`translate(${sx} ${sy+6})`);
@@ -316,32 +387,50 @@ function reelTick(dt,now){
   if(F.hold&&Math.random()<dt*14)sfx.click();
 }
 function stopReel(){$('meters').classList.remove('on');$('shadow').setAttribute('opacity',0);setRod(0);setBob(0,0,false);F.hold=false}
-function lose(t){stopReel();phase='idle';sfx.snap();say(t);banner('놓쳤다…',null);afterCast()}
+const comboMul=()=>Math.min(has('combo')?3:2,1+(has('combo')?.2:.1)*G.combo);
 function land(){
   stopReel();sfx.got();
-  if(F.chest){phase='chest';return chestPick()}
-  const [name,color,mn,mx]=F.fish;
-  const u=Math.random()**1.7,size=Math.round(mn+(mx-mn)*u),key=G.area+':'+name;
+  if(F.chest){phase='chest';G.combo++;return relicPick('유물 상자를 열었어요!','하나를 골라 가져가세요.',()=>{phase='idle';afterCast()})}
+  const f=F.fish,[name,color,mn,mx,tier,tags]=f;
+  const giant=mx>0&&Math.random()<.04*(has('giant')?3:1),shiny=Math.random()<.02*(has('shiny')?3:1);
+  const u=Math.random()**1.7;let size=Math.round((mn+(mx-mn)*u)*(giant?1.8:1));const key=G.area+':'+name;
   const isRec=mx>0&&size>(records[key]||0);
-  if(isRec){records[key]=size;try{localStorage.setItem('nyangRec2',JSON.stringify(records))}catch(e){}}
-  let v=Math.round(TIER[F.tier].v*AREAS[G.area].mult*(.7+.9*u));
-  if(has('paw'))v=Math.round(v*1.2);
-  if(has('clam')&&isRec)v*=2;
-  G.coins+=v;G.seen[key]=true;
-  const tc=TIER[F.tier].c==='rainbow'?'#ffe14d':TIER[F.tier].c;
-  $('cardIn').style.borderColor=tc;
-  $('cardIn').innerHTML=`<p class="note" style="margin:0;color:${tc};font-size:16px">${TIER[F.tier].n}</p>${fishSVG(name,color,F.tier,200,116)}<h3>${name}</h3>${mx?`<div class="size">${size} cm</div>`:''}${isRec?'<span class="rec">신기록!</span>':''}<div class="val">+${v} 코인</div><p class="note" style="margin:6px 0 0">탭해서 계속</p>`;
+  if(isRec){records[key]=size;try{localStorage.setItem('nyangRec3',JSON.stringify(records))}catch(e){}}
+  const first=!G.seen[key];G.seen[key]=true;G.count[key]=(G.count[key]||0)+1;
+  const base=Math.max(1,Math.round((tags.includes('junk')?1:TIER[tier].v)*AREAS[G.area].mult*(.7+.9*u)));
+  const L=[[mx?`기본 (${size}cm)`:'기본',base]];let v=base;
+  const mul=(cond,label,m)=>{if(cond){v*=m;L.push([label,'x'+m])}};
+  mul(giant,'거대 변이!',3);mul(shiny,'반짝이 변이!',5);
+  mul(has('small')&&tags.includes('small'),'송사리 부적',2);mul(has('big')&&tags.includes('big'),'거인의 갈고리',1.5);
+  mul(has('long')&&tags.includes('long'),'장어 덫',2);mul(has('crust')&&tags.includes('crust'),'게 집게',2.5);
+  mul(has('squid')&&tags.includes('squid'),'먹물 병',2.5);mul(has('junk')&&tags.includes('junk'),'고물상 명함',15);
+  mul(has('dex')&&first,'도감 수집가 (첫 만남)',3);mul(has('set')&&G.count[key]%3===0,'세 마리 꼬치',4);
+  mul(has('clam')&&isRec,'빛나는 조개 (신기록)',2);mul(has('tooth')&&tier>=3,'황금 이빨',3);
+  mul(has('crown')&&G.combo>=5,'고양이 왕관',2);mul(has('paw'),'행운 발바닥',1.25);
+  mul(has('twin')&&Math.random()<.2,'쌍걸이! 한 마리 더',2);
+  const cm=comboMul();if(G.combo>0){v*=cm;L.push([`콤보 ${G.combo}`,'x'+cm.toFixed(1)])}
+  v=Math.round(v);G.coins+=v;G.combo++;
+  const tc=TIER[tier].c==='rainbow'?'#ffe14d':TIER[tier].c;
+  $('cardIn').style.borderColor=shiny?'#ff7ab0':tc;$('cardIn').className=shiny?'shinyc':'';
+  $('cardIn').innerHTML=`<p class="note" style="margin:0;color:${tc};font-size:16px">${TIER[tier].n}${giant?' · 거대':''}${shiny?' · 반짝이':''}${first?' · 새 종!':''}</p>${fishSVG(f,giant?230:200,giant?132:116)}<h3>${name}</h3><p class="note" style="margin:0">${tags.split(' ').filter(t=>TAGN[t]).map(t=>TAGN[t]).join(' · ')}</p>${isRec?'<span class="rec">신기록!</span>':''}<div class="calc">${L.map((l,i)=>`<div style="animation-delay:${i*.18}s"><span>${l[0]}</span><b>${l[1]}</b></div>`).join('')}</div><div class="val" id="valN">+0</div><p class="note" style="margin:4px 0 0">탭해서 계속</p>`;
   $('card').classList.add('on');phase='result';
-  if(F.tier>=3)flash('#ffd23f');
+  const t0=performance.now(),dur=400+L.length*180;
+  (function cnt(t){const k=Math.min(1,(t-t0)/dur);$('valN').textContent='+'+Math.round(v*k)+' 코인';if(k<1)requestAnimationFrame(cnt);else if(L.length>2)sfx.tier(Math.min(4,L.length-2))})(t0);
+  if(tier>=3||shiny||giant){flash(shiny?'#ff7ab0':'#ffd23f');shake()}
   say(`${name}${mx?' '+size+'cm':''}를 낚았어요! +${v}코인`);
   render();
-  if(name==='아빠의 등불'){phase='end';setTimeout(()=>{$('card').classList.remove('on');win()},1800)}
+  if(tags.includes('lamp')){phase='end';setTimeout(()=>{$('card').classList.remove('on');win()},2200)}
 }
-function chestPick(){
-  const opts=Object.keys(RELICS).filter(k=>!has(k)).sort(()=>Math.random()-.5).slice(0,3);
-  if(!opts.length){const c=50*AREAS[G.area].mult;G.coins+=c;say(`상자에 코인이 가득! +${c}`);phase='idle';afterCast();return}
-  modal(`<h2>유물 상자를 열었어요!</h2><p>하나를 골라 가져가세요. 계속 효과가 있어요.</p><div class="pick">${opts.map(k=>`<button data-k="${k}"><b>${RELICS[k].n}</b>${RELICS[k].d}</button>`).join('')}</div>`);
-  document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{G.relics.push(b.dataset.k);closeModal();say(`${RELICS[b.dataset.k].n}를 얻었어요!`);phase='idle';afterCast()});
+function offerRelics(){
+  const pool=Object.keys(RELICS).filter(k=>!has(k)),out=[];
+  while(out.length<3&&pool.length){const r=Math.random()*100,want=r<10?2:r<40?1:0;let c=pool.filter(k=>RELICS[k].r===want);if(!c.length)c=pool;const k=c[Math.floor(Math.random()*c.length)];out.push(k);pool.splice(pool.indexOf(k),1)}
+  return out;
+}
+function relicPick(title,sub,cb){
+  const opts=offerRelics();
+  if(!opts.length){G.coins+=50*AREAS[G.area].mult;cb();return}
+  modal(`<h2>${title}</h2><p>${sub}</p><div class="pick">${opts.map(k=>`<button data-k="${k}" style="border-color:${RR[RELICS[k].r].c}"><span class="rr" style="color:${RR[RELICS[k].r].c}">${RR[RELICS[k].r].n}</span><b>${RELICS[k].n}</b>${RELICS[k].d}</button>`).join('')}</div>`);
+  document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{G.relics.push(b.dataset.k);sfx.got();closeModal();say(`${RELICS[b.dataset.k].n}를 얻었어요!`);cb()});
 }
 function closeCard(){$('card').classList.remove('on');if(phase==='result'){phase='idle';afterCast()}}
 function afterCast(){render();if(G.casts<=0&&phase==='idle')setTimeout(endWeek,600)}
@@ -349,19 +438,20 @@ function endWeek(){
   if(G.ended)return;G.ended=true;
   const r=rentOf(G.week);
   if(G.coins<r){
-    try{const best=+localStorage.getItem('nyangBest2')||0;if(G.week-1>best)localStorage.setItem('nyangBest2',G.week-1)}catch(e){}
-    modal(`<h2>${G.week}주차, 집세를 못 냈어요</h2><p class="story">${STORY.over}</p><div class="rows"><div><span>가진 코인 / 집세</span><span>${G.coins} / ${r}</span></div><div><span>버틴 기간</span><span>${G.week-1}주</span></div></div><div class="row"><span class="note">장비 업그레이드와 낚시터 선택이 열쇠예요.</span><button class="go" id="again">처음부터</button></div>`);
+    try{const best=+localStorage.getItem('nyangBest3')||0;if(G.week-1>best)localStorage.setItem('nyangBest3',G.week-1)}catch(e){}
+    modal(`<h2>${G.week}주차, 집세를 못 냈어요</h2><p class="story">${STORY.over}</p><div class="rows"><div><span>가진 코인 / 집세</span><span>${G.coins} / ${r}</span></div><div><span>버틴 기간</span><span>${G.week-1}주</span></div><div><span>만난 물고기</span><span>${Object.keys(G.seen).length}종</span></div></div><div class="row"><span class="note">유물 조합과 장비 업그레이드가 열쇠예요.</span><button class="go" id="again">처음부터</button></div>`);
     $('again').onclick=()=>{closeModal();newRun()};return;
   }
-  G.coins-=r;
-  modal(`<h2>${G.week}주차 집세 납부</h2><p>뚱냥 사장: "흠, 이번 주도 냈군냥. 다음 주는 <b style="color:var(--sand);font-weight:400">${rentOf(G.week+1)}</b>코인이다냥."</p><div class="rows"><div><span>집세</span><span>-${r}</span></div><div class="tot"><span>남은 코인</span><span>${G.coins}</span></div></div><div class="row"><span class="note">${SIB[Math.floor(Math.random()*SIB.length)]}</span><button class="go" id="toShop">낚시 가게로</button></div>`);
-  $('toShop').onclick=()=>{G.week++;shop()};
+  G.coins-=r;const it=has('piggy')?Math.floor(G.coins*.15):0;G.coins+=it;
+  modal(`<h2>${G.week}주차 집세 납부</h2><p>뚱냥 사장: "흠, 이번 주도 냈군냥. 다음 주는 <b style="color:var(--sand);font-weight:400">${rentOf(G.week+1)}</b>코인이다냥."</p><div class="rows"><div><span>집세</span><span>-${r}</span></div>${it?`<div><span>돼지 저금통 이자</span><span>+${it}</span></div>`:''}<div class="tot"><span>남은 코인</span><span>${G.coins}</span></div></div><div class="row"><span class="note">${SIB[Math.floor(Math.random()*SIB.length)]}</span><button class="go" id="toShop">주간 보상 받기</button></div>`);
+  $('toShop').onclick=()=>{G.week++;relicPick('주간 보상: 유물 선택','동생들이 강가에서 주워온 물건이에요. 하나를 골라요.',shop)};
 }
+const areaPrice=i=>has('map')?Math.round(AREAS[i].price/2):AREAS[i].price;
 function shop(){
   const it=[];
   for(const k in GEAR){const g=GEAR[k],l=G.gear[k];if(l<g.price.length)it.push({k,kind:g.n+' 업그레이드',n:g.lv[l+1],d:`${g.d} 향상 (지금: ${g.lv[l]})`,p:g.price[l]})}
   const nx=G.unlocked+1;
-  if(nx<AREAS.length)it.push({k:'area',kind:'새 낚시터',n:AREAS[nx].n+' 진출',d:`물고기 가치 ${AREAS[nx].mult}배. 대신 힘이 세요.`,p:AREAS[nx].price,ticket:true});
+  if(nx<AREAS.length)it.push({k:'area',kind:'새 낚시터',n:AREAS[nx].n+' 진출',d:`물고기 ${AREAS[nx].fish.length}종, 가치 ${AREAS[nx].mult}배. 대신 힘이 세요.`,p:areaPrice(nx),ticket:true});
   modal(`<h2>낚시 가게</h2><div class="row" style="margin:0"><span>코인 <b style="color:var(--sand);font-weight:400;font-size:24px">${G.coins}</b></span><span class="note">이번 주 집세 ${rentOf(G.week)}</span></div>
   <div class="shop">${it.map((o,i)=>`<div class="item${o.ticket?' ticket':''}"><span class="kind">${o.kind}</span><b>${o.n}</b><p>${o.d}</p><button data-i="${i}" ${G.coins<o.p?'disabled':''}>${o.p}코인</button></div>`).join('')}</div>
   <div class="row"><span class="note">돈을 다 쓰면 이번 주 집세가 위험할 수 있어요.</span><button class="go" id="sail">${G.week}주차 시작</button></div>`);
@@ -370,7 +460,7 @@ function shop(){
     if(o.k==='area'){G.unlocked++;G.area=G.unlocked;drawScene();render();story(AREAS[G.area].n,STORY[G.area],'가게로 돌아가기',shop);return}
     G.gear[o.k]++;render();shop();
   });
-  $('sail').onclick=()=>{closeModal();G.ended=false;G.casts=castsMax();G.firstHook=true;G.whisker=false;phase='idle';render();say(`${G.week}주차 시작! 이번 주 집세는 ${rentOf(G.week)}코인이에요.`)};
+  $('sail').onclick=()=>{closeModal();G.ended=false;G.casts=castsMax();G.hooks=0;G.whisker=false;phase='idle';render();say(`${G.week}주차 시작! 이번 주 집세는 ${rentOf(G.week)}코인이에요.`)};
 }
 function win(){
   try{localStorage.setItem('nyangWin2',G.week)}catch(e){}
@@ -395,8 +485,9 @@ function render(){
   $('gear').innerHTML=Object.keys(GEAR).map(k=>`<div><b>${GEAR[k].lv[G.gear[k]]}</b>${GEAR[k].n} · ${GEAR[k].d}</div>`).join('');
   $('relics').innerHTML=G.relics.length?G.relics.map(k=>`<div class="relic"><b>${RELICS[k].n}</b>${RELICS[k].d}</div>`).join(''):'<span class="note">물속에서 반짝이는 상자를 낚으면 유물을 얻어요</span>';
   const A=AREAS[G.area];
-  $('dex').innerHTML=A.fish.map((f,i)=>{const k=G.area+':'+f[0],s=G.seen[k];return `<span class="${s?'':'no'}" style="border-bottom:3px solid ${TIER[i].c==='rainbow'?'#ffe14d':TIER[i].c}">${s?f[0]:'???'}${records[k]?'<br>'+records[k]+'cm':''}</span>`}).join('');
-  $('dexNote').textContent=A.n;
+  $('dex').innerHTML=A.fish.map(f=>{const k=G.area+':'+f[0],s=G.seen[k],c=TIER[f[4]].c;return `<span class="${s?'':'no'}" style="border-bottom:3px solid ${c==='rainbow'?'#ffe14d':c}">${s?f[0]:'???'}${records[k]?'<br>'+records[k]+'cm':''}</span>`}).join('');
+  $('dexNote').textContent=`${A.n} ${A.fish.filter(f=>G.seen[G.area+':'+f[0]]).length}/${A.fish.length}`;
+  const cb=$('combo');cb.style.display=G.combo>0?'block':'none';cb.textContent=`콤보 ${G.combo} · x${comboMul().toFixed(1)}`;cb.classList.toggle('hotc',G.combo>=5);
 }
 function loop(ts){
   const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
@@ -413,8 +504,9 @@ function loop(ts){
   requestAnimationFrame(loop);
 }
 const modalOn=()=>$('modal').classList.contains('on');
-function down(e){if(modalOn())return;if(phase==='reel'){F.hold=true;render()}else act()}
-function up(){if(phase==='reel'&&F.hold){F.hold=false;render()}}
+let PD=false;
+function down(e){PD=true;if(modalOn())return;if(phase==='reel'){F.hold=true;render()}else act()}
+function up(){PD=false;if(phase==='reel'&&F.hold){F.hold=false;render()}}
 $('act').addEventListener('pointerdown',e=>{e.preventDefault();down(e)});
 $('act').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();down(e)}});
 $('act').addEventListener('keyup',e=>{if(e.key==='Enter')up()});
@@ -422,6 +514,7 @@ window.addEventListener('pointerup',up);window.addEventListener('pointercancel',
 $('stage').addEventListener('pointerdown',e=>{if(phase==='result')closeCard();else if(phase==='reel'||phase==='bite'||phase==='wait'){e.preventDefault();down(e)}});
 document.addEventListener('keydown',e=>{if(e.code!=='Space'||e.repeat||modalOn())return;e.preventDefault();down(e)});
 document.addEventListener('keyup',e=>{if(e.code==='Space')up()});
+$('card').addEventListener('pointerdown',e=>{e.preventDefault();if(phase==='result')closeCard()});
 $('act').addEventListener('contextmenu',e=>e.preventDefault());
 newRun();requestAnimationFrame(loop);
 }
