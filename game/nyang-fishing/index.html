@@ -7,155 +7,191 @@
 <meta name="claude:search" content="낚시광 아빠를 집으로 데려오기 위해 고양이 치즈가 낚시로 돈을 벌고 실력을 키우는 로그라이크 낚시 게임 프로토타입. 찌가 잠길 때 챔질하고, 물보라 색으로 등급을 확인하고, 버튼을 꾹 눌러 릴을 감는다. 매주 집세를 내고 유물을 고르며 하천, 강, 바다로 나아가 마지막에 아빠와 1:1 낚시 대결을 한다. 귀여운 2D 낚시 게임과 물고기 도감.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0f3442;--deep:#0a2632;--ink:#fdf3e1;--soft:#b9d3d6;--sand:#f3c77a;--coral:#ff7a59;--line:#24596b;--card:#134a5c}
+:root{color-scheme:dark;--bg:#0e3a4a;--deep:#0a2a36;--ink:#fff7e8;--soft:#bcd8dc;--sand:#ffc94d;--coral:#ff7a59;--line:#2b6a7e;--card:#15506a;--paper:#fff4df;--brown:#4a2c1a;--wood:#a0632f}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 'Jua',system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px;touch-action:manipulation}
+body{margin:0;color:var(--ink);font:17px/1.45 'Jua',system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+ background:radial-gradient(1200px 500px at 50% -10%,#1f6a80 0%,transparent 70%),repeating-radial-gradient(circle at 20% 120%,#0e3a4a 0 18px,#0d3646 18px 36px);background-color:var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px;touch-action:manipulation;transition:transform .08s}
+button:active:not(:disabled){transform:translateY(2px)}
 button:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
 button:disabled{opacity:.45;cursor:not-allowed}
-.wrap{max-width:1240px;margin:auto;padding:0 16px}
-.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:14px 16px 8px;max-width:1240px;margin:auto}
-h1{margin:0;font-weight:400;font-size:clamp(30px,5vw,44px);line-height:1.05;color:var(--sand)}
-.top .note{margin:0}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
-.stat{background:var(--deep);border-radius:14px;padding:6px 12px}
-.stat b{display:block;font-weight:400;font-size:clamp(18px,3.6vw,26px);line-height:1.15}
-.stat span{font-size:13px;color:var(--soft)}
-.stat.rent b{color:var(--sand)}
-main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;padding-bottom:28px}
-@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
-.stage{position:relative;border-radius:20px;overflow:hidden;background:#000;touch-action:none}
+.top{max-width:1240px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px 8px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:48px;height:48px;flex:none}
+h1{margin:0;font-weight:400;font-size:clamp(28px,5.5vw,44px);line-height:1.05;color:#ffe08a;-webkit-text-stroke:2px #5a2340;paint-order:stroke fill;text-shadow:0 3px 0 #5a2340}
+.tb{display:flex;gap:8px;align-items:center}
+.ver{font-size:13px;color:var(--soft)}
+.chunk{background:var(--sand);color:var(--brown);box-shadow:0 4px 0 #b07a1a}
+.wrap{max-width:1240px;margin:auto;padding:0 16px 24px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;border-radius:22px;overflow:hidden;background:#000;touch-action:none;border:4px solid #f7e3bf;box-shadow:0 6px 0 #c9a06a,0 14px 30px #0008}
 #scene{display:block;width:100%;height:auto}
 .stage.shake{animation:shake .45s}
 @keyframes shake{20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-1px)}}
+.hud{position:absolute;left:8px;right:8px;top:8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;pointer-events:none}
+.pill{background:#fff4dfee;color:var(--brown);border-radius:12px;padding:3px 8px 4px;display:flex;align-items:center;gap:6px;box-shadow:0 2px 0 #c9a06a}
+.pill svg{width:20px;height:20px;flex:none}
+.pill span{display:block;font-size:11px;line-height:1.1;color:#8a6a50}
+.pill b{display:block;font-weight:400;font-size:clamp(15px,3.4vw,20px);line-height:1.1}
+.pill.rent b{color:#c0391f}
 .flash{position:absolute;inset:0;pointer-events:none;opacity:0}
 .flash.on{animation:fl .9s}
 @keyframes fl{0%{opacity:.85}100%{opacity:0}}
-.banner{position:absolute;left:50%;top:46%;transform:translateX(-50%);padding:8px 18px;border-radius:999px;font-size:clamp(18px,4vw,26px);white-space:nowrap;pointer-events:none;opacity:0;color:#1a1020}
+.banner{position:absolute;left:50%;top:46%;transform:translateX(-50%);padding:8px 18px;border-radius:999px;font-size:clamp(18px,4vw,26px);white-space:nowrap;pointer-events:none;opacity:0;color:#1a1020;border:3px solid #fff;box-shadow:0 4px 0 #0005}
 .banner.on{animation:bn 1.4s forwards}
 @keyframes bn{0%{opacity:0;transform:translate(-50%,-10px) scale(.7)}15%{opacity:1;transform:translate(-50%,0) scale(1.08)}80%{opacity:1}100%{opacity:0}}
 .meters{position:absolute;left:12px;right:12px;bottom:12px;display:none;gap:6px;flex-direction:column}
 .meters.on{display:flex}
-.meter{height:16px;background:#0009;border-radius:9px;overflow:hidden;position:relative}
-.meter i{position:absolute;inset:0 auto 0 0;width:0;border-radius:9px}
+.meter{height:18px;background:#0009;border-radius:9px;overflow:hidden;position:relative;border:2px solid #fff4df}
+.meter i{position:absolute;inset:0 auto 0 0;width:0;border-radius:7px}
 .meter span{position:absolute;left:8px;top:-1px;font-size:12px;color:#fff;text-shadow:0 1px 2px #000}
-#mProg i{background:#7fdc8f}
-#mTen i{background:#ffcf5a}
-#mTen.hot i{background:#ff4d4d}
-.card{position:fixed;inset:0;z-index:8;display:none;align-items:center;justify-content:center;background:#041820cc;padding:12px}
-.card.on{display:flex}
-.card>div{max-height:100%;overflow-y:auto;background:var(--bg);border:3px solid var(--sand);border-radius:20px;padding:14px 20px;text-align:center;width:min(360px,100%);animation:pop .45s}
-@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
-.card h3{margin:0;font-weight:400;font-size:28px}
-.card .size{font-size:20px;color:var(--soft)}
-.card .val{font-size:30px;color:var(--sand)}
-.rec{display:inline-block;background:var(--coral);color:#2a0f08;border-radius:999px;padding:2px 12px;font-size:15px;margin-top:4px}
-.ctrl{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px}
-#act{background:var(--coral);color:#2a0f08;font-size:24px;min-height:64px;border-radius:18px;touch-action:none}
-#act.hook{background:#ffe14d;animation:pulse .35s infinite alternate}
-#act.reel{background:#7fdc8f}
+#mProg i{background:linear-gradient(#a6f0b0,#4fc46a)}
+#mTen i{background:linear-gradient(#ffe48a,#f0b030)}
+#mTen.hot i{background:linear-gradient(#ff8a8a,#e03a3a)}
+.dim{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s}
+.combo{position:absolute;left:10px;top:62px;background:#000a;border-radius:999px;padding:3px 12px;font-size:15px;color:#ffe14d;display:none}
+.combo.hotc{background:var(--coral);color:#2a0f08}
+.duelbar{position:absolute;right:10px;top:62px;background:#000b;border-radius:999px;padding:3px 12px;font-size:15px;display:none}.duelbar b{font-weight:400;color:#ffe14d}
+.ctrl{display:grid;gap:10px;margin-top:14px}
+#act{background:linear-gradient(#ff9473,#ff6a45);color:#3a1008;font-size:26px;min-height:68px;border-radius:20px;touch-action:none;box-shadow:0 6px 0 #b8432a;border:3px solid #ffd2c2}
+#act.hook{background:linear-gradient(#fff08a,#ffd23f);box-shadow:0 6px 0 #b8901a;animation:pulse .35s infinite alternate}
+#act.reel{background:linear-gradient(#b0f5b8,#5cd474);box-shadow:0 6px 0 #2f8a45}
 @keyframes pulse{to{transform:scale(1.04)}}
+#msg{margin:0;padding:10px 14px;border-radius:14px;background:#0a2a36cc;border:2px dashed #2b6a7e;font-size:16px;min-height:48px}
+.betrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--paper);color:var(--brown);border-radius:16px;padding:8px 10px;box-shadow:0 4px 0 #c9a06a}
+.betrow button{background:#f3e2c4;color:var(--brown);min-height:38px;padding:4px 10px;font-size:14px;box-shadow:0 2px 0 #c9a06a}
+.betrow button[aria-pressed=true]{background:var(--sand);box-shadow:0 2px 0 #b07a1a}
+.bl{font-size:14px;color:#8a6a50}.bl small{color:#c0561f;font-size:13px}
+aside{background:var(--paper);color:var(--brown);border-radius:22px;padding:12px;box-shadow:0 6px 0 #c9a06a;--sand:#c0561f;--soft:#8a6a50;--card:#f3e2c4;--ink:#4a2c1a}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.tabs button{background:#f3e2c4;min-height:42px;box-shadow:0 3px 0 #c9a06a}
+.tabs button[aria-selected=true]{background:var(--wood);color:#fff4df;box-shadow:0 3px 0 #6a3a15}
+.tp{display:none}.tp.on{display:block}
 .areas{display:flex;flex-wrap:wrap;gap:6px}
-.areas button{background:var(--card);font-size:15px;min-height:40px;padding:6px 12px}
-.areas button[aria-pressed=true]{background:var(--sand);color:#2a1a08}
-#msg{min-height:48px;margin:10px 0 0;padding:10px 14px;border-radius:14px;background:var(--deep);font-size:16px}
-h2{font-weight:400;font-size:21px;margin:0 0 8px}
-section{background:var(--deep);border-radius:16px;padding:12px 14px}
-section+section{margin-top:12px}
-.gear{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.gear div{background:var(--card);border-radius:12px;padding:6px 10px;font-size:15px}
-.gear b{font-weight:400;color:var(--sand);display:block}
+.areas button{background:#f3e2c4;font-size:15px;min-height:42px;padding:6px 12px;box-shadow:0 3px 0 #c9a06a}
+.areas button[aria-pressed=true]{background:#ffc94d;box-shadow:0 3px 0 #b07a1a}
+.areas .go{width:100%;margin-top:6px}
+.gear{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gear div{background:#f3e2c4;border-radius:12px;padding:8px 10px;font-size:14px;border-left:5px solid var(--wood)}
+.gear b{font-weight:400;color:#c0561f;display:block;font-size:17px}
 .relics{display:flex;flex-wrap:wrap;gap:6px}
-.relic{background:#3b2a5c;border-radius:12px;padding:6px 10px;font-size:14px}
+.relic{background:#3b2a5c;color:#fff;border-radius:12px;padding:6px 10px;font-size:14px}
 .relic b{font-weight:400;color:#e5c8ff;display:block;font-size:16px}
 .note{font-size:14px;color:var(--soft)}
-.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:4px}
-.dex span{background:var(--card);border-radius:10px;padding:4px;text-align:center;font-size:13px;line-height:1.2}
-.dex span.no{opacity:.35}
+footer{max-width:1240px;margin:auto;color:var(--soft);font-size:14px;padding:0 16px 20px}
+.card{position:fixed;inset:0;z-index:8;display:none;align-items:center;justify-content:center;background:#041820cc;padding:12px}
+.card.on{display:flex}
+.card>div{max-height:100%;overflow-y:auto;background:radial-gradient(circle at 50% 30%,#1d6680,#0e3a4a 70%);border:4px solid var(--sand);border-radius:24px;padding:14px 20px;text-align:center;width:min(380px,100%);animation:pop .45s}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+.card h3{margin:0;font-weight:400;font-size:30px;-webkit-text-stroke:1px #0a2a36}
+.card .val{font-size:32px;color:var(--sand);text-shadow:0 2px 0 #0008}
+.rec{display:inline-block;background:var(--coral);color:#2a0f08;border-radius:999px;padding:2px 12px;font-size:15px;margin-top:4px}
 .modal{position:fixed;inset:0;background:#041820dd;display:none;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto;z-index:9}
 .modal.on{display:flex}
-.panel{background:var(--bg);border:2px solid var(--line);border-radius:20px;padding:18px;width:min(720px,100%);margin:auto}
-.panel h2{font-size:28px;color:var(--sand)}
-.story{font-size:18px;line-height:1.6;background:var(--deep);border-radius:14px;padding:12px 16px}
-.story em{font-style:normal;color:var(--sand)}
-.rows div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line)}
-.rows .tot{font-size:22px;border:0;color:var(--sand)}
+.panel{background:var(--paper);color:var(--brown);border:4px solid #e8c894;border-radius:24px;padding:18px;width:min(720px,100%);margin:auto;box-shadow:0 8px 0 #a77a45;--sand:#c0561f;--soft:#8a6a50;--card:#f3e2c4;--ink:#4a2c1a;--deep:#f3e2c4;--line:#e0c89c}
+.panel h2{font-weight:400;font-size:30px;color:#c0561f;margin:0 0 8px}
+.story{font-size:18px;line-height:1.65;background:#fffaf0;border:2px dashed #e0c89c;border-radius:16px;padding:14px 18px}
+.story em{font-style:normal;color:#c0391f}
+.rows div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #e0c89c}
+.rows .tot{font-size:22px;border:0;color:#c0561f}
 .shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:12px 0}
-.item{background:var(--card);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.item{background:#fffaf0;border:2px solid #e8c894;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:4px}
 .item b{font-weight:400;font-size:19px}
-.item .kind{font-size:13px;color:var(--soft)}
+.item .kind{font-size:13px;color:#8a6a50}
 .item p{margin:0;font-size:15px;flex:1}
-.item button{background:var(--sand);color:#2a1a08}
-.item.ticket{background:#5a3a1f}
+.item button{background:var(--sand);color:var(--brown);box-shadow:0 3px 0 #b07a1a}
+.panel .item button{background:#ffc94d}
+.item.ticket{background:#fff0d0;border-color:#d9a050}
 .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:12px}
-.go{background:var(--coral);color:#2a0f08;font-size:20px}
+.go{background:linear-gradient(#ff9473,#ff6a45);color:#3a1008;font-size:20px;box-shadow:0 4px 0 #b8432a}
+.ghost{background:#f3e2c4;box-shadow:0 3px 0 #c9a06a;color:var(--brown)}
 .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:12px 0}
-.pick button{background:#3b2a5c;text-align:left;padding:12px;border-radius:16px}
-.pick b{font-weight:400;color:#e5c8ff;display:block;font-size:19px}
+.pick button{background:#3b2a5c;color:#fff;text-align:left;padding:12px;border-radius:16px;border:3px solid transparent;box-shadow:0 4px 0 #221640}
+.pick b{font-weight:400;color:#e5c8ff;display:block;font-size:19px}.rr{display:block;font-size:13px}
 .calc{margin:6px 0;font-size:15px}.calc div{display:flex;justify-content:space-between;opacity:0;animation:cin .3s forwards}.calc b{font-weight:400;color:var(--sand)}
 @keyframes cin{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
 .shinyc{background:linear-gradient(135deg,#3b2a5c,#0f3442 40%,#4a2a4a)!important}
-.combo{position:absolute;left:10px;top:10px;background:#000a;border-radius:999px;padding:4px 12px;font-size:16px;color:#ffe14d;display:none}
-.combo.hotc{background:#ff7a59;color:#2a0f08}
-.pick button{border:2px solid transparent}.rr{display:block;font-size:13px}
-.tb{display:flex;gap:8px;align-items:center}#dexBtn{background:var(--sand);color:#2a1a08}
-.dim{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s}
-.duelbar{position:absolute;right:10px;top:10px;background:#000b;border-radius:999px;padding:4px 12px;font-size:15px;display:none}.duelbar b{font-weight:400;color:#ffe14d}
 .cf{position:absolute;top:-10px;width:8px;height:12px;border-radius:2px;animation:cf linear forwards;pointer-events:none}
 @keyframes cf{to{transform:translateY(520px) rotate(720deg);opacity:0}}
 #cardIn{position:relative;overflow:hidden}
-.dexh{font-weight:400;font-size:20px;margin:14px 0 6px;color:var(--sand)}
+.dexh{font-weight:400;font-size:20px;margin:14px 0 6px;color:#c0561f}
 .dexg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
-.dc{background:var(--card);border:2px solid;border-radius:12px;padding:4px;text-align:center;display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--soft)}
-.dc b{font-weight:400;font-size:14px;color:var(--ink)}.dc.no{opacity:.5}
-.gam{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:8px}.gam button{min-height:52px}.gam .keep{background:var(--card)}.gam .bet{background:#ffe14d;color:#2a1a08;line-height:1.15}.gam small{display:block;font-size:12px}
+.dc{background:#1d5a70;border:3px solid;border-radius:14px;padding:4px;text-align:center;display:flex;flex-direction:column;align-items:center;font-size:12px;color:#bcd8dc}
+.dc b{font-weight:400;font-size:14px;color:#fff7e8}.dc.no{background:#d9c7a6;color:#8a6a50}.dc.no b{color:#8a6a50}
+.gam{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:8px}.gam button{min-height:52px}.gam .keep{background:#15506a;box-shadow:0 3px 0 #08303f}.gam .bet{background:#ffe14d;color:#2a1a08;line-height:1.15;box-shadow:0 3px 0 #b8901a}.gam small{display:block;font-size:12px}
 .sus svg{animation:sus .18s infinite alternate}@keyframes sus{from{transform:translateX(-3px) rotate(-3deg)}to{transform:translateX(3px) rotate(3deg)}}
 .pbar{height:10px;background:#0006;border-radius:9px;overflow:hidden;margin-top:8px}.pbar i{display:block;height:100%;background:#ffe14d;animation:pb 1.5s linear forwards}@keyframes pb{from{width:0}to{width:100%}}
-.betrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--deep);border-radius:14px;padding:8px}
-.betrow button{background:var(--card);min-height:38px;padding:4px 10px;font-size:14px}.betrow button[aria-pressed=true]{background:#ffe14d;color:#2a1a08}
-.bl{font-size:14px;color:var(--soft)}.bl small{color:var(--sand);font-size:13px}
 .netbox{text-align:center}.shakeit svg{animation:sus .12s infinite alternate}
-.ghost{background:var(--card)}
-footer{color:var(--soft);font-size:14px;padding:0 16px 20px;max-width:1240px;margin:auto}
-@media(prefers-reduced-motion:reduce){.sus svg,.shakeit svg{animation:none}.calc div{animation:none;opacity:1}.stage.shake,.banner.on,.card>div,#act.hook,.flash.on{animation:none}.banner.on{opacity:1}}
+@media(max-width:480px){.pill{padding:3px 6px}.pill svg{display:none}}
+@media(prefers-reduced-motion:reduce){.sus svg,.shakeit svg,.calc div{animation:none;opacity:1}.stage.shake,.banner.on,.card>div,#act.hook,.flash.on{animation:none}.banner.on{opacity:1}}
+
+/* pixel-art UI pass */
+h1{white-space:nowrap;font-size:clamp(24px,6.5vw,44px)}#dexBtn{white-space:nowrap}
+@media(max-width:600px){.ver{display:none}.logo svg{width:38px;height:38px}}
+body{font-family:'Galmuri11','Jua',system-ui,sans-serif;font-size:16px}
+h1,.panel h2,.card h3,.card .val,#act,.pill b,.banner,.dexh{font-family:'Galmuri14','Galmuri11','Jua',sans-serif}
+h1{-webkit-text-stroke:0;text-shadow:3px 0 0 #5a2340,-3px 0 0 #5a2340,0 3px 0 #5a2340,0 -3px 0 #5a2340,3px 3px 0 #5a2340,0 6px 0 #2a0f20}
+button,.pill,.betrow,aside,.panel,.card>div,.stage,.item,.gear div,.relic,.dc,.meter,.meter i,#msg,.combo,.duelbar,.story,.banner,.rec,.tabs button,.areas button,.pick button{border-radius:0!important}
+.stage{border:4px solid #2a0f20;box-shadow:0 0 0 4px #f7e3bf,8px 8px 0 4px #0a1c24}
+.pill{border:3px solid #4a2c1a;box-shadow:3px 3px 0 #0006}
+button{border:3px solid #2a0f20}
+#act{border:4px solid #2a0f20;box-shadow:0 6px 0 #2a0f20}
+#act.hook{box-shadow:0 6px 0 #2a0f20}#act.reel{box-shadow:0 6px 0 #2a0f20}
+.chunk,.go,.item button,.ghost,.betrow button,.tabs button,.areas button,.gam .keep,.gam .bet{box-shadow:0 4px 0 #2a0f20!important}
+aside,.betrow{border:3px solid #4a2c1a;box-shadow:6px 6px 0 #0a1c24}
+.panel{border:4px solid #4a2c1a;box-shadow:8px 8px 0 #0a1c24}
+.card>div{border-width:4px;box-shadow:8px 8px 0 #0a1c24}
+.item,.gear div,.dc{border:3px solid #4a2c1a}
+.pick button{border:3px solid #2a0f20}
+.meter{border:3px solid #2a0f20}
+#msg{border:3px solid #2b6a7e}
+.banner{border:3px solid #2a0f20}
+.cf{border-radius:0}
 </style>
 </head>
 <body>
-<div class="top"><h1>냥이 운빨 낚시</h1><div class="tb"><span class="note">v0.5</span><button id="dexBtn">도감</button></div></div>
+<header class="top">
+  <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#ffc94d" stroke="#5a2340" stroke-width="3"/><path d="M12 26 Q20 16 30 22 L38 16 V32 L30 26 Q20 34 12 26Z" fill="#ff7a59" stroke="#5a2340" stroke-width="2.5"/><circle cx="17" cy="24" r="2" fill="#5a2340"/></svg><h1>냥이 운빨 낚시</h1></div>
+  <div class="tb"><span class="ver">v0.6 · 픽셀 UI 미리보기</span><button id="dexBtn" class="chunk">도감</button></div>
+</header>
 <div class="wrap">
-  <div class="stats">
-    <div class="stat"><span>주차</span><b id="sWeek">1주</b></div>
-    <div class="stat"><span>남은 캐스팅</span><b id="sCasts">10</b></div>
-    <div class="stat"><span>코인</span><b id="sCoins">0</b></div>
-    <div class="stat rent"><span>이번 주 집세</span><b id="sRent">20</b></div>
-  </div>
-  <main>
-    <div>
-      <div class="stage" id="stage">
-        <svg id="scene" viewBox="0 0 400 250" aria-label="낚시 장면"></svg>
-        <div class="flash" id="flash"></div>
-        <div class="banner" id="banner"></div>
-        <div class="meters" id="meters">
-          <div class="meter" id="mProg"><i></i><span>끌어올리기</span></div>
-          <div class="meter" id="mTen"><i></i><span>줄 텐션</span></div>
-        </div>
-        <div class="dim" id="dim"></div>
-        <div class="combo" id="combo"></div>
-        <div class="duelbar" id="duelbar"></div>
+  <div>
+    <div class="stage" id="stage">
+      <svg id="scene" viewBox="0 0 400 260" aria-label="낚시 장면"></svg>
+      <div class="hud">
+        <div class="pill"><svg viewBox="0 0 20 20"><rect x="2" y="4" width="16" height="14" rx="3" fill="#ff7a59"/><rect x="2" y="4" width="16" height="5" rx="2" fill="#c0391f"/><rect x="5" y="2" width="2" height="5" fill="#4a2c1a"/><rect x="13" y="2" width="2" height="5" fill="#4a2c1a"/></svg><div><span>주차</span><b id="sWeek">1주</b></div></div>
+        <div class="pill"><svg viewBox="0 0 20 20"><path d="M3 18 L16 3" stroke="#a0632f" stroke-width="2.5"/><path d="M16 3 Q19 10 15 16" stroke="#4a2c1a" stroke-width="1" fill="none"/><circle cx="15" cy="16" r="2.5" fill="#ff4d4d"/></svg><div><span>캐스팅</span><b id="sCasts">10</b></div></div>
+        <div class="pill"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#ffc94d" stroke="#b07a1a" stroke-width="2"/><path d="M7 10 q3 -4 6 0 q-3 4 -6 0z M13 10 l2 -2 v4z" fill="#b07a1a"/></svg><div><span>코인</span><b id="sCoins">0</b></div></div>
+        <div class="pill rent"><svg viewBox="0 0 20 20"><path d="M2 10 L10 3 L18 10 V18 H2Z" fill="#ffd9a8" stroke="#a0632f" stroke-width="2"/><rect x="8" y="12" width="4" height="6" fill="#a0632f"/></svg><div><span>이번 주 집세</span><b id="sRent">20</b></div></div>
       </div>
-      <div class="ctrl">
-        <button id="act">던지기</button>
-        <div class="betrow" id="betrow"></div>
+      <div class="flash" id="flash"></div>
+      <div class="banner" id="banner"></div>
+      <div class="meters" id="meters">
+        <div class="meter" id="mProg"><i></i><span>끌어올리기</span></div>
+        <div class="meter" id="mTen"><i></i><span>줄 텐션</span></div>
       </div>
+      <div class="dim" id="dim"></div>
+      <div class="combo" id="combo"></div>
+      <div class="duelbar" id="duelbar"></div>
+    </div>
+    <div class="ctrl">
+      <button id="act">던지기</button>
       <p id="msg" aria-live="polite"></p>
+      <div class="betrow" id="betrow"></div>
     </div>
-    <div>
-      <section><h2>낚시터</h2><div class="areas" id="areas"></div><p class="note" id="areaNote"></p></section>
-      <section><h2>장비</h2><div class="gear" id="gear"></div></section>
-      <section><h2>유물</h2><div class="relics" id="relics"></div></section>
+  </div>
+  <aside>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-t="tArea">낚시터</button>
+      <button role="tab" aria-selected="false" data-t="tGear">장비</button>
+      <button role="tab" aria-selected="false" data-t="tRelic">유물</button>
     </div>
-  </main>
+    <div class="tp on" id="tArea"><div class="areas" id="areas"></div><p class="note" id="areaNote"></p></div>
+    <div class="tp" id="tGear"><div class="gear" id="gear"></div><p class="note">장비는 주말 낚시 가게에서 업그레이드해요.</p></div>
+    <div class="tp" id="tRelic"><div class="relics" id="relics"></div></div>
+  </aside>
 </div>
 <footer>찌가 크게 잠기면 탭(또는 스페이스), 릴은 버튼을 꾹 누르고 텐션이 빨개지면 손을 떼세요. 그림과 숫자는 시험용이에요.</footer>
 <div class="card" id="card"><div id="cardIn"></div></div>
@@ -284,32 +320,59 @@ function fishSVG(f,w=120,h=70){
   return S+`<path d="M${cx+rx-6} 35 L116 ${35-ry-4} V${35+ry+4} Z" fill="${color}" stroke="${K}" stroke-width="3"/><ellipse cx="${cx}" cy="35" rx="${rx}" ry="${ry}" fill="${color}" stroke="${K}" stroke-width="3"/>${glow}${sp}<path d="M${cx+6} ${38-ry} Q${cx+14} 35 ${cx+6} ${32+ry}" stroke="${K}" stroke-width="2" fill="none" opacity=".5"/><circle cx="${cx-rx+14}" cy="31" r="4" fill="${K}"/></svg>`;
 }
 function drawScene(){
-  const A=AREAS[G.area],deep=false,boat=G.area>=2;
-  $('scene').innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${A.sky[0]}"/><stop offset="1" stop-color="${A.sky[1]}"/></linearGradient><linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${A.water[0]}"/><stop offset="1" stop-color="${A.water[1]}"/></linearGradient><radialGradient id="rb"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ff6"/><stop offset=".55" stop-color="#6f6"/><stop offset=".75" stop-color="#6cf"/><stop offset="1" stop-color="#f6f"/></radialGradient></defs>
-  <rect width="400" height="250" fill="url(#sky)"/>
-  ${deep?'<circle cx="300" cy="40" r="1.5" fill="#fff"/><circle cx="200" cy="25" r="1" fill="#fff"/><circle cx="350" cy="60" r="1" fill="#fff"/>':'<circle cx="330" cy="40" r="22" fill="#fff6c8" opacity=".8"/>'}
-  ${G.area===1?'<path d="M180 95 Q220 70 260 95 Z M230 95 Q280 60 330 95Z" fill="#6aa87a" opacity=".7"/>':''}
-  
-  <rect y="95" width="400" height="155" fill="url(#wat)"/>
-  <path d="M0 95 Q50 90 100 95 T200 95 T300 95 T400 95" stroke="#ffffff55" stroke-width="2" fill="none"/>
-  ${deep?'<circle cx="60" cy="200" r="2" fill="#9cf"/><circle cx="320" cy="170" r="2" fill="#9cf"/><circle cx="200" cy="230" r="1.5" fill="#9cf"/><circle cx="360" cy="225" r="6" fill="#ffd23f" opacity=".5"><animate attributeName="opacity" values=".1;.6;.1" dur="2.5s" repeatCount="indefinite"/></circle>':''}
-  ${boat?'<path d="M10 118 H150 L135 142 H25Z" fill="#ff7a59"/><path d="M10 118 H150 L148 124 H12Z" fill="#ffd9a8"/>':`<path d="M0 80 Q40 70 90 82 L120 250 H0Z" fill="${A.land}"/>`}
+  const A=AREAS[G.area],a=G.area,boat=a>=2;
+  const cloud=(y,s,dur,beg)=>`<g opacity=".9"><g transform="translate(0 ${y}) scale(${s})"><path d="M0 20 Q0 8 14 10 Q18 0 32 4 Q44 -2 50 10 Q64 10 62 20Z" fill="#fff"/></g><animateTransform attributeName="transform" type="translate" from="-90 0" to="470 0" dur="${dur}s" begin="-${beg}s" repeatCount="indefinite"/></g>`;
+  const wave=(y,o,d)=>`<path d="M-40 ${y} q10 -3 20 0 t20 0 t20 0 M60 ${y+6} q10 -3 20 0 t20 0 M180 ${y-2} q10 -3 20 0 t20 0 t20 0 M300 ${y+4} q10 -3 20 0 t20 0" stroke="#ffffff" stroke-opacity="${o}" stroke-width="2" fill="none"><animateTransform attributeName="transform" type="translate" values="0 0;24 0;0 0" dur="${d}s" repeatCount="indefinite"/></path>`;
+  const reed=(x,h,d)=>`<g transform="translate(${x} 170)"><g><path d="M0 0 Q2 -${h/2} 0 -${h}" stroke="#4f7a3a" stroke-width="2.5" fill="none"/><rect x="-2.5" y="-${h+10}" width="5" height="14" rx="2.5" fill="#7a4a2a"/><animateTransform attributeName="transform" type="rotate" values="-4;4;-4" dur="${d}s" repeatCount="indefinite"/></g></g>`;
+  const tuft=(x,y)=>`<path d="M${x} ${y} l-4 -10 M${x} ${y} l0 -13 M${x} ${y} l4 -10" stroke="#4f8a3a" stroke-width="2.5" stroke-linecap="round"/>`;
+  const far=[
+    `<path d="M0 100 Q60 62 130 86 Q200 56 270 84 Q330 60 400 80 V100 H0Z" fill="#9cc98a"/><path d="M0 100 Q80 78 170 94 Q260 76 400 92 V100 H0Z" fill="#7fb069"/>
+     <g transform="translate(250 66)"><path d="M0 14 L10 4 L20 14Z" fill="#c0504d"/><rect x="2" y="14" width="16" height="10" fill="#fff4df"/><path d="M22 18 L30 10 L38 18Z" fill="#3a7ab0"/><rect x="24" y="18" width="12" height="8" fill="#fff4df"/></g>
+     <circle cx="200" cy="80" r="9" fill="#5f9a55"/><rect x="199" y="86" width="2" height="8" fill="#6a4a2a"/><circle cx="330" cy="76" r="7" fill="#5f9a55"/>`,
+    `<path d="M0 100 L60 50 L110 86 L170 40 L240 90 L300 56 L360 84 L400 66 V100 H0Z" fill="#8fb3cf"/><path d="M160 46 l10 -6 l10 6 l-6 0z" fill="#fff"/>
+     <path d="M0 100 Q100 80 200 94 Q300 82 400 96 V100 H0Z" fill="#7aa86a"/>
+     <path d="M150 102 Q260 52 370 102" stroke="#8a5a2b" stroke-width="8" fill="none"/><path d="M150 94 Q260 44 370 94" stroke="#a0632f" stroke-width="3" fill="none"/>${[180,210,240,270,300,330].map(x=>`<line x1="${x}" y1="${102-(1-((x-260)/110)**2)*48}" x2="${x}" y2="${94-(1-((x-260)/110)**2)*48}" stroke="#8a5a2b" stroke-width="3"/>`).join('')}`,
+    `<path d="M0 100 H400" stroke="#ffffff" stroke-opacity=".6"/><g transform="translate(372 66)"><path d="M-14 34 Q0 22 14 34Z" fill="#8a9a6a"/><path d="M-5 30 L-3 4 H3 L5 30Z" fill="#fff"/><path d="M-4 12 H4 M-4.5 20 H4.5" stroke="#e03a3a" stroke-width="3"/><rect x="-4" y="0" width="8" height="5" fill="#ffd23f"/><path d="M-5 0 L0 -5 L5 0Z" fill="#e03a3a"/></g>
+     <g><path d="M0 0 q5 -5 10 0 q5 -5 10 0" stroke="#4a4a5a" stroke-width="2" fill="none"/><animateTransform attributeName="transform" type="translate" values="120 40;220 30;320 44;120 40" dur="18s" repeatCount="indefinite"/></g>
+     <g><path d="M0 0 q4 -4 8 0 q4 -4 8 0" stroke="#4a4a5a" stroke-width="2" fill="none"/><animateTransform attributeName="transform" type="translate" values="300 30;180 46;90 36;300 30" dur="23s" repeatCount="indefinite"/></g>`
+  ][a];
+  const fore=[
+    `<path d="M0 80 Q40 70 90 82 Q110 120 120 260 H0Z" fill="#7fb069"/><path d="M0 80 Q40 70 90 82 Q96 92 100 100 Q50 92 0 98Z" fill="#9cc98a"/>${tuft(16,120)}${tuft(60,150)}${tuft(30,190)}${tuft(90,230)}${reed(110,40,3)}${reed(122,52,3.6)}${reed(380,44,3.2)}${reed(392,34,2.8)}
+     <g transform="translate(330 205)"><ellipse rx="14" ry="5" fill="#5f9a55"/><path d="M0 0 L14 -2 L12 3Z" fill="#7fb069"/></g><g transform="translate(200 236)"><ellipse rx="11" ry="4" fill="#5f9a55"/><circle cx="3" cy="-3" r="3" fill="#ffb3c8"/></g>`,
+    `<path d="M0 80 Q40 74 92 84 Q104 120 112 260 H0Z" fill="#9a9a8a"/><path d="M0 80 Q40 74 92 84 Q96 92 98 98 Q50 92 0 96Z" fill="#b5b5a5"/><ellipse cx="96" cy="150" rx="18" ry="10" fill="#8a8a7a"/><ellipse cx="104" cy="200" rx="14" ry="8" fill="#7a7a6a"/>${tuft(20,110)}${tuft(70,170)}${reed(118,40,3.4)}`,
+    ``
+  ][a];
+  $('scene').innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${A.sky[0]}"/><stop offset="1" stop-color="${A.sky[1]}"/></linearGradient><linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${A.water[0]}"/><stop offset="1" stop-color="${A.water[1]}"/></linearGradient><radialGradient id="sun"><stop offset="0" stop-color="#fff6c8"/><stop offset=".4" stop-color="#fff6c8" stop-opacity=".6"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient><radialGradient id="rb"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ff6"/><stop offset=".55" stop-color="#6f6"/><stop offset=".75" stop-color="#6cf"/><stop offset="1" stop-color="#f6f"/></radialGradient></defs>
+  <rect width="400" height="260" fill="url(#sky)"/>
+  <g transform="translate(0 22)">
+  <circle cx="320" cy="34" r="44" fill="url(#sun)"/><circle cx="320" cy="34" r="16" fill="#fff6c8"/>
+  ${cloud(14,.9,70,10)}${cloud(40,.6,95,50)}${cloud(4,.7,120,90)}
+  ${far}
+  <rect y="100" width="400" height="160" fill="url(#wat)"/>
+  ${wave(118,.35,4)}${wave(150,.25,5)}${wave(190,.2,6)}${wave(228,.15,7)}
+  <ellipse cx="320" cy="112" rx="40" ry="4" fill="#fff6c8" opacity=".35"/>
+  ${fore}
   <g id="rays"></g>
-  ${boat?`<g transform="translate(300 70)"><path d="M-30 48 H50 L42 62 H-22Z" fill="#ff7a59"/><path d="M5 48 V0 L35 42Z" fill="#ff9a5a"/><g transform="translate(-24 14) scale(.62)"><ellipse cx="30" cy="46" rx="26" ry="22" fill="#9a9aa6"/><circle cx="30" cy="20" r="20" fill="#9a9aa6"/><path d="M14 8 L10 -10 L26 2Z M46 8 L50 -10 L34 2Z" fill="#9a9aa6"/><path d="M18 2 h24 l-4 -12 h-16z" fill="#3a5a8a"/><path d="M12 2 h36" stroke="#3a5a8a" stroke-width="4"/><circle cx="23" cy="20" r="3" fill="#3b1f2b"/><circle cx="37" cy="20" r="3" fill="#3b1f2b"/><path d="M24 30 h12" stroke="#3b1f2b" stroke-width="2"/><path d="M22 26 q-8 2 -12 0 M38 26 q8 2 12 0" stroke="#3b1f2b" stroke-width="1.5"/></g><path d="M-4 30 Q-30 0 -60 20" stroke="#5a3a1f" stroke-width="3" fill="none"/><path d="M-60 20 Q-50 60 -30 80" stroke="#fdf3e1" stroke-width="1" fill="none"/><g id="dadb" opacity="0" transform="translate(30 100)"></g></g>`:''}
+  ${boat?`<g transform="translate(300 70)"><path d="M-30 48 H50 L42 62 H-22Z" fill="#ff7a59"/><path d="M5 48 V0 L35 42Z" fill="#ff9a5a"/><g transform="translate(-24 14) scale(.62)"><ellipse cx="30" cy="46" rx="26" ry="22" fill="#9a9aa6"/><circle cx="30" cy="20" r="20" fill="#9a9aa6"/><path d="M14 8 L10 -10 L26 2Z M46 8 L50 -10 L34 2Z" fill="#9a9aa6"/><path d="M18 2 h24 l-4 -12 h-16z" fill="#3a5a8a"/><path d="M12 2 h36" stroke="#3a5a8a" stroke-width="4"/><circle cx="23" cy="20" r="3" fill="#3b1f2b"/><circle cx="37" cy="20" r="3" fill="#3b1f2b"/><path d="M24 30 h12" stroke="#3b1f2b" stroke-width="2"/><path d="M22 26 q-8 2 -12 0 M38 26 q8 2 12 0" stroke="#3b1f2b" stroke-width="1.5"/></g><path d="M-4 30 Q-30 0 -60 20" stroke="#5a3a1f" stroke-width="3" fill="none"/><path d="M-60 20 Q-50 60 -30 80" stroke="#fdf3e1" stroke-width="1" fill="none"/><g id="dadb" opacity="0" transform="translate(30 100)"></g><animateTransform attributeName="transform" type="translate" values="300 70;300 73;300 70" dur="3s" repeatCount="indefinite"/></g>`:''}
+  ${boat?'<g><path d="M10 118 H150 L135 142 H25Z" fill="#ff7a59"/><path d="M10 118 H150 L148 124 H12Z" fill="#ffd9a8"/><path d="M30 130 h90" stroke="#c0391f" stroke-width="2" stroke-dasharray="6 6"/></g>':''}
   <g transform="translate(${boat?40:28} ${boat?60:40})"><g id="catj">
-    <ellipse cx="30" cy="46" rx="26" ry="22" fill="#ffb85c"/><circle cx="30" cy="20" r="20" fill="#ffb85c"/>
+    <path d="M52 50 Q70 46 66 30" stroke="#ffb85c" stroke-width="7" fill="none" stroke-linecap="round"><animate attributeName="d" values="M52 50 Q70 46 66 30;M52 50 Q72 50 72 36;M52 50 Q70 46 66 30" dur="2.4s" repeatCount="indefinite"/></path>
+    <ellipse cx="30" cy="46" rx="26" ry="22" fill="#ffb85c"/><ellipse cx="30" cy="52" rx="15" ry="12" fill="#ffe2bf"/><circle cx="30" cy="20" r="20" fill="#ffb85c"/>
     <path d="M14 8 L10 -10 L26 2Z M46 8 L50 -10 L34 2Z" fill="#ffb85c"/><path d="M16 4 L14 -4 L22 2Z M44 4 L46 -4 L38 2Z" fill="#ffd9c0"/>
     <path d="M20 4 h6 M34 4 h6 M27 0 h6" stroke="#e08a2a" stroke-width="3"/>
+    <circle cx="19" cy="27" r="3.5" fill="#ff9a9a" opacity=".6"/><circle cx="41" cy="27" r="3.5" fill="#ff9a9a" opacity=".6"/>
+    <path d="M8 26 h-8 M8 29 l-8 2 M52 26 h8 M52 29 l8 2" stroke="#3b1f2b" stroke-width="1"/>
     <g id="face"></g>
-    <path d="M8 36 Q30 44 52 36 L50 42 Q30 50 10 42Z" fill="#ff7a59"/>
+    <path d="M8 36 Q30 44 52 36 L50 42 Q30 50 10 42Z" fill="#ff7a59"/><path d="M40 40 l6 12 l6 -10z" fill="#ff7a59"/>
   </g><g id="bubble" opacity="0" transform="translate(52 -6)"></g></g>
   <g id="spk"></g>
-  <path id="rod" d="" stroke="#5a3a1f" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path id="rod" d="" stroke="#6a3a15" stroke-width="4" stroke-linecap="round" fill="none"/>
   <path id="lineP" d="" stroke="#fdf3e1" stroke-width="1.3" fill="none"/>
   <g id="shadow" opacity="0"><ellipse rx="26" ry="9" fill="#000" opacity=".35"/></g>
   <g id="splash"></g>
   <g id="bob" opacity="0"><ellipse cx="0" cy="0" rx="5" ry="8" fill="#fff"/><path d="M-5 -1 A5 8 0 0 1 5 -1Z" fill="#ff4d4d"/><rect x="-1" y="-14" width="2" height="7" fill="#ff4d4d"/></g>
-  <text id="excl" x="0" y="0" font-size="30" fill="#ffe14d" stroke="#3b1f2b" stroke-width="2" font-family="Jua" opacity="0">!</text>`;
+  <text id="excl" x="0" y="0" font-size="30" fill="#ffe14d" stroke="#3b1f2b" stroke-width="2" font-family="Jua" opacity="0">!</text>
+  </g>`;
   setRod(0);face('idle');
 }
 function setRod(bend){
@@ -692,6 +755,7 @@ document.addEventListener('keydown',e=>{if(e.code!=='Space'||e.repeat||modalOn()
 document.addEventListener('keyup',e=>{if(e.code==='Space')up()});
 $('card').addEventListener('pointerdown',e=>{e.preventDefault();if(phase==='result')closeCard()});
 $('dexBtn').onclick=openDex;
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.tp').forEach(p=>p.classList.toggle('on',p.id===b.dataset.t))});
 $('act').addEventListener('contextmenu',e=>e.preventDefault());
 newRun();requestAnimationFrame(loop);
 }
