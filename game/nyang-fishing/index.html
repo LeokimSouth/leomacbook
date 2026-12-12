@@ -12,7 +12,7 @@
 :root{color-scheme:dark;--bg:#0e3a4a;--deep:#0a2a36;--ink:#fff7e8;--soft:#bcd8dc;--sand:#ffc94d;--coral:#ff7a59;--line:#2b6a7e;--card:#15506a;--paper:#fff4df;--brown:#4a2c1a;--wood:#a0632f}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color:var(--ink);font:17px/1.45 'Jua',system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
- background:radial-gradient(1200px 500px at 50% -10%,#1f6a80 0%,transparent 70%),repeating-radial-gradient(circle at 20% 120%,#0e3a4a 0 18px,#0d3646 18px 36px);background-color:var(--bg)}
+ background:radial-gradient(1200px 500px at 50% -10%,#1f6a80 0%,transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' shape-rendering='crispEdges'%3E%3Cpath fill='%23144a5c' d='M0 6h6v2H0zM6 4h6v2H6zM12 6h6v2h-6zM24 18h6v2h-6zM30 16h6v2h-6zM36 18h6v2h-6z'/%3E%3C/svg%3E");background-color:var(--bg)}
 button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px;touch-action:manipulation;transition:transform .08s}
 button:active:not(:disabled){transform:translateY(2px)}
 button:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
@@ -63,7 +63,7 @@ h1{margin:0;font-weight:400;font-size:clamp(28px,5.5vw,44px);line-height:1.05;co
 .betrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--paper);color:var(--brown);border-radius:16px;padding:8px 10px;box-shadow:0 4px 0 #c9a06a}
 .betrow button{background:#f3e2c4;color:var(--brown);min-height:38px;padding:4px 10px;font-size:14px;box-shadow:0 2px 0 #c9a06a}
 .betrow button[aria-pressed=true]{background:var(--sand);box-shadow:0 2px 0 #b07a1a}
-.bl{font-size:14px;color:#8a6a50}.bl small{color:#c0561f;font-size:13px}
+.bl{font-size:14px;color:#8a6a50}.bl small{color:#c0561f;font-size:13px}.bt{flex-basis:100%;display:flex;flex-direction:column;gap:2px}.bt small{color:#8a6a50;font-size:12px}
 aside{background:var(--paper);color:var(--brown);border-radius:22px;padding:12px;box-shadow:0 6px 0 #c9a06a;--sand:#c0561f;--soft:#8a6a50;--card:#f3e2c4;--ink:#4a2c1a}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
 .tabs button{background:#f3e2c4;min-height:42px;box-shadow:0 3px 0 #c9a06a}
@@ -154,7 +154,7 @@ aside,.betrow{border:3px solid #4a2c1a;box-shadow:6px 6px 0 #0a1c24}
 <body>
 <header class="top">
   <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#ffc94d" stroke="#5a2340" stroke-width="3"/><path d="M12 26 Q20 16 30 22 L38 16 V32 L30 26 Q20 34 12 26Z" fill="#ff7a59" stroke="#5a2340" stroke-width="2.5"/><circle cx="17" cy="24" r="2" fill="#5a2340"/></svg><h1>냥이 운빨 낚시</h1></div>
-  <div class="tb"><span class="ver">v0.7 · Phaser 픽셀 무대</span><button id="dexBtn" class="chunk">도감</button></div>
+  <div class="tb"><span class="ver">v0.7.1</span><button id="dexBtn" class="chunk">도감</button></div>
 </header>
 <div class="wrap">
   <div>
@@ -193,7 +193,7 @@ aside,.betrow{border:3px solid #4a2c1a;box-shadow:6px 6px 0 #0a1c24}
     <div class="tp" id="tRelic"><div class="relics" id="relics"></div></div>
   </aside>
 </div>
-<footer>찌가 크게 잠기면 탭(또는 스페이스), 릴은 버튼을 꾹 누르고 텐션이 빨개지면 손을 떼세요. 그림과 숫자는 시험용이에요.</footer>
+
 <div class="card" id="card"><div id="cardIn"></div></div>
 <div class="modal" id="modal"><div class="panel" id="panel"></div></div>
 
@@ -665,7 +665,7 @@ const BETM={1:2,2:5,3:15};
 function betUI(){
   const b=$('betrow');if(!b)return;const on=phase==='idle'&&G.casts>0;
   const st=stake();
-  b.innerHTML=`<span class="bl">수달 내기 <small>판돈 ${st}</small></span>${[[0,'안 걸기'],[1,'고급+ x2'],[2,'희귀+ x5'],[3,'영웅+ x15']].map(([k,l])=>`<button data-b="${k}" aria-pressed="${(G.betSel||0)===k}" ${on?'':'disabled'}>${l}</button>`).join('')}<span class="bl">걸 돈</span>${[10,25,50].map(p=>`<button data-p="${p}" aria-pressed="${(G.betPct||10)===p}" ${on?'':'disabled'}>${p}%</button>`).join('')}`;
+  b.innerHTML=`<span class="bl bt">등급 맞히기 <small>다음 물고기가 고른 등급 이상이면 판돈 ${st}의 배수를 받아요</small></span>${[[0,'안 걸기'],[1,'고급 이상 x2'],[2,'희귀 이상 x5'],[3,'영웅 이상 x15']].map(([k,l])=>`<button data-b="${k}" aria-pressed="${(G.betSel||0)===k}" ${on?'':'disabled'}>${l}</button>`).join('')}<span class="bl">판돈</span>${[10,25,50].map(p=>`<button data-p="${p}" aria-pressed="${(G.betPct||10)===p}" ${on?'':'disabled'}>${p}%</button>`).join('')}`;
   b.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{G.betSel=+x.dataset.b;betUI()});
   b.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>{G.betPct=+x.dataset.p;betUI()});
 }
@@ -676,8 +676,8 @@ function placeBet(){
 }
 function settleBet(tier){
   const b=G.bet;if(!b)return;G.bet=null;
-  if(tier!=null&&tier>=b.t){const w=b.s*BETM[b.t];G.coins+=w;setTimeout(()=>{banner(`내기 성공! +${w}`,3);sfx.fan();bubble('수달 아저씨 고마워!',1600)},tier>=3?1600:750)}
-  else setTimeout(()=>{banner(`수달이 판돈 ${b.s}을 챙겼어요`,null)},tier!=null&&tier>=3?1600:750);
+  if(tier!=null&&tier>=b.t){const w=b.s*BETM[b.t];G.coins+=w;setTimeout(()=>{banner(`내기 성공! +${w}`,3);sfx.fan();bubble('맞혔다!',1600)},tier>=3?1600:750)}
+  else setTimeout(()=>{banner(`못 맞혔어요… -${b.s}`,null)},tier!=null&&tier>=3?1600:750);
   render();
 }
 function openNet(){
