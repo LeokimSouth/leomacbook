@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>냥이 운빨 낚시</title>
+<meta name="claude:search" content="고양이가 배 위에서 확률 휠을 돌려 물고기를 낚는 로그라이크 운빨 게임 프로토타입. 얕은 물과 깊은 물 중 하나를 골라 던지고, 하루 목표 어획량을 채운 뒤 상점에서 부적과 미끼를 사서 휠을 바꾼다. 밤바다 색의 귀여운 화면에 돌아가는 원판이 있다. 발라트로 같은 덱빌딩 로그라이크와 비슷한 장르.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f3442;--deep:#0a2632;--ink:#fdf3e1;--soft:#b9d3d6;--sand:#f3c77a;--coral:#ff7a59;--line:#24596b;--card:#134a5c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 'Jua',system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px}
+button:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+header{background:linear-gradient(#f6a46b 0%,#f3c77a 38%,#7fb7c2 62%,var(--bg) 100%);position:relative;overflow:hidden}
+.scene{max-width:1240px;margin:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:18px 16px 0}
+h1{margin:0;font-weight:400;font-size:clamp(32px,6vw,48px);line-height:1.05;color:#3b1f2b}
+.sub{color:#5a3442;font-size:16px;margin:4px 0 14px}
+#boat{width:min(46%,300px);height:auto;display:block}
+.stats{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 16px}
+.stat{background:var(--deep);border-radius:14px;padding:8px 12px}
+.stat b{display:block;font-weight:400;font-size:clamp(20px,4vw,28px);line-height:1.1}
+.stat span{font-size:13px;color:var(--soft)}
+.stat.goal b{color:var(--sand)}
+.bar{height:8px;background:#0006;border-radius:9px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sand);width:0;transition:width .4s}
+main{max-width:1240px;margin:auto;padding:0 16px 32px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
+.wheelbox{position:relative;max-width:460px;width:100%;margin:auto}
+#wheel{width:100%;height:auto;display:block}
+#rot{transform-origin:200px 200px;transition:transform 2.3s cubic-bezier(.12,.8,.18,1)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.tab{background:var(--card);border:2px solid transparent;text-align:left;line-height:1.25}
+.tab small{display:block;font-size:13px;color:var(--soft)}
+.tab[aria-pressed=true]{border-color:var(--sand);background:#1b5d70}
+.actions{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+#cast{background:var(--coral);color:#2a0f08;font-size:22px;min-height:56px}
+#end{background:var(--card)}
+#msg{min-height:52px;margin:12px 0 0;padding:10px 14px;border-radius:14px;background:var(--deep);font-size:16px}
+h2{font-weight:400;font-size:22px;margin:4px 0 8px}
+section+section{margin-top:18px}
+.bucket{display:flex;flex-wrap:wrap;gap:6px;min-height:64px;background:var(--deep);border-radius:14px;padding:8px}
+.fishchip{background:var(--card);border-radius:12px;padding:4px 8px 4px 4px;display:flex;align-items:center;gap:4px;font-size:15px}
+.fishchip svg{width:40px;height:28px}
+.fishchip.pop{animation:pop .4s}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.charms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.charm{background:var(--card);border-radius:14px;padding:8px 10px;font-size:15px}
+.charm b{font-weight:400;color:var(--sand);display:block;font-size:17px}
+.charm.empty{background:transparent;border:2px dashed var(--line);color:var(--soft);display:flex;align-items:center;justify-content:center;min-height:60px}
+.note{font-size:14px;color:var(--soft)}
+.modal{position:fixed;inset:0;background:#041820cc;display:none;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto;z-index:9}
+.modal.on{display:flex}
+.panel{background:var(--bg);border:2px solid var(--line);border-radius:20px;padding:18px;width:min(720px,100%);margin:auto}
+.panel h2{font-size:30px;color:var(--sand)}
+.rows div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line)}
+.rows .tot{font-size:22px;border:0;color:var(--sand)}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:12px 0}
+.item{background:var(--card);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.item b{font-weight:400;font-size:19px}
+.item .kind{font-size:13px;color:var(--soft)}
+.item p{margin:0;font-size:15px;flex:1}
+.item button{background:var(--sand);color:#2a1a08}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.go{background:var(--coral);color:#2a0f08;font-size:20px}
+.ghost{background:var(--card)}
+.float{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-size:34px;color:var(--sand);text-shadow:0 2px 0 #0008;pointer-events:none;animation:up 1.1s forwards}
+.float.bad{color:#ff9fd0}
+@keyframes up{0%{opacity:0;transform:translate(-50%,-20%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-140%)}}
+.mini{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.mini span{background:var(--deep);border-radius:9px;padding:2px 8px;font-size:14px}
+footer{max-width:1240px;margin:auto;padding:0 16px 24px;color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){#rot{transition-duration:.25s}.float,.fishchip.pop{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="scene">
+    <div>
+      <h1>냥이 운빨 낚시</h1>
+      <p class="sub">휠을 돌려 낚고, 목표를 채우고, 부적으로 운을 바꿔요</p>
+    </div>
+    <svg id="boat" viewBox="0 0 300 170" aria-label="배 위에서 낚싯대를 든 고양이">
+      <path d="M150 20 Q250 10 292 120" stroke="#3b1f2b" stroke-width="3" fill="none"/>
+      <line x1="292" y1="120" x2="292" y2="168" stroke="#fdf3e1" stroke-width="1.5"/>
+      <circle cx="292" cy="150" r="5" fill="#ff7a59"/>
+      <path d="M20 118 H230 L205 160 H45 Z" fill="#ff7a59"/>
+      <path d="M20 118 H230 L226 128 H24 Z" fill="#ffd9a8"/>
+      <g transform="translate(80 40)">
+        <ellipse cx="45" cy="62" rx="38" ry="30" fill="#fdf3e1"/>
+        <circle cx="45" cy="28" r="28" fill="#fdf3e1"/>
+        <path d="M22 10 L18 -14 L38 4 Z M68 10 L72 -14 L52 4 Z" fill="#fdf3e1"/>
+        <path d="M24 4 L22 -6 L32 2 Z M66 4 L68 -6 L58 2 Z" fill="#ffb3a1"/>
+        <path d="M30 6 Q45 -2 60 6 Q52 12 45 10 Q38 12 30 6Z" fill="#f3a14b"/>
+        <circle cx="35" cy="28" r="4" fill="#3b1f2b"/><circle cx="55" cy="28" r="4" fill="#3b1f2b"/>
+        <path d="M41 36 Q45 40 49 36" stroke="#3b1f2b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="28" cy="38" r="4" fill="#ffb3a1" opacity=".8"/><circle cx="62" cy="38" r="4" fill="#ffb3a1" opacity=".8"/>
+        <circle cx="72" cy="50" r="9" fill="#fdf3e1"/>
+      </g>
+      <path d="M0 160 Q25 150 50 160 T100 160 T150 160 T200 160 T250 160 T300 160 V170 H0Z" fill="#0f3442" opacity=".7"/>
+    </svg>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><span>날짜</span><b id="sDay">1일차</b></div>
+  <div class="stat"><span>남은 캐스팅</span><b id="sCasts">7</b></div>
+  <div class="stat"><span>오늘 바구니 / 보유 코인</span><b id="sHaul">0</b></div>
+  <div class="stat goal"><span>오늘 목표 (납품)</span><b id="sGoal">10</b><div class="bar"><i id="sBar"></i></div></div>
+</div>
+
+<main>
+  <div>
+    <div class="wheelbox" id="wbox">
+      <svg id="wheel" viewBox="0 0 400 400" role="img" aria-label="확률 휠">
+        <g id="rot"></g>
+        <circle cx="200" cy="200" r="34" fill="#fdf3e1" stroke="#3b1f2b" stroke-width="4"/>
+        <text x="200" y="208" text-anchor="middle" font-size="22" fill="#3b1f2b" font-family="Jua">냥</text>
+        <path d="M200 44 L186 6 H214 Z" fill="#ff7a59" stroke="#3b1f2b" stroke-width="3"/>
+      </svg>
+    </div>
+    <div class="tabs">
+      <button class="tab" id="tShallow" aria-pressed="true">얕은 물<small>안전하지만 작은 물고기</small></button>
+      <button class="tab" id="tDeep" aria-pressed="false">깊은 물<small>큰 물고기, 해파리 주의</small></button>
+    </div>
+    <div class="actions">
+      <button id="cast">던지기!</button>
+      <button id="end">일찍 귀가</button>
+    </div>
+    <p id="msg" aria-live="polite">얕은 물이나 깊은 물을 고르고 던져보세요.</p>
+  </div>
+  <div>
+    <section>
+      <h2>오늘 바구니</h2>
+      <div class="bucket" id="bucket"></div>
+      <p class="note">하루가 끝나면 바구니를 팔아 코인으로 바꾸고, 목표만큼 납품해요. 해파리에 쏘이면 바구니에서 가장 비싼 물고기를 놓쳐요.</p>
+    </section>
+    <section>
+      <h2>부적 <span class="note" id="slotNote"></span></h2>
+      <div class="charms" id="charms"></div>
+    </section>
+    <section>
+      <h2>물고기 시세</h2>
+      <div class="mini" id="prices"></div>
+    </section>
+  </div>
+</main>
+<footer>프로토타입 v0.1 · 그림과 숫자는 시험용이에요 · <span id="best"></span></footer>
+
+<div class="modal" id="modal"><div class="panel" id="panel"></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const FISH={
+  anchovy:{n:'멸치',v:2,c:'#a9c4d2',k:'fish',s:.7},
+  mackerel:{n:'고등어',v:4,c:'#4f8fb0',k:'fish',s:.85},
+  salmon:{n:'연어',v:8,c:'#ff8a6b',k:'fish',s:.95},
+  tuna:{n:'참치',v:15,c:'#3a5f96',k:'fish',s:1.1},
+  koi:{n:'황금잉어',v:60,c:'#ffc531',k:'fish',s:1.05},
+  boot:{n:'헌 장화',v:0,c:'#8a7358',k:'boot'},
+  jelly:{n:'해파리',v:0,c:'#d08cff',k:'jelly'}
+};
+const SEG={anchovy:'#2b7f8f',mackerel:'#1f6478',salmon:'#c9604a',tuna:'#243f6b',koi:'#c99a1b',boot:'#5d4a3a',jelly:'#7a4c99'};
+const CHARMS={
+  bell:{n:'고양이 방울',p:6,d:'고등어 가치 +4'},
+  map:{n:'멸치 떼 지도',p:5,d:'멸치 가치 +3'},
+  chef:{n:'연어 장인',p:7,d:'연어 가치 2배'},
+  hook:{n:'황금 낚싯바늘',p:12,d:'황금잉어 가치 2배'},
+  net:{n:'낡은 그물',p:4,d:'헌 장화를 5코인에 팔아요'},
+  glove:{n:'고무장갑',p:6,d:'하루 한 번 해파리를 막아요'},
+  ice:{n:'큰 아이스박스',p:8,d:'하루 캐스팅 +1'},
+  paw:{n:'냥 발바닥 부적',p:8,d:'3, 6, 9번째 캐스팅의 물고기 2배'},
+  regular:{n:'단골 생선가게',p:7,d:'같은 물고기를 연달아 낚으면 +6'},
+  calico:{n:'얼룩이 친구',p:5,d:'하루 끝에 남은 캐스팅 1회당 +6'},
+  piggy:{n:'저금통',p:6,d:'납품 후 남은 코인 5개당 +1 (최대 10)'},
+  flag:{n:'만선 깃발',p:9,d:'바구니에 5마리 이상이면 판매가 1.5배'}
+};
+const BAITS=[
+  {n:'연어 미끼',p:4,d:'얕은 물에 연어 1칸 추가',w:'shallow',add:'salmon'},
+  {n:'고등어 미끼',p:3,d:'얕은 물에 고등어 1칸 추가',w:'shallow',add:'mackerel'},
+  {n:'장화 치우기',p:3,d:'얕은 물에서 헌 장화 1칸 제거',w:'shallow',rm:'boot'},
+  {n:'참치 미끼',p:6,d:'깊은 물에 참치 1칸 추가',w:'deep',add:'tuna'},
+  {n:'해파리 퇴치제',p:5,d:'깊은 물에서 해파리 1칸 제거',w:'deep',rm:'jelly'},
+  {n:'황금 떡밥',p:10,d:'깊은 물에 황금잉어 1칸 추가',w:'deep',add:'koi'},
+  {n:'멸치 떼 미끼',p:2,d:'얕은 물에 멸치 2칸 추가',w:'shallow',add:'anchovy',x:2}
+];
+const QUOTA=[10,20,35,55,85,125,180,250];
+const MAXCHARM=5;
+let S,rot=0,spinning=false;
+
+function quota(d){return d<=QUOTA.length?QUOTA[d-1]:Math.round(QUOTA[QUOTA.length-1]*1.45**(d-QUOTA.length))}
+function newRun(){
+  S={day:1,coins:0,bucket:[],charms:[],castNo:0,last:null,glove:false,depth:'shallow',
+     wheels:{shallow:['anchovy','anchovy','anchovy','anchovy','mackerel','mackerel','mackerel','salmon','boot'],
+             deep:['mackerel','mackerel','salmon','salmon','tuna','koi','boot','boot','jelly','jelly','jelly']}};
+  startDay();
+}
+const has=k=>S.charms.includes(k);
+const maxCasts=()=>7+(has('ice')?1:0);
+function startDay(){S.ended=false;S.casts=maxCasts();S.castNo=0;S.bucket=[];S.last=null;S.glove=false;closeModal();render();say(`${S.day}일차 출항! 오늘 목표는 ${quota(S.day)}코인이에요.`)}
+
+function icon(id,w=60,h=40){
+  const f=FISH[id];
+  if(f.k==='boot')return `<svg viewBox="0 0 60 40" width="${w}" height="${h}"><path d="M20 4 H34 V24 H48 Q54 24 54 32 V36 H16 V24 Z" fill="${f.c}" stroke="#2a1a10" stroke-width="2"/><path d="M20 10 H34" stroke="#2a1a10" stroke-width="2"/></svg>`;
+  if(f.k==='jelly')return `<svg viewBox="0 0 60 40" width="${w}" height="${h}"><path d="M14 20 Q30 -6 46 20 Z" fill="${f.c}" stroke="#3b1f4b" stroke-width="2"/><path d="M19 20 q-3 8 2 16 M27 20 q-3 8 2 16 M35 20 q-3 8 2 16 M43 20 q-3 8 2 16" stroke="${f.c}" stroke-width="2.5" fill="none"/><circle cx="25" cy="14" r="2" fill="#3b1f4b"/><circle cx="35" cy="14" r="2" fill="#3b1f4b"/></svg>`;
+  const s=f.s;
+  return `<svg viewBox="0 0 60 40" width="${w}" height="${h}"><g transform="translate(30 20) scale(${s}) translate(-30 -20)"><path d="M44 20 L58 8 V32 Z" fill="${f.c}" stroke="#14202a" stroke-width="2"/><ellipse cx="26" cy="20" rx="22" ry="${id==='anchovy'?7:id==='tuna'?13:11}" fill="${f.c}" stroke="#14202a" stroke-width="2"/>${id==='mackerel'?'<path d="M16 14 l4 -3 M24 14 l4 -3 M32 14 l4 -3" stroke="#14202a" stroke-width="1.5"/>':''}${id==='koi'?'<path d="M10 4 l2 4 l4 1 l-4 1 l-2 4 l-2 -4 l-4 -1 l4 -1z" fill="#fff6c8"/>':''}<circle cx="13" cy="18" r="2.6" fill="#14202a"/></g></svg>`;
+}
+function drawWheel(){
+  const w=S.wheels[S.depth],n=w.length,a=360/n;
+  let h='';
+  w.forEach((id,i)=>{
+    const a0=(i*a-90-a/2)*Math.PI/180,a1=((i+1)*a-90-a/2)*Math.PI/180;
+    const x0=200+190*Math.cos(a0),y0=200+190*Math.sin(a0),x1=200+190*Math.cos(a1),y1=200+190*Math.sin(a1);
+    h+=`<path d="M200 200 L${x0} ${y0} A190 190 0 ${a>180?1:0} 1 ${x1} ${y1}Z" fill="${SEG[id]}" stroke="#0a2632" stroke-width="3"/>`;
+    h+=`<g transform="rotate(${i*a} 200 200)"><g transform="translate(176 ${n>12?36:30})">${icon(id,48,32)}</g><text x="200" y="${n>12?82:84}" text-anchor="middle" font-size="${n>12?12:14}" fill="#fdf3e1" font-family="Jua">${FISH[id].n}</text></g>`;
+  });
+  h+='<circle cx="200" cy="200" r="190" fill="none" stroke="#3b1f2b" stroke-width="6"/>';
+  $('rot').innerHTML=h;
+}
+function value(id){
+  let v=FISH[id].v;
+  if(id==='boot'&&has('net'))v=5;
+  if(id==='mackerel'&&has('bell'))v+=4;
+  if(id==='anchovy'&&has('map'))v+=3;
+  if(id==='salmon'&&has('chef'))v*=2;
+  if(id==='koi'&&has('hook'))v*=2;
+  const bonus=[];
+  if(FISH[id].k==='fish'&&id===S.last&&has('regular')){v+=6;bonus.push('단골 +6')}
+  if(FISH[id].k==='fish'&&has('paw')&&S.castNo%3===0){v*=2;bonus.push('발바닥 2배')}
+  return {v,bonus};
+}
+function cast(){
+  if(spinning||S.casts<=0)return;
+  spinning=true;S.casts--;S.castNo++;render();
+  const w=S.wheels[S.depth],n=w.length,a=360/n,i=Math.floor(Math.random()*n);
+  const jitter=(Math.random()-.5)*a*.7;
+  const target=360-(i*a)+jitter;
+  const cur=((rot%360)+360)%360;
+  rot+=5*360+((target-cur+360)%360);
+  $('rot').style.transform=`rotate(${rot}deg)`;
+  const ms=matchMedia('(prefers-reduced-motion: reduce)').matches?300:2350;
+  setTimeout(()=>{land(w[i]);spinning=false;render();if(S.casts<=0)setTimeout(endDay,700)},ms);
+}
+function land(id){
+  const f=FISH[id];
+  if(f.k==='jelly'){
+    S.last=null;
+    if(has('glove')&&!S.glove){S.glove=true;say('해파리! 고무장갑 덕분에 무사해요.');pop('막았다!',true);return}
+    if(!S.bucket.length){say('해파리에 쏘였지만 바구니가 비어서 잃은 게 없어요.');pop('찌릿!',true);return}
+    let bi=0;S.bucket.forEach((b,j)=>{if(b.v>S.bucket[bi].v)bi=j});
+    const lost=S.bucket.splice(bi,1)[0];
+    say(`찌릿! 해파리에 쏘여서 ${FISH[lost.id].n}(${lost.v})를 놓쳤어요.`);pop(`-${lost.v}`,true);return;
+  }
+  const {v,bonus}=value(id);
+  S.bucket.push({id,v,fresh:true});
+  S.last=f.k==='fish'?id:null;
+  say(`${f.n}를 낚았어요! +${v}${bonus.length?' ('+bonus.join(', ')+')':''}${id==='koi'?' 대박!':''}`);
+  pop(`+${v}`,v===0);
+}
+function pop(t,bad){const e=document.createElement('div');e.className='float'+(bad?' bad':'');e.textContent=t;$('wbox').append(e);setTimeout(()=>e.remove(),1200)}
+function say(t){$('msg').textContent=t}
+const haul=()=>S.bucket.reduce((s,b)=>s+b.v,0);
+
+function endDay(){
+  if(spinning||S.ended)return;S.ended=true;
+  const q=quota(S.day),base=haul();
+  let sale=base,rows=[[`바구니 (${S.bucket.length}마리)`,base]];
+  if(has('flag')&&S.bucket.length>=5){sale=Math.floor(base*1.5);rows.push(['만선 깃발 1.5배',sale-base])}
+  if(has('calico')&&S.casts>0)rows.push([`얼룩이 친구 (남은 ${S.casts}회)`,S.casts*6]),sale+=S.casts*6;
+  rows.unshift(['어제까지 모은 코인',S.coins]);
+  const total=S.coins+sale;
+  if(total<q){
+    let best=0;try{best=+localStorage.getItem('nyangBest')||0;if(S.day-1>best)localStorage.setItem('nyangBest',S.day-1)}catch(e){}
+    modal(`<h2>${S.day}일차, 납품 실패</h2><div class="rows">${rows.map(r=>`<div><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}<div class="tot"><span>합계 / 목표</span><span>${total} / ${q}</span></div></div><p>${q-total}코인이 모자랐어요. ${S.day-1}일을 버텼어요.</p><div class="row"><span class="note">다음 판엔 다른 부적 조합을 시도해 보세요.</span><button class="go" id="again">다시 하기</button></div>`);
+    $('again').onclick=newRun;return;
+  }
+  let left=total-q,interest=0;
+  if(has('piggy')){interest=Math.min(10,Math.floor(left/5));left+=interest}
+  S.coins=left;
+  rows.push(['납품',-q]);if(interest)rows.push(['저금통 이자',interest]);
+  const win=S.day===QUOTA.length;
+  modal(`<h2>${win?'8일 완주! 축하해요':S.day+'일차 납품 성공'}</h2><div class="rows">${rows.map(r=>`<div><span>${r[0]}</span><span>${r[1]>0?'+':''}${r[1]}</span></div>`).join('')}<div class="tot"><span>남은 코인</span><span>${S.coins}</span></div></div>${win?'<p>프로토타입 목표 달성이에요. 계속하면 끝없는 모드로 목표가 더 커져요.</p>':''}<div class="row"><span class="note">내일 목표: ${quota(S.day+1)}코인</span><button class="go" id="toShop">상점으로</button></div>`);
+  $('toShop').onclick=()=>{S.day++;S.offer=null;S.reroll=2;shop()};
+}
+function rollOffer(){
+  const ck=Object.keys(CHARMS).filter(k=>!has(k)).sort(()=>Math.random()-.5).slice(0,3).map(k=>({t:'charm',k,...CHARMS[k]}));
+  const bs=[...BAITS].sort(()=>Math.random()-.5).slice(0,2).map(b=>({t:'bait',...b}));
+  S.offer=[...ck,...bs];
+}
+function shop(){
+  if(!S.offer)rollOffer();
+  const wheelTxt=w=>{const c={};S.wheels[w].forEach(id=>c[id]=(c[id]||0)+1);return Object.entries(c).map(([id,x])=>`<span>${FISH[id].n} ${x}</span>`).join('')};
+  modal(`<h2>항구 상점</h2><div class="row"><span>보유 코인 <b style="color:var(--sand);font-weight:400;font-size:24px">${S.coins}</b></span><span class="note">부적 ${S.charms.length}/${MAXCHARM}칸</span></div>
+  <div class="shop">${S.offer.map((o,i)=>`<div class="item"><span class="kind">${o.t==='charm'?'부적 (계속 효과)':'미끼 (휠을 바꿈)'}</span><b>${o.n}</b><p>${o.d}</p><button data-i="${i}" ${o.sold||S.coins<o.p||(o.t==='charm'&&S.charms.length>=MAXCHARM)||(o.rm&&!S.wheels[o.w].includes(o.rm))?'disabled':''}>${o.sold?'구매함':o.p+'코인'}</button></div>`).join('')}</div>
+  <p class="note">얕은 물 휠</p><div class="mini">${wheelTxt('shallow')}</div><p class="note">깊은 물 휠</p><div class="mini">${wheelTxt('deep')}</div>
+  <div class="row"><button class="ghost" id="reroll" ${S.coins<S.reroll?'disabled':''}>새로고침 ${S.reroll}코인</button><button class="go" id="sail">${S.day}일차 출항 (목표 ${quota(S.day)})</button></div>`);
+  document.querySelectorAll('.item button').forEach(b=>b.onclick=()=>buy(+b.dataset.i));
+  $('reroll').onclick=()=>{S.coins-=S.reroll;S.reroll++;rollOffer();shop()};
+  $('sail').onclick=startDay;
+}
+function buy(i){
+  const o=S.offer[i];if(o.sold||S.coins<o.p)return;
+  S.coins-=o.p;o.sold=true;
+  if(o.t==='charm')S.charms.push(o.k);
+  else{const w=S.wheels[o.w];if(o.add)for(let j=0;j<(o.x||1);j++)w.push(o.add);if(o.rm){const k=w.indexOf(o.rm);if(k>=0)w.splice(k,1)}}
+  shop();
+}
+function modal(h){$('panel').innerHTML=h;$('modal').classList.add('on');const b=$('panel').querySelector('.go');if(b)b.focus()}
+function closeModal(){$('modal').classList.remove('on');render()}
+
+function render(){
+  const q=quota(S.day),h=haul();
+  $('sDay').textContent=`${S.day}일차`;
+  $('sCasts').textContent=`${S.casts} / ${maxCasts()}`;
+  $('sHaul').textContent=`${h} / ${S.coins}`;
+  $('sGoal').textContent=q;
+  $('sBar').style.width=Math.min(100,(h+S.coins)/q*100)+'%';
+  $('tShallow').setAttribute('aria-pressed',S.depth==='shallow');
+  $('tDeep').setAttribute('aria-pressed',S.depth==='deep');
+  $('cast').disabled=spinning||S.casts<=0;$('end').disabled=spinning;
+  $('tShallow').disabled=$('tDeep').disabled=spinning;
+  $('bucket').innerHTML=S.bucket.length?S.bucket.map(b=>`<span class="fishchip${b.fresh?' pop':''}">${icon(b.id,40,28)}${FISH[b.id].n} ${b.v}</span>`).join(''):'<span class="note" style="padding:8px">아직 비어 있어요</span>';
+  S.bucket.forEach(b=>b.fresh=false);
+  const c=S.charms.map(k=>`<div class="charm"><b>${CHARMS[k].n}</b>${CHARMS[k].d}</div>`);
+  while(c.length<MAXCHARM)c.push('<div class="charm empty">빈 칸</div>');
+  $('charms').innerHTML=c.join('');$('slotNote').textContent=`${S.charms.length}/${MAXCHARM}`;
+  $('prices').innerHTML=Object.keys(FISH).map(id=>{const v=id==='jelly'?'위험':value(id).v;return `<span>${FISH[id].n} ${v}</span>`}).join('');
+  let best=0;try{best=+localStorage.getItem('nyangBest')||0}catch(e){}
+  $('best').textContent=best?`최고 기록 ${best}일`:'';
+}
+function setDepth(d){if(spinning)return;S.depth=d;rot=0;$('rot').style.transition='none';$('rot').style.transform='rotate(0deg)';$('rot').getBoundingClientRect();$('rot').style.transition='';drawWheel();render()}
+$('tShallow').onclick=()=>setDepth('shallow');
+$('tDeep').onclick=()=>setDepth('deep');
+$('cast').onclick=cast;
+$('end').onclick=()=>{if(!spinning)endDay()};
+document.addEventListener('keydown',e=>{if(e.key===' '&&!$('modal').classList.contains('on')&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();cast()}});
+newRun();drawWheel();
+}
+</script>
+</body>
+</html>
