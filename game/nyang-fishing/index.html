@@ -154,7 +154,7 @@ aside,.betrow{border:3px solid #4a2c1a;box-shadow:6px 6px 0 #0a1c24}
 <body>
 <header class="top">
   <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#ffc94d" stroke="#5a2340" stroke-width="3"/><path d="M12 26 Q20 16 30 22 L38 16 V32 L30 26 Q20 34 12 26Z" fill="#ff7a59" stroke="#5a2340" stroke-width="2.5"/><circle cx="17" cy="24" r="2" fill="#5a2340"/></svg><h1>냥이 운빨 낚시</h1></div>
-  <div class="tb"><span class="ver">v0.7.1</span><button id="dexBtn" class="chunk">도감</button></div>
+  <div class="tb"><span class="ver">v0.8 · 캐릭터 그림</span><button id="dexBtn" class="chunk">도감</button></div>
 </header>
 <div class="wrap">
   <div>
@@ -425,6 +425,7 @@ function catTex(sc){
 let ST=null;
 class Stage extends Phaser.Scene{
   constructor(){super('stage')}
+  preload(){['cat','dad'].forEach(w=>['idle','cast','win'].forEach(p=>this.load.image(`${w}_${p}`,`chars/${w}_${p}.png`)))}
   create(){
     ST=this;this.cameras.main.setScroll(0,-22);
     miscTex(this);cloudTex(this);catTex(this);
@@ -434,7 +435,7 @@ class Stage extends Phaser.Scene{
     this.rayC=this.add.container(0,0).setDepth(3);
     this.dadC=this.add.container(0,0).setDepth(4);
     this.catC=this.add.container(0,0).setDepth(6);
-    this.cat=this.add.image(0,0,'cat_idle').setOrigin(.5,1).setScale(3);this.catC.add(this.cat);
+    this.cat=this.add.image(0,0,'cat_idle').setOrigin(.5,1);this.catC.add(this.cat);
     this.gfx=this.add.graphics().setDepth(7);
     this.shadow=this.add.ellipse(0,0,52,18,0x000000,.35).setDepth(5).setVisible(false);
     this.bob=this.add.image(0,0,'bob').setScale(2.4).setOrigin(.5,.7).setDepth(8).setVisible(false);
@@ -449,9 +450,7 @@ class Stage extends Phaser.Scene{
   update(t,dt){
     this.clouds.forEach(c=>{c.x+=c.spd*dt/1000;if(c.x>460)c.x=-70});
     const g=this.gfx;g.clear();
-    if(this.rod){const r=this.rod;g.lineStyle(4,0x6a3a15);const cv=new Phaser.Curves.QuadraticBezier(new Phaser.Math.Vector2(r.bx,r.by),new Phaser.Math.Vector2(r.cx,r.cy),new Phaser.Math.Vector2(r.tx,r.ty));cv.draw(g,16)}
     if(this.bob.visible&&this.rod){g.lineStyle(1.5,0xfdf3e1);const r=this.rod,x=this.bob.x,y=this.bob.y-8;const cv=new Phaser.Curves.QuadraticBezier(new Phaser.Math.Vector2(r.tx,r.ty),new Phaser.Math.Vector2((r.tx+x)/2,Math.max(r.ty,y)-6),new Phaser.Math.Vector2(x,y));cv.draw(g,16)}
-    if(this.dadRod){const d=this.dadRod;g.lineStyle(3,0x5a3a1f);g.lineBetween(d[0],d[1],d[2],d[3]);g.lineStyle(1,0xfdf3e1);g.lineBetween(d[2],d[3],d[2]+20,d[3]+60)}
   }
 }
 function drawScene(){
@@ -462,20 +461,20 @@ function drawScene(){
   if(a===1){[[226,172]].forEach(([x,y])=>{const r=sc.add.image(x,y,'reed').setOrigin(.5,1).setScale(3);sc.deco.add(r);sc.tweens.add({targets:r,angle:{from:-4,to:4},duration:1700,yoyo:true,repeat:-1})})}
   if(a===2){
     [0,1].forEach(i=>{const gl=sc.add.image(100+i*140,24+i*10,'gull').setScale(3);sc.deco.add(gl);sc.tweens.add({targets:gl,x:'+=120',y:'-=8',duration:9000+i*3000,yoyo:true,repeat:-1,ease:'Sine.inOut'})});
-    const db=sc.add.image(310,132,'boat').setOrigin(.5,1).setScale(2.2),ds=sc.add.image(318,92,'sail').setOrigin(0,1).setScale(3),dd=sc.add.image(296,118,'dad').setOrigin(.5,1).setScale(2.2).setFlipX(true);
+    const db=sc.add.image(310,132,'boat').setOrigin(.5,1).setScale(2.2),ds=sc.add.image(318,92,'sail').setOrigin(0,1).setScale(3),dd=sc.add.image(292,124,'dad_idle').setOrigin(.5,1).setScale(.75).setFlipX(true);sc.dad=dd;
     sc.dadC.add([ds,dd,db]);sc.tweens.add({targets:sc.dadC,y:3,duration:1500,yoyo:true,repeat:-1,ease:'Sine.inOut'});
-    sc.dadRod=[280,98,236,82];
+    
   }
   sc.catC.removeAll(false);sc.catC.add(sc.cat);
-  if(boat){const b=sc.add.image(80,140,'boat').setOrigin(.5,1).setScale(4.2);sc.catC.addAt(b,0);sc.catC.setPosition(0,0);sc.cat.setPosition(70,122)}
+  if(boat){const b=sc.add.image(80,140,'boat').setOrigin(.5,1).setScale(4.2);sc.catC.addAt(b,0);sc.catC.setPosition(0,0);sc.cat.setPosition(74,124)}
   else sc.cat.setPosition(58,104);
   sc.cat.y0=sc.cat.y;
   setRod(0);face('idle');
 }
+const TIP={cat_idle:[34,-49],cat_cast:[35,-54],cat_win:[25,-63]};
 function setRod(bend){
-  const b=G.area>=2?{x:85,y:104}:{x:72,y:84};
-  const tip={x:b.x+70-bend*8,y:b.y-60+bend*34};F.tip=tip;
-  if(ST)ST.rod={bx:b.x,by:b.y,cx:b.x+40,cy:b.y-50+bend*16,tx:tip.x,ty:tip.y};
+  if(!ST||!ST.cat)return;const c=ST.cat,t=TIP[c.texture.key]||TIP.cat_idle;
+  const tip={x:c.x+t[0],y:c.y+t[1]+(bend||0)*6};F.tip=tip;ST.rod={tx:tip.x,ty:tip.y};
 }
 function setBob(x,y,show=true){if(!ST)return;ST.bob.setPosition(x,y).setVisible(show)}
 function exclShow(on,x,y){if(!ST)return;ST.excl.setVisible(on);if(on)ST.excl.setPosition(x-6,y-48)}
@@ -491,10 +490,10 @@ function rays(x,y,tier,ms){if(!ST)return;const sc=ST,c=sc.rayC;c.removeAll(true)
   sc.tweens.add({targets:c,angle:tier===4?360:120,duration:ms});sc.tweens.add({targets:c,alpha:1,duration:ms*.2,yoyo:true,hold:ms*.6})}
 function sparkles(x,y,c,n=10){if(!ST)return;const e=ST.spkE;e.setParticleTint(hex(c));e.setPosition(x,y);e.explode(n)}
 let faceT,bubT;
-function face(m,ms){if(!ST)return;ST.cat.setTexture('cat_'+(FACES[m]?m:'idle'));clearTimeout(faceT);if(ms)faceT=setTimeout(()=>face(phase==='wait'?'focus':'idle'),ms)}
+function face(m,ms){if(!ST||!ST.cat)return;const P=(m==='happy'||(m==='legend'&&phase!=='reveal'&&phase!=='reel'))?'win':(m==='cast'||m==='wow'||m==='shock'||m==='legend')?'cast':'idle';ST.cat.setTexture('cat_'+P);setRod(0);clearTimeout(faceT);if(ms)faceT=setTimeout(()=>face(phase==='wait'?'focus':'idle'),ms)}
 function bubble(t,ms=1500){if(!ST)return;const b=ST.bub;b.setText(t).setPosition(ST.cat.x+30,ST.cat.y-78).setVisible(true);clearTimeout(bubT);bubT=setTimeout(()=>b.setVisible(false),ms)}
 function jump(n=1,h=14){if(!ST)return;const c=ST.cat;ST.tweens.killTweensOf(c);c.y=c.y0;ST.tweens.add({targets:c,y:c.y0-h,duration:170,yoyo:true,repeat:n-1,ease:'Quad.out',onComplete:()=>c.y=c.y0})}
-function dadSay(t,ms=1800){if(!ST)return;const b=ST.dadB;b.setText(t).setPosition(236,150).setVisible(true);clearTimeout(b._t);b._t=setTimeout(()=>b.setVisible(false),ms)}
+function dadSay(t,ms=1800){if(!ST)return;if(ST.dad&&ST.dad.active){ST.dad.setTexture('dad_cast');clearTimeout(ST.dad._t);ST.dad._t=setTimeout(()=>ST.dad.active&&ST.dad.setTexture('dad_idle'),ms)}const b=ST.dadB;b.setText(t).setPosition(236,150).setVisible(true);clearTimeout(b._t);b._t=setTimeout(()=>b.setVisible(false),ms)}
 function boot(){newRun();requestAnimationFrame(loop)}
 
 function banner(t,tier){const b=$('banner');b.textContent=t;b.style.background=tier==null?'#fdf3e1':TIER[tier].c==='rainbow'?'linear-gradient(90deg,#ff8a8a,#ffe14d,#7fdc8f,#5cc8ff,#c77dff)':TIER[tier].c;b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}
@@ -518,13 +517,13 @@ function act(){
   else if(phase==='result')closeCard();
 }
 function castLine(){
-  G.casts--;placeBet();phase='wait';sfx.cast();setRod(0);
+  G.casts--;placeBet();phase='wait';sfx.cast();face('cast',500);
   F.bx=230+Math.random()*120;F.by=150+Math.random()*50;
   const now=performance.now();
   F.biteAt=now+1300+Math.random()*2600;
   F.nibbles=[];const k=Math.floor(Math.random()*3);for(let i=0;i<k;i++)F.nibbles.push(now+600+Math.random()*(F.biteAt-now-900));
   F.nibbles.sort((a,b)=>a-b);
-  splash(F.bx,F.by,null);face('focus');
+  splash(F.bx,F.by,null);
   render();say('기다려요… 살짝 톡톡은 속임수예요!');
 }
 function miss(t,b){stopReel();phase='idle';sfx.snap();if(G.bet)settleBet(null);G.lastV=0;face('sad',1700);bubble(['흑…','아깝다!','으앙','안 돼!'][Math.floor(Math.random()*4)]);const had=G.combo;G.combo=has('keep')?Math.floor(G.combo/2):0;say(t+(had>1?` ${had}연속 콤보가 ${G.combo?G.combo+'로 줄었어요':'끊겼어요'}.`:''));banner(b||'놓쳤다…',null);afterCast()}
