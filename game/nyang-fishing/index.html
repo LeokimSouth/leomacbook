@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>냥이 운빨 낚시</title>
-<meta name="claude:search" content="실종된 아빠를 찾고 가족의 집세를 벌기 위해 고양이가 낚시하는 로그라이크 게임 프로토타입. 찌가 잠길 때 타이밍 맞춰 챔질하고, 물보라 색으로 희귀도를 확인하고, 버튼을 꾹 눌러 릴을 감아 물고기를 끌어올린다. 하천에서 강, 바다, 심해로 나아가며 낚싯대와 장비를 업그레이드하고 유물을 모은다. 귀여운 2D 낚시 게임.">
+<meta name="claude:search" content="낚시광 아빠를 집으로 데려오기 위해 고양이 치즈가 낚시로 돈을 벌고 실력을 키우는 로그라이크 낚시 게임 프로토타입. 찌가 잠길 때 챔질하고, 물보라 색으로 등급을 확인하고, 버튼을 꾹 눌러 릴을 감는다. 매주 집세를 내고 유물을 고르며 하천, 강, 바다로 나아가 마지막에 아빠와 1:1 낚시 대결을 한다. 귀여운 2D 낚시 게임과 물고기 도감.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
@@ -32,7 +32,7 @@ main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;p
 .flash{position:absolute;inset:0;pointer-events:none;opacity:0}
 .flash.on{animation:fl .9s}
 @keyframes fl{0%{opacity:.85}100%{opacity:0}}
-.banner{position:absolute;left:50%;top:14%;transform:translateX(-50%);padding:8px 18px;border-radius:999px;font-size:clamp(18px,4vw,26px);white-space:nowrap;pointer-events:none;opacity:0;color:#1a1020}
+.banner{position:absolute;left:50%;top:46%;transform:translateX(-50%);padding:8px 18px;border-radius:999px;font-size:clamp(18px,4vw,26px);white-space:nowrap;pointer-events:none;opacity:0;color:#1a1020}
 .banner.on{animation:bn 1.4s forwards}
 @keyframes bn{0%{opacity:0;transform:translate(-50%,-10px) scale(.7)}15%{opacity:1;transform:translate(-50%,0) scale(1.08)}80%{opacity:1}100%{opacity:0}}
 .meters{position:absolute;left:12px;right:12px;bottom:12px;display:none;gap:6px;flex-direction:column}
@@ -99,12 +99,22 @@ section+section{margin-top:12px}
 .combo{position:absolute;left:10px;top:10px;background:#000a;border-radius:999px;padding:4px 12px;font-size:16px;color:#ffe14d;display:none}
 .combo.hotc{background:#ff7a59;color:#2a0f08}
 .pick button{border:2px solid transparent}.rr{display:block;font-size:13px}
+.tb{display:flex;gap:8px;align-items:center}#dexBtn{background:var(--sand);color:#2a1a08}
+.dim{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s}
+.duelbar{position:absolute;right:10px;top:10px;background:#000b;border-radius:999px;padding:4px 12px;font-size:15px;display:none}.duelbar b{font-weight:400;color:#ffe14d}
+.cf{position:absolute;top:-10px;width:8px;height:12px;border-radius:2px;animation:cf linear forwards;pointer-events:none}
+@keyframes cf{to{transform:translateY(520px) rotate(720deg);opacity:0}}
+#cardIn{position:relative;overflow:hidden}
+.dexh{font-weight:400;font-size:20px;margin:14px 0 6px;color:var(--sand)}
+.dexg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
+.dc{background:var(--card);border:2px solid;border-radius:12px;padding:4px;text-align:center;display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--soft)}
+.dc b{font-weight:400;font-size:14px;color:var(--ink)}.dc.no{opacity:.5}
 footer{color:var(--soft);font-size:14px;padding:0 16px 20px;max-width:1240px;margin:auto}
 @media(prefers-reduced-motion:reduce){.calc div{animation:none;opacity:1}.stage.shake,.banner.on,.card>div,#act.hook,.flash.on{animation:none}.banner.on{opacity:1}}
 </style>
 </head>
 <body>
-<div class="top"><h1>냥이 운빨 낚시</h1><p class="note">프로토타입 v0.3</p></div>
+<div class="top"><h1>냥이 운빨 낚시</h1><div class="tb"><span class="note">v0.4</span><button id="dexBtn">도감</button></div></div>
 <div class="wrap">
   <div class="stats">
     <div class="stat"><span>주차</span><b id="sWeek">1주</b></div>
@@ -122,7 +132,9 @@ footer{color:var(--soft);font-size:14px;padding:0 16px 20px;max-width:1240px;mar
           <div class="meter" id="mProg"><i></i><span>끌어올리기</span></div>
           <div class="meter" id="mTen"><i></i><span>줄 텐션</span></div>
         </div>
+        <div class="dim" id="dim"></div>
         <div class="combo" id="combo"></div>
+        <div class="duelbar" id="duelbar"></div>
       </div>
       <div class="ctrl">
         <button id="act">던지기</button>
@@ -133,7 +145,6 @@ footer{color:var(--soft);font-size:14px;padding:0 16px 20px;max-width:1240px;mar
       <section><h2>낚시터</h2><div class="areas" id="areas"></div><p class="note" id="areaNote"></p></section>
       <section><h2>장비</h2><div class="gear" id="gear"></div></section>
       <section><h2>유물</h2><div class="relics" id="relics"></div></section>
-      <section><h2>도감 <span class="note" id="dexNote"></span></h2><div class="dex" id="dex"></div></section>
     </div>
   </main>
 </div>
@@ -167,12 +178,7 @@ const AREAS=[
    ['우럭','#5a5a5a',20,45,1,''],['광어','#a08a6a',30,70,1,'big'],['꽃게','#5a7aa0',10,20,1,'crust'],['갑오징어','#d9c0a0',15,30,1,'squid'],
    ['참돔','#ff8a8a',40,90,2,''],['문어','#c0504d',40,120,2,'squid'],['방어','#5a7fa6',60,120,2,'big'],
    ['참치','#2f4f7f',100,300,3,'big'],['청새치','#2f5fa0',180,400,3,'big long'],['고래상어','#4a6a8a',500,1200,4,'big'],['무지개 돔','#ff7ab0',40,80,4,'gold']]},
-  {n:'심해',mult:20,price:1200,sky:['#1a2a4a','#2a3f66'],water:['#0d1f3f','#02060f'],land:'#3a3a4a',fish:[
-   ['앨퉁이','#9fb0d0',3,8,0,'small glow'],['심해 새우','#ff6a5a',5,15,0,'crust small'],['초롱아귀','#5a4a6a',10,40,0,'glow'],['가라앉은 닻','#6a6a6a',0,0,0,'junk'],
-   ['은갈치','#d9e2ec',100,200,1,'long'],['투명 문어','#e0e8ff',20,60,1,'squid'],['심해 게','#c06050',20,50,1,'crust'],
-   ['대왕오징어','#c0504d',300,1200,2,'squid big'],['블롭피시','#ffb0b0',20,30,2,''],
-   ['산갈치','#e8e8ff',300,800,3,'long big'],['실러캔스','#3a4a6a',100,200,3,'big'],
-   ['심해의 왕','#ffd23f',200,500,4,'gold big glow'],['아빠의 등불','#ffd23f',0,0,4,'lamp']]}
+
 ];
 const TAGN={small:'작은',big:'큰',long:'긴',crust:'갑각류',squid:'연체',shell:'껍질',junk:'잡동사니',gold:'황금',glow:'발광'};
 const GEAR={
@@ -216,14 +222,15 @@ const RELICS={
   crown:{n:'고양이 왕관',d:'콤보 5 이상이면 모든 가치 2배',r:2}
 };
 const STORY={
-  intro:'고양이 마을 냥포구에 사는 <em>치즈</em>. 어부였던 아빠는 석 달 전 바다로 나간 뒤 돌아오지 않았어요.<br><br>아빠가 배를 사느라 진 빚 때문에 집주인 <em>뚱냥 사장</em>이 매주 집세를 받으러 와요. "이번 주도 못 내면 방 빼라냥."<br><br>엄마는 앓아누웠고 동생 셋은 배가 고파요. 치즈는 아빠의 낡은 낚싯대를 들고 동네 하천으로 향했어요.',
-  1:'강 어귀에서 늙은 수달 어부를 만났어요.<br><br>"그 주황 목도리… 네 아빠도 여기서 낚시를 배웠지. 언젠가 심해의 등불을 찾겠다며 바다로 갔단다."',
-  2:'빌린 작은 배로 처음 바다에 나왔어요.<br><br>파도 사이로 <em>주황색 돛 조각</em>이 떠다녀요. 아빠 배의 돛과 똑같은 색이에요.',
-  3:'잠수종을 타고 내려간 심해. 아무것도 보이지 않는 어둠 속에서,<br><br>저 아래 희미하게 깜빡이는 불빛이 있어요. <em>아빠의 등불</em>이에요.',
-  end:'등불을 끌어올리자 손잡이에 쪽지가 묶여 있었어요.<br><br>"치즈야, 아빠는 <em>등대섬</em>에 있단다. 배가 부서져 돌아가지 못했어. 이 등불을 따라오렴."<br><br>치즈는 모은 돈으로 큰 배를 사서 아빠를 데리러 떠났어요. 뚱냥 사장에게는 마지막 집세를 던져주고요.',
+  intro:'고양이 마을 냥포구에 사는 <em>치즈</em>. 아빠는 소문난 <em>낚시광</em>이에요.<br><br>"전설의 물고기를 낚기 전엔 안 돌아온다냥!" 아빠는 빚을 내서 산 배를 타고 바다로 떠났고, 집에는 엄마와 동생 셋만 남았어요.<br><br>집주인 <em>뚱냥 사장</em>은 매주 집세를 받으러 와요. "이번 주도 못 내면 방 빼라냥."<br><br>치즈는 아빠가 두고 간 낡은 낚싯대를 들었어요. 가족을 지키고, 언젠가 바다로 나가 아빠를 데려오기로요.',
+  1:'강 어귀에서 늙은 수달 어부를 만났어요.<br><br>"네 아빠? 낚시 실력은 최고지. 근데 고집도 최고야. 말로는 절대 안 돌아올걸. <em>낚시로 이겨야</em> 네 말을 들을 거다."',
+  2:'드디어 바다. 수평선에 주황 돛을 단 배가 보여요. <em>아빠</em>예요!<br><br>아빠: "치즈냐? 집에 가자고? 하하하! 나보다 잘 낚으면 생각해 보지."<br><br>바다 낚시터에서 한 주를 시작할 때 <em>아빠에게 도전</em>할 수 있어요. 다섯 번씩 낚아서 합계가 높은 쪽이 이겨요.',
+  duel:'아빠: "좋다, 다섯 번씩이다. 봐주는 거 없다냥!"<br><br>치즈가 한 번 낚으면, 아빠도 한 번 낚아요. 다섯 판 합계 코인이 더 많으면 승리예요.',
+  lose:'아빠: "하하, 아직 멀었다냥. 다음 주에 다시 와라."<br><br>아빠는 다시 낚싯대를 드리웠어요. 남은 캐스팅으로 이번 주 집세를 벌어야 해요.',
+  end:'마지막 물고기를 끌어올리자, 아빠가 조용히 낚싯대를 내려놓았어요.<br><br>"…언제 이렇게 컸냐. 내가 졌다."<br><br>아빠는 배를 돌려 집으로 향했어요. 동생들이 달려 나오고, 엄마는 오랜만에 웃었어요. 그날 저녁 식탁엔 치즈가 잡은 생선이 올라왔고, 아빠는 다시는 가족을 두고 바다로 나가지 않았어요.<br><br>뚱냥 사장에게는 마지막 집세를 시원하게 던져줬고요.',
   over:'뚱냥 사장이 문을 두드렸어요. "약속은 약속이다냥."<br><br>치즈네 가족은 짐을 싸서 집을 나왔어요. 하지만 치즈는 포기하지 않아요. 아빠의 낚싯대는 아직 손에 있으니까요.'
 };
-const SIB=['막내: "형아, 오늘은 큰 거 잡아와!"','둘째: "엄마가 생선죽 먹고 싶대."','셋째: "나도 크면 낚시할 거야냥."','엄마: "무리하지 말렴, 치즈야."','막내: "아빠도 바다에서 낚시하고 있을까?"'];
+const SIB=['막내: "형아, 오늘은 큰 거 잡아와!"','둘째: "엄마가 생선죽 먹고 싶대."','셋째: "나도 크면 낚시할 거야냥."','엄마: "무리하지 말렴, 치즈야."','막내: "아빠는 언제 와? 바다에서 뭐 해?"'];
 const RENT=[20,35,55,85,130,190,280,400,560,780,1050,1400];
 const ROD=[1,1.45,2.1,3,4.4],LINE=[1,1.3,1.7,2.2,2.9],BOB=[.6,.75,.9,1.05];
 let G,F={tip:{x:0,y:0}},phase='idle',last=0,records={};
@@ -237,7 +244,7 @@ let AC;
 function tone(f,d=.12,type='sine',vol=.15,slide=0){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;if(slide)o.frequency.linearRampToValueAtTime(f+slide,AC.currentTime+d);g.gain.value=vol;g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
 const sfx={cast:()=>tone(500,.25,'sine',.1,-300),nib:()=>tone(300,.06,'triangle',.08),bite:()=>{tone(880,.1,'square',.08);setTimeout(()=>tone(1100,.12,'square',.08),90)},
   tier:t=>{[523,659,784,1047,1319,1568].slice(0,t+2).forEach((f,i)=>setTimeout(()=>tone(f,.18,'triangle',.12),i*90))},
-  snap:()=>tone(200,.35,'sawtooth',.12,-150),got:()=>{[784,988,1175].forEach((f,i)=>setTimeout(()=>tone(f,.2,'triangle',.12),i*80))},click:()=>tone(1400,.02,'square',.03)};
+  snap:()=>tone(200,.35,'sawtooth',.12,-150),got:()=>{[784,988,1175].forEach((f,i)=>setTimeout(()=>tone(f,.2,'triangle',.12),i*80))},click:()=>tone(1400,.02,'square',.03),hush:()=>tone(110,.5,'sine',.15),fan:()=>{[523,659,784,1047,784,1047,1319].forEach((f,i)=>setTimeout(()=>tone(f,.22,'triangle',.13),i*110))}};
 
 /* drawing */
 function fishSVG(f,w=120,h=70){
@@ -267,31 +274,33 @@ function fishSVG(f,w=120,h=70){
   return S+`<path d="M${cx+rx-6} 35 L116 ${35-ry-4} V${35+ry+4} Z" fill="${color}" stroke="${K}" stroke-width="3"/><ellipse cx="${cx}" cy="35" rx="${rx}" ry="${ry}" fill="${color}" stroke="${K}" stroke-width="3"/>${glow}${sp}<path d="M${cx+6} ${38-ry} Q${cx+14} 35 ${cx+6} ${32+ry}" stroke="${K}" stroke-width="2" fill="none" opacity=".5"/><circle cx="${cx-rx+14}" cy="31" r="4" fill="${K}"/></svg>`;
 }
 function drawScene(){
-  const A=AREAS[G.area],deep=G.area===3,boat=G.area>=2;
+  const A=AREAS[G.area],deep=false,boat=G.area>=2;
   $('scene').innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${A.sky[0]}"/><stop offset="1" stop-color="${A.sky[1]}"/></linearGradient><linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${A.water[0]}"/><stop offset="1" stop-color="${A.water[1]}"/></linearGradient><radialGradient id="rb"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ff6"/><stop offset=".55" stop-color="#6f6"/><stop offset=".75" stop-color="#6cf"/><stop offset="1" stop-color="#f6f"/></radialGradient></defs>
   <rect width="400" height="250" fill="url(#sky)"/>
   ${deep?'<circle cx="300" cy="40" r="1.5" fill="#fff"/><circle cx="200" cy="25" r="1" fill="#fff"/><circle cx="350" cy="60" r="1" fill="#fff"/>':'<circle cx="330" cy="40" r="22" fill="#fff6c8" opacity=".8"/>'}
   ${G.area===1?'<path d="M180 95 Q220 70 260 95 Z M230 95 Q280 60 330 95Z" fill="#6aa87a" opacity=".7"/>':''}
-  ${G.area===2?'<path d="M300 92 l14 -24 v24z" fill="#ff7a59"/>':''}
+  
   <rect y="95" width="400" height="155" fill="url(#wat)"/>
   <path d="M0 95 Q50 90 100 95 T200 95 T300 95 T400 95" stroke="#ffffff55" stroke-width="2" fill="none"/>
   ${deep?'<circle cx="60" cy="200" r="2" fill="#9cf"/><circle cx="320" cy="170" r="2" fill="#9cf"/><circle cx="200" cy="230" r="1.5" fill="#9cf"/><circle cx="360" cy="225" r="6" fill="#ffd23f" opacity=".5"><animate attributeName="opacity" values=".1;.6;.1" dur="2.5s" repeatCount="indefinite"/></circle>':''}
   ${boat?'<path d="M10 118 H150 L135 142 H25Z" fill="#ff7a59"/><path d="M10 118 H150 L148 124 H12Z" fill="#ffd9a8"/>':`<path d="M0 80 Q40 70 90 82 L120 250 H0Z" fill="${A.land}"/>`}
-  <g transform="translate(${boat?40:28} ${boat?60:40})">
+  <g id="rays"></g>
+  ${boat?`<g transform="translate(300 70)"><path d="M-30 48 H50 L42 62 H-22Z" fill="#ff7a59"/><path d="M5 48 V0 L35 42Z" fill="#ff9a5a"/><g transform="translate(-24 14) scale(.62)"><ellipse cx="30" cy="46" rx="26" ry="22" fill="#9a9aa6"/><circle cx="30" cy="20" r="20" fill="#9a9aa6"/><path d="M14 8 L10 -10 L26 2Z M46 8 L50 -10 L34 2Z" fill="#9a9aa6"/><path d="M18 2 h24 l-4 -12 h-16z" fill="#3a5a8a"/><path d="M12 2 h36" stroke="#3a5a8a" stroke-width="4"/><circle cx="23" cy="20" r="3" fill="#3b1f2b"/><circle cx="37" cy="20" r="3" fill="#3b1f2b"/><path d="M24 30 h12" stroke="#3b1f2b" stroke-width="2"/><path d="M22 26 q-8 2 -12 0 M38 26 q8 2 12 0" stroke="#3b1f2b" stroke-width="1.5"/></g><path d="M-4 30 Q-30 0 -60 20" stroke="#5a3a1f" stroke-width="3" fill="none"/><path d="M-60 20 Q-50 60 -30 80" stroke="#fdf3e1" stroke-width="1" fill="none"/><g id="dadb" opacity="0" transform="translate(30 100)"></g></g>`:''}
+  <g transform="translate(${boat?40:28} ${boat?60:40})"><g id="catj">
     <ellipse cx="30" cy="46" rx="26" ry="22" fill="#ffb85c"/><circle cx="30" cy="20" r="20" fill="#ffb85c"/>
     <path d="M14 8 L10 -10 L26 2Z M46 8 L50 -10 L34 2Z" fill="#ffb85c"/><path d="M16 4 L14 -4 L22 2Z M44 4 L46 -4 L38 2Z" fill="#ffd9c0"/>
     <path d="M20 4 h6 M34 4 h6 M27 0 h6" stroke="#e08a2a" stroke-width="3"/>
-    <circle cx="23" cy="20" r="3" fill="#3b1f2b"/><circle cx="37" cy="20" r="3" fill="#3b1f2b"/>
-    <path d="M27 27 Q30 30 33 27" stroke="#3b1f2b" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <g id="face"></g>
     <path d="M8 36 Q30 44 52 36 L50 42 Q30 50 10 42Z" fill="#ff7a59"/>
-  </g>
+  </g><g id="bubble" opacity="0" transform="translate(52 -6)"></g></g>
+  <g id="spk"></g>
   <path id="rod" d="" stroke="#5a3a1f" stroke-width="4" stroke-linecap="round" fill="none"/>
   <path id="lineP" d="" stroke="#fdf3e1" stroke-width="1.3" fill="none"/>
   <g id="shadow" opacity="0"><ellipse rx="26" ry="9" fill="#000" opacity=".35"/></g>
   <g id="splash"></g>
   <g id="bob" opacity="0"><ellipse cx="0" cy="0" rx="5" ry="8" fill="#fff"/><path d="M-5 -1 A5 8 0 0 1 5 -1Z" fill="#ff4d4d"/><rect x="-1" y="-14" width="2" height="7" fill="#ff4d4d"/></g>
   <text id="excl" x="0" y="0" font-size="30" fill="#ffe14d" stroke="#3b1f2b" stroke-width="2" font-family="Jua" opacity="0">!</text>`;
-  setRod(0);
+  setRod(0);face('idle');
 }
 function setRod(bend){
   const b=G.area>=2?{x:85,y:104}:{x:72,y:84};
@@ -312,6 +321,39 @@ function banner(t,tier){const b=$('banner');b.textContent=t;b.style.background=t
 function flash(c){const f=$('flash');f.style.background=c;f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
 function shake(){const s=$('stage');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake')}
 const say=t=>$('msg').textContent=t;
+const jo=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xAC00;return w+(c>=0&&c<11172&&c%28?a:b)};
+const EYE=(x)=>({
+  idle:`<circle cx="${x}" cy="20" r="3" fill="#3b1f2b"/>`,
+  focus:`<path d="M${x-4} 20 h8" stroke="#3b1f2b" stroke-width="3" stroke-linecap="round"/>`,
+  oh:`<circle cx="${x}" cy="20" r="4.5" fill="#3b1f2b"/><circle cx="${x+1.5}" cy="18.5" r="1.5" fill="#fff"/>`,
+  wow:`<circle cx="${x}" cy="20" r="5.5" fill="#3b1f2b"/><path d="M${x+1} 16 l1 2 2 1 -2 1 -1 2 -1 -2 -2 -1 2 -1z" fill="#fff"/><circle cx="${x-2}" cy="22" r="1" fill="#fff"/>`,
+  shock:`<circle cx="${x}" cy="20" r="6.5" fill="#fff" stroke="#3b1f2b" stroke-width="2"/><circle cx="${x}" cy="20" r="2" fill="#3b1f2b"/>`,
+  legend:`<path d="M${x} 13 l2 5 5 .5 -4 3.5 1.5 5 -4.5 -3 -4.5 3 1.5 -5 -4 -3.5 5 -.5z" fill="#ffd23f" stroke="#3b1f2b" stroke-width="1"/>`,
+  sad:`<path d="M${x-4} 19 q4 3 8 0" stroke="#3b1f2b" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+  yuck:`<path d="M${x-3} 17 l6 6 M${x+3} 17 l-6 6" stroke="#3b1f2b" stroke-width="2.5" stroke-linecap="round"/>`,
+  happy:`<path d="M${x-4} 21 q4 -5 8 0" stroke="#3b1f2b" stroke-width="2.5" fill="none" stroke-linecap="round"/>`
+});
+const MOUTH={idle:'<path d="M27 27 Q30 30 33 27" stroke="#3b1f2b" stroke-width="2" fill="none" stroke-linecap="round"/>',
+  focus:'<path d="M27 28 h6" stroke="#3b1f2b" stroke-width="2" stroke-linecap="round"/>',
+  oh:'<ellipse cx="30" cy="29" rx="2.5" ry="3" fill="#3b1f2b"/>',
+  wow:'<ellipse cx="30" cy="29" rx="4" ry="4" fill="#3b1f2b"/><ellipse cx="30" cy="31" rx="2.5" ry="1.5" fill="#ff8a8a"/>',
+  shock:'<ellipse cx="30" cy="30" rx="5" ry="6" fill="#3b1f2b"/><ellipse cx="30" cy="33" rx="3" ry="2" fill="#ff8a8a"/>',
+  legend:'<path d="M23 27 Q30 38 37 27Z" fill="#3b1f2b"/><ellipse cx="30" cy="32" rx="3.5" ry="2" fill="#ff8a8a"/>',
+  sad:'<path d="M26 30 Q30 26 34 30" stroke="#3b1f2b" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M18 24 q-2 4 0 6 q2 -2 0 -6z" fill="#7fd0ff"/>',
+  yuck:'<path d="M24 29 q2 -2 4 0 t4 0 t4 0" stroke="#3b1f2b" stroke-width="2" fill="none"/><path d="M44 10 q4 -2 6 2" stroke="#7fdc8f" stroke-width="2" fill="none"/>',
+  happy:'<path d="M25 27 Q30 34 35 27Z" fill="#3b1f2b"/>'};
+let faceT,bubT;
+function face(m,ms){const f=$('face');if(!f)return;f.innerHTML=EYE(23)[m]+EYE(37)[m]+MOUTH[m];clearTimeout(faceT);if(ms)faceT=setTimeout(()=>face(phase==='wait'?'focus':'idle'),ms)}
+function bubble(t,ms=1500){const b=$('bubble');if(!b)return;const w=t.length*13+22;b.innerHTML=`<rect x="0" y="-22" width="${w}" height="28" rx="12" fill="#fff" stroke="#3b1f2b" stroke-width="2"/><path d="M10 5 l-8 10 l16 -10z" fill="#fff" stroke="#3b1f2b" stroke-width="2"/><rect x="8" y="2" width="14" height="4" fill="#fff"/><text x="11" y="-3" font-size="15" font-family="Jua" fill="#3b1f2b">${t}</text>`;b.setAttribute('opacity',1);clearTimeout(bubT);bubT=setTimeout(()=>b.setAttribute('opacity',0),ms)}
+function jump(n=1,h=14){const g=$('catj');if(!g)return;g.innerHTML=`<animateTransform attributeName="transform" type="translate" values="0 0;0 -${h};0 0" dur=".35s" repeatCount="${n}"/>`+g.innerHTML.replace(/<animateTransform[^>]*\/>/g,'');}
+function rays(x,y,tier,ms){
+  const c=TIER[tier].c==='rainbow'?'url(#rb)':TIER[tier].c,n=tier===4?16:12;let h='';
+  for(let i=0;i<n;i++)h+=`<path d="M0 0 L${-8} -260 L8 -260Z" fill="${c}" opacity="${tier===4?.5:.35}" transform="rotate(${i*360/n})"/>`;
+  $('rays').innerHTML=`<g transform="translate(${x} ${y})"><g>${h}<animateTransform attributeName="transform" type="rotate" from="0" to="${tier===4?360:120}" dur="${ms/1000}s" fill="freeze"/></g><animate attributeName="opacity" values="0;1;1;0" dur="${ms/1000}s" fill="freeze"/></g>`;
+}
+function sparkles(x,y,c,n=10){let h='';for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,r=20+Math.random()*50;h+=`<path d="M0 -6 L1.5 -1.5 6 0 1.5 1.5 0 6 -1.5 1.5 -6 0 -1.5 -1.5z" fill="${c}" transform="translate(${x+Math.cos(a)*r} ${y+Math.sin(a)*r*.6})"><animate attributeName="opacity" values="0;1;0" dur="${.6+Math.random()*.8}s" begin="${Math.random()*.5}s" fill="freeze"/></path>`}$('spk').innerHTML=h}
+function dim(on,c='#000'){const d=$('dim');d.style.background=c;d.style.opacity=on?.55:0}
+function confetti(n,cols){const box=$('cardIn');for(let i=0;i<n;i++){const e=document.createElement('i');e.className='cf';e.style.left=Math.random()*100+'%';e.style.background=cols[i%cols.length];e.style.animationDelay=Math.random()*.6+'s';e.style.animationDuration=1.2+Math.random()*1.2+'s';box.append(e)}}
 
 /* game flow */
 function newRun(){
@@ -332,10 +374,10 @@ function castLine(){
   F.biteAt=now+1300+Math.random()*2600;
   F.nibbles=[];const k=Math.floor(Math.random()*3);for(let i=0;i<k;i++)F.nibbles.push(now+600+Math.random()*(F.biteAt-now-900));
   F.nibbles.sort((a,b)=>a-b);
-  splash(F.bx,F.by,null);
+  splash(F.bx,F.by,null);face('focus');
   render();say('기다려요… 살짝 톡톡은 속임수예요!');
 }
-function miss(t,b){stopReel();phase='idle';sfx.snap();const had=G.combo;G.combo=has('keep')?Math.floor(G.combo/2):0;say(t+(had>1?` 콤보 ${had}이 ${G.combo?G.combo+'로 줄었어요':'끊겼어요'}.`:''));banner(b||'놓쳤다…',null);afterCast()}
+function miss(t,b){stopReel();phase='idle';sfx.snap();G.lastV=0;face('sad',1700);bubble(['흑…','아깝다!','으앙','안 돼!'][Math.floor(Math.random()*4)]);const had=G.combo;G.combo=has('keep')?Math.floor(G.combo/2):0;say(t+(had>1?` 콤보 ${had}이 ${G.combo?G.combo+'로 줄었어요':'끊겼어요'}.`:''));banner(b||'놓쳤다…',null);afterCast()}
 function early(){$('excl').setAttribute('opacity',0);miss('앗, 너무 일찍 챘어요. 물고기가 도망갔어요.','너무 빨라요!')}
 function rollTier(){
   const b=G.gear.bait;
@@ -346,7 +388,6 @@ function rollTier(){
 }
 function pickFish(){
   const A=AREAS[G.area];
-  if(G.area===3&&Math.random()<.08)return A.fish.find(f=>f[5]==='lamp');
   const t=rollTier(),pool=A.fish.filter(f=>f[4]===t&&f[5]!=='lamp');
   return pool[Math.floor(Math.random()*pool.length)];
 }
@@ -358,12 +399,19 @@ function hook(){
   F.str=(1+tier*.35)*(1.6**G.area)*(chest?1.2:1)*(f[5].includes('big')?1.15:1);
   F.prog=has('net')?40:20;F.ten=0;F.hold=false;F.thrash=0;F.nextThrash=performance.now()+2000+Math.random()*900;
   phase='reveal';
-  splash(F.bx,F.by,tier);sfx.tier(tier);
-  if(chest){banner('반짝이는 무언가가 걸렸다!',4);flash('#fff6c8')}
-  else{banner(`${TIER[tier].n} 물보라!`,tier);if(tier>=3){flash(tier===4?'#ffffff':'#ffd23f');shake()}}
+  const tc=TIER[tier].c==='rainbow'?'#ffe14d':TIER[tier].c;
+  $('shadow').firstElementChild.setAttribute('fill',tier>=2?tc:'#000');
+  let d=[700,900,1100,1500,2600][tier];
+  if(chest){splash(F.bx,F.by,3);sfx.tier(3);banner('반짝이는 무언가가 걸렸다!',4);flash('#fff6c8');face('wow');bubble('반짝?!');sparkles(F.bx,F.by,'#ffd23f',14);d=1200}
+  else if(tier===0){splash(F.bx,F.by,0);sfx.tier(0);banner('일반 물보라',0);face('idle');bubble('흠…',900)}
+  else if(tier===1){splash(F.bx,F.by,1);sfx.tier(1);banner('고급 물보라!',1);face('oh');bubble('오!');sparkles(F.bx,F.by,'#5cc8ff',6)}
+  else if(tier===2){splash(F.bx,F.by,2);sfx.tier(2);banner('희귀 물보라!!',2);dim(true,'#3a1050');setTimeout(()=>dim(false),1000);face('wow');bubble('우와!');sparkles(F.bx,F.by,'#e5c8ff',16)}
+  else if(tier===3){splash(F.bx,F.by,3);sfx.tier(3);banner('영웅 물보라!!!',3);flash('#ffd23f');shake();jump(2);face('shock');bubble('대박!!',1600);rays(F.bx,F.by,3,1500);sparkles(F.bx,F.by,'#fff6c8',18)}
+  else{dim(true,'#000');face('shock');bubble('…!?',600);sfx.hush();
+    setTimeout(()=>{splash(F.bx,F.by,4);sfx.tier(4);sfx.fan();banner('전설 물보라!!!!',4);flash('#ffffff');shake();jump(4,20);face('legend');bubble('냐아아아!!',2000);rays(F.bx,F.by,4,2200);sparkles(F.bx,F.by,'#ffffff',24);setTimeout(()=>dim(false),1500)},600)}
   say(chest?'뭔가 무거운 게 걸렸어요… 상자일까요?':`${TIER[tier].n} 등급이에요! 꾹 눌러 감고, 텐션이 빨개지면 손을 떼세요.`);
   render();
-  setTimeout(()=>{phase='reel';F.hold=PD;$('meters').classList.add('on');$('shadow').setAttribute('opacity',1);render()},tier>=3?1300:800);
+  setTimeout(()=>{phase='reel';F.hold=PD;$('meters').classList.add('on');$('shadow').setAttribute('opacity',1);render()},d);
 }
 function reelTick(dt,now){
   const r=ROD[G.gear.rod]*(has('quick')?1.35:1)/F.str,L=LINE[G.gear.line]*(has('shell')?1.33:1),tw=has('calm')?.5:1;
@@ -390,7 +438,7 @@ function stopReel(){$('meters').classList.remove('on');$('shadow').setAttribute(
 const comboMul=()=>Math.min(has('combo')?3:2,1+(has('combo')?.2:.1)*G.combo);
 function land(){
   stopReel();sfx.got();
-  if(F.chest){phase='chest';G.combo++;return relicPick('유물 상자를 열었어요!','하나를 골라 가져가세요.',()=>{phase='idle';afterCast()})}
+  if(F.chest){phase='chest';G.combo++;G.lastV=0;face('wow',1500);return relicPick('유물 상자를 열었어요!','하나를 골라 가져가세요.',()=>{phase='idle';afterCast()})}
   const f=F.fish,[name,color,mn,mx,tier,tags]=f;
   const giant=mx>0&&Math.random()<.04*(has('giant')?3:1),shiny=Math.random()<.02*(has('shiny')?3:1);
   const u=Math.random()**1.7;let size=Math.round((mn+(mx-mn)*u)*(giant?1.8:1));const key=G.area+':'+name;
@@ -409,17 +457,20 @@ function land(){
   mul(has('crown')&&G.combo>=5,'고양이 왕관',2);mul(has('paw'),'행운 발바닥',1.25);
   mul(has('twin')&&Math.random()<.2,'쌍걸이! 한 마리 더',2);
   const cm=comboMul();if(G.combo>0){v*=cm;L.push([`콤보 ${G.combo}`,'x'+cm.toFixed(1)])}
-  v=Math.round(v);G.coins+=v;G.combo++;
+  v=Math.round(v);G.coins+=v;G.combo++;G.lastV=v;
   const tc=TIER[tier].c==='rainbow'?'#ffe14d':TIER[tier].c;
   $('cardIn').style.borderColor=shiny?'#ff7ab0':tc;$('cardIn').className=shiny?'shinyc':'';
   $('cardIn').innerHTML=`<p class="note" style="margin:0;color:${tc};font-size:16px">${TIER[tier].n}${giant?' · 거대':''}${shiny?' · 반짝이':''}${first?' · 새 종!':''}</p>${fishSVG(f,giant?230:200,giant?132:116)}<h3>${name}</h3><p class="note" style="margin:0">${tags.split(' ').filter(t=>TAGN[t]).map(t=>TAGN[t]).join(' · ')}</p>${isRec?'<span class="rec">신기록!</span>':''}<div class="calc">${L.map((l,i)=>`<div style="animation-delay:${i*.18}s"><span>${l[0]}</span><b>${l[1]}</b></div>`).join('')}</div><div class="val" id="valN">+0</div><p class="note" style="margin:4px 0 0">탭해서 계속</p>`;
   $('card').classList.add('on');phase='result';
   const t0=performance.now(),dur=400+L.length*180;
   (function cnt(t){const k=Math.min(1,(t-t0)/dur);$('valN').textContent='+'+Math.round(v*k)+' 코인';if(k<1)requestAnimationFrame(cnt);else if(L.length>2)sfx.tier(Math.min(4,L.length-2))})(t0);
-  if(tier>=3||shiny||giant){flash(shiny?'#ff7ab0':'#ffd23f');shake()}
-  say(`${name}${mx?' '+size+'cm':''}를 낚았어요! +${v}코인`);
+  if(tier>=3||shiny||giant){flash(shiny?'#ff7ab0':'#ffd23f');shake();confetti(tier===4||shiny?60:36,shiny?['#ff7ab0','#ffe14d','#7fdc8f','#5cc8ff','#c77dff']:['#ffd23f','#fff6c8','#ff7a59'])}
+  $('cardIn').style.boxShadow=tier>=2||shiny?`0 0 ${tier*10+(shiny?30:0)}px ${shiny?'#ff7ab0':tc}`:'none';
+  if(tags.includes('junk')){face('yuck',1800);bubble('으엑…')}
+  else if(tier>=3||shiny||giant){face('legend',2200);jump(3,16);bubble(shiny?'반짝반짝!':giant?'엄청 커!':'최고야!',2000)}
+  else{face('happy',1500);bubble(['잡았다!','좋아!','냠냠','헤헤'][Math.floor(Math.random()*4)])}
+  say(`${mx?name+' '+size+'cm를':jo(name,'을','를')} 낚았어요! +${v}코인`);
   render();
-  if(tags.includes('lamp')){phase='end';setTimeout(()=>{$('card').classList.remove('on');win()},2200)}
 }
 function offerRelics(){
   const pool=Object.keys(RELICS).filter(k=>!has(k)),out=[];
@@ -430,10 +481,44 @@ function relicPick(title,sub,cb){
   const opts=offerRelics();
   if(!opts.length){G.coins+=50*AREAS[G.area].mult;cb();return}
   modal(`<h2>${title}</h2><p>${sub}</p><div class="pick">${opts.map(k=>`<button data-k="${k}" style="border-color:${RR[RELICS[k].r].c}"><span class="rr" style="color:${RR[RELICS[k].r].c}">${RR[RELICS[k].r].n}</span><b>${RELICS[k].n}</b>${RELICS[k].d}</button>`).join('')}</div>`);
-  document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{G.relics.push(b.dataset.k);sfx.got();closeModal();say(`${RELICS[b.dataset.k].n}를 얻었어요!`);cb()});
+  document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{G.relics.push(b.dataset.k);sfx.got();closeModal();say(`${jo(RELICS[b.dataset.k].n,'을','를')} 얻었어요!`);cb()});
 }
 function closeCard(){$('card').classList.remove('on');if(phase==='result'){phase='idle';afterCast()}}
-function afterCast(){render();if(G.casts<=0&&phase==='idle')setTimeout(endWeek,600)}
+function afterCast(){render();if(G.duel&&phase==='idle')return dadTurn();if(G.casts<=0&&phase==='idle')setTimeout(endWeek,600)}
+function startDuel(){
+  if(phase!=='idle'||G.duel)return;
+  G.duel={r:0,me:0,dad:0};G.duelWeek=true;
+  story('아빠와의 대결',STORY.duel,'시작!',()=>{render();say('1라운드! 던지세요.');dadSay('덤벼라냥!')});
+}
+function dadSay(t,ms=1800){const b=$('dadb');if(!b)return;const w=t.length*12+20;b.innerHTML=`<rect x="${-w+20}" y="-22" width="${w}" height="26" rx="11" fill="#fff" stroke="#3b1f2b" stroke-width="2"/><text x="${-w+30}" y="-4" font-size="14" font-family="Jua" fill="#3b1f2b">${t}</text>`;b.setAttribute('opacity',1);clearTimeout(b._t);b._t=setTimeout(()=>b.setAttribute('opacity',0),ms)}
+function dadTurn(){
+  const D=G.duel;phase='dad';D.me+=G.lastV||0;D.r++;render();
+  setTimeout(()=>{
+    const w=[20,30,27,16,7],s=100;let r=Math.random()*s,t=0;for(;t<4;t++){if((r-=w[t])<0)break}
+    const pool=AREAS[2].fish.filter(f=>f[4]===t&&!f[5].includes('junk')),f=pool[Math.floor(Math.random()*pool.length)];
+    const u=Math.random()**1.5,v=Math.round(TIER[t].v*8*(.7+.9*u)*1.8);D.dad+=v;
+    splash(330,150,t);sfx.tier(t);banner(`아빠: ${f[0]} +${v}`,t);dadSay(t>=3?'봤냐! 이게 실력이다냥!':t>=2?'흠, 괜찮군.':'이 정도야 뭐.');
+    if(t>=3){flash('#ffd23f');face('shock',1400);bubble('헉!')}
+    say(`아빠가 ${jo(f[0],'을','를')} 낚았어요 (+${v}). ${D.r}/5 라운드 · 치즈 ${D.me} : ${D.dad} 아빠`);
+    render();
+    setTimeout(()=>{if(D.r>=5)return finishDuel();phase='idle';render();if(G.casts<=0)setTimeout(endWeek,400)},1500);
+  },700);
+}
+function finishDuel(){
+  const D=G.duel;G.duel=null;render();
+  if(D.me>D.dad){phase='end';jump(4,18);face('legend');bubble('이겼다!!',3000);sfx.fan();setTimeout(()=>win(D),1200)}
+  else story('대결에서 졌어요',STORY.lose+`<br><br><em>치즈 ${D.me} : ${D.dad} 아빠</em>`,'계속 낚시하기',()=>{phase='idle';face('sad',1500);render();if(G.casts<=0)setTimeout(endWeek,400)});
+}
+function openDex(){
+  let tot=0,seen=0;
+  const h=AREAS.map((A,i)=>{
+    if(i>G.unlocked)return `<h3 class="dexh">${A.n} <span class="note">잠김</span></h3>`;
+    const cells=A.fish.map(f=>{const k=i+':'+f[0],s=G.seen[k],c=TIER[f[4]].c==='rainbow'?'#ffe14d':TIER[f[4]].c;tot++;if(s)seen++;
+      return `<div class="dc${s?'':' no'}" style="border-color:${c}">${s?fishSVG(f,72,42):'<svg viewBox="0 0 120 70" width="72" height="42"><ellipse cx="52" cy="35" rx="38" ry="13" fill="#0006"/><path d="M86 35 L112 20 V50Z" fill="#0006"/></svg>'}<b>${s?f[0]:'???'}</b><span>${s?TIER[f[4]].n+(records[k]?' · '+records[k]+'cm':''):TIER[f[4]].n}</span></div>`}).join('');
+    return `<h3 class="dexh">${A.n}</h3><div class="dexg">${cells}</div>`}).join('');
+  modal(`<h2>물고기 도감</h2><p class="note">이번 판에 만난 물고기 ${seen}/${tot}종 · 기록(cm)은 모든 판 통틀어 최고 크기예요</p>${h}<div class="row"><span></span><button class="go" id="dexOk">닫기</button></div>`);
+  $('dexOk').onclick=closeModal;
+}
 function endWeek(){
   if(G.ended)return;G.ended=true;
   const r=rentOf(G.week);
@@ -460,11 +545,11 @@ function shop(){
     if(o.k==='area'){G.unlocked++;G.area=G.unlocked;drawScene();render();story(AREAS[G.area].n,STORY[G.area],'가게로 돌아가기',shop);return}
     G.gear[o.k]++;render();shop();
   });
-  $('sail').onclick=()=>{closeModal();G.ended=false;G.casts=castsMax();G.hooks=0;G.whisker=false;phase='idle';render();say(`${G.week}주차 시작! 이번 주 집세는 ${rentOf(G.week)}코인이에요.`)};
+  $('sail').onclick=()=>{closeModal();G.ended=false;G.casts=castsMax();G.hooks=0;G.whisker=false;G.duelWeek=false;phase='idle';render();say(`${G.week}주차 시작! 이번 주 집세는 ${rentOf(G.week)}코인이에요.`)};
 }
-function win(){
-  try{localStorage.setItem('nyangWin2',G.week)}catch(e){}
-  story('아빠를 찾았어요!',STORY.end+`<br><br><em>${G.week}주 만에 클리어</em>`,'처음부터 다시',newRun);
+function win(D){
+  try{localStorage.setItem('nyangWin4',G.week)}catch(e){}
+  story('아빠를 이겼어요!',STORY.end+`<br><br><em>치즈 ${D.me} : ${D.dad} 아빠 · ${G.week}주 만에 클리어</em>`,'처음부터 다시',newRun);
 }
 function story(t,h,btn,cb){modal(`<h2>${t}</h2><p class="story">${h}</p><div class="row"><span></span><button class="go" id="stOk">${btn}</button></div>`);$('stOk').onclick=()=>{closeModal();cb&&cb()}}
 function modal(h){$('panel').innerHTML=h;$('modal').classList.add('on');const b=$('panel').querySelector('.go');if(b)b.focus()}
@@ -476,17 +561,17 @@ function render(){
   $('sCoins').textContent=G.coins;
   $('sRent').textContent=rentOf(G.week);
   const a=$('act');a.className='';
-  a.textContent={idle:G.casts>0?'던지기':'한 주 끝!',wait:'기다리는 중…',bite:'지금! 탭!',reveal:'두근두근…',reel:F.hold?'감는 중!':'꾹 눌러서 감기',result:'계속',chest:'상자 여는 중',end:'…!'}[phase];
+  a.textContent={idle:G.casts>0?'던지기':'한 주 끝!',wait:'기다리는 중…',bite:'지금! 탭!',reveal:'두근두근…',reel:F.hold?'감는 중!':'꾹 눌러서 감기',result:'계속',dad:'아빠 차례…',chest:'상자 여는 중',end:'…!'}[phase];
   if(phase==='bite')a.classList.add('hook');if(phase==='reel')a.classList.add('reel');
-  a.disabled=phase==='reveal'||phase==='chest'||phase==='end'||(phase==='idle'&&G.casts<=0);
+  a.disabled=phase==='reveal'||phase==='dad'||phase==='chest'||phase==='end'||(phase==='idle'&&G.casts<=0);
   $('areas').innerHTML=AREAS.slice(0,G.unlocked+1).map((A,i)=>`<button data-a="${i}" aria-pressed="${i===G.area}">${A.n}</button>`).join('');
-  document.querySelectorAll('#areas button').forEach(b=>b.onclick=()=>{if(phase!=='idle')return;G.area=+b.dataset.a;drawScene();render()});
+  document.querySelectorAll('#areas button[data-a]').forEach(b=>b.onclick=()=>{if(phase!=='idle'||G.duel)return;G.area=+b.dataset.a;drawScene();render()});
   $('areaNote').textContent=`물고기 가치 ${AREAS[G.area].mult}배 · 가게에서 다음 낚시터를 열 수 있어요`;
   $('gear').innerHTML=Object.keys(GEAR).map(k=>`<div><b>${GEAR[k].lv[G.gear[k]]}</b>${GEAR[k].n} · ${GEAR[k].d}</div>`).join('');
   $('relics').innerHTML=G.relics.length?G.relics.map(k=>`<div class="relic"><b>${RELICS[k].n}</b>${RELICS[k].d}</div>`).join(''):'<span class="note">물속에서 반짝이는 상자를 낚으면 유물을 얻어요</span>';
   const A=AREAS[G.area];
-  $('dex').innerHTML=A.fish.map(f=>{const k=G.area+':'+f[0],s=G.seen[k],c=TIER[f[4]].c;return `<span class="${s?'':'no'}" style="border-bottom:3px solid ${c==='rainbow'?'#ffe14d':c}">${s?f[0]:'???'}${records[k]?'<br>'+records[k]+'cm':''}</span>`}).join('');
-  $('dexNote').textContent=`${A.n} ${A.fish.filter(f=>G.seen[G.area+':'+f[0]]).length}/${A.fish.length}`;
+  const D=G.duel,db=$('duelbar');db.style.display=D?'block':'none';if(D)db.innerHTML=`<b>치즈 ${D.me}</b> : <b>${D.dad} 아빠</b> · ${Math.min(5,D.r+1)}/5`;
+  if(G.area===2&&!G.duel&&!G.duelWeek&&G.casts===castsMax()&&phase==='idle'){$('areas').insertAdjacentHTML('beforeend','<button class="go" id="duelBtn">아빠에게 도전!</button>');$('duelBtn').onclick=startDuel}
   const cb=$('combo');cb.style.display=G.combo>0?'block':'none';cb.textContent=`콤보 ${G.combo} · x${comboMul().toFixed(1)}`;cb.classList.toggle('hotc',G.combo>=5);
 }
 function loop(ts){
@@ -494,7 +579,7 @@ function loop(ts){
   if(phase==='wait'){
     let dip=Math.sin(ts/300)*1.5;
     if(F.nibbles.length&&ts>=F.nibbles[0]){if(ts<F.nibbles[0]+180)dip+=5;else{F.nibbles.shift();sfx.nib()}}
-    if(ts>=F.biteAt){phase='bite';F.winEnd=ts+(BOB[G.gear.bob]+(has('eye')?.25:0))*1000;sfx.bite();render()}
+    if(ts>=F.biteAt){phase='bite';face('oh',900);F.winEnd=ts+(BOB[G.gear.bob]+(has('eye')?.25:0))*1000;sfx.bite();render()}
     setBob(F.bx,F.by+dip);
   }else if(phase==='bite'){
     setBob(F.bx,F.by+14+Math.sin(ts/40)*3);
@@ -515,6 +600,7 @@ $('stage').addEventListener('pointerdown',e=>{if(phase==='result')closeCard();el
 document.addEventListener('keydown',e=>{if(e.code!=='Space'||e.repeat||modalOn())return;e.preventDefault();down(e)});
 document.addEventListener('keyup',e=>{if(e.code==='Space')up()});
 $('card').addEventListener('pointerdown',e=>{e.preventDefault();if(phase==='result')closeCard()});
+$('dexBtn').onclick=openDex;
 $('act').addEventListener('contextmenu',e=>e.preventDefault());
 newRun();requestAnimationFrame(loop);
 }
