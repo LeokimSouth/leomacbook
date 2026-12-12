@@ -4,341 +4,426 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>냥이 운빨 낚시</title>
-<meta name="claude:search" content="고양이가 배 위에서 확률 휠을 돌려 물고기를 낚는 로그라이크 운빨 게임 프로토타입. 얕은 물과 깊은 물 중 하나를 골라 던지고, 하루 목표 어획량을 채운 뒤 상점에서 부적과 미끼를 사서 휠을 바꾼다. 밤바다 색의 귀여운 화면에 돌아가는 원판이 있다. 발라트로 같은 덱빌딩 로그라이크와 비슷한 장르.">
+<meta name="claude:search" content="실종된 아빠를 찾고 가족의 집세를 벌기 위해 고양이가 낚시하는 로그라이크 게임 프로토타입. 찌가 잠길 때 타이밍 맞춰 챔질하고, 물보라 색으로 희귀도를 확인하고, 버튼을 꾹 눌러 릴을 감아 물고기를 끌어올린다. 하천에서 강, 바다, 심해로 나아가며 낚싯대와 장비를 업그레이드하고 유물을 모은다. 귀여운 2D 낚시 게임.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0f3442;--deep:#0a2632;--ink:#fdf3e1;--soft:#b9d3d6;--sand:#f3c77a;--coral:#ff7a59;--line:#24596b;--card:#134a5c}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 'Jua',system-ui,sans-serif;overflow-x:clip}
-button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 'Jua',system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
 button:disabled{opacity:.45;cursor:not-allowed}
-header{background:linear-gradient(#f6a46b 0%,#f3c77a 38%,#7fb7c2 62%,var(--bg) 100%);position:relative;overflow:hidden}
-.scene{max-width:1240px;margin:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:18px 16px 0}
-h1{margin:0;font-weight:400;font-size:clamp(32px,6vw,48px);line-height:1.05;color:#3b1f2b}
-.sub{color:#5a3442;font-size:16px;margin:4px 0 14px}
-#boat{width:min(46%,300px);height:auto;display:block}
-.stats{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 16px}
-.stat{background:var(--deep);border-radius:14px;padding:8px 12px}
-.stat b{display:block;font-weight:400;font-size:clamp(20px,4vw,28px);line-height:1.1}
+.wrap{max-width:1240px;margin:auto;padding:0 16px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:14px 16px 8px;max-width:1240px;margin:auto}
+h1{margin:0;font-weight:400;font-size:clamp(30px,5vw,44px);line-height:1.05;color:var(--sand)}
+.top .note{margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.stat{background:var(--deep);border-radius:14px;padding:6px 12px}
+.stat b{display:block;font-weight:400;font-size:clamp(18px,3.6vw,26px);line-height:1.15}
 .stat span{font-size:13px;color:var(--soft)}
-.stat.goal b{color:var(--sand)}
-.bar{height:8px;background:#0006;border-radius:9px;margin-top:6px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--sand);width:0;transition:width .4s}
-main{max-width:1240px;margin:auto;padding:0 16px 32px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px}
-@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
-.wheelbox{position:relative;max-width:460px;width:100%;margin:auto}
-#wheel{width:100%;height:auto;display:block}
-#rot{transform-origin:200px 200px;transition:transform 2.3s cubic-bezier(.12,.8,.18,1)}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
-.tab{background:var(--card);border:2px solid transparent;text-align:left;line-height:1.25}
-.tab small{display:block;font-size:13px;color:var(--soft)}
-.tab[aria-pressed=true]{border-color:var(--sand);background:#1b5d70}
-.actions{display:grid;grid-template-columns:2fr 1fr;gap:8px}
-#cast{background:var(--coral);color:#2a0f08;font-size:22px;min-height:56px}
-#end{background:var(--card)}
-#msg{min-height:52px;margin:12px 0 0;padding:10px 14px;border-radius:14px;background:var(--deep);font-size:16px}
-h2{font-weight:400;font-size:22px;margin:4px 0 8px}
-section+section{margin-top:18px}
-.bucket{display:flex;flex-wrap:wrap;gap:6px;min-height:64px;background:var(--deep);border-radius:14px;padding:8px}
-.fishchip{background:var(--card);border-radius:12px;padding:4px 8px 4px 4px;display:flex;align-items:center;gap:4px;font-size:15px}
-.fishchip svg{width:40px;height:28px}
-.fishchip.pop{animation:pop .4s}
-@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
-.charms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.charm{background:var(--card);border-radius:14px;padding:8px 10px;font-size:15px}
-.charm b{font-weight:400;color:var(--sand);display:block;font-size:17px}
-.charm.empty{background:transparent;border:2px dashed var(--line);color:var(--soft);display:flex;align-items:center;justify-content:center;min-height:60px}
+.stat.rent b{color:var(--sand)}
+main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;padding-bottom:28px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;border-radius:20px;overflow:hidden;background:#000;touch-action:none}
+#scene{display:block;width:100%;height:auto}
+.stage.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-1px)}}
+.flash{position:absolute;inset:0;pointer-events:none;opacity:0}
+.flash.on{animation:fl .9s}
+@keyframes fl{0%{opacity:.85}100%{opacity:0}}
+.banner{position:absolute;left:50%;top:14%;transform:translateX(-50%);padding:8px 18px;border-radius:999px;font-size:clamp(18px,4vw,26px);white-space:nowrap;pointer-events:none;opacity:0;color:#1a1020}
+.banner.on{animation:bn 1.4s forwards}
+@keyframes bn{0%{opacity:0;transform:translate(-50%,-10px) scale(.7)}15%{opacity:1;transform:translate(-50%,0) scale(1.08)}80%{opacity:1}100%{opacity:0}}
+.meters{position:absolute;left:12px;right:12px;bottom:12px;display:none;gap:6px;flex-direction:column}
+.meters.on{display:flex}
+.meter{height:16px;background:#0009;border-radius:9px;overflow:hidden;position:relative}
+.meter i{position:absolute;inset:0 auto 0 0;width:0;border-radius:9px}
+.meter span{position:absolute;left:8px;top:-1px;font-size:12px;color:#fff;text-shadow:0 1px 2px #000}
+#mProg i{background:#7fdc8f}
+#mTen i{background:#ffcf5a}
+#mTen.hot i{background:#ff4d4d}
+.card{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#04182099;padding:12px}
+.card.on{display:flex}
+.card>div{background:var(--bg);border:3px solid var(--sand);border-radius:20px;padding:14px 20px;text-align:center;width:min(360px,100%);animation:pop .45s}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+.card h3{margin:0;font-weight:400;font-size:28px}
+.card .size{font-size:20px;color:var(--soft)}
+.card .val{font-size:30px;color:var(--sand)}
+.rec{display:inline-block;background:var(--coral);color:#2a0f08;border-radius:999px;padding:2px 12px;font-size:15px;margin-top:4px}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px}
+#act{background:var(--coral);color:#2a0f08;font-size:24px;min-height:64px;border-radius:18px;touch-action:none}
+#act.hook{background:#ffe14d;animation:pulse .35s infinite alternate}
+#act.reel{background:#7fdc8f}
+@keyframes pulse{to{transform:scale(1.04)}}
+.areas{display:flex;flex-wrap:wrap;gap:6px}
+.areas button{background:var(--card);font-size:15px;min-height:40px;padding:6px 12px}
+.areas button[aria-pressed=true]{background:var(--sand);color:#2a1a08}
+#msg{min-height:48px;margin:10px 0 0;padding:10px 14px;border-radius:14px;background:var(--deep);font-size:16px}
+h2{font-weight:400;font-size:21px;margin:0 0 8px}
+section{background:var(--deep);border-radius:16px;padding:12px 14px}
+section+section{margin-top:12px}
+.gear{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.gear div{background:var(--card);border-radius:12px;padding:6px 10px;font-size:15px}
+.gear b{font-weight:400;color:var(--sand);display:block}
+.relics{display:flex;flex-wrap:wrap;gap:6px}
+.relic{background:#3b2a5c;border-radius:12px;padding:6px 10px;font-size:14px}
+.relic b{font-weight:400;color:#e5c8ff;display:block;font-size:16px}
 .note{font-size:14px;color:var(--soft)}
-.modal{position:fixed;inset:0;background:#041820cc;display:none;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto;z-index:9}
+.dex{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.dex span{background:var(--card);border-radius:10px;padding:4px;text-align:center;font-size:13px;line-height:1.2}
+.dex span.no{opacity:.35}
+.modal{position:fixed;inset:0;background:#041820dd;display:none;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto;z-index:9}
 .modal.on{display:flex}
 .panel{background:var(--bg);border:2px solid var(--line);border-radius:20px;padding:18px;width:min(720px,100%);margin:auto}
-.panel h2{font-size:30px;color:var(--sand)}
+.panel h2{font-size:28px;color:var(--sand)}
+.story{font-size:18px;line-height:1.6;background:var(--deep);border-radius:14px;padding:12px 16px}
+.story em{font-style:normal;color:var(--sand)}
 .rows div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line)}
 .rows .tot{font-size:22px;border:0;color:var(--sand)}
-.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:12px 0}
-.item{background:var(--card);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:12px 0}
+.item{background:var(--card);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:4px}
 .item b{font-weight:400;font-size:19px}
 .item .kind{font-size:13px;color:var(--soft)}
 .item p{margin:0;font-size:15px;flex:1}
 .item button{background:var(--sand);color:#2a1a08}
-.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.item.ticket{background:#5a3a1f}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:12px}
 .go{background:var(--coral);color:#2a0f08;font-size:20px}
-.ghost{background:var(--card)}
-.float{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-size:34px;color:var(--sand);text-shadow:0 2px 0 #0008;pointer-events:none;animation:up 1.1s forwards}
-.float.bad{color:#ff9fd0}
-@keyframes up{0%{opacity:0;transform:translate(-50%,-20%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-140%)}}
-.mini{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
-.mini span{background:var(--deep);border-radius:9px;padding:2px 8px;font-size:14px}
-footer{max-width:1240px;margin:auto;padding:0 16px 24px;color:var(--soft);font-size:14px}
-@media(prefers-reduced-motion:reduce){#rot{transition-duration:.25s}.float,.fishchip.pop{animation:none}}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:12px 0}
+.pick button{background:#3b2a5c;text-align:left;padding:12px;border-radius:16px}
+.pick b{font-weight:400;color:#e5c8ff;display:block;font-size:19px}
+footer{color:var(--soft);font-size:14px;padding:0 16px 20px;max-width:1240px;margin:auto}
+@media(prefers-reduced-motion:reduce){.stage.shake,.banner.on,.card>div,#act.hook,.flash.on{animation:none}.banner.on{opacity:1}}
 </style>
 </head>
 <body>
-<header>
-  <div class="scene">
+<div class="top"><h1>냥이 운빨 낚시</h1><p class="note">프로토타입 v0.2</p></div>
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><span>주차</span><b id="sWeek">1주</b></div>
+    <div class="stat"><span>남은 캐스팅</span><b id="sCasts">10</b></div>
+    <div class="stat"><span>코인</span><b id="sCoins">0</b></div>
+    <div class="stat rent"><span>이번 주 집세</span><b id="sRent">20</b></div>
+  </div>
+  <main>
     <div>
-      <h1>냥이 운빨 낚시</h1>
-      <p class="sub">휠을 돌려 낚고, 목표를 채우고, 부적으로 운을 바꿔요</p>
+      <div class="stage" id="stage">
+        <svg id="scene" viewBox="0 0 400 250" aria-label="낚시 장면"></svg>
+        <div class="flash" id="flash"></div>
+        <div class="banner" id="banner"></div>
+        <div class="meters" id="meters">
+          <div class="meter" id="mProg"><i></i><span>끌어올리기</span></div>
+          <div class="meter" id="mTen"><i></i><span>줄 텐션</span></div>
+        </div>
+        <div class="card" id="card"><div id="cardIn"></div></div>
+      </div>
+      <div class="ctrl">
+        <button id="act">던지기</button>
+      </div>
+      <p id="msg" aria-live="polite"></p>
     </div>
-    <svg id="boat" viewBox="0 0 300 170" aria-label="배 위에서 낚싯대를 든 고양이">
-      <path d="M150 20 Q250 10 292 120" stroke="#3b1f2b" stroke-width="3" fill="none"/>
-      <line x1="292" y1="120" x2="292" y2="168" stroke="#fdf3e1" stroke-width="1.5"/>
-      <circle cx="292" cy="150" r="5" fill="#ff7a59"/>
-      <path d="M20 118 H230 L205 160 H45 Z" fill="#ff7a59"/>
-      <path d="M20 118 H230 L226 128 H24 Z" fill="#ffd9a8"/>
-      <g transform="translate(80 40)">
-        <ellipse cx="45" cy="62" rx="38" ry="30" fill="#fdf3e1"/>
-        <circle cx="45" cy="28" r="28" fill="#fdf3e1"/>
-        <path d="M22 10 L18 -14 L38 4 Z M68 10 L72 -14 L52 4 Z" fill="#fdf3e1"/>
-        <path d="M24 4 L22 -6 L32 2 Z M66 4 L68 -6 L58 2 Z" fill="#ffb3a1"/>
-        <path d="M30 6 Q45 -2 60 6 Q52 12 45 10 Q38 12 30 6Z" fill="#f3a14b"/>
-        <circle cx="35" cy="28" r="4" fill="#3b1f2b"/><circle cx="55" cy="28" r="4" fill="#3b1f2b"/>
-        <path d="M41 36 Q45 40 49 36" stroke="#3b1f2b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        <circle cx="28" cy="38" r="4" fill="#ffb3a1" opacity=".8"/><circle cx="62" cy="38" r="4" fill="#ffb3a1" opacity=".8"/>
-        <circle cx="72" cy="50" r="9" fill="#fdf3e1"/>
-      </g>
-      <path d="M0 160 Q25 150 50 160 T100 160 T150 160 T200 160 T250 160 T300 160 V170 H0Z" fill="#0f3442" opacity=".7"/>
-    </svg>
-  </div>
-</header>
-
-<div class="stats">
-  <div class="stat"><span>날짜</span><b id="sDay">1일차</b></div>
-  <div class="stat"><span>남은 캐스팅</span><b id="sCasts">7</b></div>
-  <div class="stat"><span>오늘 바구니 / 보유 코인</span><b id="sHaul">0</b></div>
-  <div class="stat goal"><span>오늘 목표 (납품)</span><b id="sGoal">10</b><div class="bar"><i id="sBar"></i></div></div>
+    <div>
+      <section><h2>낚시터</h2><div class="areas" id="areas"></div><p class="note" id="areaNote"></p></section>
+      <section><h2>장비</h2><div class="gear" id="gear"></div></section>
+      <section><h2>유물</h2><div class="relics" id="relics"></div></section>
+      <section><h2>도감 <span class="note" id="dexNote"></span></h2><div class="dex" id="dex"></div></section>
+    </div>
+  </main>
 </div>
-
-<main>
-  <div>
-    <div class="wheelbox" id="wbox">
-      <svg id="wheel" viewBox="0 0 400 400" role="img" aria-label="확률 휠">
-        <g id="rot"></g>
-        <circle cx="200" cy="200" r="34" fill="#fdf3e1" stroke="#3b1f2b" stroke-width="4"/>
-        <text x="200" y="208" text-anchor="middle" font-size="22" fill="#3b1f2b" font-family="Jua">냥</text>
-        <path d="M200 44 L186 6 H214 Z" fill="#ff7a59" stroke="#3b1f2b" stroke-width="3"/>
-      </svg>
-    </div>
-    <div class="tabs">
-      <button class="tab" id="tShallow" aria-pressed="true">얕은 물<small>안전하지만 작은 물고기</small></button>
-      <button class="tab" id="tDeep" aria-pressed="false">깊은 물<small>큰 물고기, 해파리 주의</small></button>
-    </div>
-    <div class="actions">
-      <button id="cast">던지기!</button>
-      <button id="end">일찍 귀가</button>
-    </div>
-    <p id="msg" aria-live="polite">얕은 물이나 깊은 물을 고르고 던져보세요.</p>
-  </div>
-  <div>
-    <section>
-      <h2>오늘 바구니</h2>
-      <div class="bucket" id="bucket"></div>
-      <p class="note">하루가 끝나면 바구니를 팔아 코인으로 바꾸고, 목표만큼 납품해요. 해파리에 쏘이면 바구니에서 가장 비싼 물고기를 놓쳐요.</p>
-    </section>
-    <section>
-      <h2>부적 <span class="note" id="slotNote"></span></h2>
-      <div class="charms" id="charms"></div>
-    </section>
-    <section>
-      <h2>물고기 시세</h2>
-      <div class="mini" id="prices"></div>
-    </section>
-  </div>
-</main>
-<footer>프로토타입 v0.1 · 그림과 숫자는 시험용이에요 · <span id="best"></span></footer>
-
+<footer>찌가 크게 잠기면 탭(또는 스페이스), 릴은 버튼을 꾹 누르고 텐션이 빨개지면 손을 떼세요. 그림과 숫자는 시험용이에요.</footer>
 <div class="modal" id="modal"><div class="panel" id="panel"></div></div>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-const FISH={
-  anchovy:{n:'멸치',v:2,c:'#a9c4d2',k:'fish',s:.7},
-  mackerel:{n:'고등어',v:4,c:'#4f8fb0',k:'fish',s:.85},
-  salmon:{n:'연어',v:8,c:'#ff8a6b',k:'fish',s:.95},
-  tuna:{n:'참치',v:15,c:'#3a5f96',k:'fish',s:1.1},
-  koi:{n:'황금잉어',v:60,c:'#ffc531',k:'fish',s:1.05},
-  boot:{n:'헌 장화',v:0,c:'#8a7358',k:'boot'},
-  jelly:{n:'해파리',v:0,c:'#d08cff',k:'jelly'}
-};
-const SEG={anchovy:'#2b7f8f',mackerel:'#1f6478',salmon:'#c9604a',tuna:'#243f6b',koi:'#c99a1b',boot:'#5d4a3a',jelly:'#7a4c99'};
-const CHARMS={
-  bell:{n:'고양이 방울',p:6,d:'고등어 가치 +4'},
-  map:{n:'멸치 떼 지도',p:5,d:'멸치 가치 +3'},
-  chef:{n:'연어 장인',p:7,d:'연어 가치 2배'},
-  hook:{n:'황금 낚싯바늘',p:12,d:'황금잉어 가치 2배'},
-  net:{n:'낡은 그물',p:4,d:'헌 장화를 5코인에 팔아요'},
-  glove:{n:'고무장갑',p:6,d:'하루 한 번 해파리를 막아요'},
-  ice:{n:'큰 아이스박스',p:8,d:'하루 캐스팅 +1'},
-  paw:{n:'냥 발바닥 부적',p:8,d:'3, 6, 9번째 캐스팅의 물고기 2배'},
-  regular:{n:'단골 생선가게',p:7,d:'같은 물고기를 연달아 낚으면 +6'},
-  calico:{n:'얼룩이 친구',p:5,d:'하루 끝에 남은 캐스팅 1회당 +6'},
-  piggy:{n:'저금통',p:6,d:'납품 후 남은 코인 5개당 +1 (최대 10)'},
-  flag:{n:'만선 깃발',p:9,d:'바구니에 5마리 이상이면 판매가 1.5배'}
-};
-const BAITS=[
-  {n:'연어 미끼',p:4,d:'얕은 물에 연어 1칸 추가',w:'shallow',add:'salmon'},
-  {n:'고등어 미끼',p:3,d:'얕은 물에 고등어 1칸 추가',w:'shallow',add:'mackerel'},
-  {n:'장화 치우기',p:3,d:'얕은 물에서 헌 장화 1칸 제거',w:'shallow',rm:'boot'},
-  {n:'참치 미끼',p:6,d:'깊은 물에 참치 1칸 추가',w:'deep',add:'tuna'},
-  {n:'해파리 퇴치제',p:5,d:'깊은 물에서 해파리 1칸 제거',w:'deep',rm:'jelly'},
-  {n:'황금 떡밥',p:10,d:'깊은 물에 황금잉어 1칸 추가',w:'deep',add:'koi'},
-  {n:'멸치 떼 미끼',p:2,d:'얕은 물에 멸치 2칸 추가',w:'shallow',add:'anchovy',x:2}
+const TIER=[
+  {n:'일반',c:'#ffffff',v:3},
+  {n:'고급',c:'#5cc8ff',v:6},
+  {n:'희귀',c:'#c77dff',v:12},
+  {n:'영웅',c:'#ffd23f',v:30},
+  {n:'전설',c:'rainbow',v:100}
 ];
-const QUOTA=[10,20,35,55,85,125,180,250];
-const MAXCHARM=5;
-let S,rot=0,spinning=false;
+const AREAS=[
+  {n:'동네 하천',mult:1,price:0,sky:['#ffd9a8','#ffe9cf'],water:['#5fb3a8','#2f7f78'],land:'#7fb069',
+   fish:[['송사리','#cfd9c6',3,7],['피라미','#a8c4d6',8,16],['붕어','#b8955a',15,35],['메기','#6b6152',30,70],['황금붕어','#ffc531',20,40]]},
+  {n:'큰 강',mult:3,price:60,sky:['#bfe3ff','#e9f6ff'],water:['#3f8fc0','#1f5f8a'],land:'#9cc58a',
+   fish:[['누치','#c9c2a8',20,45],['잉어','#c98a4a',30,80],['쏘가리','#c9a24a',25,55],['민물장어','#4a4a3a',50,110],['철갑상어','#7d8a99',90,200]]},
+  {n:'푸른 바다',mult:8,price:300,sky:['#8fd3ff','#dff4ff'],water:['#2276b8','#0d3f73'],land:'#e8d39a',
+   fish:[['전갱이','#a9c2cf',20,40],['고등어','#4f8fb0',30,50],['참돔','#ff8a8a',40,90],['방어','#5a7fa6',60,120],['청새치','#2f5fa0',180,400]]},
+  {n:'심해',mult:20,price:1200,sky:['#1a2a4a','#2a3f66'],water:['#0d1f3f','#02060f'],land:'#3a3a4a',
+   fish:[['초롱아귀','#5a4a6a',10,40],['은갈치','#d9e2ec',100,200],['대왕오징어','#c0504d',300,1200],['산갈치','#e8e8ff',300,800],['아빠의 등불','#ffd23f',0,0]]}
+];
+const GEAR={
+  rod:{n:'낚싯대',d:'감는 힘',lv:['아빠의 낡은 대','대나무 대','카본 대','바다 대','전설의 대'],price:[15,45,150,500]},
+  line:{n:'낚싯줄',d:'텐션 버팀',lv:['무명실','나일론','합사','강철 합사','용 수염'],price:[12,40,130,450]},
+  bob:{n:'찌',d:'챔질 시간',lv:['나무 찌','깃털 찌','형광 찌','전자 찌'],price:[10,35,120]},
+  bait:{n:'미끼',d:'희귀 확률',lv:['밥알','지렁이','새우','오징어 살','반짝 루어'],price:[20,70,220,700]}
+};
+const RELICS={
+  bell:{n:'아빠의 낡은 방울',d:'전설 확률 2배'},
+  whisker:{n:'질긴 수염',d:'주마다 한 번, 줄이 끊어질 때 버텨요'},
+  paw:{n:'행운 발바닥',d:'판매가 +20%'},
+  shell:{n:'거북 등껍질',d:'텐션이 25% 천천히 올라요'},
+  compass:{n:'수염 나침반',d:'매주 첫 챔질은 희귀 이상'},
+  wallet:{n:'비늘 지갑',d:'집세 10% 할인'},
+  clam:{n:'빛나는 조개',d:'신기록이면 판매가 2배'},
+  net:{n:'작은 뜰채',d:'릴 감기를 +20% 앞서 시작'},
+  cushion:{n:'푹신한 방석',d:'주마다 캐스팅 +2'},
+  eye:{n:'고양이 눈',d:'챔질 시간 +0.25초'}
+};
+const STORY={
+  intro:'고양이 마을 냥포구에 사는 <em>치즈</em>. 어부였던 아빠는 석 달 전 바다로 나간 뒤 돌아오지 않았어요.<br><br>아빠가 배를 사느라 진 빚 때문에 집주인 <em>뚱냥 사장</em>이 매주 집세를 받으러 와요. "이번 주도 못 내면 방 빼라냥."<br><br>엄마는 앓아누웠고 동생 셋은 배가 고파요. 치즈는 아빠의 낡은 낚싯대를 들고 동네 하천으로 향했어요.',
+  1:'강 어귀에서 늙은 수달 어부를 만났어요.<br><br>"그 주황 목도리… 네 아빠도 여기서 낚시를 배웠지. 언젠가 심해의 등불을 찾겠다며 바다로 갔단다."',
+  2:'빌린 작은 배로 처음 바다에 나왔어요.<br><br>파도 사이로 <em>주황색 돛 조각</em>이 떠다녀요. 아빠 배의 돛과 똑같은 색이에요.',
+  3:'잠수종을 타고 내려간 심해. 아무것도 보이지 않는 어둠 속에서,<br><br>저 아래 희미하게 깜빡이는 불빛이 있어요. <em>아빠의 등불</em>이에요.',
+  end:'등불을 끌어올리자 손잡이에 쪽지가 묶여 있었어요.<br><br>"치즈야, 아빠는 <em>등대섬</em>에 있단다. 배가 부서져 돌아가지 못했어. 이 등불을 따라오렴."<br><br>치즈는 모은 돈으로 큰 배를 사서 아빠를 데리러 떠났어요. 뚱냥 사장에게는 마지막 집세를 던져주고요.',
+  over:'뚱냥 사장이 문을 두드렸어요. "약속은 약속이다냥."<br><br>치즈네 가족은 짐을 싸서 집을 나왔어요. 하지만 치즈는 포기하지 않아요. 아빠의 낚싯대는 아직 손에 있으니까요.'
+};
+const SIB=['막내: "형아, 오늘은 큰 거 잡아와!"','둘째: "엄마가 생선죽 먹고 싶대."','셋째: "나도 크면 낚시할 거야냥."','엄마: "무리하지 말렴, 치즈야."','막내: "아빠도 바다에서 낚시하고 있을까?"'];
+const RENT=[20,35,55,85,130,190,280,400,560,780,1050,1400];
+const ROD=[1,1.45,2.1,3,4.4],LINE=[1,1.3,1.7,2.2,2.9],BOB=[.6,.75,.9,1.05];
+let G,F={tip:{x:0,y:0}},phase='idle',last=0,records={};
+try{records=JSON.parse(localStorage.getItem('nyangRec2')||'{}')}catch(e){}
+const has=k=>G.relics.includes(k);
+const castsMax=()=>10+(has('cushion')?2:0);
+const rentOf=w=>{const r=w<=RENT.length?RENT[w-1]:Math.round(RENT[RENT.length-1]*1.35**(w-RENT.length));return has('wallet')?Math.round(r*.9):r};
 
-function quota(d){return d<=QUOTA.length?QUOTA[d-1]:Math.round(QUOTA[QUOTA.length-1]*1.45**(d-QUOTA.length))}
+/* sound */
+let AC;
+function tone(f,d=.12,type='sine',vol=.15,slide=0){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;if(slide)o.frequency.linearRampToValueAtTime(f+slide,AC.currentTime+d);g.gain.value=vol;g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+const sfx={cast:()=>tone(500,.25,'sine',.1,-300),nib:()=>tone(300,.06,'triangle',.08),bite:()=>{tone(880,.1,'square',.08);setTimeout(()=>tone(1100,.12,'square',.08),90)},
+  tier:t=>{[523,659,784,1047,1319,1568].slice(0,t+2).forEach((f,i)=>setTimeout(()=>tone(f,.18,'triangle',.12),i*90))},
+  snap:()=>tone(200,.35,'sawtooth',.12,-150),got:()=>{[784,988,1175].forEach((f,i)=>setTimeout(()=>tone(f,.2,'triangle',.12),i*80))},click:()=>tone(1400,.02,'square',.03)};
+
+/* drawing */
+function fishSVG(name,color,tier,w=120,h=70){
+  if(name==='아빠의 등불')return `<svg viewBox="0 0 120 70" width="${w}" height="${h}"><circle cx="60" cy="38" r="26" fill="#ffd23f" opacity=".35"/><rect x="48" y="24" width="24" height="30" rx="5" fill="#ffe680" stroke="#5a3a1f" stroke-width="3"/><path d="M50 24 Q60 6 70 24" stroke="#5a3a1f" stroke-width="3" fill="none"/><circle cx="60" cy="39" r="7" fill="#fff6c8"/></svg>`;
+  if(name==='대왕오징어')return `<svg viewBox="0 0 120 70" width="${w}" height="${h}"><path d="M10 35 Q30 10 70 20 L100 35 L70 50 Q30 60 10 35Z" fill="${color}" stroke="#2a1010" stroke-width="3"/><path d="M100 35 q10 -10 18 -6 M100 35 q12 0 18 8 M100 35 q8 8 12 18" stroke="${color}" stroke-width="4" fill="none"/><circle cx="78" cy="30" r="5" fill="#fff"/><circle cx="79" cy="30" r="2.5" fill="#111"/></svg>`;
+  const ry=/갈치|장어|송사리/.test(name)?8:/아귀/.test(name)?20:14;
+  return `<svg viewBox="0 0 120 70" width="${w}" height="${h}"><path d="M88 35 L114 16 V54 Z" fill="${color}" stroke="#14202a" stroke-width="3"/><ellipse cx="52" cy="35" rx="40" ry="${ry}" fill="${color}" stroke="#14202a" stroke-width="3"/>${/아귀/.test(name)?'<path d="M30 20 Q24 2 14 8" stroke="#14202a" stroke-width="2" fill="none"/><circle cx="14" cy="8" r="4" fill="#fff6a0"/>':''}${tier>=3?'<path d="M50 4 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3z" fill="#fff6c8"/>':''}<path d="M60 ${38-ry} Q68 35 60 ${32+ry}" stroke="#14202a" stroke-width="2" fill="none" opacity=".5"/><circle cx="26" cy="31" r="4" fill="#14202a"/></svg>`;
+}
+function drawScene(){
+  const A=AREAS[G.area],deep=G.area===3,boat=G.area>=2;
+  $('scene').innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${A.sky[0]}"/><stop offset="1" stop-color="${A.sky[1]}"/></linearGradient><linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${A.water[0]}"/><stop offset="1" stop-color="${A.water[1]}"/></linearGradient><radialGradient id="rb"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ff6"/><stop offset=".55" stop-color="#6f6"/><stop offset=".75" stop-color="#6cf"/><stop offset="1" stop-color="#f6f"/></radialGradient></defs>
+  <rect width="400" height="250" fill="url(#sky)"/>
+  ${deep?'<circle cx="300" cy="40" r="1.5" fill="#fff"/><circle cx="200" cy="25" r="1" fill="#fff"/><circle cx="350" cy="60" r="1" fill="#fff"/>':'<circle cx="330" cy="40" r="22" fill="#fff6c8" opacity=".8"/>'}
+  ${G.area===1?'<path d="M180 95 Q220 70 260 95 Z M230 95 Q280 60 330 95Z" fill="#6aa87a" opacity=".7"/>':''}
+  ${G.area===2?'<path d="M300 92 l14 -24 v24z" fill="#ff7a59"/>':''}
+  <rect y="95" width="400" height="155" fill="url(#wat)"/>
+  <path d="M0 95 Q50 90 100 95 T200 95 T300 95 T400 95" stroke="#ffffff55" stroke-width="2" fill="none"/>
+  ${deep?'<circle cx="60" cy="200" r="2" fill="#9cf"/><circle cx="320" cy="170" r="2" fill="#9cf"/><circle cx="200" cy="230" r="1.5" fill="#9cf"/><circle cx="360" cy="225" r="6" fill="#ffd23f" opacity=".5"><animate attributeName="opacity" values=".1;.6;.1" dur="2.5s" repeatCount="indefinite"/></circle>':''}
+  ${boat?'<path d="M10 118 H150 L135 142 H25Z" fill="#ff7a59"/><path d="M10 118 H150 L148 124 H12Z" fill="#ffd9a8"/>':`<path d="M0 80 Q40 70 90 82 L120 250 H0Z" fill="${A.land}"/>`}
+  <g transform="translate(${boat?40:28} ${boat?60:40})">
+    <ellipse cx="30" cy="46" rx="26" ry="22" fill="#ffb85c"/><circle cx="30" cy="20" r="20" fill="#ffb85c"/>
+    <path d="M14 8 L10 -10 L26 2Z M46 8 L50 -10 L34 2Z" fill="#ffb85c"/><path d="M16 4 L14 -4 L22 2Z M44 4 L46 -4 L38 2Z" fill="#ffd9c0"/>
+    <path d="M20 4 h6 M34 4 h6 M27 0 h6" stroke="#e08a2a" stroke-width="3"/>
+    <circle cx="23" cy="20" r="3" fill="#3b1f2b"/><circle cx="37" cy="20" r="3" fill="#3b1f2b"/>
+    <path d="M27 27 Q30 30 33 27" stroke="#3b1f2b" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M8 36 Q30 44 52 36 L50 42 Q30 50 10 42Z" fill="#ff7a59"/>
+  </g>
+  <path id="rod" d="" stroke="#5a3a1f" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path id="lineP" d="" stroke="#fdf3e1" stroke-width="1.3" fill="none"/>
+  <g id="shadow" opacity="0"><ellipse rx="26" ry="9" fill="#000" opacity=".35"/></g>
+  <g id="splash"></g>
+  <g id="bob" opacity="0"><ellipse cx="0" cy="0" rx="5" ry="8" fill="#fff"/><path d="M-5 -1 A5 8 0 0 1 5 -1Z" fill="#ff4d4d"/><rect x="-1" y="-14" width="2" height="7" fill="#ff4d4d"/></g>
+  <text id="excl" x="0" y="0" font-size="30" fill="#ffe14d" stroke="#3b1f2b" stroke-width="2" font-family="Jua" opacity="0">!</text>`;
+  setRod(0);
+}
+function setRod(bend){
+  const b=G.area>=2?{x:85,y:104}:{x:72,y:84};
+  const tip={x:b.x+70-bend*8,y:b.y-60+bend*34};
+  $('rod').setAttribute('d',`M${b.x} ${b.y} Q${b.x+40} ${b.y-50+bend*16} ${tip.x} ${tip.y}`);
+  F.tip=tip;
+}
+function setBob(x,y,show=true){const b=$('bob');b.setAttribute('transform',`translate(${x} ${y})`);b.setAttribute('opacity',show?1:0);
+  $('lineP').setAttribute('d',show?`M${F.tip.x} ${F.tip.y} Q${(F.tip.x+x)/2} ${Math.max(F.tip.y,y)-6} ${x} ${y-10}`:'')}
+function splash(x,y,tier){
+  const c=tier==null?'#ffffff':TIER[tier].c==='rainbow'?'url(#rb)':TIER[tier].c;
+  const n=tier==null?8:10+tier*4;let h='';
+  for(let i=0;i<n;i++){const a=Math.PI+Math.PI*i/(n-1),r=(26+Math.random()*16)*(1+(tier||0)*.15),ex=x+Math.cos(a)*r,ey=y+Math.sin(a)*r;h+=`<circle cx="${ex}" cy="${ey}" r="${4+Math.random()*4}" fill="${c}"><animate attributeName="cy" from="${y}" to="${ey}" dur=".45s" fill="freeze"/><animate attributeName="opacity" from="1" to="0" begin=".3s" dur=".9s" fill="freeze"/></circle>`}
+  h+=`<ellipse cx="${x}" cy="${y}" rx="10" ry="4" fill="none" stroke="${c}" stroke-width="3"><animate attributeName="rx" from="10" to="${60+(tier||0)*15}" dur="1s" fill="freeze"/><animate attributeName="ry" from="4" to="16" dur="1s" fill="freeze"/><animate attributeName="opacity" from="1" to="0" dur="1s" fill="freeze"/></ellipse>`;
+  $('splash').innerHTML=h;
+}
+function banner(t,tier){const b=$('banner');b.textContent=t;b.style.background=tier==null?'#fdf3e1':TIER[tier].c==='rainbow'?'linear-gradient(90deg,#ff8a8a,#ffe14d,#7fdc8f,#5cc8ff,#c77dff)':TIER[tier].c;b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}
+function flash(c){const f=$('flash');f.style.background=c;f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
+function shake(){const s=$('stage');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake')}
+const say=t=>$('msg').textContent=t;
+
+/* game flow */
 function newRun(){
-  S={day:1,coins:0,bucket:[],charms:[],castNo:0,last:null,glove:false,depth:'shallow',
-     wheels:{shallow:['anchovy','anchovy','anchovy','anchovy','mackerel','mackerel','mackerel','salmon','boot'],
-             deep:['mackerel','mackerel','salmon','salmon','tuna','koi','boot','boot','jelly','jelly','jelly']}};
-  startDay();
+  G={week:1,coins:0,area:0,unlocked:0,gear:{rod:0,line:0,bob:0,bait:0},relics:[],seen:{},firstHook:true,whisker:false,ended:false};
+  G.casts=castsMax();phase='idle';drawScene();render();
+  story('치즈의 낚시',STORY.intro,'낚시하러 가기',()=>say('던지기를 누르고, 찌가 크게 잠기며 "!"가 뜨면 탭하세요.'));
 }
-const has=k=>S.charms.includes(k);
-const maxCasts=()=>7+(has('ice')?1:0);
-function startDay(){S.ended=false;S.casts=maxCasts();S.castNo=0;S.bucket=[];S.last=null;S.glove=false;closeModal();render();say(`${S.day}일차 출항! 오늘 목표는 ${quota(S.day)}코인이에요.`)}
-
-function icon(id,w=60,h=40){
-  const f=FISH[id];
-  if(f.k==='boot')return `<svg viewBox="0 0 60 40" width="${w}" height="${h}"><path d="M20 4 H34 V24 H48 Q54 24 54 32 V36 H16 V24 Z" fill="${f.c}" stroke="#2a1a10" stroke-width="2"/><path d="M20 10 H34" stroke="#2a1a10" stroke-width="2"/></svg>`;
-  if(f.k==='jelly')return `<svg viewBox="0 0 60 40" width="${w}" height="${h}"><path d="M14 20 Q30 -6 46 20 Z" fill="${f.c}" stroke="#3b1f4b" stroke-width="2"/><path d="M19 20 q-3 8 2 16 M27 20 q-3 8 2 16 M35 20 q-3 8 2 16 M43 20 q-3 8 2 16" stroke="${f.c}" stroke-width="2.5" fill="none"/><circle cx="25" cy="14" r="2" fill="#3b1f4b"/><circle cx="35" cy="14" r="2" fill="#3b1f4b"/></svg>`;
-  const s=f.s;
-  return `<svg viewBox="0 0 60 40" width="${w}" height="${h}"><g transform="translate(30 20) scale(${s}) translate(-30 -20)"><path d="M44 20 L58 8 V32 Z" fill="${f.c}" stroke="#14202a" stroke-width="2"/><ellipse cx="26" cy="20" rx="22" ry="${id==='anchovy'?7:id==='tuna'?13:11}" fill="${f.c}" stroke="#14202a" stroke-width="2"/>${id==='mackerel'?'<path d="M16 14 l4 -3 M24 14 l4 -3 M32 14 l4 -3" stroke="#14202a" stroke-width="1.5"/>':''}${id==='koi'?'<path d="M10 4 l2 4 l4 1 l-4 1 l-2 4 l-2 -4 l-4 -1 l4 -1z" fill="#fff6c8"/>':''}<circle cx="13" cy="18" r="2.6" fill="#14202a"/></g></svg>`;
+function act(){
+  if(phase==='idle'){if(G.casts>0)castLine()}
+  else if(phase==='wait')early();
+  else if(phase==='bite')hook();
+  else if(phase==='result')closeCard();
 }
-function drawWheel(){
-  const w=S.wheels[S.depth],n=w.length,a=360/n;
-  let h='';
-  w.forEach((id,i)=>{
-    const a0=(i*a-90-a/2)*Math.PI/180,a1=((i+1)*a-90-a/2)*Math.PI/180;
-    const x0=200+190*Math.cos(a0),y0=200+190*Math.sin(a0),x1=200+190*Math.cos(a1),y1=200+190*Math.sin(a1);
-    h+=`<path d="M200 200 L${x0} ${y0} A190 190 0 ${a>180?1:0} 1 ${x1} ${y1}Z" fill="${SEG[id]}" stroke="#0a2632" stroke-width="3"/>`;
-    h+=`<g transform="rotate(${i*a} 200 200)"><g transform="translate(176 ${n>12?36:30})">${icon(id,48,32)}</g><text x="200" y="${n>12?82:84}" text-anchor="middle" font-size="${n>12?12:14}" fill="#fdf3e1" font-family="Jua">${FISH[id].n}</text></g>`;
-  });
-  h+='<circle cx="200" cy="200" r="190" fill="none" stroke="#3b1f2b" stroke-width="6"/>';
-  $('rot').innerHTML=h;
+function castLine(){
+  G.casts--;phase='wait';sfx.cast();setRod(0);
+  F.bx=230+Math.random()*120;F.by=150+Math.random()*50;
+  const now=performance.now();
+  F.biteAt=now+1300+Math.random()*2600;
+  F.nibbles=[];const k=Math.floor(Math.random()*3);for(let i=0;i<k;i++)F.nibbles.push(now+600+Math.random()*(F.biteAt-now-900));
+  F.nibbles.sort((a,b)=>a-b);
+  splash(F.bx,F.by,null);
+  render();say('기다려요… 살짝 톡톡은 속임수예요!');
 }
-function value(id){
-  let v=FISH[id].v;
-  if(id==='boot'&&has('net'))v=5;
-  if(id==='mackerel'&&has('bell'))v+=4;
-  if(id==='anchovy'&&has('map'))v+=3;
-  if(id==='salmon'&&has('chef'))v*=2;
-  if(id==='koi'&&has('hook'))v*=2;
-  const bonus=[];
-  if(FISH[id].k==='fish'&&id===S.last&&has('regular')){v+=6;bonus.push('단골 +6')}
-  if(FISH[id].k==='fish'&&has('paw')&&S.castNo%3===0){v*=2;bonus.push('발바닥 2배')}
-  return {v,bonus};
+function early(){phase='idle';sfx.snap();setBob(0,0,false);say('앗, 너무 일찍 챘어요. 물고기가 도망갔어요.');banner('너무 빨라요!',null);afterCast()}
+function rollTier(){
+  if(G.area===3&&Math.random()<.1)return 4;
+  const b=G.gear.bait;
+  const w=[55-7*b,27+b,12+2.5*b,5+2.2*b,(1+b)*(has('bell')?2:1)];
+  if(has('compass')&&G.firstHook){w[0]=0;w[1]=0}
+  const s=w.reduce((a,x)=>a+x,0);let r=Math.random()*s;for(let i=0;i<5;i++){if((r-=w[i])<0)return i}return 0;
 }
-function cast(){
-  if(spinning||S.casts<=0)return;
-  spinning=true;S.casts--;S.castNo++;render();
-  const w=S.wheels[S.depth],n=w.length,a=360/n,i=Math.floor(Math.random()*n);
-  const jitter=(Math.random()-.5)*a*.7;
-  const target=360-(i*a)+jitter;
-  const cur=((rot%360)+360)%360;
-  rot+=5*360+((target-cur+360)%360);
-  $('rot').style.transform=`rotate(${rot}deg)`;
-  const ms=matchMedia('(prefers-reduced-motion: reduce)').matches?300:2350;
-  setTimeout(()=>{land(w[i]);spinning=false;render();if(S.casts<=0)setTimeout(endDay,700)},ms);
+function hook(){
+  $('excl').setAttribute('opacity',0);
+  const chest=Math.random()<.06,tier=chest?2:rollTier();G.firstHook=false;
+  F.tier=tier;F.chest=chest;F.fish=chest?['chest']:AREAS[G.area].fish[tier];
+  F.str=(1+tier*.35)*(1.6**G.area)*(chest?1.2:1);
+  F.prog=has('net')?40:20;F.ten=0;F.hold=false;F.thrash=0;F.nextThrash=performance.now()+2000+Math.random()*900;
+  phase='reveal';
+  splash(F.bx,F.by,tier);sfx.tier(tier);
+  if(chest){banner('반짝이는 무언가가 걸렸다!',4);flash('#fff6c8')}
+  else{banner(`${TIER[tier].n} 물보라!`,tier);if(tier>=3){flash(tier===4?'#ffffff':'#ffd23f');shake()}}
+  say(chest?'뭔가 무거운 게 걸렸어요… 상자일까요?':`${TIER[tier].n} 등급이에요! 버튼을 꾹 눌러 감고, 텐션이 빨개지면 손을 떼세요.`);
+  render();
+  setTimeout(()=>{phase='reel';$('meters').classList.add('on');$('shadow').setAttribute('opacity',1);render()},tier>=3?1300:800);
 }
-function land(id){
-  const f=FISH[id];
-  if(f.k==='jelly'){
-    S.last=null;
-    if(has('glove')&&!S.glove){S.glove=true;say('해파리! 고무장갑 덕분에 무사해요.');pop('막았다!',true);return}
-    if(!S.bucket.length){say('해파리에 쏘였지만 바구니가 비어서 잃은 게 없어요.');pop('찌릿!',true);return}
-    let bi=0;S.bucket.forEach((b,j)=>{if(b.v>S.bucket[bi].v)bi=j});
-    const lost=S.bucket.splice(bi,1)[0];
-    say(`찌릿! 해파리에 쏘여서 ${FISH[lost.id].n}(${lost.v})를 놓쳤어요.`);pop(`-${lost.v}`,true);return;
+function reelTick(dt,now){
+  const r=ROD[G.gear.rod]/F.str,L=LINE[G.gear.line]*(has('shell')?1.33:1);
+  if(now>F.nextThrash){F.thrash=now+450+Math.random()*350;F.nextThrash=now+1100+Math.random()*1300;shake()}
+  const th=now<F.thrash;
+  if(F.hold){F.prog+=34*Math.min(r,2.2)*dt;F.ten+=(38/Math.max(r,.35)/L+(th?75/L:0))*dt}
+  else{F.ten-=75*dt;F.prog-=(5+2.4*Math.min(F.str,4))*dt}
+  F.ten=Math.max(0,F.ten);
+  if(F.ten>=100){
+    if(has('whisker')&&!G.whisker){G.whisker=true;F.ten=60;banner('질긴 수염이 버텼다!',2)}
+    else return lose(`줄이 끊어졌어요! ${F.chest?'상자':TIER[F.tier].n+' 물고기'}를 놓쳤어요.`);
   }
-  const {v,bonus}=value(id);
-  S.bucket.push({id,v,fresh:true});
-  S.last=f.k==='fish'?id:null;
-  say(`${f.n}를 낚았어요! +${v}${bonus.length?' ('+bonus.join(', ')+')':''}${id==='koi'?' 대박!':''}`);
-  pop(`+${v}`,v===0);
+  if(F.prog<=0)return lose('물고기가 도망갔어요. 너무 오래 쉬었어요.');
+  if(F.prog>=100)return land();
+  const t=now/1000,sx=F.bx-(F.prog/100)*(F.bx-150)+Math.sin(t*(th?18:5))*(th?10:4),sy=F.by+Math.cos(t*3)*4;
+  $('shadow').setAttribute('transform',`translate(${sx} ${sy+6})`);
+  setRod(Math.min(1,F.ten/100));setBob(sx,sy-4);
+  $('mProg').firstElementChild.style.width=F.prog+'%';
+  $('mTen').firstElementChild.style.width=Math.min(100,F.ten)+'%';
+  $('mTen').classList.toggle('hot',F.ten>70);
+  if(F.hold&&Math.random()<dt*14)sfx.click();
 }
-function pop(t,bad){const e=document.createElement('div');e.className='float'+(bad?' bad':'');e.textContent=t;$('wbox').append(e);setTimeout(()=>e.remove(),1200)}
-function say(t){$('msg').textContent=t}
-const haul=()=>S.bucket.reduce((s,b)=>s+b.v,0);
-
-function endDay(){
-  if(spinning||S.ended)return;S.ended=true;
-  const q=quota(S.day),base=haul();
-  let sale=base,rows=[[`바구니 (${S.bucket.length}마리)`,base]];
-  if(has('flag')&&S.bucket.length>=5){sale=Math.floor(base*1.5);rows.push(['만선 깃발 1.5배',sale-base])}
-  if(has('calico')&&S.casts>0)rows.push([`얼룩이 친구 (남은 ${S.casts}회)`,S.casts*6]),sale+=S.casts*6;
-  rows.unshift(['어제까지 모은 코인',S.coins]);
-  const total=S.coins+sale;
-  if(total<q){
-    let best=0;try{best=+localStorage.getItem('nyangBest')||0;if(S.day-1>best)localStorage.setItem('nyangBest',S.day-1)}catch(e){}
-    modal(`<h2>${S.day}일차, 납품 실패</h2><div class="rows">${rows.map(r=>`<div><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}<div class="tot"><span>합계 / 목표</span><span>${total} / ${q}</span></div></div><p>${q-total}코인이 모자랐어요. ${S.day-1}일을 버텼어요.</p><div class="row"><span class="note">다음 판엔 다른 부적 조합을 시도해 보세요.</span><button class="go" id="again">다시 하기</button></div>`);
-    $('again').onclick=newRun;return;
+function stopReel(){$('meters').classList.remove('on');$('shadow').setAttribute('opacity',0);setRod(0);setBob(0,0,false);F.hold=false}
+function lose(t){stopReel();phase='idle';sfx.snap();say(t);banner('놓쳤다…',null);afterCast()}
+function land(){
+  stopReel();sfx.got();
+  if(F.chest){phase='chest';return chestPick()}
+  const [name,color,mn,mx]=F.fish;
+  const u=Math.random()**1.7,size=Math.round(mn+(mx-mn)*u),key=G.area+':'+name;
+  const isRec=mx>0&&size>(records[key]||0);
+  if(isRec){records[key]=size;try{localStorage.setItem('nyangRec2',JSON.stringify(records))}catch(e){}}
+  let v=Math.round(TIER[F.tier].v*AREAS[G.area].mult*(.7+.9*u));
+  if(has('paw'))v=Math.round(v*1.2);
+  if(has('clam')&&isRec)v*=2;
+  G.coins+=v;G.seen[key]=true;
+  const tc=TIER[F.tier].c==='rainbow'?'#ffe14d':TIER[F.tier].c;
+  $('cardIn').style.borderColor=tc;
+  $('cardIn').innerHTML=`<p class="note" style="margin:0;color:${tc};font-size:16px">${TIER[F.tier].n}</p>${fishSVG(name,color,F.tier,200,116)}<h3>${name}</h3>${mx?`<div class="size">${size} cm</div>`:''}${isRec?'<span class="rec">신기록!</span>':''}<div class="val">+${v} 코인</div><p class="note" style="margin:6px 0 0">탭해서 계속</p>`;
+  $('card').classList.add('on');phase='result';
+  if(F.tier>=3)flash('#ffd23f');
+  say(`${name}${mx?' '+size+'cm':''}를 낚았어요! +${v}코인`);
+  render();
+  if(name==='아빠의 등불'){phase='end';setTimeout(()=>{$('card').classList.remove('on');win()},1800)}
+}
+function chestPick(){
+  const opts=Object.keys(RELICS).filter(k=>!has(k)).sort(()=>Math.random()-.5).slice(0,3);
+  if(!opts.length){const c=50*AREAS[G.area].mult;G.coins+=c;say(`상자에 코인이 가득! +${c}`);phase='idle';afterCast();return}
+  modal(`<h2>유물 상자를 열었어요!</h2><p>하나를 골라 가져가세요. 계속 효과가 있어요.</p><div class="pick">${opts.map(k=>`<button data-k="${k}"><b>${RELICS[k].n}</b>${RELICS[k].d}</button>`).join('')}</div>`);
+  document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{G.relics.push(b.dataset.k);closeModal();say(`${RELICS[b.dataset.k].n}를 얻었어요!`);phase='idle';afterCast()});
+}
+function closeCard(){$('card').classList.remove('on');if(phase==='result'){phase='idle';afterCast()}}
+function afterCast(){render();if(G.casts<=0&&phase==='idle')setTimeout(endWeek,600)}
+function endWeek(){
+  if(G.ended)return;G.ended=true;
+  const r=rentOf(G.week);
+  if(G.coins<r){
+    try{const best=+localStorage.getItem('nyangBest2')||0;if(G.week-1>best)localStorage.setItem('nyangBest2',G.week-1)}catch(e){}
+    modal(`<h2>${G.week}주차, 집세를 못 냈어요</h2><p class="story">${STORY.over}</p><div class="rows"><div><span>가진 코인 / 집세</span><span>${G.coins} / ${r}</span></div><div><span>버틴 기간</span><span>${G.week-1}주</span></div></div><div class="row"><span class="note">장비 업그레이드와 낚시터 선택이 열쇠예요.</span><button class="go" id="again">처음부터</button></div>`);
+    $('again').onclick=()=>{closeModal();newRun()};return;
   }
-  let left=total-q,interest=0;
-  if(has('piggy')){interest=Math.min(10,Math.floor(left/5));left+=interest}
-  S.coins=left;
-  rows.push(['납품',-q]);if(interest)rows.push(['저금통 이자',interest]);
-  const win=S.day===QUOTA.length;
-  modal(`<h2>${win?'8일 완주! 축하해요':S.day+'일차 납품 성공'}</h2><div class="rows">${rows.map(r=>`<div><span>${r[0]}</span><span>${r[1]>0?'+':''}${r[1]}</span></div>`).join('')}<div class="tot"><span>남은 코인</span><span>${S.coins}</span></div></div>${win?'<p>프로토타입 목표 달성이에요. 계속하면 끝없는 모드로 목표가 더 커져요.</p>':''}<div class="row"><span class="note">내일 목표: ${quota(S.day+1)}코인</span><button class="go" id="toShop">상점으로</button></div>`);
-  $('toShop').onclick=()=>{S.day++;S.offer=null;S.reroll=2;shop()};
-}
-function rollOffer(){
-  const ck=Object.keys(CHARMS).filter(k=>!has(k)).sort(()=>Math.random()-.5).slice(0,3).map(k=>({t:'charm',k,...CHARMS[k]}));
-  const bs=[...BAITS].sort(()=>Math.random()-.5).slice(0,2).map(b=>({t:'bait',...b}));
-  S.offer=[...ck,...bs];
+  G.coins-=r;
+  modal(`<h2>${G.week}주차 집세 납부</h2><p>뚱냥 사장: "흠, 이번 주도 냈군냥. 다음 주는 <b style="color:var(--sand);font-weight:400">${rentOf(G.week+1)}</b>코인이다냥."</p><div class="rows"><div><span>집세</span><span>-${r}</span></div><div class="tot"><span>남은 코인</span><span>${G.coins}</span></div></div><div class="row"><span class="note">${SIB[Math.floor(Math.random()*SIB.length)]}</span><button class="go" id="toShop">낚시 가게로</button></div>`);
+  $('toShop').onclick=()=>{G.week++;shop()};
 }
 function shop(){
-  if(!S.offer)rollOffer();
-  const wheelTxt=w=>{const c={};S.wheels[w].forEach(id=>c[id]=(c[id]||0)+1);return Object.entries(c).map(([id,x])=>`<span>${FISH[id].n} ${x}</span>`).join('')};
-  modal(`<h2>항구 상점</h2><div class="row"><span>보유 코인 <b style="color:var(--sand);font-weight:400;font-size:24px">${S.coins}</b></span><span class="note">부적 ${S.charms.length}/${MAXCHARM}칸</span></div>
-  <div class="shop">${S.offer.map((o,i)=>`<div class="item"><span class="kind">${o.t==='charm'?'부적 (계속 효과)':'미끼 (휠을 바꿈)'}</span><b>${o.n}</b><p>${o.d}</p><button data-i="${i}" ${o.sold||S.coins<o.p||(o.t==='charm'&&S.charms.length>=MAXCHARM)||(o.rm&&!S.wheels[o.w].includes(o.rm))?'disabled':''}>${o.sold?'구매함':o.p+'코인'}</button></div>`).join('')}</div>
-  <p class="note">얕은 물 휠</p><div class="mini">${wheelTxt('shallow')}</div><p class="note">깊은 물 휠</p><div class="mini">${wheelTxt('deep')}</div>
-  <div class="row"><button class="ghost" id="reroll" ${S.coins<S.reroll?'disabled':''}>새로고침 ${S.reroll}코인</button><button class="go" id="sail">${S.day}일차 출항 (목표 ${quota(S.day)})</button></div>`);
-  document.querySelectorAll('.item button').forEach(b=>b.onclick=()=>buy(+b.dataset.i));
-  $('reroll').onclick=()=>{S.coins-=S.reroll;S.reroll++;rollOffer();shop()};
-  $('sail').onclick=startDay;
+  const it=[];
+  for(const k in GEAR){const g=GEAR[k],l=G.gear[k];if(l<g.price.length)it.push({k,kind:g.n+' 업그레이드',n:g.lv[l+1],d:`${g.d} 향상 (지금: ${g.lv[l]})`,p:g.price[l]})}
+  const nx=G.unlocked+1;
+  if(nx<AREAS.length)it.push({k:'area',kind:'새 낚시터',n:AREAS[nx].n+' 진출',d:`물고기 가치 ${AREAS[nx].mult}배. 대신 힘이 세요.`,p:AREAS[nx].price,ticket:true});
+  modal(`<h2>낚시 가게</h2><div class="row" style="margin:0"><span>코인 <b style="color:var(--sand);font-weight:400;font-size:24px">${G.coins}</b></span><span class="note">이번 주 집세 ${rentOf(G.week)}</span></div>
+  <div class="shop">${it.map((o,i)=>`<div class="item${o.ticket?' ticket':''}"><span class="kind">${o.kind}</span><b>${o.n}</b><p>${o.d}</p><button data-i="${i}" ${G.coins<o.p?'disabled':''}>${o.p}코인</button></div>`).join('')}</div>
+  <div class="row"><span class="note">돈을 다 쓰면 이번 주 집세가 위험할 수 있어요.</span><button class="go" id="sail">${G.week}주차 시작</button></div>`);
+  document.querySelectorAll('.item button').forEach(b=>b.onclick=()=>{
+    const o=it[+b.dataset.i];if(G.coins<o.p)return;G.coins-=o.p;
+    if(o.k==='area'){G.unlocked++;G.area=G.unlocked;drawScene();render();story(AREAS[G.area].n,STORY[G.area],'가게로 돌아가기',shop);return}
+    G.gear[o.k]++;render();shop();
+  });
+  $('sail').onclick=()=>{closeModal();G.ended=false;G.casts=castsMax();G.firstHook=true;G.whisker=false;phase='idle';render();say(`${G.week}주차 시작! 이번 주 집세는 ${rentOf(G.week)}코인이에요.`)};
 }
-function buy(i){
-  const o=S.offer[i];if(o.sold||S.coins<o.p)return;
-  S.coins-=o.p;o.sold=true;
-  if(o.t==='charm')S.charms.push(o.k);
-  else{const w=S.wheels[o.w];if(o.add)for(let j=0;j<(o.x||1);j++)w.push(o.add);if(o.rm){const k=w.indexOf(o.rm);if(k>=0)w.splice(k,1)}}
-  shop();
+function win(){
+  try{localStorage.setItem('nyangWin2',G.week)}catch(e){}
+  story('아빠를 찾았어요!',STORY.end+`<br><br><em>${G.week}주 만에 클리어</em>`,'처음부터 다시',newRun);
 }
+function story(t,h,btn,cb){modal(`<h2>${t}</h2><p class="story">${h}</p><div class="row"><span></span><button class="go" id="stOk">${btn}</button></div>`);$('stOk').onclick=()=>{closeModal();cb&&cb()}}
 function modal(h){$('panel').innerHTML=h;$('modal').classList.add('on');const b=$('panel').querySelector('.go');if(b)b.focus()}
 function closeModal(){$('modal').classList.remove('on');render()}
 
 function render(){
-  const q=quota(S.day),h=haul();
-  $('sDay').textContent=`${S.day}일차`;
-  $('sCasts').textContent=`${S.casts} / ${maxCasts()}`;
-  $('sHaul').textContent=`${h} / ${S.coins}`;
-  $('sGoal').textContent=q;
-  $('sBar').style.width=Math.min(100,(h+S.coins)/q*100)+'%';
-  $('tShallow').setAttribute('aria-pressed',S.depth==='shallow');
-  $('tDeep').setAttribute('aria-pressed',S.depth==='deep');
-  $('cast').disabled=spinning||S.casts<=0;$('end').disabled=spinning;
-  $('tShallow').disabled=$('tDeep').disabled=spinning;
-  $('bucket').innerHTML=S.bucket.length?S.bucket.map(b=>`<span class="fishchip${b.fresh?' pop':''}">${icon(b.id,40,28)}${FISH[b.id].n} ${b.v}</span>`).join(''):'<span class="note" style="padding:8px">아직 비어 있어요</span>';
-  S.bucket.forEach(b=>b.fresh=false);
-  const c=S.charms.map(k=>`<div class="charm"><b>${CHARMS[k].n}</b>${CHARMS[k].d}</div>`);
-  while(c.length<MAXCHARM)c.push('<div class="charm empty">빈 칸</div>');
-  $('charms').innerHTML=c.join('');$('slotNote').textContent=`${S.charms.length}/${MAXCHARM}`;
-  $('prices').innerHTML=Object.keys(FISH).map(id=>{const v=id==='jelly'?'위험':value(id).v;return `<span>${FISH[id].n} ${v}</span>`}).join('');
-  let best=0;try{best=+localStorage.getItem('nyangBest')||0}catch(e){}
-  $('best').textContent=best?`최고 기록 ${best}일`:'';
+  $('sWeek').textContent=G.week+'주';
+  $('sCasts').textContent=`${G.casts} / ${castsMax()}`;
+  $('sCoins').textContent=G.coins;
+  $('sRent').textContent=rentOf(G.week);
+  const a=$('act');a.className='';
+  a.textContent={idle:G.casts>0?'던지기':'한 주 끝!',wait:'기다리는 중…',bite:'지금! 탭!',reveal:'두근두근…',reel:F.hold?'감는 중!':'꾹 눌러서 감기',result:'계속',chest:'상자 여는 중',end:'…!'}[phase];
+  if(phase==='bite')a.classList.add('hook');if(phase==='reel')a.classList.add('reel');
+  a.disabled=phase==='reveal'||phase==='chest'||phase==='end'||(phase==='idle'&&G.casts<=0);
+  $('areas').innerHTML=AREAS.slice(0,G.unlocked+1).map((A,i)=>`<button data-a="${i}" aria-pressed="${i===G.area}">${A.n}</button>`).join('');
+  document.querySelectorAll('#areas button').forEach(b=>b.onclick=()=>{if(phase!=='idle')return;G.area=+b.dataset.a;drawScene();render()});
+  $('areaNote').textContent=`물고기 가치 ${AREAS[G.area].mult}배 · 가게에서 다음 낚시터를 열 수 있어요`;
+  $('gear').innerHTML=Object.keys(GEAR).map(k=>`<div><b>${GEAR[k].lv[G.gear[k]]}</b>${GEAR[k].n} · ${GEAR[k].d}</div>`).join('');
+  $('relics').innerHTML=G.relics.length?G.relics.map(k=>`<div class="relic"><b>${RELICS[k].n}</b>${RELICS[k].d}</div>`).join(''):'<span class="note">물속에서 반짝이는 상자를 낚으면 유물을 얻어요</span>';
+  const A=AREAS[G.area];
+  $('dex').innerHTML=A.fish.map((f,i)=>{const k=G.area+':'+f[0],s=G.seen[k];return `<span class="${s?'':'no'}" style="border-bottom:3px solid ${TIER[i].c==='rainbow'?'#ffe14d':TIER[i].c}">${s?f[0]:'???'}${records[k]?'<br>'+records[k]+'cm':''}</span>`}).join('');
+  $('dexNote').textContent=A.n;
 }
-function setDepth(d){if(spinning)return;S.depth=d;rot=0;$('rot').style.transition='none';$('rot').style.transform='rotate(0deg)';$('rot').getBoundingClientRect();$('rot').style.transition='';drawWheel();render()}
-$('tShallow').onclick=()=>setDepth('shallow');
-$('tDeep').onclick=()=>setDepth('deep');
-$('cast').onclick=cast;
-$('end').onclick=()=>{if(!spinning)endDay()};
-document.addEventListener('keydown',e=>{if(e.key===' '&&!$('modal').classList.contains('on')&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();cast()}});
-newRun();drawWheel();
+function loop(ts){
+  const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+  if(phase==='wait'){
+    let dip=Math.sin(ts/300)*1.5;
+    if(F.nibbles.length&&ts>=F.nibbles[0]){if(ts<F.nibbles[0]+180)dip+=5;else{F.nibbles.shift();sfx.nib()}}
+    if(ts>=F.biteAt){phase='bite';F.winEnd=ts+(BOB[G.gear.bob]+(has('eye')?.25:0))*1000;sfx.bite();render()}
+    setBob(F.bx,F.by+dip);
+  }else if(phase==='bite'){
+    setBob(F.bx,F.by+14+Math.sin(ts/40)*3);
+    $('excl').setAttribute('x',F.bx-6);$('excl').setAttribute('y',F.by-24);$('excl').setAttribute('opacity',1);
+    if(ts>F.winEnd){$('excl').setAttribute('opacity',0);phase='idle';setBob(0,0,false);sfx.snap();say('너무 늦었어요. 미끼만 먹고 도망갔어요.');banner('놓쳤다…',null);afterCast()}
+  }else if(phase==='reel')reelTick(dt,ts);
+  requestAnimationFrame(loop);
+}
+const modalOn=()=>$('modal').classList.contains('on');
+function down(e){if(modalOn())return;if(phase==='reel'){F.hold=true;render()}else act()}
+function up(){if(phase==='reel'&&F.hold){F.hold=false;render()}}
+$('act').addEventListener('pointerdown',e=>{e.preventDefault();down(e)});
+$('act').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();down(e)}});
+$('act').addEventListener('keyup',e=>{if(e.key==='Enter')up()});
+window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+$('stage').addEventListener('pointerdown',e=>{if(phase==='result')closeCard();else if(phase==='reel'||phase==='bite'||phase==='wait'){e.preventDefault();down(e)}});
+document.addEventListener('keydown',e=>{if(e.code!=='Space'||e.repeat||modalOn())return;e.preventDefault();down(e)});
+document.addEventListener('keyup',e=>{if(e.code==='Space')up()});
+$('act').addEventListener('contextmenu',e=>e.preventDefault());
+newRun();requestAnimationFrame(loop);
 }
 </script>
 </body>
