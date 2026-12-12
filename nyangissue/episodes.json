@@ -230,5 +230,33 @@
   ],
   "voice": "elevenlabs_v4 Hana/Evan",
   "length_s": 59.0
+ },
+ {
+  "date": "2026-12-13",
+  "title": "부자 나라 스위스, 왜 10명 중 6명이 세입자일까?",
+  "type": "해외 상식 (Swiss renters: 20% deposit, 5% stress test, 1/3 income, Eigenmietwert abolished 2025 57.7%)",
+  "format": "해외 상식 v1, Kakao chat-first, cute style",
+  "hook": "부자 나라 스위스 / 왜 집을 안 살까? (question bubble at 0 s)",
+  "url": "https://youtube.com/shorts/gVr3GmQnM9U",
+  "publishAt": "2026-12-13 12:00 KST",
+  "credits": 2.3,
+  "thumbnail": "black",
+  "pixabay": [
+   114594,
+   7128,
+   49280,
+   280850,
+   44509,
+   180386
+  ],
+  "voice": "elevenlabs_v4 Hana/Evan",
+  "length_s": 39.7,
+  "sources": [
+   "lenews.ch 2026-09-04 (FSO 35.7%)",
+   "Eurostat via tradingeconomics (42%)",
+   "swissinfo mortgages (20%/5%/1/3)",
+   "cash.ch 57.73%",
+   "blick.ch 91 years, 2028 earliest"
+  ]
  }
 ]

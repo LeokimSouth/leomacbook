@@ -55,6 +55,8 @@ A scheduled Claude session follows this file end to end. No step waits for 레�
 
 ## Learnings
 - (12-07) ep2 plain "is this cheating?" story judged boring by 레오: need twist/absurd stories and a sassy narrator.
+- (12-13 weekly) Views stall at ~700–1,250 per Short; 99% from the Shorts feed; average viewed 77–96% but stayed-to-watch only 37–50%. The first second is the bottleneck, so chat-first openings and 35–40 s length from now on.
+- (12-13) Jua lacks ①②③ and the middle dot "·" (render as □). Use "1)", commas, plain hyphens in chat text. sandbox_exec image_paths now returns frames directly: look at 4 frames before upload.
 
 ## Steps
 1. **Topic.** Run WebSearch on today's Korean buzz (entertainment, IT/AI, society, economy). Pick one that passes the rules and was not used before (see `episodes.json`).
