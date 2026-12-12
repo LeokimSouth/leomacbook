@@ -446,7 +446,11 @@ def frame(t):
     if t < HOOK_D:
         x = t / 0.18; sc = 1.35 - 0.35 * min(1, x) + (0.05 * math.sin(min(1, x) * math.pi))
         jx = (R.random() - 0.5) * 8 if t < 0.35 else 0
-        paste_scaled(fr, HOOK_BLOCK, W / 2 + jx, 640, sc)
+        if chat:  # chat-first opening: the hook question sits in the dark band under the chat, not over the bubbles
+            sc = min(sc, 1.12) * min(1, 1000 / HOOK_BLOCK.width)
+            paste_scaled(fr, HOOK_BLOCK, W / 2 + jx, CH_BOT + 96 + HOOK_BLOCK.height * sc / 2, sc)
+        else:
+            paste_scaled(fr, HOOK_BLOCK, W / 2 + jx, 640, sc)
     # card
     ca = s['t0'] + 0.1 + (s['t1'] - s['t0']) * s.get('card_at', 0)
     if s.get('card_im') is not None and t >= ca:

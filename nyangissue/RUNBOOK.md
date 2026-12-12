@@ -142,3 +142,11 @@ Choices offered: A (font + motion only), B (KakaoTalk re-enactment), C (cat webt
   - 99% of traffic comes from the Shorts feed.
   - v3 episodes are viewed 77–85% on average (mocha 82%, 애인 77%, 오빠 2억 79%); the old ep1 was 54%.
   - 365일 남편 had 96% but only 128 views, so reach is not explained by retention alone.
+
+## First second (12-13, from Studio "stayed to watch" data)
+- **Data.** In Studio, 레오 saw stayed-to-watch at 50.5% for mocha and 37.2% for 김과장. Half the feed swipes away before the story starts. Those who stay watch 77–85%. The opening frame is the bottleneck.
+- **Rule.**
+  - Segment 1 opens on the chat screen, and the most shocking message bubble is already visible at 0.0 s (`"chat": [[..., 0, name]]`).
+  - The hook question appears in the dark band under the chat (compose3 does this automatically when segment 1 is a chat).
+  - No b-roll in the first 3 s.
+- **Track.** Check stayed-to-watch with 레오 once a week (the API does not expose it). The target is 60%+.
