@@ -257,6 +257,33 @@
    "swissinfo mortgages (20%/5%/1/3)",
    "cash.ch 57.73%",
    "blick.ch 91 years, 2028 earliest"
-  ]
+  ],
+  "stats": {
+   "2026-12-14": {
+    "views": 1000,
+    "likes": 6
+   }
+  }
+ },
+ {
+  "date": "2026-12-14",
+  "title": "아버지가 남긴 밭 400평, 팔자는 아내가 나빠?",
+  "type": "Nate Pann ranking (inheritance: husband won't sell late father's field; wife cared for father)",
+  "format": "냥썰, Kakao chat-first, cute style, safe-zone layout (first)",
+  "hook": "아버지가 남긴 밭 400평 / 팔자는 아내가 나빠? + wife bubble at 0 s",
+  "url": "https://youtube.com/shorts/gMzaBrhur1Q",
+  "publishAt": "2026-12-14 12:00 KST",
+  "credits": 3.0,
+  "thumbnail": "bomb",
+  "pixabay": [
+   276648,
+   227919,
+   11283,
+   846,
+   276646
+  ],
+  "voice": "elevenlabs_v4 Hana/Evan",
+  "length_s": 41,
+  "source": "https://pann.nate.com/talk/375768783"
  }
 ]
