@@ -311,7 +311,7 @@ body,button,p,div,span,b{word-break:keep-all;overflow-wrap:break-word}
 #game .dc .sil svg{filter:brightness(0) opacity(.5)}
 #game .dc .sil em{position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);font:400 15px/15px 'Galmuri14',sans-serif;color:#f6e6c4;font-style:normal;text-shadow:1px 1px 0 #4a2c1a}
 #game .dc.no{background:#d9c3a0 repeating-linear-gradient(45deg,#d9c3a0 0 4px,#d2bb96 4px 8px)}
-#game .netbar{position:absolute;left:50%;top:70px;transform:translateX(-50%);width:250px;display:grid;grid-template-columns:1fr 40px;gap:0 4px;align-items:center;background:#2a1a10d9;border:2px solid #2a0f20;padding:3px 4px;z-index:5}
+#game .netbar{position:absolute;left:50%;top:70px;transform:translateX(-50%);width:262px;display:grid;grid-template-columns:1fr 40px 16px;gap:0 4px;align-items:center;background:#2a1a10d9;border:2px solid #2a0f20;padding:3px 4px;z-index:5}
 #game .nslots{display:flex;gap:2px}
 .nic{display:inline-block;width:22px;height:22px;border:1px solid #c98a4a;background-color:#fff4df22;image-rendering:auto;flex:none}
 .nic.e{border-style:dashed;border-color:#c98a4a88;background:none}
@@ -321,6 +321,12 @@ body,button,p,div,span,b{word-break:keep-all;overflow-wrap:break-word}
 #game #sellBtn{grid-column:2;grid-row:1/3;border-width:6px!important;padding:2px 0!important;font-size:11px!important;min-width:0}
 #game #sellBtn:disabled{opacity:.5}
 #game .nsell{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}#game .nsell .nic{width:40px;height:40px;border-width:2px;background-color:#1d5a70}
+#game #guideBtn{grid-column:3;grid-row:1/3;min-height:0;height:30px;padding:0!important;font:400 12px/12px 'Galmuri14',sans-serif;background:#ffc94d;color:#4a2c1a;border:2px solid #2a0f20}
+#game .gtab{width:100%;border-collapse:collapse;margin:4px 0;font:10px/13px 'Galmuri9',sans-serif}
+#game .gtab th{font:400 11px/14px 'Galmuri11',sans-serif;text-align:left;color:#c0561f;border-bottom:2px solid #d9bf8f;padding:2px 4px}
+#game .gtab td{border-bottom:1px dashed #d9bf8f;padding:2px 4px}#game .gtab td:last-child{text-align:right;color:#c0561f;white-space:nowrap}
+#game .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#game .gex{background:#fffaf0;border:2px dashed #d9bf8f;padding:5px 8px;font:10px/14px 'Galmuri9',sans-serif;margin:4px 0}
 @media(orientation:portrait) and (max-width:700px){#game::after{content:'가로로 돌리면 더 크게 보여요';position:absolute;left:0;right:0;top:-14px;text-align:center;font-size:9px;color:#bcd8dc}}
 </style>
 </head>
@@ -335,7 +341,7 @@ body,button,p,div,span,b{word-break:keep-all;overflow-wrap:break-word}
   <div class="hbtns"><button id="dexBtn" class="wbtn">도감</button><button id="bagBtn" class="wbtn">가방</button></div>
   <div class="combo" id="combo"></div>
   <div class="duelbar" id="duelbar"></div>
-  <div class="netbar" id="netbar"><div class="nslots" id="nslots"></div><div class="nhand" id="nhand"></div><button class="wbtn" id="sellBtn">팔기</button></div>
+  <div class="netbar" id="netbar"><div class="nslots" id="nslots"></div><div class="nhand" id="nhand"></div><button class="wbtn" id="sellBtn">팔기</button><button id="guideBtn" title="족보 설명서">?</button></div>
   <button class="go duelhud" id="duelHud">아빠에게 도전!</button>
   <div class="banner" id="banner"></div>
   <div class="betrow" id="betrow"></div>
@@ -882,13 +888,25 @@ function handsOf(net){
   const base=net.reduce((a,x)=>a+x.v,0),m=out.reduce((a,h)=>a*h[1],1);
   return {base,hands:out,mult:m,total:Math.round(base*m)};
 }
+function guide(back){
+  modal(`<h2>어망 족보 설명서</h2>
+  <p>낚은 물고기는 <b>어망</b>에 모여요. <b>팔기</b>를 누르면 <em style="font-style:normal;color:#c0561f">물고기 가치 합계 × 족보 배수</em>만큼 코인을 받아요. 족보는 <b>왼쪽 표에서 1개</b>, <b>오른쪽 표에서 1개</b>까지 붙고, 둘은 곱해져요.</p>
+  <div class="g2"><table class="gtab"><tr><th>① 같은 종 족보</th><th></th></tr>
+   <tr><td>원 페어: 같은 종 2마리</td><td>x1.5</td></tr><tr><td>투 페어: 2마리씩 두 종</td><td>x2</td></tr><tr><td>트리플: 같은 종 3마리</td><td>x3</td></tr><tr><td>풀하우스: 3마리 + 2마리</td><td>x4.5</td></tr><tr><td>포카드: 같은 종 4마리</td><td>x6</td></tr><tr><td>모둠회: 5마리 이상 전부 다른 종</td><td>x2</td></tr></table>
+  <table class="gtab"><tr><th>② 세트 족보</th><th></th></tr>
+   <tr><td>태그 세트: 같은 태그 3 / 4 / 5마리</td><td>x2 / x3 / x4</td></tr><tr><td>등급 사다리: 이어진 등급 3 / 4 / 5단</td><td>x2.5 / x5 / x12</td></tr><tr><td>만선: 같은 등급 5마리</td><td>x4</td></tr><tr><td>고물상 세트: 잡동사니 3개</td><td>x3</td></tr><tr><td>주인의 위엄: 보스가 들어 있음</td><td>x2</td></tr></table></div>
+  <div class="gex"><b>예시</b> · 피라미 2마리 + 송사리 1마리 (가치 합계 30)<br>원 페어 x1.5 · 세 마리 모두 '작은' 태그라 태그 세트 x2 → 30 × 1.5 × 2 = <b style="color:#c0561f">90코인</b></div>
+  <p class="note">태그: 작은 · 큰 · 긴 · 갑각류 · 연체 · 껍질 · 황금 (도감과 물고기 카드에 적혀 있어요). 등급: 일반 → 고급 → 희귀 → 영웅 → 전설. 잡동사니는 같은 종 족보에 안 들어가요.<br>어망이 가득 찬 상태로 또 낚으면 지금 어망이 자동으로 팔리고, 주말에도 집세 전에 자동으로 팔려요. 가게에서 어망을 8칸까지 늘릴 수 있어요.</p>
+  <div class="row"><span></span><button class="go" id="gOk">알겠어요</button></div>`);
+  $('gOk').onclick=()=>{if(back)back();else closeModal()};
+}
 function sellNet(cb,auto){
   const H=handsOf(G.net);if(!G.net.length){cb&&cb();return}
   G.coins+=H.total;const list=G.net.slice();G.net=[];render();
   if(auto){banner(`어망 판매 +${H.total}`,H.hands.length?3:null);say(`어망이 가득 차서 팔았어요. ${H.hands.map(h=>h[0]).join(' + ')||'족보 없음'} · +${H.total}코인`);return cb&&cb()}
   sfx.got();if(H.mult>=4){sfx.fan();flash('#ffd23f');shake()}
-  modal(`<h2>어망 판매</h2><div class="nsell">${list.map(x=>netIcon(x,40)).join('')}</div><div class="rows"><div><span>물고기 가치 합계</span><span>${H.base}</span></div>${H.hands.map(h=>`<div><span>${h[0]}</span><span style="color:#c0561f">x${h[1]}</span></div>`).join('')||'<div><span class="note">족보 없음 · 같은 종이나 같은 태그를 모아 보세요</span><span>x1</span></div>'}<div class="tot"><span>판매 금액</span><span>+${H.total}</span></div></div><div class="row"><span class="note">코인 ${G.coins}</span><button class="go" id="sellOk">좋아!</button></div>`);
-  $('sellOk').onclick=()=>{closeModal();cb&&cb()};
+  modal(`<h2>어망 판매</h2><div class="nsell">${list.map(x=>netIcon(x,40)).join('')}</div><div class="rows"><div><span>물고기 가치 합계</span><span>${H.base}</span></div>${H.hands.map(h=>`<div><span>${h[0]}</span><span style="color:#c0561f">x${h[1]}</span></div>`).join('')||'<div><span class="note">족보 없음 · 같은 종이나 같은 태그를 모아 보세요</span><span>x1</span></div>'}<div class="tot"><span>판매 금액</span><span>+${H.total}</span></div></div><div class="row"><span class="note">코인 ${G.coins}</span><span><button class="ghost" id="sellG">족보표</button> <button class="go" id="sellOk">좋아!</button></span></div>`);
+  const again=()=>{modal(sv);bindS()};const sv=$('panel').innerHTML;const bindS=()=>{$('sellG').onclick=()=>guide(again);$('sellOk').onclick=()=>{closeModal();cb&&cb()}};bindS();
 }
 function netIcon(x,sz=24){if(x.boss!=null&&x.boss!==false)return bossImg(x.boss,sz*1.6);const i=sprIdx(x.n);if(i==null)return `<i class="nic" style="width:${sz}px;height:${sz}px"></i>`;const q=sz/96;return `<i class="nic" title="${x.n} ${x.v}" style="width:${sz}px;height:${sz}px;background:url(fishsheet.png) -${(i%8)*sz}px -${(i/8|0)*sz}px/${768*q}px ${576*q}px;border-color:${TIER[x.t].c==='rainbow'?'#ffe14d':TIER[x.t].c}"></i>`}
 function startWeek(){G.weather=rollWeather();G.order=makeOrder();applyWeather()}
@@ -1064,6 +1082,7 @@ function land(){
   v=Math.round(v);G.combo++;G.lastV=v;
   if(G.net.length>=netCap())sellNet(null,true);
   G.net.push({n:BS?BS.sp:name,t:tier,tags,v,junk,boss:BS?G.area:false});
+  try{if(!localStorage.getItem('nyangGuide1')){localStorage.setItem('nyangGuide1','1');G.showGuide=true}}catch(e){}
   const tc=TIER[tier].c==='rainbow'?'#ffe14d':TIER[tier].c;
   const tbg=TIER[tier].c==='rainbow'?'linear-gradient(90deg,#ff8a8a,#ffe14d,#7fdc8f,#5cc8ff,#c77dff)':TIER[tier].c;
   $('cardIn').className='two'+(shiny?' shinyc':'');
@@ -1169,7 +1188,7 @@ function relicPick(title,sub,cb,minR=0){
   modal(`<h2>${title}</h2><p>${sub}</p><div class="pick">${opts.map(k=>`<button data-k="${k}" style="border-color:${RR[RELICS[k].r].c}"><span class="rr" style="color:${RR[RELICS[k].r].c}">${RR[RELICS[k].r].n}</span>${ricon(k,64)}<b>${RELICS[k].n}</b>${RELICS[k].d}</button>`).join('')}</div>`);
   document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{G.relics.push(b.dataset.k);sfx.got();closeModal();say(`${jo(RELICS[b.dataset.k].n,'을','를')} 얻었어요!`);cb()});
 }
-function closeCard(){$('card').classList.remove('on');if(phase==='result'){const fin=()=>{if(G.lvUp>0){phase='chest';return perkPick(()=>{phase='idle';afterCast()})}phase='idle';afterCast()};if(G.bossReward){G.bossReward=false;phase='chest';return relicPick('주인의 보물','주인이 삼키고 있던 유물이에요. 하나를 골라요.',fin,2)}fin()}}
+function closeCard(){$('card').classList.remove('on');if(phase==='result'){const fin=()=>{if(G.showGuide){G.showGuide=false;phase='chest';return guide(()=>{closeModal();fin()})}if(G.lvUp>0){phase='chest';return perkPick(()=>{phase='idle';afterCast()})}phase='idle';afterCast()};if(G.bossReward){G.bossReward=false;phase='chest';return relicPick('주인의 보물','주인이 삼키고 있던 유물이에요. 하나를 골라요.',fin,2)}fin()}}
 function afterCast(){render();if(G.duel&&phase==='idle')return dadTurn();if(G.casts<=0&&phase==='idle')setTimeout(endWeek,600)}
 function startDuel(){
   if(phase!=='idle'||G.duel)return;
@@ -1226,13 +1245,13 @@ function shop(){
   for(const k in GEAR){const g=GEAR[k],l=G.gear[k];if(l<g.price.length)it.push({k,kind:g.n+' 업그레이드',n:g.lv[l+1],d:`${g.d} 향상 (지금: ${g.lv[l]})`,p:Math.round(g.price[l]*(has('vip')?.75:1))})}
   const nx=G.unlocked+1;
   if(nx<AREAS.length)it.push({k:'area',kind:'새 낚시터',n:AREAS[nx].n+' 진출',d:`물고기 ${AREAS[nx].fish.length}종, 가치 ${AREAS[nx].mult}배. 대신 힘이 세요.`,p:areaPrice(nx),ticket:true});
-  it.push({k:'net',kind:'뽑기',n:'수상한 그물',d:'꽝부터 10배 잭팟, 유물, 장비까지. 살수록 비싸져요.',p:netPrice(),ticket:true});
+  it.push({k:'gacha',kind:'뽑기',n:'수상한 그물',d:'꽝부터 10배 잭팟, 유물, 장비까지. 살수록 비싸져요.',p:netPrice(),ticket:true});
   modal(`<h2>낚시 가게</h2><div class="row" style="margin:0"><span>코인 <b style="color:var(--sand);font-weight:400;font-size:24px">${G.coins}</b></span><span class="note">이번 주 집세 ${rentOf(G.week)}</span></div>
   <div class="shop">${it.map((o,i)=>`<div class="item${o.ticket?' ticket':''}"><span class="kind">${o.kind}</span><b>${o.n}</b><p>${o.d}</p><button data-i="${i}" ${G.coins<o.p?'disabled':''}>${o.p}코인</button></div>`).join('')}</div>
   <div class="row"><span class="note">돈을 다 쓰면 이번 주 집세가 위험할 수 있어요.</span><button class="go" id="sail">${G.week}주차 시작</button></div>`);
   document.querySelectorAll('.item button').forEach(b=>b.onclick=()=>{
     const o=it[+b.dataset.i];if(G.coins<o.p)return;G.coins-=o.p;
-    if(o.k==='net'){G.coins+=o.p;return openNet()}
+    if(o.k==='gacha'){G.coins+=o.p;return openNet()}
     if(o.k==='area'){G.unlocked++;G.area=G.unlocked;drawScene();render();story(AREAS[G.area].n,STORY[G.area],'가게로 돌아가기',shop);return}
     G.gear[o.k]++;render();shop();
   });
@@ -1308,7 +1327,7 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.que
 $('act').addEventListener('contextmenu',e=>e.preventDefault());
 new Phaser.Game({type:Phaser.AUTO,parent:'scene',width:640,height:360,pixelArt:true,backgroundColor:'#000000',scale:{mode:Phaser.Scale.NONE},pipeline:{WaterFX},scene:[Stage]});
 function fit(){const g=$('game'),k=Math.min(innerWidth/640,innerHeight/360);g.style.transform=`translate(${(innerWidth-640*k)/2}px,${(innerHeight-360*k)/2}px) scale(${k})`}addEventListener('resize',fit);fit();
-$('bagBtn').onclick=()=>$('bag').classList.add('open');$('bagX').onclick=()=>$('bag').classList.remove('open');$('shelf').onclick=()=>{$('bag').classList.add('open');document.querySelector('.tabs button[data-t=tRelic]').click()};$('duelHud').onclick=()=>startDuel();$('sellBtn').onclick=()=>{if(phase==='idle'&&G.net.length&&!G.duel)sellNet()};
+$('bagBtn').onclick=()=>$('bag').classList.add('open');$('bagX').onclick=()=>$('bag').classList.remove('open');$('shelf').onclick=()=>{$('bag').classList.add('open');document.querySelector('.tabs button[data-t=tRelic]').click()};$('duelHud').onclick=()=>startDuel();$('guideBtn').onclick=()=>{if(!modalOn())guide()};$('sellBtn').onclick=()=>{if(phase==='idle'&&G.net.length&&!G.duel)sellNet()};
 }
 </script>
 </body>
