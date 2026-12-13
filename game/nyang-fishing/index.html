@@ -174,7 +174,7 @@ body{background:#05141a!important}
 .hbtns{position:absolute;right:8px;top:90px;display:flex;flex-direction:column;gap:4px}
 #game .combo{left:12px;top:112px;font-size:11px;padding:2px 8px}
 #game .duelbar{left:50%;right:auto;transform:translateX(-50%);top:76px;font-size:11px;padding:2px 10px}
-.duelhud{position:absolute;left:50%;top:80px;transform:translateX(-50%);display:none;font-size:12px!important;padding:5px 12px!important}
+.duelhud{position:absolute;left:50%;top:116px;transform:translateX(-50%);display:none;font-size:12px!important;padding:5px 12px!important}
 #game .banner{font-size:16px;padding:4px 12px;top:40%}
 #game #msg{position:absolute;left:6px;bottom:6px;width:210px;min-height:0;margin:0;padding:10px 12px;font-size:10px;line-height:1.35;background:url(ui/dlg.png) center/100% 100%;border:0!important;color:#fff4df;text-shadow:1px 1px 0 #3a1f0c}
 #game #act{position:absolute;right:6px;bottom:6px;width:120px;height:46px;min-height:0;font-size:14px;padding:0;border-width:3px;box-shadow:0 4px 0 #2a0f20}
@@ -307,6 +307,20 @@ body,button,p,div,span,b{word-break:keep-all;overflow-wrap:break-word}
 .duelhud.lock{filter:grayscale(.7);opacity:.85}
 #game .dboss{display:flex;align-items:center;gap:6px}#game .dboss.no .bimg{filter:brightness(0) opacity(.35)}
 #game .item.up>.pic{align-self:center}#game .item.up>div{overflow:hidden}
+#game .dc .sil{position:relative;display:block;line-height:0}
+#game .dc .sil svg{filter:brightness(0) opacity(.5)}
+#game .dc .sil em{position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);font:400 15px/15px 'Galmuri14',sans-serif;color:#f6e6c4;font-style:normal;text-shadow:1px 1px 0 #4a2c1a}
+#game .dc.no{background:#d9c3a0 repeating-linear-gradient(45deg,#d9c3a0 0 4px,#d2bb96 4px 8px)}
+#game .netbar{position:absolute;left:50%;top:70px;transform:translateX(-50%);width:250px;display:grid;grid-template-columns:1fr 40px;gap:0 4px;align-items:center;background:#2a1a10d9;border:2px solid #2a0f20;padding:3px 4px;z-index:5}
+#game .nslots{display:flex;gap:2px}
+.nic{display:inline-block;width:22px;height:22px;border:1px solid #c98a4a;background-color:#fff4df22;image-rendering:auto;flex:none}
+.nic.e{border-style:dashed;border-color:#c98a4a88;background:none}
+#game .nslots .bimg{width:28px!important;height:22px!important;border:1px solid #ffe14d}
+#game .nhand{grid-column:1;font:8px/10px 'Galmuri7',sans-serif;color:#f3dcb8;white-space:nowrap;overflow:hidden;margin-top:2px}
+#game .nhand b{font-weight:400;color:#ffe08a}
+#game #sellBtn{grid-column:2;grid-row:1/3;border-width:6px!important;padding:2px 0!important;font-size:11px!important;min-width:0}
+#game #sellBtn:disabled{opacity:.5}
+#game .nsell{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}#game .nsell .nic{width:40px;height:40px;border-width:2px;background-color:#1d5a70}
 @media(orientation:portrait) and (max-width:700px){#game::after{content:'가로로 돌리면 더 크게 보여요';position:absolute;left:0;right:0;top:-14px;text-align:center;font-size:9px;color:#bcd8dc}}
 </style>
 </head>
@@ -321,6 +335,7 @@ body,button,p,div,span,b{word-break:keep-all;overflow-wrap:break-word}
   <div class="hbtns"><button id="dexBtn" class="wbtn">도감</button><button id="bagBtn" class="wbtn">가방</button></div>
   <div class="combo" id="combo"></div>
   <div class="duelbar" id="duelbar"></div>
+  <div class="netbar" id="netbar"><div class="nslots" id="nslots"></div><div class="nhand" id="nhand"></div><button class="wbtn" id="sellBtn">팔기</button></div>
   <button class="go duelhud" id="duelHud">아빠에게 도전!</button>
   <div class="banner" id="banner"></div>
   <div class="betrow" id="betrow"></div>
@@ -381,7 +396,8 @@ const GEAR={
   rod:{n:'낚싯대',d:'감는 힘',lv:['아빠의 낡은 대','대나무 대','카본 대','바다 대','전설의 대'],price:[15,45,150,500]},
   line:{n:'낚싯줄',d:'텐션 버팀',lv:['무명실','나일론','합사','강철 합사','용 수염'],price:[12,40,130,450]},
   bob:{n:'찌',d:'챔질 시간',lv:['나무 찌','깃털 찌','형광 찌','전자 찌'],price:[10,35,120]},
-  bait:{n:'미끼',d:'희귀 확률',lv:['밥알','지렁이','새우','오징어 살','반짝 루어'],price:[20,70,220,700]}
+  bait:{n:'미끼',d:'희귀 확률',lv:['밥알','지렁이','새우','오징어 살','반짝 루어'],price:[20,70,220,700]},
+  net:{n:'어망',d:'어망 칸',lv:['작은 어망 (5칸)','중간 어망 (6칸)','큰 어망 (7칸)','만선 어망 (8칸)'],price:[30,90,250]}
 };
 const RR=[{n:'일반',c:'#9fd8ff'},{n:'희귀',c:'#d6a8ff'},{n:'전설',c:'#ffd23f'}];
 const RELICS={
@@ -821,7 +837,7 @@ function prep(){
   $('goRun').onclick=()=>{closeModal();newRun()};
 }
 function newRun(){
-  G={week:1,coins:[0,15,40,100][UL('coin')],area:0,unlocked:0,gear:{rod:UL('rod'),line:UL('line'),bob:0,bait:UL('bait')},relics:[],seen:{},count:{},combo:0,hooks:0,whisker:false,ended:false,weather:'sun',bossCnt:[0,0,0],bossDone:[false,false,false],order:null,ordersDone:0,lv:1,xp:0,perk:{},lvUp:0};
+  G={week:1,coins:[0,15,40,100][UL('coin')],area:0,unlocked:0,gear:{rod:UL('rod'),line:UL('line'),bob:0,bait:UL('bait'),net:0},net:[],relics:[],seen:{},count:{},combo:0,hooks:0,whisker:false,ended:false,weather:'sun',bossCnt:[0,0,0],bossDone:[false,false,false],order:null,ordersDone:0,lv:1,xp:0,perk:{},lvUp:0};
   if(UL('bag')&&META.start&&RELICS[META.start])G.relics.push(META.start);
   G.casts=castsMax();phase='idle';startWeek();drawScene();render();
   if(!META.runs)story('치즈의 낚시',STORY.intro,'낚시하러 가기',()=>say('던지기를 누르고, 찌가 크게 잠기며 "!"가 뜨면 탭하세요.'));
@@ -848,6 +864,33 @@ function perkPick(cb){
   modal(`<h2>레벨 업! Lv ${G.lv}</h2><p>치즈가 낚시에 익숙해졌어요. 기술 하나를 골라요. (이번 판 동안 유지)</p><div class="pick">${opts.map(p=>`<button data-p="${p.k}">${picon(p.k,56)}<b>${p.n}${PK(p.k)?' +'+(PK(p.k)+1):''}</b>${p.d}<span class="rr" style="text-align:center">${PK(p.k)}/${p.m}</span></button>`).join('')}</div>`);
   document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{const k=b.dataset.p;G.perk[k]=PK(k)+1;sfx.got();closeModal();say(`${PERKS.find(p=>p.k===k).n} 습득!`);G.lvUp--;if(G.lvUp>0)perkPick(cb);else cb()});
 }
+const netCap=()=>5+(G.gear.net||0);
+function handsOf(net){
+  const A=[],B=[];const cnt={};net.forEach(x=>{if(!x.junk)cnt[x.n]=(cnt[x.n]||0)+1});
+  const cs=Object.values(cnt).sort((a,b)=>b-a);
+  if(cs[0]>=4)A.push(['포카드 (같은 종 4)',6]);else if(cs[0]>=3)A.push([cs[1]>=2?'풀하우스 (3+2)':'트리플 (같은 종 3)',cs[1]>=2?4.5:3]);else if(cs[0]>=2&&cs[1]>=2)A.push(['투 페어',2]);else if(cs[0]>=2)A.push(['원 페어',1.5]);
+  if(!A.length&&net.length>=5&&cs.length===net.length)A.push(['모둠회 (전부 다른 종)',2]);
+  const tg={};net.forEach(x=>x.tags.split(' ').forEach(t=>{if(TAGN[t]&&t!=='junk')tg[t]=(tg[t]||0)+1}));
+  let bt=null;for(const t in tg)if(!bt||tg[t]>tg[bt])bt=t;
+  if(bt&&tg[bt]>=3)B.push([`${TAGN[bt]} 물고기 세트 (${tg[bt]})`,tg[bt]>=5?4:tg[bt]>=4?3:2]);
+  const ts=[...new Set(net.filter(x=>!x.junk).map(x=>x.t))].sort();let run=1,best=1;for(let i=1;i<ts.length;i++){run=ts[i]===ts[i-1]+1?run+1:1;best=Math.max(best,run)}
+  if(best>=3)B.push([`등급 사다리 (${best}단)`,[0,0,0,2.5,5,12][best]]);
+  const tc={};net.forEach(x=>{if(!x.junk)tc[x.t]=(tc[x.t]||0)+1});const mt=Math.max(0,...Object.values(tc));if(mt>=5)B.push([`만선 (같은 등급 ${mt})`,4]);
+  const jk=net.filter(x=>x.junk).length;if(jk>=3)B.push([`고물상 세트 (${jk})`,3]);
+  if(net.some(x=>x.boss))B.push(['주인의 위엄',2]);
+  const pick=L=>L.sort((a,b)=>b[1]-a[1])[0];const out=[pick(A),pick(B)].filter(Boolean);
+  const base=net.reduce((a,x)=>a+x.v,0),m=out.reduce((a,h)=>a*h[1],1);
+  return {base,hands:out,mult:m,total:Math.round(base*m)};
+}
+function sellNet(cb,auto){
+  const H=handsOf(G.net);if(!G.net.length){cb&&cb();return}
+  G.coins+=H.total;const list=G.net.slice();G.net=[];render();
+  if(auto){banner(`어망 판매 +${H.total}`,H.hands.length?3:null);say(`어망이 가득 차서 팔았어요. ${H.hands.map(h=>h[0]).join(' + ')||'족보 없음'} · +${H.total}코인`);return cb&&cb()}
+  sfx.got();if(H.mult>=4){sfx.fan();flash('#ffd23f');shake()}
+  modal(`<h2>어망 판매</h2><div class="nsell">${list.map(x=>netIcon(x,40)).join('')}</div><div class="rows"><div><span>물고기 가치 합계</span><span>${H.base}</span></div>${H.hands.map(h=>`<div><span>${h[0]}</span><span style="color:#c0561f">x${h[1]}</span></div>`).join('')||'<div><span class="note">족보 없음 · 같은 종이나 같은 태그를 모아 보세요</span><span>x1</span></div>'}<div class="tot"><span>판매 금액</span><span>+${H.total}</span></div></div><div class="row"><span class="note">코인 ${G.coins}</span><button class="go" id="sellOk">좋아!</button></div>`);
+  $('sellOk').onclick=()=>{closeModal();cb&&cb()};
+}
+function netIcon(x,sz=24){if(x.boss!=null&&x.boss!==false)return bossImg(x.boss,sz*1.6);const i=sprIdx(x.n);if(i==null)return `<i class="nic" style="width:${sz}px;height:${sz}px"></i>`;const q=sz/96;return `<i class="nic" title="${x.n} ${x.v}" style="width:${sz}px;height:${sz}px;background:url(fishsheet.png) -${(i%8)*sz}px -${(i/8|0)*sz}px/${768*q}px ${576*q}px;border-color:${TIER[x.t].c==='rainbow'?'#ffe14d':TIER[x.t].c}"></i>`}
 function startWeek(){G.weather=rollWeather();G.order=makeOrder();applyWeather()}
 function act(){
   if(phase==='idle'){if(G.casts>0)castLine()}
@@ -1018,34 +1061,36 @@ function land(){
   gainXp((junk?1:[2,3,5,8,15][tier])+(BS?12:0));
   if(BS){G.bossDone[G.area]=true;G.bossReward=true}else if(!junk){orderHit(f,tier);if(!G.bossDone[G.area]&&G.bossCnt[G.area]<BOSS_N){G.bossCnt[G.area]++;if(G.bossCnt[G.area]>=BOSS_N)setTimeout(()=>{banner('거대한 그림자가 다가와요…',4);say(`다음 캐스팅에 ${AREAS[G.area].n}의 주인 ${jo(BOSS[G.area].n,'이','가')} 나타나요!`)},1400)}}
   const cm=comboMul();if(G.combo>0){v*=cm;L.push([`콤보 ${G.combo}`,'x'+cm.toFixed(1)])}
-  v=Math.round(v);G.coins+=v;G.combo++;G.lastV=v;
+  v=Math.round(v);G.combo++;G.lastV=v;
+  if(G.net.length>=netCap())sellNet(null,true);
+  G.net.push({n:BS?BS.sp:name,t:tier,tags,v,junk,boss:BS?G.area:false});
   const tc=TIER[tier].c==='rainbow'?'#ffe14d':TIER[tier].c;
   const tbg=TIER[tier].c==='rainbow'?'linear-gradient(90deg,#ff8a8a,#ffe14d,#7fdc8f,#5cc8ff,#c77dff)':TIER[tier].c;
   $('cardIn').className='two'+(shiny?' shinyc':'');
   $('cardIn').innerHTML=`<div class="cL"><p class="tierl" style="background:${tbg}">${BS?'구역의 주인':TIER[tier].n}${giant?' · 거대':''}${shiny?' · 반짝이':''}${first&&!BS?' · 새 종!':''}</p>${BS?bossImg(G.area,150):fishSVG(f,giant?150:136,giant?88:80)}<h3>${BS?BS.n:name}</h3><p class="note" style="margin:0">${BS?size+'cm 괴물':tags.split(' ').filter(t=>TAGN[t]).map(t=>TAGN[t]).join(' · ')}</p>${isRec&&!BS?'<span class="rec">신기록!</span>':''}</div><div class="cR"><div class="calc">${L.map((l,i)=>`<div style="animation-delay:${i*.15}s"><span>${l[0]}</span><b>${l[1]}</b></div>`).join('')}</div><div class="val" id="valN">+0</div><p class="note tapn" style="margin:2px 0 0">탭해서 계속</p></div>`;
   $('card').classList.add('on');phase='result';F.cur={f,v};
   const t0=performance.now(),dur=400+L.length*180;
-  (function cnt(t){const k=Math.min(1,(t-t0)/dur),ve=$('valN');if(!ve)return;ve.textContent='+'+Math.round(v*k)+' 코인';if(k<1)requestAnimationFrame(cnt);else if(L.length>2)sfx.tier(Math.min(4,L.length-2))})(t0);
+  (function cnt(t){const k=Math.min(1,(t-t0)/dur),ve=$('valN');if(!ve)return;ve.textContent='어망에 쏙! 가치 '+Math.round(v*k);if(k<1)requestAnimationFrame(cnt);else if(L.length>2)sfx.tier(Math.min(4,L.length-2))})(t0);
   if(tier>=3||shiny||giant){flash(shiny?'#ff7ab0':'#ffd23f');shake();confetti(tier===4||shiny?60:36,shiny?['#ff7ab0','#ffe14d','#7fdc8f','#5cc8ff','#c77dff']:['#ffd23f','#fff6c8','#ff7a59'])}
   $('cardIn').style.boxShadow=tier>=2||shiny?`0 0 ${tier*10+(shiny?30:0)}px ${shiny?'#ff7ab0':tc}`:'none';
   if(tags.includes('junk')){face('yuck',1800);bubble('으엑…')}
   else if(tier>=3||shiny||giant){face('legend',2200);jump(3,16);bubble(shiny?'반짝반짝!':giant?'엄청 커!':'최고야!',2000)}
   else{face('happy',1500);bubble(['잡았다!','좋아!','냠냠','헤헤'][Math.floor(Math.random()*4)])}
-  say(BS?`해냈어요! ${BS.n} ${size}cm! +${v}코인`:`${mx?name+' '+size+'cm를':jo(name,'을','를')} 낚았어요! +${v}코인`);
+  say(BS?`해냈어요! ${BS.n} ${size}cm! 가치 ${v}`:`${mx?name+' '+size+'cm를':jo(name,'을','를')} 낚았어요! 가치 ${v} · 어망 ${G.net.length}/${netCap()}`);
   render();gambleUI();
 }
 function gambleUI(){
   const c=F.cur,t=c.f[4];if(!c||c.f[5].includes('junk')||t>=4)return;
   const pct=[60,50,40,30][t]+(has('gambler')?10:0);
   const g=document.createElement('div');g.className='gam';
-  g.innerHTML=`<button class="keep">챙기기 +${c.v}</button><button class="bet">미끼로 걸기 ${pct}%<small>성공하면 ${TIER[t+1].n} 등급, 실패하면 0</small></button>`;
+  g.innerHTML=`<button class="keep">어망에 넣기</button><button class="bet">미끼로 걸기 ${pct}%<small>성공하면 ${TIER[t+1].n} 등급, 실패하면 0</small></button>`;
   ($('cardIn').querySelector('.cR')||$('cardIn')).append(g);const n=$('cardIn').querySelector('.tapn');if(n)n.textContent='더 큰 놈을 노려볼까요?';
   g.querySelector('.keep').addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();closeCard()});
   g.querySelector('.bet').addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();doBait(pct)});
 }
 function doBait(pct){
   if(phase!=='result')return;
-  const c=F.cur,t=c.f[4];phase='gamble';G.coins-=c.v;G.lastV=0;render();
+  const c=F.cur,t=c.f[4];phase='gamble';G.net.pop();G.lastV=0;render();
   $('cardIn').style.boxShadow='none';$('cardIn').className='';
   $('cardIn').innerHTML=`<p class="note" style="margin:0">${jo(c.f[0],'을','를')} 미끼로 던졌어요…</p><div class="sus">${fishSVG(c.f,130,76)}</div><h3>두근… 두근…</h3><div class="val">${c.v} 코인 걸림</div><div class="pbar"><i></i></div>`;
   face('focus');bubble('제발…',1800);
@@ -1054,7 +1099,7 @@ function doBait(pct){
     if(Math.random()*100<pct){
       const nt=t+1,pool=AREAS[G.area].fish.filter(f=>f[4]===nt&&f[5]!=='lamp'),nf=pool[Math.floor(Math.random()*pool.length)];
       const nv=Math.round(c.v*TIER[nt].v/TIER[t].v*(.8+.6*Math.random()));
-      G.coins+=nv;G.lastV=nv;const key=G.area+':'+nf[0];G.seen[key]=true;G.count[key]=(G.count[key]||0)+1;
+      G.net.push({n:nf[0],t:nt,tags:nf[5],v:nv,junk:false,boss:false});G.lastV=nv;const key=G.area+':'+nf[0];G.seen[key]=true;G.count[key]=(G.count[key]||0)+1;
       F.cur={f:nf,v:nv};phase='result';
       const tc=TIER[nt].c==='rainbow'?'#ffe14d':TIER[nt].c;
       $('cardIn').style.borderColor=tc;$('cardIn').style.boxShadow=`0 0 ${nt*12}px ${tc}`;
@@ -1155,13 +1200,15 @@ function openDex(){
   const h=AREAS.map((A,i)=>{
     if(i>G.unlocked)return `<h3 class="dexh">${A.n} <span class="note">잠김</span></h3>`;
     const cells=A.fish.map(f=>{const k=i+':'+f[0],s=G.seen[k],c=TIER[f[4]].c==='rainbow'?'#ffe14d':TIER[f[4]].c;tot++;if(s)seen++;
-      return `<div class="dc${s?'':' no'}" style="border-color:${c}">${s?fishSVG(f,72,42):'<svg viewBox="0 0 120 70" width="72" height="42"><ellipse cx="52" cy="35" rx="38" ry="13" fill="#0006"/><path d="M86 35 L112 20 V50Z" fill="#0006"/></svg>'}<b>${s?f[0]:'???'}</b><span>${s?TIER[f[4]].n+(records[k]?' · '+records[k]+'cm':''):TIER[f[4]].n}</span></div>`}).join('');
+      return `<div class="dc${s?'':' no'}" style="border-color:${c}">${s?fishSVG(f,72,42):`<span class="sil">${fishSVG(f,72,42)}<em>?</em></span>`}<b>${s?f[0]:'???'}</b><span>${s?TIER[f[4]].n+(records[k]?' · '+records[k]+'cm':''):TIER[f[4]].n}</span></div>`}).join('');
     return `<h3 class="dexh">${A.n}</h3><div class="dexg">${cells}</div><p class="note dboss${G.bossDone[i]?'':' no'}">${bossImg(i,72)} 구역의 주인: ${G.bossDone[i]?BOSS[i].n+' (처치!)':'??? · 이 구역에서 '+BOSS_N+'마리 낚으면 나타나요'}</p>`}).join('');
   modal(`<h2>물고기 도감</h2><p class="note">이번 판에 만난 물고기 ${seen}/${tot}종 · 기록(cm)은 모든 판 통틀어 최고 크기예요</p>${h}<div class="row"><span></span><button class="go" id="dexOk">닫기</button></div>`);
   $('dexOk').onclick=closeModal;
 }
 function endWeek(){
-  if(G.ended)return;G.ended=true;
+  if(G.ended)return;
+  if(G.net.length)return sellNet(endWeek);
+  G.ended=true;
   let r=rentOf(G.week);
   if(has('coupon')&&!G.couponUsed){G.couponUsed=true;r=0;banner('쿠폰으로 집세 면제!',3)}
   if(G.coins<r){
@@ -1205,6 +1252,9 @@ function render(){
   $('sCoins').textContent=G.coins;
   $('sRent').textContent=rentOf(G.week);
   {const o=G.order,el=$('sOrd');if(o){el.className='ord'+(o.done?' done':'');el.innerHTML=`${o.who}의 주문<b>${o.done?'완료! +'+o.rw:o.txt+' '+o.c+'/'+o.n}</b>`;const bb=el.querySelector('b');shrink(bb,el,10,7)}else el.innerHTML=''}
+  {const H=handsOf(G.net);$('nslots').innerHTML=Array.from({length:netCap()},(_,i)=>G.net[i]?netIcon(G.net[i],22):'<i class="nic e"></i>').join('');
+   $('nhand').innerHTML=G.net.length?`${H.hands.length?H.hands.map(h=>h[0].replace(/ \(.*\)/,'')).join('+')+` <b>x${+H.mult.toFixed(1)}</b>`:'족보 없음'} · <b>${H.total}</b>`:'물고기를 모아 족보를 만들어요';
+   $('sellBtn').disabled=!G.net.length||phase!=='idle'||!!G.duel}
   $('lchip').innerHTML=`${micon(10,12)}<b>Lv ${G.lv}</b><i class="xpb"><i style="width:${Math.round(100*G.xp/xpNeed(G.lv))}%"></i></i>${G.xp}/${xpNeed(G.lv)}`;
   {const WX=WEATHER[G.weather||'sun'];$('wchip').innerHTML=G.weather&&G.weather!=='sun'?`<b>${WX.n}</b> · ${WX.d}`:'';
    const bc=G.bossCnt?G.bossCnt[G.area]:0;$('bchip').innerHTML=!G.bossCnt?'':G.bossDone[G.area]?`${BOSS[G.area].n} 처치!`:bc>=BOSS_N?`<b style="color:#ff9a7a">${BOSS[G.area].n} 출현!</b>`:`주인의 기척 ${bc}/${BOSS_N}`}
@@ -1249,7 +1299,7 @@ $('act').addEventListener('pointerdown',e=>{e.preventDefault();down(e)});
 $('act').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();down(e)}});
 $('act').addEventListener('keyup',e=>{if(e.key==='Enter')up()});
 window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
-$('stage').addEventListener('pointerdown',e=>{if(e.target.closest('button,#betrow,#bag,#shelf'))return;const onScene=e.target.tagName==='CANVAS';if(phase==='result')closeCard();else if(phase==='reel'||phase==='bite'||phase==='wait'||(phase==='idle'&&onScene&&!$('bag').classList.contains('open'))){e.preventDefault();down(e)}});
+$('stage').addEventListener('pointerdown',e=>{if(e.target.closest('button,#betrow,#bag,#shelf,#netbar'))return;const onScene=e.target.tagName==='CANVAS';if(phase==='result')closeCard();else if(phase==='reel'||phase==='bite'||phase==='wait'||(phase==='idle'&&onScene&&!$('bag').classList.contains('open'))){e.preventDefault();down(e)}});
 document.addEventListener('keydown',e=>{if(e.code!=='Space'||e.repeat||modalOn())return;e.preventDefault();down(e)});
 document.addEventListener('keyup',e=>{if(e.code==='Space')up()});
 $('card').addEventListener('pointerdown',e=>{e.preventDefault();if(phase==='result')closeCard()});
@@ -1258,7 +1308,7 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.que
 $('act').addEventListener('contextmenu',e=>e.preventDefault());
 new Phaser.Game({type:Phaser.AUTO,parent:'scene',width:640,height:360,pixelArt:true,backgroundColor:'#000000',scale:{mode:Phaser.Scale.NONE},pipeline:{WaterFX},scene:[Stage]});
 function fit(){const g=$('game'),k=Math.min(innerWidth/640,innerHeight/360);g.style.transform=`translate(${(innerWidth-640*k)/2}px,${(innerHeight-360*k)/2}px) scale(${k})`}addEventListener('resize',fit);fit();
-$('bagBtn').onclick=()=>$('bag').classList.add('open');$('bagX').onclick=()=>$('bag').classList.remove('open');$('shelf').onclick=()=>{$('bag').classList.add('open');document.querySelector('.tabs button[data-t=tRelic]').click()};$('duelHud').onclick=()=>startDuel();
+$('bagBtn').onclick=()=>$('bag').classList.add('open');$('bagX').onclick=()=>$('bag').classList.remove('open');$('shelf').onclick=()=>{$('bag').classList.add('open');document.querySelector('.tabs button[data-t=tRelic]').click()};$('duelHud').onclick=()=>startDuel();$('sellBtn').onclick=()=>{if(phase==='idle'&&G.net.length&&!G.duel)sellNet()};
 }
 </script>
 </body>
