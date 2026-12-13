@@ -327,6 +327,17 @@ body,button,p,div,span,b{word-break:keep-all;overflow-wrap:break-word}
 #game .gtab td{border-bottom:1px dashed #d9bf8f;padding:2px 4px}#game .gtab td:last-child{text-align:right;color:#c0561f;white-space:nowrap}
 #game .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #game .gex{background:#fffaf0;border:2px dashed #d9bf8f;padding:5px 8px;font:10px/14px 'Galmuri9',sans-serif;margin:4px 0}
+#game .bagg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+#game .bagg button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px!important;min-height:0;background:#fffaf0;border:2px solid #8a5a2b;font:8px/10px 'Galmuri7',sans-serif;color:#6a4a30}
+#game .bagg button b{font:10px/12px 'Galmuri9',sans-serif;color:#4a2c1a}#game .bagg button.on{background:#ffe9a8;border-color:#2a0f20}#game .bagg button:disabled .pic{filter:brightness(0) opacity(.35)}
+#game .achg{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#game .ach{display:flex;gap:4px;align-items:center;background:#fffaf0;border:2px solid #d9bf8f;padding:3px 5px;opacity:.75}
+#game .ach.done{opacity:1;border-color:#c0861f;background:#fff0c8}
+#game .ach b{display:block;font:11px/13px 'Galmuri11',sans-serif}#game .ach span{display:block;font:9px/11px 'Galmuri9',sans-serif;color:#6a4a30}#game .ach em{display:block;font:8px/10px 'Galmuri7',sans-serif;color:#c0561f;font-style:normal}
+#game .lk{display:inline-block;width:24px;height:24px;background:#d2bb96;border:2px dashed #a08060;flex:none}
+#game .toast{position:absolute;left:50%;top:-60px;transform:translateX(-50%);z-index:40;display:flex;gap:6px;align-items:center;background:#2a1a10f0;border:2px solid #ffc94d;padding:4px 10px;color:#fff4df;transition:top .4s;pointer-events:none;max-width:420px}
+#game .toast.on{animation:tst 3.6s forwards}@keyframes tst{0%{top:-60px}10%{top:8px}85%{top:8px}100%{top:-60px}}
+#game .toast b{display:block;font:11px/13px 'Galmuri11',sans-serif;color:#ffe08a}#game .toast span{display:block;font:9px/11px 'Galmuri9',sans-serif}
 @media(orientation:portrait) and (max-width:700px){#game::after{content:'가로로 돌리면 더 크게 보여요';position:absolute;left:0;right:0;top:-14px;text-align:center;font-size:9px;color:#bcd8dc}}
 </style>
 </head>
@@ -344,6 +355,7 @@ body,button,p,div,span,b{word-break:keep-all;overflow-wrap:break-word}
   <div class="netbar" id="netbar"><div class="nslots" id="nslots"></div><div class="nhand" id="nhand"></div><button class="wbtn" id="sellBtn">팔기</button><button id="guideBtn" title="족보 설명서">?</button></div>
   <button class="go duelhud" id="duelHud">아빠에게 도전!</button>
   <div class="banner" id="banner"></div>
+  <div class="toast" id="toast"></div>
   <div class="betrow" id="betrow"></div>
   <p id="msg" aria-live="polite"></p>
   <div class="meters" id="meters">
@@ -503,8 +515,9 @@ const UPG={
   bag:{n:'추억 가방',d:l=>l?'예전에 얻은 유물 1개 들고 시작':'유물 1개 들고 시작',cost:[12]},
   rent:{n:'집주인 친분',d:l=>`집세 -${l*5}%`,cost:[14,30]}
 };
-let META={shells:0,up:{},seenR:[],runs:0,rank:0,maxRank:0,start:null,best:0};
+let META={shells:0,up:{},seenR:[],runs:0,rank:0,maxRank:0,start:null,best:0,ach:{},bag:'basic'};
 try{const m=JSON.parse(localStorage.getItem('nyangMeta1')||'null');if(m)META=Object.assign(META,m)}catch(e){}
+if(!META.ach)META.ach={};if(META.maxRank>=1&&!META.ach.win){META.ach.win=1;META.shells+=30}
 const saveMeta=()=>{try{localStorage.setItem('nyangMeta1',JSON.stringify(META))}catch(e){}};
 const UL=k=>META.up[k]||0;
 const RANKN=['보통','빡빡','가혹','지옥','전설'];
@@ -515,15 +528,27 @@ const PERKS=[
 const PK=k=>(G&&G.perk&&G.perk[k])||0;
 const xpNeed=l=>6+l*5;
 const BOSSPAT=[['jump','mud','dive','mud'],['zig','rock','dash','zig'],['jump','dash','shock','whirl']];
-const RENT=[20,35,55,85,130,190,280,400,560,780,1050,1400];
+const RENT=[40,70,120,200,320,480,700,1000,1400,1900,2600,3500];
+const ACH=[
+ ['boss1','첫 주인 사냥','구역의 주인을 처음 잡기',10],['boss3','삼대 주인','한 판에 주인 세 마리 모두 잡기',20],['win','집으로','아빠를 이기기',30],['win2','가혹한 귀향','가혹 이상 난이도에서 아빠 이기기',50],
+ ['week8','버티는 냥이','8주차까지 버티기',15],['legend','전설과의 만남','전설 등급 물고기 낚기',10],['shiny','반짝반짝','반짝이 변이 낚기',10],['giant','거대한 녀석','거대 변이 낚기',10],
+ ['four','포카드','포카드 족보로 어망 팔기',15],['ladder5','완벽한 사다리','등급 사다리 5단으로 팔기',25],['sell1k','대박 판매','어망 한 번에 1,000코인 이상 팔기',10],['sell10k','만선의 꿈','어망 한 번에 10,000코인 이상 팔기',25],
+ ['dex20','수집가','한 판에 물고기 20종 만나기',15],['combo10','불꽃 손맛','10연속 콤보',10],['bait3','간 큰 고양이','미끼 걸기 3연속 성공',15],['lv8','숙련 낚시꾼','한 판에 Lv 8 달성',15]];
+const BAGS=[
+ {k:'basic',n:'치즈의 가방',d:'기본 규칙',need:null,ic:8},
+ {k:'mack',n:'고등어 가방',d:'어망 7칸으로 시작, 매주 캐스팅 -1',need:'boss1',ic:3},
+ {k:'gamb',n:'도박사 가방',d:'은화·홀짝 주사위로 시작, 등급 맞히기 배당 x1.5, 집세 +15%',need:'four',ic:6},
+ {k:'coll',n:'수집가 가방',d:'새 종 첫 만남 가치 x3, 일반 등급 가치 x0.7',need:'dex20',ic:7},
+ {k:'empty',n:'빈 가방',d:'전설 유물 1개로 시작, 유물 선택지 +1, 집세 +30%',need:'win',ic:13}];
+const BAG=()=>(G&&G.bag)||'basic';
 const ROD=[1,1.45,2.1,3,4.4],LINE=[1,1.3,1.7,2.2,2.9],BOB=[.6,.75,.9,1.05];
 let G,F={tip:{x:0,y:0}},phase='idle',last=0,records={};
 try{records=JSON.parse(localStorage.getItem('nyangRec3')||'{}')}catch(e){}
 const has=k=>G.relics.includes(k);
 const W=k=>G.weather===k;
 const bossReady=()=>!G.bossDone[G.area]&&G.bossCnt[G.area]>=BOSS_N;
-const castsMax=()=>10+UL('cast')+PK('hook')+(has('cushion')?2:0)+(has('line2')?1:0);
-const rentOf=w=>{const r=w<=RENT.length?RENT[w-1]:Math.round(RENT[RENT.length-1]*1.35**(w-RENT.length));const rr=Math.round(r*(1+.3*META.rank)*(1-.05*UL('rent')));return has('wallet')?Math.round(rr*.85):rr};
+const castsMax=()=>10+UL('cast')+PK('hook')-(BAG()==='mack'?1:0)+(has('cushion')?2:0)+(has('line2')?1:0);
+const rentOf=w=>{const r=w<=RENT.length?RENT[w-1]:Math.round(RENT[RENT.length-1]*1.35**(w-RENT.length));const rr=Math.round(r*(1+.3*META.rank)*(1-.05*UL('rent'))*(BAG()==='gamb'?1.15:BAG()==='empty'?1.3:1));return has('wallet')?Math.round(rr*.85):rr};
 
 /* sound */
 let AC;
@@ -835,8 +860,10 @@ function prep(){
   const ups=Object.keys(UPG).map(k=>{const u=UPG[k],l=UL(k),max=u.cost.length,c=u.cost[l];
     return `<div class="item up">${micon(UPI[k],28)}<div><span class="kind">${'■'.repeat(l)}${'□'.repeat(max-l)}</span> <b>${u.n}</b><p>${l<max?`<em>${u.d(l+1)}</em>`:u.d(l)}</p></div><button data-u="${k}" ${l>=max||META.shells<c?'disabled':''}>${l>=max?'최대':c+' 조개'}</button></div>`}).join('');
   const sr=UL('bag')?`<h3 class="dexh">들고 갈 유물</h3>${META.seenR.length?`<div class="srow">${META.seenR.map(k=>`<button class="sr${META.start===k?' on':''}" data-r="${k}" title="${RELICS[k].n}: ${RELICS[k].d}">${ricon(k,32)}</button>`).join('')}</div><p class="note">${META.start?`${RELICS[META.start].n}: ${RELICS[META.start].d}`:'예전 판에서 얻은 유물 중 하나를 골라요.'}</p>`:'<p class="note">유물을 얻고 판을 끝내면 여기에 생겨요.</p>'}`:'';
+  const bags=`<h3 class="dexh">시작 가방</h3><div class="bagg">${BAGS.map(b=>{const op=!b.need||(META.ach&&META.ach[b.need]);return `<button class="bg${(META.bag||'basic')===b.k?' on':''}" data-b="${b.k}" ${op?'':'disabled'}>${micon(b.ic,24)}<b>${op?b.n:'잠김'}</b><span>${op?b.d:'도전과제 「'+ACH.find(a=>a[0]===b.need)[1]+'」 달성 시 열림'}</span></button>`}).join('')}</div>`;
   const rk=`<h3 class="dexh">난이도</h3><div class="srow">${RANKN.map((n,i)=>`<button class="rk${META.rank===i?' on':''}" data-k="${i}" ${i>META.maxRank?'disabled':''}>${i>=3&&i<=META.maxRank?micon(12,14):''}${i>META.maxRank?'잠김':n}</button>`).join('')}</div><p class="note">집세 x${(1+.3*META.rank).toFixed(1)} · 조개 x${1+.5*META.rank} · 아빠를 이기면 다음 난이도가 열려요</p>`;
-  modal(`<h2>출발 준비</h2><div class="row" style="margin:0"><span>${micon(0,24)} 추억 조개 <b style="color:#c0561f;font-weight:400;font-size:18px">${META.shells}</b></span><span class="note">${META.runs}번째 도전 · 최고 ${META.best||0}주</span><button class="go" id="goRun">낚시하러 가기</button></div><div class="shop">${ups}</div>${rk}${sr}`);
+  modal(`<h2>출발 준비</h2><div class="row" style="margin:0"><span>${micon(0,24)} 추억 조개 <b style="color:#c0561f;font-weight:400;font-size:18px">${META.shells}</b></span><span class="note">${META.runs}번째 도전 · 최고 ${META.best||0}주</span><button class="go" id="goRun">낚시하러 가기</button></div><div class="shop">${ups}</div>${bags}${rk}${sr}<div class="row"><span class="note">도전과제 ${ACH.filter(a=>META.ach&&META.ach[a[0]]).length}/${ACH.length}</span><button class="ghost" id="achBtn">도전과제 보기</button></div>`);
+  document.querySelectorAll('.bg[data-b]').forEach(b=>b.onclick=()=>{META.bag=b.dataset.b;saveMeta();prep()});$('achBtn').onclick=()=>achList(prep);
   document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const k=b.dataset.u,c=UPG[k].cost[UL(k)];if(META.shells<c)return;META.shells-=c;META.up[k]=UL(k)+1;saveMeta();sfx.got();prep()});
   document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{META.start=b.dataset.r;saveMeta();prep()});
   document.querySelectorAll('.rk').forEach(b=>b.onclick=()=>{META.rank=+b.dataset.k;saveMeta();prep()});
@@ -844,7 +871,10 @@ function prep(){
 }
 function newRun(){
   G={week:1,coins:[0,15,40,100][UL('coin')],area:0,unlocked:0,gear:{rod:UL('rod'),line:UL('line'),bob:0,bait:UL('bait'),net:0},net:[],relics:[],seen:{},count:{},combo:0,hooks:0,whisker:false,ended:false,weather:'sun',bossCnt:[0,0,0],bossDone:[false,false,false],order:null,ordersDone:0,lv:1,xp:0,perk:{},lvUp:0};
+  G.bag=BAGS.some(b=>b.k===META.bag&&(!b.need||(META.ach&&META.ach[b.need])))?META.bag:'basic';
   if(UL('bag')&&META.start&&RELICS[META.start])G.relics.push(META.start);
+  if(G.bag==='gamb'){['silver','dice'].forEach(k=>{if(!has(k))G.relics.push(k)})}
+  if(G.bag==='empty'){const L=RKEYS().filter(k=>RELICS[k].r===2&&relicOpen(k)&&!has(k));if(L.length)G.relics.push(L[Math.random()*L.length|0])}
   G.casts=castsMax();phase='idle';startWeek();drawScene();render();
   if(!META.runs)story('치즈의 낚시',STORY.intro,'낚시하러 가기',()=>say('던지기를 누르고, 찌가 크게 잠기며 "!"가 뜨면 탭하세요.'));
   else say(`새 도전 시작! 난이도 ${RANKN[META.rank]}. 던지기를 눌러요.`);
@@ -860,7 +890,7 @@ function makeOrder(){
 function orderHit(f,tier){const o=G.order;if(!o||o.done)return;const tg=f[5].split(' ');
   if((o.k==='tag'&&tg.includes(o.t))||(o.k==='tier'&&tier>=o.t&&!tg.includes('junk'))||(o.k==='sp'&&f[0]===o.sp&&G.area===o.a)){o.c++;
     if(o.c>=o.n){o.done=true;G.ordersDone=(G.ordersDone||0)+1;G.coins+=o.rw;setTimeout(()=>{banner(`${o.who} 주문 완료! +${o.rw}`,3);sfx.fan();sparkles(CATPOS[G.area][0],CATPOS[G.area][1]-40,'#ffd23f',16);render()},1000)}}}
-function gainXp(n){G.xp+=n;while(G.xp>=xpNeed(G.lv)){G.xp-=xpNeed(G.lv);G.lv++;G.lvUp=(G.lvUp||0)+1;setTimeout(()=>{banner(`레벨 업! Lv ${G.lv}`,3);sfx.fan();sparkles(CATPOS[G.area][0],CATPOS[G.area][1]-50,'#ffe14d',20);jump(2,14)},600)}}
+function gainXp(n){G.xp+=n;while(G.xp>=xpNeed(G.lv)){G.xp-=xpNeed(G.lv);G.lv++;G.lvUp=(G.lvUp||0)+1;if(G.lv>=8)ach('lv8');setTimeout(()=>{banner(`레벨 업! Lv ${G.lv}`,3);sfx.fan();sparkles(CATPOS[G.area][0],CATPOS[G.area][1]-50,'#ffe14d',20);jump(2,14)},600)}}
 function picon(k,sz=48){const i=PERKS.findIndex(p=>p.k===k),c=i%4,r=i/4|0,q=sz/64;return `<i class="pic" style="width:${sz}px;height:${sz}px;background-size:${576*q}px ${352*q}px;background-position:-${(256+c*64)*q}px -${r*64*q}px"></i>`}
 function micon(n,sz=24){const c=n%4,r=n/4|0,q=sz/64;return `<i class="pic" style="width:${sz}px;height:${sz}px;background-size:${576*q}px ${352*q}px;background-position:-${c*64*q}px -${r*64*q}px"></i>`}
 function bossImg(i,w=150){const q=w/192;return `<i class="pic bimg" style="width:${w}px;height:${96*q}px;background-size:${576*q}px ${352*q}px;background-position:-${i*192*q}px -${256*q}px"></i>`}
@@ -870,7 +900,7 @@ function perkPick(cb){
   modal(`<h2>레벨 업! Lv ${G.lv}</h2><p>치즈가 낚시에 익숙해졌어요. 기술 하나를 골라요. (이번 판 동안 유지)</p><div class="pick">${opts.map(p=>`<button data-p="${p.k}">${picon(p.k,56)}<b>${p.n}${PK(p.k)?' +'+(PK(p.k)+1):''}</b>${p.d}<span class="rr" style="text-align:center">${PK(p.k)}/${p.m}</span></button>`).join('')}</div>`);
   document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{const k=b.dataset.p;G.perk[k]=PK(k)+1;sfx.got();closeModal();say(`${PERKS.find(p=>p.k===k).n} 습득!`);G.lvUp--;if(G.lvUp>0)perkPick(cb);else cb()});
 }
-const netCap=()=>5+(G.gear.net||0);
+const netCap=()=>5+(G.gear.net||0)+(BAG()==='mack'?2:0);
 function handsOf(net){
   const A=[],B=[];const cnt={};net.forEach(x=>{if(!x.junk)cnt[x.n]=(cnt[x.n]||0)+1});
   const cs=Object.values(cnt).sort((a,b)=>b-a);
@@ -902,6 +932,7 @@ function guide(back){
 }
 function sellNet(cb,auto){
   const H=handsOf(G.net);if(!G.net.length){cb&&cb();return}
+  H.hands.forEach(h=>{if(h[0].startsWith('포카드'))ach('four');if(h[0].startsWith('등급 사다리 (5'))ach('ladder5')});if(H.total>=1000)ach('sell1k');if(H.total>=10000)ach('sell10k');
   G.coins+=H.total;const list=G.net.slice();G.net=[];render();
   if(auto){banner(`어망 판매 +${H.total}`,H.hands.length?3:null);say(`어망이 가득 차서 팔았어요. ${H.hands.map(h=>h[0]).join(' + ')||'족보 없음'} · +${H.total}코인`);return cb&&cb()}
   sfx.got();if(H.mult>=4){sfx.fan();flash('#ffd23f');shake()}
@@ -909,6 +940,13 @@ function sellNet(cb,auto){
   const again=()=>{modal(sv);bindS()};const sv=$('panel').innerHTML;const bindS=()=>{$('sellG').onclick=()=>guide(again);$('sellOk').onclick=()=>{closeModal();cb&&cb()}};bindS();
 }
 function netIcon(x,sz=24){if(x.boss!=null&&x.boss!==false)return bossImg(x.boss,sz*1.6);const i=sprIdx(x.n);if(i==null)return `<i class="nic" style="width:${sz}px;height:${sz}px"></i>`;const q=sz/96;return `<i class="nic" title="${x.n} ${x.v}" style="width:${sz}px;height:${sz}px;background:url(fishsheet.png) -${(i%8)*sz}px -${(i/8|0)*sz}px/${768*q}px ${576*q}px;border-color:${TIER[x.t].c==='rainbow'?'#ffe14d':TIER[x.t].c}"></i>`}
+function ach(k){if(!META.ach)META.ach={};if(META.ach[k])return;const a=ACH.find(x=>x[0]===k);if(!a)return;META.ach[k]=1;META.shells+=a[3];saveMeta();
+  const i=ACH.indexOf(a),rs=RKEYS().slice(32+i*2,34+i*2).map(r=>RELICS[r].n),bg=BAGS.find(b=>b.need===k);
+  const t=$('toast');t.innerHTML=`${micon(13,20)}<div><b>도전과제: ${a[1]}</b><span>+${a[3]} 조개 · 새 유물: ${rs.join(', ')}${bg?' · 새 가방: '+bg.n:''}</span></div>`;t.classList.remove('on');void t.offsetWidth;t.classList.add('on');tone(988,.1,'triangle',.08);setTimeout(()=>tone(1318,.15,'triangle',.08),120)}
+function achList(back){
+  modal(`<h2>도전과제</h2><p class="note">달성하면 추억 조개와 함께 새 유물이 유물 풀에 추가돼요. 일부는 새 시작 가방도 열어요. (${ACH.filter(a=>META.ach&&META.ach[a[0]]).length}/${ACH.length})</p><div class="achg">${ACH.map((a,i)=>{const d=META.ach&&META.ach[a[0]];const bg=BAGS.find(b=>b.need===a[0]);return `<div class="ach${d?' done':''}">${RKEYS().slice(32+i*2,34+i*2).map(k=>d?ricon(k,24):'<i class="lk"></i>').join('')}<div><b>${a[1]}</b><span>${a[2]}</span><em>+${a[3]} 조개${bg?' · '+bg.n:''}</em></div></div>`}).join('')}</div><div class="row"><span></span><button class="go" id="achOk">닫기</button></div>`);
+  $('achOk').onclick=()=>back?back():closeModal();
+}
 function startWeek(){G.weather=rollWeather();G.order=makeOrder();applyWeather()}
 function act(){
   if(phase==='idle'){if(G.casts>0)castLine()}
@@ -948,7 +986,7 @@ function hook(){
   const chest=!B&&Math.random()<.06*(has('tmap')?2:1)*(W('storm')?2:1)*(1+.5*PK('chest'));
   const f=B?[B.sp,'#000',B.mn,B.mx,4,'big']:chest?['chest','#8a5a2b',0,0,2,'']:pickFish(),tier=f[4];
   F.tier=tier;F.chest=chest;F.fish=f;F.boss=B;
-  F.str=(1+tier*.35)*(1.6**G.area)*(chest?1.2:1)*(f[5].includes('big')?1.15:1)*(B?1.35:1);
+  F.str=(1+tier*.35)*(1.6**G.area)*(chest?1.2:1)*(f[5].includes('big')?1.15:1)*(B?1.6:1);
   F.prog=has('net')?40:20;F.ten=0;F.hold=false;F.pat=chest?'norm':B?'jump':patOf(f);F.ev=null;F.nextEv=performance.now()+1800+Math.random()*900;F.perf=0;F.rt=0;F.tired=false;F.ph=1;F.armor=B&&G.area===1?3:0;
   phase='reveal';
   const tc=TIER[tier].c==='rainbow'?'#ffe14d':TIER[tier].c;
@@ -1054,7 +1092,7 @@ function land(){
   mul(has('small')&&tags.includes('small'),'송사리 부적',2);mul(has('big')&&tags.includes('big'),'거인의 갈고리',1.5);
   mul(has('long')&&tags.includes('long'),'장어 덫',2);mul(has('crust')&&tags.includes('crust'),'게 집게',2.5);
   mul(has('squid')&&tags.includes('squid'),'먹물 병',2.5);mul(has('junk')&&tags.includes('junk'),'고물상 명함',15);
-  mul(has('dex')&&first,'도감 수집가 (첫 만남)',3);mul(has('set')&&G.count[key]%3===0,'세 마리 꼬치',4);
+  mul(has('dex')&&first,'도감 수집가 (첫 만남)',3);mul(BAG()==='coll'&&first&&!BS,'수집가 가방 (첫 만남)',3);mul(BAG()==='coll'&&tier===0&&!junk,'수집가 가방 (일반)',.7);mul(has('set')&&G.count[key]%3===0,'세 마리 꼬치',4);
   mul(has('clam')&&isRec,'빛나는 조개 (신기록)',2);mul(has('tooth')&&tier>=3,'황금 이빨',3);
   mul(has('crown')&&G.combo>=5,'고양이 왕관',2);mul(has('paw'),'행운 발바닥',1.25);
   mul(has('twin')&&Math.random()<.2,'쌍걸이! 한 마리 더',2);
@@ -1075,9 +1113,10 @@ function land(){
   if(has('book')){const n=Object.keys(G.seen).length,m=1+Math.floor(n/5)*.2;if(m>1)mul(true,'두꺼운 도감',+m.toFixed(1))}
   if(has('box'))mul(true,'유물 수집 상자',+(1+G.relics.length*.1).toFixed(1));
   mul(has('moon')&&G.week%2===0,'보름달',2);mul(has('goldhook')&&tags.includes('gold'),'황금 낚싯바늘',4);
-  G.junkNext=junk;G.lastTier=tier;
+  G.junkNext=junk;G.lastTier=tier;G.baitChain=0;
+  if(tier===4&&!BS)ach('legend');if(shiny)ach('shiny');if(giant)ach('giant');if(G.combo>=9)ach('combo10');if(Object.keys(G.seen).length>=20)ach('dex20');
   gainXp((junk?1:[2,3,5,8,15][tier])+(BS?12:0));
-  if(BS){G.bossDone[G.area]=true;G.bossReward=true}else if(!junk){orderHit(f,tier);if(!G.bossDone[G.area]&&G.bossCnt[G.area]<BOSS_N){G.bossCnt[G.area]++;if(G.bossCnt[G.area]>=BOSS_N)setTimeout(()=>{banner('거대한 그림자가 다가와요…',4);say(`다음 캐스팅에 ${AREAS[G.area].n}의 주인 ${jo(BOSS[G.area].n,'이','가')} 나타나요!`)},1400)}}
+  if(BS){G.bossDone[G.area]=true;G.bossReward=true;ach('boss1');if(G.bossDone.every(Boolean))ach('boss3')}else if(!junk){orderHit(f,tier);if(!G.bossDone[G.area]&&G.bossCnt[G.area]<BOSS_N){G.bossCnt[G.area]++;if(G.bossCnt[G.area]>=BOSS_N)setTimeout(()=>{banner('거대한 그림자가 다가와요…',4);say(`다음 캐스팅에 ${AREAS[G.area].n}의 주인 ${jo(BOSS[G.area].n,'이','가')} 나타나요!`)},1400)}}
   const cm=comboMul();if(G.combo>0){v*=cm;L.push([`콤보 ${G.combo}`,'x'+cm.toFixed(1)])}
   v=Math.round(v);G.combo++;G.lastV=v;
   if(G.net.length>=netCap())sellNet(null,true);
@@ -1118,7 +1157,7 @@ function doBait(pct){
     if(Math.random()*100<pct){
       const nt=t+1,pool=AREAS[G.area].fish.filter(f=>f[4]===nt&&f[5]!=='lamp'),nf=pool[Math.floor(Math.random()*pool.length)];
       const nv=Math.round(c.v*TIER[nt].v/TIER[t].v*(.8+.6*Math.random()));
-      G.net.push({n:nf[0],t:nt,tags:nf[5],v:nv,junk:false,boss:false});G.lastV=nv;const key=G.area+':'+nf[0];G.seen[key]=true;G.count[key]=(G.count[key]||0)+1;
+      G.net.push({n:nf[0],t:nt,tags:nf[5],v:nv,junk:false,boss:false});G.lastV=nv;G.baitChain=(G.baitChain||0)+1;if(G.baitChain>=3)ach('bait3');const key=G.area+':'+nf[0];G.seen[key]=true;G.count[key]=(G.count[key]||0)+1;
       F.cur={f:nf,v:nv};phase='result';
       const tc=TIER[nt].c==='rainbow'?'#ffe14d':TIER[nt].c;
       $('cardIn').style.borderColor=tc;$('cardIn').style.boxShadow=`0 0 ${nt*12}px ${tc}`;
@@ -1136,7 +1175,7 @@ function doBait(pct){
     render();
   },1500);
 }
-const BETM={1:2,2:5,3:15};
+const BETM={1:2,2:5,3:15};const betM=k=>BETM[k]*(BAG()==='gamb'?1.5:1);
 function betUI(){
   const b=$('betrow');if(!b)return;const on=phase==='idle'&&G.casts>0;
   const st=stake();
@@ -1151,7 +1190,7 @@ function placeBet(){
 }
 function settleBet(tier){
   const b=G.bet;if(!b)return;G.bet=null;
-  if(tier!=null&&tier>=b.t){const w=b.s*BETM[b.t]*(has('odice')?2:1);G.coins+=w;setTimeout(()=>{banner(`내기 성공! +${w}`,3);sfx.fan();bubble('맞혔다!',1600)},tier>=3?1600:750)}
+  if(tier!=null&&tier>=b.t){const w=Math.round(b.s*betM(b.t))*(has('odice')?2:1);G.coins+=w;setTimeout(()=>{banner(`내기 성공! +${w}`,3);sfx.fan();bubble('맞혔다!',1600)},tier>=3?1600:750)}
   else setTimeout(()=>{banner(`못 맞혔어요… -${b.s}`,null)},tier!=null&&tier>=3?1600:750);
   render();
 }
@@ -1177,9 +1216,10 @@ function openNet(){
 const netPrice=()=>Math.round(15*AREAS[G.unlocked].mult*(1+.5*(G.gachaN||0))*(has('netcut')?.5:1));
 const RKEYS=()=>Object.keys(RELICS);
 function ricon(k,sz=48){const i=RKEYS().indexOf(k),c=i%8,r=i/8|0,sc=sz/64;return `<i class="ric" style="width:${sz}px;height:${sz}px;background-size:${512*sc}px;background-position:-${c*sz}px -${r*sz}px"></i>`}
+function relicOpen(k){const i=RKEYS().indexOf(k);if(i<32)return true;const a=(i-32)>>1;return !!(META.ach&&META.ach[ACH[a][0]])}
 function offerRelics(minR=0){
-  const pool=Object.keys(RELICS).filter(k=>!has(k)),out=[];
-  while(out.length<3+UL('pick')&&pool.length){const r=Math.random()*100-UL('luck')*6,want=Math.max(minR,r<10?2:r<40?1:0);let c=pool.filter(k=>RELICS[k].r===want);if(!c.length)c=pool;const k=c[Math.floor(Math.random()*c.length)];out.push(k);pool.splice(pool.indexOf(k),1)}
+  const pool=Object.keys(RELICS).filter(k=>!has(k)&&relicOpen(k)),out=[];
+  while(out.length<3+UL('pick')+(BAG()==='empty'?1:0)&&pool.length){const r=Math.random()*100-UL('luck')*6,want=Math.max(minR,r<10?2:r<40?1:0);let c=pool.filter(k=>RELICS[k].r===want);if(!c.length)c=pool;const k=c[Math.floor(Math.random()*c.length)];out.push(k);pool.splice(pool.indexOf(k),1)}
   return out;
 }
 function relicPick(title,sub,cb,minR=0){
@@ -1199,9 +1239,9 @@ function startDuel(){
 function dadTurn(){
   const D=G.duel;phase='dad';D.me+=G.lastV||0;D.r++;render();
   setTimeout(()=>{
-    const w=[20,30,27,16,7],s=100;let r=Math.random()*s,t=0;for(;t<4;t++){if((r-=w[t])<0)break}
+    const w=[10,25,30,25,10],s=100;let r=Math.random()*s,t=0;for(;t<4;t++){if((r-=w[t])<0)break}
     const pool=AREAS[2].fish.filter(f=>f[4]===t&&!f[5].includes('junk')),f=pool[Math.floor(Math.random()*pool.length)];
-    const u=Math.random()**1.5,v=Math.round(TIER[t].v*8*(.7+.9*u)*1.8);D.dad+=v;
+    const u=Math.random()**1.5,v=Math.round(TIER[t].v*8*(.7+.9*u)*2.6*(1+.06*G.week)*(1+.25*META.rank));D.dad+=v;
     splash(330,150,t);sfx.tier(t);banner(`아빠: ${f[0]} +${v}`,t);dadSay(t>=3?'봤냐! 이게 실력이다냥!':t>=2?'흠, 괜찮군.':'이 정도야 뭐.');
     if(t>=3){flash('#ffd23f');face('shock',1400);bubble('헉!')}
     say(`아빠가 ${jo(f[0],'을','를')} 낚았어요 (+${v}). ${D.r}/5 라운드 · 치즈 ${D.me} : ${D.dad} 아빠`);
@@ -1255,9 +1295,10 @@ function shop(){
     if(o.k==='area'){G.unlocked++;G.area=G.unlocked;drawScene();render();story(AREAS[G.area].n,STORY[G.area],'가게로 돌아가기',shop);return}
     G.gear[o.k]++;render();shop();
   });
-  $('sail').onclick=()=>{closeModal();G.ended=false;G.casts=castsMax();G.hooks=0;G.whisker=false;G.shieldUsed=false;G.duelWeek=false;G.gachaN=0;phase='idle';startWeek();render();const WX=WEATHER[G.weather];banner(`${G.week}주차 · ${WX.n}`,G.weather==='sun'?null:2);say(`${G.week}주차 시작! 날씨는 ${WX.n}: ${WX.d}. ${G.order.who}의 주문: ${G.order.txt} ${G.order.n}마리.`)};
+  $('sail').onclick=()=>{closeModal();G.ended=false;if(G.week>=8)ach('week8');G.casts=castsMax();G.hooks=0;G.whisker=false;G.shieldUsed=false;G.duelWeek=false;G.gachaN=0;phase='idle';startWeek();render();const WX=WEATHER[G.weather];banner(`${G.week}주차 · ${WX.n}`,G.weather==='sun'?null:2);say(`${G.week}주차 시작! 날씨는 ${WX.n}: ${WX.d}. ${G.order.who}의 주문: ${G.order.txt} ${G.order.n}마리.`)};
 }
 function win(D){
+  ach('win');if(META.rank>=2)ach('win2');
   try{localStorage.setItem('nyangWin4',G.week)}catch(e){}
   story('아빠를 이겼어요!',STORY.end+`<br><br><em>치즈 ${D.me} : ${D.dad} 아빠 · ${G.week}주 만에 클리어</em>`,'정산하기',()=>endRun(true));
 }
