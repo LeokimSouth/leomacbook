@@ -58,6 +58,9 @@ A scheduled Claude session follows this file end to end. No step waits for 레�
 - (12-13 weekly) Views stall at ~700–1,250 per Short; 99% from the Shorts feed; average viewed 77–96% but stayed-to-watch only 37–50%. The first second is the bottleneck, so chat-first openings and 35–40 s length from now on.
 - (12-13) Jua lacks ①②③ and the middle dot "·" (render as □). Use "1)", commas, plain hyphens in chat text. sandbox_exec image_paths now returns frames directly: look at 4 frames before upload.
 
+## Shorts safe zone (12-13, from 레오's phone capture)
+The Shorts player crops about 45 px per side and covers: the top bar (y < 260), the like/comment/share column (x > 890 from y ≈ 1000 down) and the channel name/title (y > 1620). compose3 keeps chat bubbles inside x 80–880 from y 390, captions centred at x 480 within 790 px, and the reaction sticker above y 1600. Before upload, overlay these zones on 6 frames and look.
+
 ## Steps
 1. **Topic.** Run WebSearch on today's Korean buzz (entertainment, IT/AI, society, economy). Pick one that passes the rules and was not used before (see `episodes.json`).
 2. **Script.** Write 5–7 lines. Each clip must be ≤ 15 s after 1.25× speed.

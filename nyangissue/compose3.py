@@ -190,7 +190,7 @@ def cap_words(txt, size, keys):
     out = []; y = 0; Wt = 0; rows = []
     for ln in lines:
         lim = text_img(' '.join(ln), size, (255, 255, 255, 255), keys=keys)
-        sz = size if lim.width < 870 else max(50, int(size * 870 / lim.width))
+        sz = size if lim.width < 790 else max(50, int(size * 790 / lim.width))
         ims = [text_img(w, sz, (255, 255, 255, 255), keys=keys) for w in ln]
         ov = 2 * (10 + 20) - 52  # word images overlap their padding; leaves a normal word space between outlines
         lw = sum(i.width for i in ims) - ov * (len(ims) - 1)
@@ -327,7 +327,10 @@ if bad and os.environ.get('STRICT_SYNC'): sys.exit('sync check failed')
 # the bubble appears (or a number 0..1 = fraction of the segment); optional 4th item = sender name. Consecutive chat segments share one
 # conversation; "chat_new": true starts a fresh one; "chat_name" sets the title (else cfg "chat_name").
 # Segments with "chat_keep": true show the conversation without adding messages.
-KBG = (178, 199, 217, 255); CH_TOP, CH_BOT = 236, 1130
+KBG = (178, 199, 217, 255); CH_TOP, CH_BOT = 390, 1080
+# Shorts safe zone (12-13, from 레오's phone capture): the player crops ~45 px per side, the top bar covers y<260,
+# the like/comment column covers x>890 below y~1000, and channel name/title cover y>1620. Keep text inside.
+SAFE_R, SAFE_B, CAP_CX = 880, 1600, 480
 def bubble(side, text, name=''):
     f = font(50); d = ImageDraw.Draw(Image.new('RGB', (1, 1)))
     if side == 'sys':
@@ -336,7 +339,7 @@ def bubble(side, text, name=''):
     if side == 'typing':
         lines = ['   ']
     else:
-        lines = wrap_words(d, text, f, 600)
+        lines = wrap_words(d, text, f, 560)
     tw = max(d.textlength(l, font=f) for l in lines); bw, bh = int(tw + 52), len(lines) * 66 + 30
     if side == 'typing': bw = 150
     av = 0 if side == 'me' else 96; nh = 46 if (side != 'me' and name) else 0
@@ -372,7 +375,7 @@ def chat_layer(t, s):
     lay = Image.new('RGBA', (W, H), KBG); d = ImageDraw.Draw(lay)
     d.rectangle([0, 0, W, CH_TOP - 10], fill=(166, 188, 208, 255))
     d.text((W // 2, CH_TOP - 58), s['chat_title'], font=font(52), fill=(30, 30, 40), anchor='mm')
-    d.text((60, CH_TOP - 58), '<', font=font(56), fill=(30, 30, 40), anchor='mm')
+    d.text((100, CH_TOP - 58), '<', font=font(56), fill=(30, 30, 40), anchor='mm')
     y = CH_BOT
     for m in reversed(ms):
         e = min(1, (t - m['t']) / 0.18); e = 1 - (1 - e) ** 3
@@ -385,22 +388,22 @@ def chat_layer(t, s):
             for k in range(3):
                 a = 0.5 + 0.5 * math.sin(t * 8 - k * 0.9)
                 dd.ellipse([bx + k * 30, by - 8 - 6 * a, bx + k * 30 + 16, by + 8 - 6 * a], fill=(150, 150, 150, 255))
-        if m['side'] == 'me': x = W - 50 - im.width
-        elif m['side'] == 'sys': x = (W - im.width) // 2
-        else: x = 40
+        if m['side'] == 'me': x = SAFE_R - im.width
+        elif m['side'] == 'sys': x = (80 + SAFE_R - im.width) // 2
+        else: x = 80
         if sc < 0.999: im = im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))), Image.LANCZOS)
-        if m['side'] == 'me': x = W - 50 - im.width
+        if m['side'] == 'me': x = SAFE_R - im.width
         if y >= CH_TOP - im.height: lay.alpha_composite(im, (int(x), int(y)))
         y -= 24
     d.rectangle([0, CH_TOP - 10, W, CH_TOP], fill=(166, 188, 208, 255))
     # input bar closes the chat area so the captions below read as a separate layer
     d.rectangle([0, CH_BOT + 6, W, CH_BOT + 76], fill=(255, 255, 255, 255))
-    d.rounded_rectangle([30, CH_BOT + 16, W - 150, CH_BOT + 66], 25, fill=(238, 238, 238, 255))
-    d.rounded_rectangle([W - 130, CH_BOT + 16, W - 30, CH_BOT + 66], 25, fill=(254, 229, 0, 255))
+    d.rounded_rectangle([80, CH_BOT + 16, SAFE_R - 120, CH_BOT + 66], 25, fill=(238, 238, 238, 255))
+    d.rounded_rectangle([SAFE_R - 100, CH_BOT + 16, SAFE_R, CH_BOT + 66], 25, fill=(254, 229, 0, 255))
     d.rectangle([0, CH_BOT + 76, W, H], fill=(40, 44, 60, 255))
     lay.alpha_composite(Image.new('RGBA', (W, CH_TOP - 10), (166, 188, 208, 255)), (0, 0))
     d.text((W // 2, CH_TOP - 58), s['chat_title'], font=font(52), fill=(30, 30, 40), anchor='mm')
-    d.text((60, CH_TOP - 58), '<', font=font(56), fill=(30, 30, 40), anchor='mm')
+    d.text((100, CH_TOP - 58), '<', font=font(56), fill=(30, 30, 40), anchor='mm')
     return lay
 
 shade = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(shade)
@@ -440,27 +443,28 @@ def frame(t):
     elif not end: fr.alpha_composite(shade)
     # progress bar + brand
     ImageDraw.Draw(fr).rectangle([0, 0, int(W * min(1, t / T)), 9], fill=ACC + (255,))
-    fr.alpha_composite(pill, (40, 50))
-    if tag: fr.alpha_composite(tag, (305, 52))
+    if not chat:  # in the chat layout the Kakao header is the title; the top 260 px sit under the Shorts top bar
+        fr.alpha_composite(pill, (70, 280))
+        if tag: fr.alpha_composite(tag, (335, 282))
     # hook
     if t < HOOK_D:
         x = t / 0.18; sc = 1.35 - 0.35 * min(1, x) + (0.05 * math.sin(min(1, x) * math.pi))
         jx = (R.random() - 0.5) * 8 if t < 0.35 else 0
         if chat:  # chat-first opening: the hook question sits in the dark band under the chat, not over the bubbles
-            sc = min(sc, 1.12) * min(1, 1000 / HOOK_BLOCK.width)
-            paste_scaled(fr, HOOK_BLOCK, W / 2 + jx, CH_BOT + 96 + HOOK_BLOCK.height * sc / 2, sc)
+            sc = min(sc, 1.12) * min(1, 760 / HOOK_BLOCK.width, (SAFE_B - CH_BOT - 110) / HOOK_BLOCK.height)
+            paste_scaled(fr, HOOK_BLOCK, CAP_CX + jx, CH_BOT + 96 + HOOK_BLOCK.height * sc / 2, sc)
         else:
-            paste_scaled(fr, HOOK_BLOCK, W / 2 + jx, 640, sc)
+            paste_scaled(fr, HOOK_BLOCK, CAP_CX + jx, 640, sc * min(1, 780 / HOOK_BLOCK.width))
     # card
     ca = s['t0'] + 0.1 + (s['t1'] - s['t0']) * s.get('card_at', 0)
     if s.get('card_im') is not None and t >= ca:
         x = (t - ca) / 0.2; sc = min(1, 0.7 + 0.3 * x) + (0.06 * math.sin(math.pi * min(1, x)) if x < 1 else 0)
-        paste_scaled(fr, s['card_im'], W / 2 - 30, 560, sc)
+        paste_scaled(fr, s['card_im'], CAP_CX, 560, sc * min(1, 780 / s['card_im'].width))
     # end layout
     if end:
-        paste_scaled(fr, endtitle, W / 2, 300, 1 + 0.04 * math.sin(t * 6))
+        paste_scaled(fr, endtitle, CAP_CX, 450, (1 + 0.04 * math.sin(t * 6)) * min(1, 780 / endtitle.width))
         x = (t - s['t0']) / 0.3; sc = min(1, 0.5 + 0.5 * x) + (0.08 * math.sin(math.pi * min(1, x)) if x < 1 else 0)
-        paste_scaled(fr, s['stk'], W / 2, 860 + 8 * math.sin(t * 4), sc, rot=2 * math.sin(t * 3))
+        paste_scaled(fr, s['stk'], CAP_CX, 900 + 8 * math.sin(t * 4), sc, rot=2 * math.sin(t * 3))
     else:
         # cat sticker: pops in when (who, mood) changes, then bobs
         prev = segs[segs.index(s) - 1] if segs.index(s) > 0 else None
@@ -468,14 +472,14 @@ def frame(t):
         x = (t - s['t0']) / 0.25 if fresh else 1
         sc = (0.4 + 0.6 * min(1, x) + (0.12 * math.sin(math.pi * min(1, x)) if x < 1 else 0))
         stk = s['stk']; cy = 1560 - stk.height / 2 + 6 * math.sin(t * 4.2)
-        if chat: sc *= 0.45; cy = 1690 + 6 * math.sin(t * 4.2)  # small, below the captions
-        paste_scaled(fr, stk, TH['cat_x'] if not chat else 170, cy, sc, rot=2.5 * math.sin(t * 2.6))
+        if chat: sc *= 0.3; cy = SAFE_B - stk.height * 0.15 - 10 + 5 * math.sin(t * 4.2)  # small, under the captions, above the Shorts title
+        if not (chat and t < HOOK_D): paste_scaled(fr, stk, TH['cat_x'] if not chat else 170, cy, sc, rot=2.5 * math.sin(t * 2.6))
     # captions
     if t >= HOOK_D or segs.index(s) > 0:
         for a, b, im in s['chunks']:
             if a <= t < b + (GAP if s is not segs[-1] else 0.4):
                 if CUTE:
-                    cxm = 490 if not (end or chat) else W / 2; cym = (CH_BOT + 86 + im['h'] / 2) if chat else (1420 if end else TH['cap_y']) - max(0, im['h'] - 200) / 2  # chat: captions start below the chat area
+                    cxm = CAP_CX; cym = (CH_BOT + 100 + im['h'] / 2) if chat else (1380 if end else TH['cap_y']) - max(0, im['h'] - 200) / 2  # chat: captions start below the chat area
                     n = len(im['words']); dt = min(0.09, max(0.03, (b - a) * 0.4 / max(1, n)))
                     for k, (wi, ox, oy, key) in enumerate(im['words']):
                         p = (t - a - k * dt) / 0.2
@@ -490,9 +494,9 @@ def frame(t):
                         paste_scaled(fr, wi, cxm - im['w'] / 2 + ox, cym - im['h'] / 2 + oy + dy, sc, rot=rot)
                     break
                 x = (t - a) / 0.1; sc = 0.82 + 0.18 * min(1, x) + (0.06 * math.sin(math.pi * min(1, x)) if x < 1 else 0)
-                cy = 1420 if end else TH['cap_y']
+                cy = 1380 if end else TH['cap_y']
                 cy -= max(0, im.height - 200) / 2  # two-line captions grow upward, away from the sticker
-                paste_scaled(fr, im, 490 if not end else W / 2, cy, sc)
+                paste_scaled(fr, im, CAP_CX, cy, sc)
                 break
     # cut flash at segment starts
     if TH['flash']:
