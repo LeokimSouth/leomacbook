@@ -1,0 +1,46 @@
+name: nyang-fishing desktop build
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-rtcrca]
+    paths: ['game/nyang-fishing/**','game/desktop/**','.github/workflows/nyang-desktop.yml']
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: game/desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: npm run dist:win
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NyangFishing-windows
+          path: |
+            game/desktop/dist/*.exe
+          retention-days: 14
+  mac:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: game/desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: npm run dist:mac
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NyangFishing-mac
+          path: game/desktop/dist/*.dmg
+          retention-days: 14

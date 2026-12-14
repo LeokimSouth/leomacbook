@@ -1,0 +1,28 @@
+{
+  "name": "nyang-fishing",
+  "productName": "냥이 운빨 낚시",
+  "version": "0.22.0",
+  "description": "Cat luck-fishing roguelike",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "copy": "node copy-game.js",
+    "start": "npm run copy && electron .",
+    "dist:win": "npm run copy && electron-builder --win portable nsis",
+    "dist:mac": "npm run copy && electron-builder --mac dmg",
+    "dist:linux": "npm run copy && electron-builder --linux AppImage"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.nyangfishing.game",
+    "productName": "NyangFishing",
+    "files": ["main.js", "app/**/*"],
+    "directories": { "output": "dist" },
+    "win": { "artifactName": "NyangFishing-${version}-${arch}-${target}.${ext}" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
+    "mac": { "category": "public.app-category.games" }
+  }
+}
