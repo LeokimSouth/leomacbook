@@ -394,6 +394,7 @@ body,button,p,div,span,b{word-break:keep-all;overflow-wrap:break-word}
 #game .coach::after{content:'';position:absolute;left:50%;bottom:-7px;margin-left:-6px;border:6px solid transparent;border-top-color:#2a0f20;border-bottom:0}
 #game .coach.dn{transform:translate(-50%,0)}#game .coach.dn::after{bottom:auto;top:-7px;border:6px solid transparent;border-bottom-color:#2a0f20;border-top:0}
 #game .coach.on{opacity:1;animation:cch .9s ease-in-out infinite alternate}@keyframes cch{to{margin-top:-4px}}
+#game .duelbar{top:118px;z-index:6;font:12px/15px 'Galmuri11',sans-serif;padding:3px 12px;background:#2a1a10ee;border:2px solid #ffc94d;color:#fff4df}
 </style>
 </head>
 <body>
@@ -988,7 +989,7 @@ function confetti(n,cols){const box=$('cardIn');for(let i=0;i<n;i++){const e=doc
 function shellsOf(win){
   const wk=G.week-1,bo=G.bossDone.filter(Boolean).length,dex=Object.keys(G.seen).length,od=G.ordersDone||0;
   const L=[[`버틴 주 ${wk}주`,wk*2],[`구역의 주인 ${bo}마리`,bo*5],[`만난 물고기 ${dex}종`,dex],[`가족 주문 ${od}번`,od*2]];
-  if(win)L.push(['아빠를 이겼다!',20+META.rank*10]);
+  if(win)L.push(['아빠를 이겼다!',20+META.rank*10]);if(G.won&&G.week>G.wonWeek){const n=G.week-G.wonWeek;L.push([`무한 모드 ${n}주`,n*4]);META.bestEnd=Math.max(META.bestEnd||0,n)}
   let sum=L.reduce((a,x)=>a+x[1],0);const m=1+.5*META.rank;if(META.rank)L.push([`난이도 ${RANKN[META.rank]} 보너스`,'x'+m]);
   return {L,sum:Math.round(sum*m)};
 }
@@ -1212,14 +1213,25 @@ function reelTick(dt,now){
   if(F.prog<=0){endEv();return miss('물고기가 도망갔어요. 너무 오래 쉬었어요.')}
   if(F.boss){const np=F.prog>=75?3:F.prog>=40?2:1;if(np>F.ph){F.ph=np;F.prog-=8;shake();flash('#ff7a59');banner(np===2?`${F.boss.n} 분노!`:`${F.boss.n} 최후의 발악!`,4);bubble(np===2?'더 세졌어!':'조금만 더!',1200);F.nextEv=Math.min(F.nextEv,now+600)}
     const sp=$('mProg').querySelector('span');sp.textContent=F.armor>0?`갑옷 ${F.armor} · 완벽하게 받아쳐 깨요`:`${F.boss.n} ${F.ph}단계`}
-  if(F.prog>=100){endEv();return land()}
-  const wig=act&&F.pat!=='rock'?10:4;sx+=Math.sin(t*(act?18:5))*wig;
+  if(F.prog>=100){endEv();return leap(land)}
+  const wig=act&&F.pat!=='rock'?10:4;sx+=Math.sin(t*(act?18:5))*wig;F.lx=sx;F.ly=sy;
   shadowAt(sx,sy+6);shadowShow(!(act&&F.pat==='jump'));
   setRod(Math.min(1,F.ten/100));setBob(sx,sy-4);
   $('mProg').firstElementChild.style.width=F.prog+'%';
   $('mTen').querySelector('i').style.width=Math.min(100,F.ten)+'%';
   $('mTen').classList.toggle('hot',F.ten>70);
   if(F.hold&&Math.random()<dt*14)sfx.click();
+}
+function leap(cb){
+  phase='landing';$('meters').classList.remove('on');F.hold=false;render();
+  if(!ST){cb();return}const sc=ST,x0=F.lx||F.bx,y0=F.ly||F.by,cx=CATPOS[G.area][0]+18,cy=CATPOS[G.area][1]-58;
+  const bs=F.boss&&sc.textures.exists('meta'),i=sprIdx(F.chest?'chest':F.fish[0]);
+  shadowShow(false);setBob(0,0,false);splash(x0,y0,F.chest?3:F.tier);sfx.whoosh();face('cast');
+  const im=bs?sc.add.image(x0,y0,'meta','boss'+G.area).setScale(.35):i!=null?sc.add.image(x0,y0,'fishS',i).setScale(.42):null;
+  if(!im){cb();return}im.setDepth(9);const big=F.tier>=3||F.boss;
+  sc.tweens.addCounter({from:0,to:1,duration:big?900:620,ease:'Sine.inOut',onUpdate:tw=>{const k=tw.getValue();im.setPosition(x0+(cx-x0)*k,y0+(cy-y0)*k-Math.sin(Math.PI*k)*(big?110:70)).setAngle(k*(big?720:360)*(x0>cx?-1:1)).setScale((bs?.35:.42)*(1+Math.sin(Math.PI*k)*(big?.8:.4)))},
+    onComplete:()=>{sparkles(cx,cy,F.chest?'#ffd23f':'#ffffff',12);im.destroy();cb()}});
+  if(big){sc.cameras.main.zoomTo(ZM*1.08,300,'Sine.easeInOut',true);setTimeout(()=>sc.cameras.main.zoomTo(ZM,400,'Sine.easeInOut',true),700)}
 }
 function endEv(){if(F.ev&&F.pat==='ink'){dim(false);$('meters').style.opacity=''}if(F.ev&&F.pat==='mud')dim(false);F.ev=null;exclShow(false)}
 function stopReel(){$('meters').classList.remove('on');$('mProg').querySelector('span').textContent='끌어올리기';dim(false);shadowShow(false);setRod(0);setBob(0,0,false);F.hold=false}
@@ -1383,20 +1395,25 @@ function afterCast(){render();if(phase==='idle'&&!G.duel){const u=castsMax()-G.c
 function startDuel(){
   if(phase!=='idle'||G.duel)return;
   const nb=G.bossDone.filter(Boolean).length;if(nb<3){dadSay(`주인 ${nb}/3마리? 다 잡아와라냥!`,2200);say(`아빠에게 도전하려면 세 구역의 주인을 모두 잡아야 해요. (${nb}/3)`);return}
-  G.duel={r:0,me:0,dad:0};G.duelWeek=true;
+  G.duel={r:0,me:0,dad:0,skill:2+(Math.random()*3|0)};G.duelWeek=true;
   story('아빠와의 대결',STORY.duel,'시작!',()=>{render();say('1라운드! 던지세요.');dadSay('덤벼라냥!')});
 }
 function dadTurn(){
-  const D=G.duel;phase='dad';D.me+=G.lastV||0;D.r++;render();
+  const D=G.duel;phase='dad';const fin=D.r===4;let mv=G.lastV||0;if(fin)mv*=2;if(D.cheer){mv=Math.round(mv*1.5);D.cheer=false}D.me+=mv;D.r++;render();
+  if(fin&&G.lastV)setTimeout(()=>popText(CATPOS[G.area][0],CATPOS[G.area][1]-80,`마지막 승부 x2! +${mv}`,'#ffe14d'),100);
   setTimeout(()=>{
-    const w=[10,25,30,25,10],s=100;let r=Math.random()*s,t=0;for(;t<4;t++){if((r-=w[t])<0)break}
+    const w=[10,25,30,25,10],s=100;let r=Math.random()*s,t=0;for(;t<4;t++){if((r-=w[t])<0)break}if(D.skill===D.r)t=Math.min(4,t+1);
     const pool=AREAS[2].fish.filter(f=>f[4]===t&&!f[5].includes('junk')),f=pool[Math.floor(Math.random()*pool.length)];
-    const u=Math.random()**1.5,v=Math.round(TIER[t].v*8*(.7+.9*u)*2.6*(1+.06*G.week)*(1+.25*META.rank));D.dad+=v;
+    const u=Math.random()**1.5;let v=Math.round(TIER[t].v*8*(.7+.9*u)*2.6*(1+.06*G.week)*(1+.25*META.rank));if(D.r===5)v*=2;D.dad+=v;
+    if(ST&&ST.dad){const i=sprIdx(f[0]);if(i!=null){const im=ST.add.image(330,150,'fishS',i).setScale(.35).setDepth(9);ST.tweens.addCounter({from:0,to:1,duration:600,onUpdate:tw=>{const k=tw.getValue();im.setPosition(330-40*k,150-40*k-Math.sin(Math.PI*k)*50).setAngle(-360*k)},onComplete:()=>im.destroy()})}}
     splash(330,150,t);sfx.tier(t);banner(`아빠: ${f[0]} +${v}`,t);dadSay(t>=3?'봤냐! 이게 실력이다냥!':t>=2?'흠, 괜찮군.':'이 정도야 뭐.');
     if(t>=3){flash('#ffd23f');face('shock',1400);bubble('헉!')}
     say(`아빠가 ${jo(f[0],'을','를')} 낚았어요 (+${v}). ${D.r}/5 라운드 · 치즈 ${D.me} : ${D.dad} 아빠`);
     render();
-    setTimeout(()=>{if(D.r>=5)return finishDuel();phase='idle';render();if(G.casts<=0)setTimeout(endWeek,400)},1500);
+    setTimeout(()=>{if(D.r>=5)return finishDuel();phase='idle';render();
+      if(D.r===D.skill-1){banner('아빠의 비장의 미끼!',4);dadSay('다음 건 특별한 미끼다냥!',2000);sfx.hush()}
+      if(D.r===4){setTimeout(()=>{banner('마지막 승부! 점수 2배',4);sfx.roar()},D.r===D.skill-1?1400:0);if(D.me<D.dad){D.cheer=true;setTimeout(()=>{bubble('형아 힘내!!',1800);say('동생들의 응원! 마지막 물고기 가치 x1.5 (마지막 승부 x2와 함께)')},1800)}}
+      if(G.casts<=0)setTimeout(endWeek,400)},1500);
   },700);
 }
 function finishDuel(){
@@ -1424,7 +1441,7 @@ function endWeek(){
   if(G.coins<r){
     try{const best=+localStorage.getItem('nyangBest3')||0;if(G.week-1>best)localStorage.setItem('nyangBest3',G.week-1)}catch(e){}
     modal(`<h2>${G.week}주차, 집세를 못 냈어요</h2><p class="story">${STORY.over}</p><div class="rows"><div><span>가진 코인 / 집세</span><span>${G.coins} / ${r}</span></div><div><span>버틴 기간</span><span>${G.week-1}주</span></div><div><span>만난 물고기</span><span>${Object.keys(G.seen).length}종</span></div></div><div class="row"><span class="note">유물 조합과 장비 업그레이드가 열쇠예요.</span><button class="go" id="again">정산하기</button></div>`);
-    sfx.fail();clearRun();$('again').onclick=()=>endRun(false);return;
+    sfx.fail();clearRun();$('again').onclick=()=>endRun(!!G.won);return;
   }
   G.coins-=r;if(r)sfx.cash();const it=has('piggy')?Math.floor(G.coins*.15):0;G.coins+=it;
   modal(`<h2>${G.week}주차 집세 납부</h2><p>뚱냥 사장: "흠, 이번 주도 냈군냥. 다음 주는 <b style="color:var(--sand);font-weight:400">${rentOf(G.week+1)}</b>코인이다냥."</p><div class="rows"><div><span>집세</span><span>-${r}</span></div>${it?`<div><span>돼지 저금통 이자</span><span>+${it}</span></div>`:''}<div class="tot"><span>남은 코인</span><span>${G.coins}</span></div></div><div class="row"><span class="note">${SIB[Math.floor(Math.random()*SIB.length)]}</span><button class="go" id="toShop">주간 보상 받기</button></div>`);
@@ -1454,7 +1471,8 @@ function shop(){
 function win(D){
   ach('win');if(META.rank>=2)ach('win2');
   try{localStorage.setItem('nyangWin4',G.week)}catch(e){}
-  story('아빠를 이겼어요!',STORY.end+`<br><br><em>치즈 ${D.me} : ${D.dad} 아빠 · ${G.week}주 만에 클리어</em>`,'정산하기',()=>endRun(true));
+  modal(`<h2>아빠를 이겼어요!</h2><p class="story">${STORY.end}<br><br><em>치즈 ${D.me} : ${D.dad} 아빠 · ${G.week}주 만에 클리어</em></p><p class="note">무한 모드: 아빠와 함께 계속 낚시해요. 집세는 계속 오르고, 버틴 주마다 추억 조개를 더 받아요.</p><div class="row"><span></span><span><button class="ghost" id="endless">무한 모드로 계속</button> <button class="go" id="stOk">정산하기</button></span></div>`);
+  $('stOk').onclick=()=>{closeModal();endRun(true)};$('endless').onclick=()=>{closeModal();G.won=true;G.wonWeek=G.week;phase='idle';face('happy',1500);dadSay('같이 낚시하는 것도 나쁘지 않군냥.',2400);render();say('무한 모드! 집세를 버티는 데까지 버텨 봐요.');if(G.casts<=0)setTimeout(endWeek,400)};
 }
 function story(t,h,btn,cb){modal(`<h2>${t}</h2><p class="story">${h}</p><div class="row"><span></span><button class="go" id="stOk">${btn}</button></div>`);$('stOk').onclick=()=>{closeModal();cb&&cb()}}
 function modal(h){muffle(true);$('panel').innerHTML=h;$('modal').classList.add('on');$('panel').scrollTop=0;const b=$('panel').querySelector('.go');if(b)b.focus({preventScroll:true})}
@@ -1615,9 +1633,9 @@ function render(){
    const bc=G.bossCnt?G.bossCnt[G.area]:0;$('bchip').innerHTML=!G.bossCnt?'':G.bossDone[G.area]?`${BOSS[G.area].n} 처치!`:bc>=BOSS_N?`<b style="color:#ff9a7a">${BOSS[G.area].n} 출현!</b>`:`주인의 기척 ${bc}/${BOSS_N}`}
   shrink($('sCoins'),$('sCoins').parentElement,15,9);shrink($('sRent'),$('sRent'),22,12);
   const a=$('act');a.className='';
-  a.textContent={idle:G.casts>0?'던지기':'한 주 끝!',wait:'기다리는 중…',bite:'지금! 탭!',reveal:'두근두근…',reel:F.hold?'감는 중!':'꾹 눌러서 감기',result:'계속',event:'…',dad:'아빠 차례…',chest:'상자 여는 중',end:'…!'}[phase];
+  a.textContent={idle:G.casts>0?'던지기':'한 주 끝!',wait:'기다리는 중…',bite:'지금! 탭!',reveal:'두근두근…',reel:F.hold?'감는 중!':'꾹 눌러서 감기',landing:'낚았다!',result:'계속',event:'…',dad:'아빠 차례…',chest:'상자 여는 중',end:'…!'}[phase];
   if(phase==='bite')a.classList.add('hook');if(phase==='reel')a.classList.add('reel');
-  a.disabled=phase==='event'||phase==='reveal'||phase==='dad'||phase==='chest'||phase==='end'||(phase==='idle'&&G.casts<=0);
+  a.disabled=phase==='landing'||phase==='event'||phase==='reveal'||phase==='dad'||phase==='chest'||phase==='end'||(phase==='idle'&&G.casts<=0);
   $('areas').innerHTML=AREAS.slice(0,G.unlocked+1).map((A,i)=>`<button data-a="${i}" aria-pressed="${i===G.area}">${A.n}</button>`).join('');
   document.querySelectorAll('#areas button[data-a]').forEach(b=>b.onclick=()=>{if(phase!=='idle'||G.duel||+b.dataset.a===G.area)return;$('bag').classList.remove('open');goArea(+b.dataset.a)});
   $('areaNote').textContent=`물고기 가치 ${AREAS[G.area].mult}배 · 가게에서 다음 낚시터를 열 수 있어요`;
@@ -1625,11 +1643,11 @@ function render(){
   $('relics').innerHTML=G.relics.length?G.relics.map(k=>`<div class="relic">${ricon(k,40)}<div><b>${RELICS[k].n}</b>${RELICS[k].d}</div></div>`).join(''):'<span class="note">물속에서 반짝이는 상자를 낚으면 유물을 얻어요</span>';
   const A=AREAS[G.area];
   const D=G.duel,db=$('duelbar');db.style.display=D?'block':'none';if(D)db.innerHTML=`<b>치즈 ${D.me}</b> : <b>${D.dad} 아빠</b> · ${Math.min(5,D.r+1)}/5`;
-  if(G.area===2&&!G.duel&&!G.duelWeek&&G.casts===castsMax()&&phase==='idle'){$('areas').insertAdjacentHTML('beforeend','<button class="go" id="duelBtn">아빠에게 도전!</button>');$('duelBtn').onclick=startDuel}
+  if(G.area===2&&!G.won&&!G.duel&&!G.duelWeek&&G.casts===castsMax()&&phase==='idle'){$('areas').insertAdjacentHTML('beforeend','<button class="go" id="duelBtn">아빠에게 도전!</button>');$('duelBtn').onclick=startDuel}
   betUI();$('betrow').style.display=phase==='idle'&&!G.duel?'':'none';
   {const SX=[33,64,95,126,157,188],rl=G.relics,show=rl.length>6?rl.slice(-5):rl;
    $('shelf').innerHTML=show.map((k,i)=>`<span class="slot" style="left:${SX[i]-14}px" title="${RELICS[k].n}">${ricon(k,26)}</span>`).join('')+(rl.length>6?`<span class="more" style="left:${SX[5]-10}px">+${rl.length-5}</span>`:'');}
-  $('duelHud').style.display=(G.area===2&&!G.duel&&!G.duelWeek&&G.casts===castsMax()&&phase==='idle')?'block':'none';{const nb=G.bossDone.filter(Boolean).length;$('duelHud').textContent=nb<3?`아빠에게 도전 (주인 ${nb}/3)`:'아빠에게 도전!';$('duelHud').classList.toggle('lock',nb<3)}
+  $('duelHud').style.display=(G.area===2&&!G.won&&!G.duel&&!G.duelWeek&&G.casts===castsMax()&&phase==='idle')?'block':'none';{const nb=G.bossDone.filter(Boolean).length;$('duelHud').textContent=nb<3?`아빠에게 도전 (주인 ${nb}/3)`:'아빠에게 도전!';$('duelHud').classList.toggle('lock',nb<3)}
   itemsUI();sndBtn();music(MUSOV||areaSong());if(phase==='idle'&&!modalOn()&&!$('title').classList.contains('on'))saveRun();
   const cb=$('combo');cb.style.display=G.combo>0?'block':'none';cb.textContent=`콤보 ${G.combo} · x${comboMul().toFixed(1)}`;cb.classList.toggle('hotc',G.combo>=5);
 }
