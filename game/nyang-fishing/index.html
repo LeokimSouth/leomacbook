@@ -1566,6 +1566,7 @@ function endWeek(){
 }
 const areaPrice=i=>has('map')?Math.round(AREAS[i].price/2):AREAS[i].price;
 function forge(msg){
+  if(!Number.isFinite(G.rodLv))G.rodLv=0;if(!Number.isFinite(G.coins))G.coins=0;
   const l=G.rodLv,mx=l>=RODMAX,c=enhCost(l),pr=enhP(l),drop=l>=7;
   modal(T`<h2>대장간</h2><div class="forge"><div class="fr lv${Math.min(4,l/3|0)}">${micon(2,72)}</div><div><b class="fn">${rodName()}</b><p>감는 힘 x${rodPow().toFixed(2)}${harpMax()?T` · 작살 주 ${harpMax()}회`:''}</p><p class="note">${rodT().d}</p>${mx?T('<p>최대 강화예요!</p>'):T`<p>+${l+1} 강화 · 성공 확률 <b style="color:#c0561f">${pr}%</b> · ${c}코인</p><p class="note">${drop?T('실패하면 50% 확률로 한 단계 떨어져요.'):T('+7부터는 실패하면 단계가 떨어질 수 있어요.')}${l<10?T(' +10이 되면 작살을 던질 수 있어요!'):''}</p>`}</div></div><div class="fmsg" id="fmsg">${msg||''}</div><div class="row"><span>코인 <b style="color:var(--sand);font-weight:400;font-size:20px">${G.coins}</b></span><span><button class="ghost" id="fBack">가게로</button> <button class="go" id="fGo" ${mx||G.coins<c?'disabled':''}>강화하기</button></span></div>`);
   $('fBack').onclick=shop;
@@ -1585,6 +1586,7 @@ function throwHarpoon(aim){HM=false;G.harpN--;const now=performance.now();let o=
   if(!o)setTimeout(()=>{phase='idle';F.harp=false;setBob(0,0,false);say(T('작살이 빗나갔어요! 그림자를 정확히 노려요.'));bubble(T('앗!'),900);ST.shOk=false;render()},800);
   say(T('작살 던지기!'));render()}
 function shop(){
+  if(!Number.isFinite(G.rodLv))G.rodLv=0;if(!RODT[G.rodType])G.rodType='bamboo';
   const it=[];
   it.push({k:'forge',kind:T('대장간'),n:rodName(),d:G.rodLv>=RODMAX?T('최대 강화!'):T`+${G.rodLv+1} 강화: 성공 ${enhP(G.rodLv)}% · ${enhCost(G.rodLv)}코인`,p:0,btn:T('강화하러 가기'),ticket:true});
   for(const k in GEAR){if(k==='rod')continue;const g=GEAR[k],l=G.gear[k];if(l<g.price.length)it.push({k,kind:g.n+T(' 업그레이드'),n:g.lv[l+1],d:T`${g.d} 향상 (지금: ${g.lv[l]})`,p:Math.round(g.price[l]*(has('vip')?.75:1))})}
@@ -1736,7 +1738,7 @@ function routePick(cb){
 function saveRun(){try{if(G&&!G.ended&&phase==='idle')localStorage.setItem('nyangSave2',JSON.stringify(G))}catch(e){}}
 function clearRun(){try{localStorage.removeItem('nyangSave2')}catch(e){}}
 function hasSave(){try{return !!localStorage.getItem('nyangSave2')}catch(e){return false}}
-function loadRun(){try{const g=JSON.parse(localStorage.getItem('nyangSave2'));if(!g||!g.week)return false;G=g;G.buf=G.buf||{};G.items=G.items||[];G.duel=null;G.netNew=false;phase='idle';F={tip:{x:0,y:0}};drawScene();schoolFx(G.school>0);render();if(G.casts<=0&&!G.won)setTimeout(()=>{if(phase==='idle'&&G.casts<=0&&!modalOn())endWeek()},900);return true}catch(e){return false}}
+function loadRun(){try{const g=JSON.parse(localStorage.getItem('nyangSave2'));if(!g||!g.week)return false;G=g;G.buf=G.buf||{};G.items=G.items||[];if(!Number.isFinite(G.rodLv))G.rodLv=UL('rod')*2;if(!RODT[G.rodType])G.rodType='bamboo';if(!Number.isFinite(G.harpN))G.harpN=harpMax();if(!Number.isFinite(G.coins))G.coins=rentOf(G.week)*3;G.duel=null;G.netNew=false;phase='idle';F={tip:{x:0,y:0}};drawScene();schoolFx(G.school>0);render();if(G.casts<=0&&!G.won)setTimeout(()=>{if(phase==='idle'&&G.casts<=0&&!modalOn())endWeek()},900);return true}catch(e){return false}}
 /* ---------- 타이틀 ---------- */
 function title(){
   const t=$('title');MUSOV='prep';music('prep');
