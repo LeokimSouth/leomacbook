@@ -229,7 +229,12 @@
    222830
   ],
   "voice": "elevenlabs_v4 Hana/Evan",
-  "length_s": 59.0
+  "length_s": 59.0,
+  "stats": {
+   "2026-12-15": {
+    "views": 1027
+   }
+  }
  },
  {
   "date": "2026-12-13",
@@ -262,6 +267,9 @@
    "2026-12-14": {
     "views": 1000,
     "likes": 6
+   },
+   "2026-12-15": {
+    "views": 1015
    }
   }
  },
@@ -284,6 +292,37 @@
   ],
   "voice": "elevenlabs_v4 Hana/Evan",
   "length_s": 41,
-  "source": "https://pann.nate.com/talk/375768783"
+  "source": "https://pann.nate.com/talk/375768783",
+  "stats": {
+   "2026-12-15": {
+    "views": 858
+   }
+  }
+ },
+ {
+  "date": "2026-12-15",
+  "title": "과속 딱지 한 장에 1억? 핀란드 벌금의 비밀",
+  "type": "해외 상식 (Finland day-fines; Wiklöf 2023 €121,000, 82 in 50; earlier 2013 €95,000, 2018 €63,680)",
+  "format": "해외 상식, Kakao chat-first, first natural-chat script (로또 me / 라떼 them)",
+  "hook": "과속 딱지 한 장에 1억이 넘는다고? + 로또 bubble at 0 s",
+  "url": "https://youtube.com/shorts/949k8AVSY0o",
+  "publishAt": "2026-12-15 12:00 KST",
+  "credits": 2.4,
+  "thumbnail": "red",
+  "pixabay": [
+   65202,
+   325367,
+   325502,
+   3819,
+   19627
+  ],
+  "voice": "elevenlabs_v4 Hana/Evan",
+  "length_s": 43,
+  "sources": [
+   "motor1 670856",
+   "carscoops 2023/06",
+   "euronews 2023-01-04",
+   "thedrive"
+  ]
  }
 ]
