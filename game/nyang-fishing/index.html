@@ -1163,23 +1163,25 @@ function perkPick(cb){
 const netCap=()=>5+(G.gear.net||0)+(BAG()==='mack'?2:0);
 /* ---------- v0.30 미끼 덱 · 어망 손패 · 발라트로식 채점 ---------- */
 const BAITS={
-  rice:{n:T('빵가루'),d:T('작은 물고기가 잘 물어요 · 칩 +5'),ic:['m',4],r:0,p:4,tg:{small:4},c:5},
-  worm:{n:T('지렁이'),d:T('긴·작은 물고기가 잘 물어요 · 배수 +1'),ic:['i',0],r:0,p:4,tg:{long:4,small:2},m:1},
-  shrimp:{n:T('새우살'),d:T('갑각류·큰 물고기가 잘 물어요 · 칩 +8'),ic:['f','민물새우'],r:0,p:5,tg:{crust:5,big:2},c:8},
-  scent:{n:T('냄새 미끼'),d:T('어망에 있는 종이 또 물어요 (짝 맞추기)'),ic:['i',6],r:0,p:6,same:1},
-  lure:{n:T('반짝 루어'),d:T('60% 확률로 등급 +1'),ic:['r','lure'],r:1,p:8,up:.6},
-  squid:{n:T('오징어살'),d:T('연체·큰 물고기 · 희귀 이상 1.5배 · 배수 +1'),ic:['f','오징어'],r:1,p:8,tg:{squid:5,big:2},rare:1.5,m:1},
-  magnet:{n:T('자석'),d:T('잡동사니만 걸려요 · 그 칩 x8'),ic:['r','junk'],r:1,p:6,junk:8},
-  spice:{n:T('향신료'),d:T('이번 물고기 칩 x2'),ic:['m',14],r:1,p:9,cx:2},
-  twin:{n:T('쌍바늘'),d:T('같은 물고기가 한 마리 더 어망에 들어와요'),ic:['r','twin'],r:2,p:14,twin:1},
-  gold:{n:T('황금 미끼'),d:T('영웅·전설 확률 3배 · 배수 +3'),ic:['i',4],r:2,p:16,epic:3,m:3},
-  glow:{n:T('야광 미끼'),d:T('반짝이 변이 확률 8배 · 배수 +1'),ic:['i',7],r:2,p:10,shiny:8,m:1}
+  rice:{n:T('빵가루'),d:T('작은 물고기가 잘 물어요 · 칩 +5'),bi:0,ic:['m',4],r:0,p:4,tg:{small:4},c:5},
+  worm:{n:T('지렁이'),d:T('긴·작은 물고기가 잘 물어요 · 배수 +1'),bi:1,ic:['i',0],r:0,p:4,tg:{long:4,small:2},m:1},
+  shrimp:{n:T('새우살'),d:T('갑각류·큰 물고기가 잘 물어요 · 칩 +8'),bi:2,ic:['f','민물새우'],r:0,p:5,tg:{crust:5,big:2},c:8},
+  scent:{n:T('냄새 미끼'),d:T('어망에 있는 종이 또 물어요 (짝 맞추기)'),bi:3,ic:['i',6],r:0,p:6,same:1},
+  lure:{n:T('반짝 루어'),d:T('60% 확률로 등급 +1'),bi:4,ic:['r','lure'],r:1,p:8,up:.6},
+  squid:{n:T('오징어살'),d:T('연체·큰 물고기 · 희귀 이상 1.5배 · 배수 +1'),bi:5,ic:['f','오징어'],r:1,p:8,tg:{squid:5,big:2},rare:1.5,m:1},
+  magnet:{n:T('자석'),d:T('잡동사니만 걸려요 · 그 칩 x8'),bi:6,ic:['r','junk'],r:1,p:6,junk:8},
+  spice:{n:T('향신료'),d:T('이번 물고기 칩 x2'),bi:7,ic:['m',14],r:1,p:9,cx:2},
+  twin:{n:T('쌍바늘'),d:T('같은 물고기가 한 마리 더 어망에 들어와요'),bi:8,ic:['r','twin'],r:2,p:14,twin:1},
+  gold:{n:T('황금 미끼'),d:T('영웅·전설 확률 3배 · 배수 +3'),bi:9,ic:['i',4],r:2,p:16,epic:3,m:3},
+  glow:{n:T('야광 미끼'),d:T('반짝이 변이 확률 8배 · 배수 +1'),bi:10,ic:['i',7],r:2,p:10,shiny:8,m:1}
 };
 const BKEYS=Object.keys(BAITS),HANDN=5,START_DECK=['rice','rice','rice','rice','worm','worm','worm','shrimp','shrimp','scent','scent','lure'];
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const mullMax=()=>2+(has('hMull')?1:0),playsMax=()=>3+(has('hPlay')?1:0)+(BAG()==='mack'?1:0);
 function gicon(c,sz=28){if(c[0]==='m')return micon(c[1],sz);if(c[0]==='i')return iicon(c[1],sz);if(c[0]==='r')return ricon(c[1],sz);const i=sprIdx(c[1]);if(i==null)return micon(4,sz);const q=sz/96,S=SHT(i);return `<i class="pic" style="width:${sz}px;height:${sz}px;background:url(${S.u}) -${(S.i%8)*sz}px -${(S.i/8|0)*sz}px/${768*q}px ${576*q}px no-repeat"></i>`}
-const bicon=(k,sz=28)=>gicon(BAITS[k].ic,sz);
+const bicon=(k,sz=28)=>BIMG?bsh(BAITS[k].bi,sz):gicon(BAITS[k].ic,sz);
+let BIMG=false;{const im=new Image();im.onload=()=>{BIMG=true;if(G){const b=$('baits');if(b)b._s='';render()}};im.src='baiticons.png'}
+const bsh=(n,sz)=>{const q=sz/64;return `<i class="pic" style="width:${sz}px;height:${sz}px;background:url(baiticons.png) -${(n%6)*64*q}px -${(n/6|0)*64*q}px/${384*q}px ${320*q}px no-repeat"></i>`};
 function deckInit(){if(!Array.isArray(G.deck)||!G.deck.length)G.deck=START_DECK.slice();G.draw=shuf(G.deck.slice());G.hand=[];G.disc=[];G.bsel=[];G.mull=mullMax();G.plays=playsMax();G.sel=[];G.handNew=HANDN;drawTo()}
 function drawTo(){let n=0;while(G.hand.length<HANDN){if(!G.draw.length){if(!G.disc.length)break;G.draw=shuf(G.disc);G.disc=[]}G.hand.push(G.draw.pop());n++}G.handNew=n}
 function useBaits(){
@@ -1223,24 +1225,24 @@ function scoreHand(sel,sim){
   return {H,steps:S,chips:c.chips,mult:c.mult,total:Math.round(c.chips*c.mult)};
 }
 const HREL={
-  hPair:{n:T('짝꿍 찌'),d:T('판매: 페어가 들어 있으면 배수 +4'),r:0,ic:['m',10],hp:c=>['p1','p2','fh'].includes(c.H.a[3])&&['m',4]},
-  hTrip:{n:T('삼지창 뜰채'),d:T('판매: 트리플 이상이면 배수 x2'),r:1,ic:['m',13],hp:c=>['t3','fh','k4','k5'].includes(c.H.a[3])&&['x',2]},
-  hSmall:{n:T('송사리 떼'),d:T('판매: 작은 물고기마다 배수 +2'),r:0,ic:['f','송사리'],hp:c=>{const n=c.sel.filter(x=>TG(x,'small')).length;return n&&['m',2*n]}},
-  hBig:{n:T('대물 저울'),d:T('판매: 큰 물고기마다 칩 +20 (낚시터 배율)'),r:0,ic:['f','잉어'],hp:c=>{const n=c.sel.filter(x=>TG(x,'big')).length;return n&&['c',20*n*AREAS[G.area].mult]}},
-  hLong:{n:T('장대 자'),d:T('판매: 긴 물고기마다 배수 x1.3'),r:1,ic:['f','뱀장어'],hp:c=>{const n=c.sel.filter(x=>TG(x,'long')).length;return n&&['x',1.3**n]}},
-  hOne:{n:T('외톨이 찌'),d:T('판매: 딱 1마리만 팔면 배수 x3'),r:1,ic:['m',7],hp:c=>c.sel.length===1&&['x',3]},
-  hFive:{n:T('만선 깃발'),d:T('판매: 5마리를 한 번에 팔면 배수 x2'),r:1,ic:['m',8],hp:c=>c.sel.length>=5&&['x',2]},
-  hJunk:{n:T('고물 엔진'),d:T('판매: 잡동사니마다 배수 +4'),r:0,ic:['f','빈 깡통'],hp:c=>{const n=c.sel.filter(x=>x.junk).length;return n&&['m',4*n]}},
-  hRare:{n:T('보석 상자'),d:T('판매: 희귀 이상 물고기마다 배수 x1.3'),r:1,ic:['m',11],hp:c=>{const n=c.sel.filter(x=>!x.junk&&x.t>=2).length;return n&&['x',1.3**n]}},
-  hRich:{n:T('저금통 고양이'),d:T('판매: 가진 코인이 이번 주 집세 이상이면 배수 x2'),r:1,ic:['m',1],hp:c=>G.coins>=rentOf(G.week)&&['x',2]},
-  hLeft:{n:T('빈 어망'),d:T('판매: 판 뒤 어망 빈칸마다 배수 +2'),r:0,ic:['m',15],hp:c=>{const n=netCap()-(G.net.length-c.sel.length);return n>0&&['m',2*n]}},
-  hLast:{n:T('마감 종소리'),d:T('판매: 이번 주 마지막 판매면 배수 x3'),r:1,ic:['m',5],hp:c=>G.plays<=1&&['x',3]},
-  hSeq:{n:T('단골 장부'),d:T('판매: 이번 판에서 판 횟수만큼 배수 +1 (계속 커져요)'),r:2,ic:['m',6],hp:c=>(G.soldN||0)>0&&['m',G.soldN||0]},
-  hThin:{n:T('가벼운 미끼통'),d:T('판매: 미끼 덱이 10장 이하면 배수 x2.5'),r:1,ic:['m',4],hp:c=>G.deck&&G.deck.length<=10&&['x',2.5]},
-  hSame:{n:T('한 빛깔 그물'),d:T('판매: 3마리 이상이 모두 같은 등급이면 배수 x2'),r:1,ic:['m',14],hp:c=>c.sel.length>=3&&!c.sel.some(x=>x.junk)&&new Set(c.sel.map(x=>x.t)).size===1&&['x',2]},
-  hFlat:{n:T('생선 좌판'),d:T('판매: 칩 +30 (낚시터 배율)'),r:0,ic:['m',0],hp:c=>['c',30*AREAS[G.area].mult]},
-  hMull:{n:T('미끼 숫돌'),d:T('미끼 갈기 +1회 (매주)'),r:0,ic:['m',2]},
-  hPlay:{n:T('큰 바구니'),d:T('어망 판매 +1회 (매주)'),r:1,ic:['i',13]}
+  hPair:{n:T('짝꿍 찌'),d:T('판매: 페어가 들어 있으면 배수 +4'),r:0,bi:11,ic:['m',10],hp:c=>['p1','p2','fh'].includes(c.H.a[3])&&['m',4]},
+  hTrip:{n:T('삼지창 뜰채'),d:T('판매: 트리플 이상이면 배수 x2'),r:1,bi:12,ic:['m',13],hp:c=>['t3','fh','k4','k5'].includes(c.H.a[3])&&['x',2]},
+  hSmall:{n:T('송사리 떼'),d:T('판매: 작은 물고기마다 배수 +2'),r:0,bi:13,ic:['f','송사리'],hp:c=>{const n=c.sel.filter(x=>TG(x,'small')).length;return n&&['m',2*n]}},
+  hBig:{n:T('대물 저울'),d:T('판매: 큰 물고기마다 칩 +20 (낚시터 배율)'),r:0,bi:14,ic:['f','잉어'],hp:c=>{const n=c.sel.filter(x=>TG(x,'big')).length;return n&&['c',20*n*AREAS[G.area].mult]}},
+  hLong:{n:T('장대 자'),d:T('판매: 긴 물고기마다 배수 x1.3'),r:1,bi:15,ic:['f','뱀장어'],hp:c=>{const n=c.sel.filter(x=>TG(x,'long')).length;return n&&['x',1.3**n]}},
+  hOne:{n:T('외톨이 찌'),d:T('판매: 딱 1마리만 팔면 배수 x3'),r:1,bi:16,ic:['m',7],hp:c=>c.sel.length===1&&['x',3]},
+  hFive:{n:T('만선 깃발'),d:T('판매: 5마리를 한 번에 팔면 배수 x2'),r:1,bi:17,ic:['m',8],hp:c=>c.sel.length>=5&&['x',2]},
+  hJunk:{n:T('고물 엔진'),d:T('판매: 잡동사니마다 배수 +4'),r:0,bi:18,ic:['f','빈 깡통'],hp:c=>{const n=c.sel.filter(x=>x.junk).length;return n&&['m',4*n]}},
+  hRare:{n:T('보석 상자'),d:T('판매: 희귀 이상 물고기마다 배수 x1.3'),r:1,bi:19,ic:['m',11],hp:c=>{const n=c.sel.filter(x=>!x.junk&&x.t>=2).length;return n&&['x',1.3**n]}},
+  hRich:{n:T('저금통 고양이'),d:T('판매: 가진 코인이 이번 주 집세 이상이면 배수 x2'),r:1,bi:20,ic:['m',1],hp:c=>G.coins>=rentOf(G.week)&&['x',2]},
+  hLeft:{n:T('빈 어망'),d:T('판매: 판 뒤 어망 빈칸마다 배수 +2'),r:0,bi:21,ic:['m',15],hp:c=>{const n=netCap()-(G.net.length-c.sel.length);return n>0&&['m',2*n]}},
+  hLast:{n:T('마감 종소리'),d:T('판매: 이번 주 마지막 판매면 배수 x3'),r:1,bi:22,ic:['m',5],hp:c=>G.plays<=1&&['x',3]},
+  hSeq:{n:T('단골 장부'),d:T('판매: 이번 판에서 판 횟수만큼 배수 +1 (계속 커져요)'),r:2,bi:23,ic:['m',6],hp:c=>(G.soldN||0)>0&&['m',G.soldN||0]},
+  hThin:{n:T('가벼운 미끼통'),d:T('판매: 미끼 덱이 10장 이하면 배수 x2.5'),r:1,bi:24,ic:['m',4],hp:c=>G.deck&&G.deck.length<=10&&['x',2.5]},
+  hSame:{n:T('한 빛깔 그물'),d:T('판매: 3마리 이상이 모두 같은 등급이면 배수 x2'),r:1,bi:25,ic:['m',14],hp:c=>c.sel.length>=3&&!c.sel.some(x=>x.junk)&&new Set(c.sel.map(x=>x.t)).size===1&&['x',2]},
+  hFlat:{n:T('생선 좌판'),d:T('판매: 칩 +30 (낚시터 배율)'),r:0,bi:26,ic:['m',0],hp:c=>['c',30*AREAS[G.area].mult]},
+  hMull:{n:T('미끼 숫돌'),d:T('미끼 갈기 +1회 (매주)'),r:0,bi:27,ic:['m',2]},
+  hPlay:{n:T('큰 바구니'),d:T('어망 판매 +1회 (매주)'),r:1,bi:28,ic:['i',13]}
 };
 Object.assign(RELICS,HREL);
 function bestSel(){const n=Math.min(G.net.length,12);let best=[],bv=-1;for(let m=1;m<(1<<n);m++){const idx=[];for(let i=0;i<n;i++)if(m>>i&1)idx.push(i);if(idx.length>5)continue;const v=scoreHand(idx.map(i=>G.net[i]),1).total;if(v>bv){bv=v;best=idx}}return best}
@@ -1644,7 +1646,7 @@ function openNet(){
 }
 const netPrice=()=>Math.round(75*AREAS[G.unlocked].mult*(1+.5*(G.gachaN||0))*(has('netcut')?.5:1));
 const RKEYS=()=>Object.keys(RELICS);
-function ricon(k,sz=48){if(RELICS[k]&&RELICS[k].ic)return gicon(RELICS[k].ic,sz).replace('class="pic"','class="pic ric2"');const i=RKEYS().indexOf(k),c=i%8,r=i/8|0,sc=sz/64;return `<i class="ric" style="width:${sz}px;height:${sz}px;background-size:${512*sc}px;background-position:-${c*sz}px -${r*sz}px"></i>`}
+function ricon(k,sz=48){if(RELICS[k]&&RELICS[k].ic)return (BIMG&&RELICS[k].bi!=null?bsh(RELICS[k].bi,sz):gicon(RELICS[k].ic,sz)).replace('class="pic"','class="pic ric2"');const i=RKEYS().indexOf(k),c=i%8,r=i/8|0,sc=sz/64;return `<i class="ric" style="width:${sz}px;height:${sz}px;background-size:${512*sc}px;background-position:-${c*sz}px -${r*sz}px"></i>`}
 function relicOpen(k){if(RELICS[k]&&RELICS[k].ic)return true;const i=RKEYS().indexOf(k);if(i<32)return true;const a=(i-32)>>1;return !!(META.ach&&META.ach[ACH[a][0]])}
 function offerRelics(minR=0){
   const pool=Object.keys(RELICS).filter(k=>!has(k)&&relicOpen(k)),out=[];
