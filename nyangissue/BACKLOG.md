@@ -1,0 +1,19 @@
+# 썰냥이 improvement backlog (worked by the weekday 2-hour runs, from 12-15)
+Each run: take the FIRST unchecked item, do it (or the next sensible slice of it), tick it with a one-line result, commit + push.
+Budget per run: ≤ 5 Higgsfield credits, no more than one test render. Stop if balance < 500 or month ledger ≥ 750.
+Never touch the daily episode pipeline's live uploads; test in a separate sandbox dir (~/dev/...).
+Items that change what viewers see, cost more, or post anything public: show 레오 a sample first and wait for a pick.
+
+## Queue
+- [ ] 1. `~/bin/chatlint.py cfg.json`: flags unnatural bubbles (labels, "1)", colons, "알고 보니", > 22 chars, bubble text repeated in narration, sys bubbles that aren't real Kakao notices). Run it in the daily pipeline before TTS (add to RUNBOOK + daily prompt).
+- [ ] 2. `~/bin/safezone.py out.mp4`: automate the 6-frame red-zone overlay + a pixel check that reports any non-background text pixels inside the zones; use in the daily QA.
+- [ ] 3. Kakao realism in compose3: real-looking profile pictures (cat faces for 로또/라떼, plain avatar for people), small timestamps and the yellow unread "1" that disappears, date divider. One test render, show 레오 a frame.
+- [ ] 4. First-second test: compare current opening against a bigger first bubble with a short zoom/shake and a notification-ping style pop. Sample for 레오.
+- [ ] 5. 해외 상식 topic bank: 15 vetted topics (question, twist, 2+ sources each) in nyangissue/topics_sangsik.md so daily runs don't research from zero.
+- [ ] 6. Weekly analytics script: compare 냥썰 vs 상식, thumbnail styles, length and hook type from episodes.json + yt_analytics; output the Sunday report table.
+- [ ] 7. Titles/description SEO pass: research what Korean Shorts in these niches use (title length, question form, hashtags); update meta templates.
+- [ ] 8. Pinned comment with the judgment question via API (needs 레오's OK before any public post).
+- [ ] 9. Ending: test a 1-second end card that loops back to the opening (rewatch loop) instead of the static 냥줄평 card.
+- [ ] 10. SFX from 레오's folder "효과음모음2" once it's reachable (ask once if still missing).
+
+## Done
