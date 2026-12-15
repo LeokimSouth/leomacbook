@@ -500,6 +500,11 @@ html[lang=en] #game .items .ih{writing-mode:horizontal-tb;font-size:7px}
 #game .modal.on:not(.cine) .panel{animation:pnin .2s cubic-bezier(.3,1.4,.6,1)}@keyframes pnin{0%{transform:scale(.88);opacity:.3}100%{transform:none;opacity:1}}
 #game .rows.seq>div{animation:rwin .22s backwards}@keyframes rwin{0%{opacity:0;transform:translateX(-14px)}100%{opacity:1;transform:none}}
 #game .rows.seq>.tot{animation:rwtot .35s backwards}@keyframes rwtot{0%{opacity:0;transform:scale(1.4)}70%{transform:scale(.95)}100%{opacity:1;transform:none}}
+#game #shCoin{display:inline-block}#game #shCoin.dn{color:#d0201f!important;animation:cdn .3s}@keyframes cdn{30%{transform:scale(1.3)}}
+#game .sh4.rin2{animation:rin2 .28s backwards}@keyframes rin2{0%{opacity:0;transform:rotateX(80deg)}100%{opacity:1;transform:none}}
+#game .pop2{display:inline-block;animation:pop2 .3s;color:#c0391f}@keyframes pop2{40%{transform:scale(1.35)}}
+#game .sh4.forge.ok{animation:fgok .6s}@keyframes fgok{0%{box-shadow:0 0 0 0 #ffe14d}30%{box-shadow:0 0 0 6px #ffe14d;transform:scale(1.03)}100%{box-shadow:0 0 0 0 #ffe14d00}}
+#game .sh4.forge.bad{animation:fgbad .45s}@keyframes fgbad{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}0%,100%{background-color:inherit}30%{background-color:#f3b0a0}}
 #dayp{position:absolute;left:50%;top:70px;transform:translateX(-50%);width:250px;background:#2a1a10e6;border:2px solid #2a0f20;padding:2px 5px 3px;z-index:5;color:#fff4df;font:9px/11px 'Galmuri9',sans-serif;pointer-events:none}
 #dayp .dp1{white-space:nowrap;overflow:hidden;text-align:center}#dayp .dp1 b{font-weight:400;color:#ffe08a}#dayp em{display:block;font-style:normal;color:#ff9a7a;text-align:center}
 .dbar{position:relative;height:12px;background:#120a06;border:1px solid #c98a4a;margin-top:2px}.dbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#b6f5bf,#4fc46a 50%,#2f8a45);transition:width .5s}
@@ -2394,25 +2399,31 @@ function rollJs(n){const out=[];for(let i=0;i<n;i++)out.push(rollJ(out));return 
 function rollJ(ex){const own=new Set(G.jok.map(j=>j.k).concat(ex||[])),L=JKEYS.filter(k=>!own.has(k));const r=Math.random(),lk=.06*U4('luck'),w=r<.68-lk?0:r<.93-lk/2?1:2;let P=L.filter(k=>JOK[k].r===w);if(!P.length)P=L;return P[Math.random()*P.length|0]}
 function rollC(){const r=Math.random();if(r<.45){const ks=['p1','p2','t3','st','fl','fh','hi','k4'];return 'mp_'+ks[Math.random()*ks.length|0]}const ks=['cSmall','cBig','cLong','cHard','cScent','cLure','cGlow','cTwin','cSpice','cSmall','cBig','cLong','cHard','cGold'];return ks[Math.random()*ks.length|0]}
 const cPrice=k=>CONS[k].map?3:k==='cGold'?5:3;
-function shop40(msg){if(!G.shop)G.shop={j:rollJs(2+U4('shop')),c:[rollC(),rollC()],rr:2,f:0};const S=G.shop;phase='chest';
+function shop40(msg,fx){if(!G.shop)G.shop={j:rollJs(2+U4('shop')),c:[rollC(),rollC()],rr:2,f:0};const S=G.shop;phase='chest';
   const jfull=G.jok.length>=JMAX,cfull=G.cons.length>=CMAX,l=G.rodLv||0,fc=forgeCost(l),ms=RMS40.find(m=>m[0]>l);
   const jc=S.j.map((k,i)=>k?`<div class="sh4 j r${JOK[k].r}">${jicon(k,40)}<div><b>${JOK[k].n}</b><p>${JOK[k].d}</p></div><button data-bj="${i}" ${G.coins<JPRICE[JOK[k].r]||jfull?'disabled':''}>${jfull?T('자리 없음'):JPRICE[JOK[k].r]+T(' 코인')}</button></div>`:`<div class="sh4 sold">${T('팔렸어요')}</div>`).join('');
   const cc=S.c.map((k,i)=>k?`<div class="sh4 c">${cicon(k,36)}<div><b>${CONS[k].n}</b><p>${CONS[k].d}${CONS[k].map?` <em>(Lv${hlv(CONS[k].map)}→${hlv(CONS[k].map)+1})</em>`:''}</p></div><button data-bc="${i}" ${G.coins<cPrice(k)||(!CONS[k].map&&cfull)?'disabled':''}>${!CONS[k].map&&cfull?T('자리 없음'):cPrice(k)+T(' 코인')}</button></div>`:`<div class="sh4 sold">${T('팔렸어요')}</div>`).join('');
-  modal(`<div class="row" style="margin:0 0 2px"><h2 style="margin:0">${T('낚시 가게')}</h2><span><i class="coin"></i> <b style="font-weight:400;font-size:18px;color:#c0561f">${G.coins}</b> ${T('코인')}</span><span class="note shm">${msg||T('유물은 팔 때 왼쪽부터 차례로 발동해요')}</span><button class="go" id="nxt2">${T('다음 장날')} →</button></div>
-  <h3 class="sg" style="--g:#c0561f">${T('유물')} <small>${G.jok.length}/${JMAX}</small></h3><div class="sh4g">${jc}</div>
-  <h3 class="sg" style="--g:#3a8f5a">${T('미끼 · 족보 지도')} <small>${T('미끼')} ${G.cons.length}/${CMAX} · ${T('지도는 사자마자 적용')}</small></h3><div class="sh4g">${cc}</div>
-  <h3 class="sg" style="--g:#2f6fb0">${T('대장간')} <small>${T('가게에 올 때마다 1번')}</small></h3><div class="sh4 forge">${micon(2,36)}<div><b>${T('낚싯대')} +${l} → +${l+1}</b><p>${T('강화할 때마다 모든 판매 배수 +1, 감는 힘 증가')} · ${T('성공률')} ${ENHR[Math.min(l,14)]}%${l>=7?' · '+T('실패하면 -1'):''}${ms?`<br><em>+${ms[0]}: ${ms[1]}</em>`:''}</p></div><button id="frg" ${S.f||l>=RODMAX||G.coins<fc?'disabled':''}>${S.f?T('오늘은 끝'):l>=RODMAX?T('최대'):fc+T(' 코인')}</button></div>
+  modal(`<div class="row" style="margin:0 0 2px"><h2 style="margin:0">${T('낚시 가게')}</h2><span><i class="coin"></i> <b id="shCoin" style="font-weight:400;font-size:18px;color:#c0561f">${G.coins}</b> ${T('코인')}</span><span class="note shm">${msg||T('유물은 팔 때 왼쪽부터 차례로 발동해요')}</span><button class="go" id="nxt2">${T('다음 장날')} →</button></div>
+  <h3 class="sg" style="--g:#c0561f">${T('유물')} <small id="shJs">${G.jok.length}/${JMAX}</small></h3><div class="sh4g">${jc}</div>
+  <h3 class="sg" style="--g:#3a8f5a">${T('미끼 · 족보 지도')} <small id="shCs">${T('미끼')} ${G.cons.length}/${CMAX} · ${T('지도는 사자마자 적용')}</small></h3><div class="sh4g">${cc}</div>
+  <h3 class="sg" style="--g:#2f6fb0">${T('대장간')} <small>${T('가게에 올 때마다 1번')}</small></h3><div class="sh4 forge${fx&&fx.forge?' '+fx.forge:''}" id="shF">${micon(2,36)}<div><b>${T('낚싯대')} +${l} → +${l+1}</b><p>${T('강화할 때마다 모든 판매 배수 +1, 감는 힘 증가')} · ${T('성공률')} ${ENHR[Math.min(l,14)]}%${l>=7?' · '+T('실패하면 -1'):''}${ms?`<br><em>+${ms[0]}: ${ms[1]}</em>`:''}</p></div><button id="frg" ${S.f||l>=RODMAX||G.coins<fc?'disabled':''}>${S.f?T('오늘은 끝'):l>=RODMAX?T('최대'):fc+T(' 코인')}</button></div>
   ${G.jok.length?`<h3 class="sg" style="--g:#8a6a50">${T('내 유물')} <small>${T('눌러서 순서 바꾸기 · 팔기')}</small></h3><div class="srow">${G.jok.map((j,i)=>`<button class="sr" data-mj="${i}" title="${JOK[j.k].n}: ${JOK[j.k].d}">${jicon(j.k,32)}</button>`).join('')}</div>`:''}
   <div class="row"><button class="ghost" id="rr" ${G.coins<S.rr?'disabled':''}>${T('새로고침')} ${S.rr}</button><button class="go" id="nxt">${T('다음 장날')} →</button></div>`);
-  document.querySelectorAll('[data-bj]').forEach(b=>b.onclick=()=>{const i=+b.dataset.bj,k=S.j[i],p=JPRICE[JOK[k].r];if(G.coins<p||G.jok.length>=JMAX)return;G.coins-=p;G.jok.push({k});S.j[i]=null;sfx.buy();shop40(T`${JOK[k].n}을(를) 샀어요!`)});
-  document.querySelectorAll('[data-bc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.bc,k=S.c[i],p=cPrice(k);if(G.coins<p)return;const C=CONS[k];if(C.map){G.coins-=p;G.hl[C.map]=hlv(C.map)+1;S.c[i]=null;sfx.lvl();return shop40(T`${HANDS[C.map][0]} 레벨 ${hlv(C.map)}!`)}if(G.cons.length>=CMAX)return;G.coins-=p;G.cons.push(k);S.c[i]=null;sfx.buy();shop40()});
+  document.querySelectorAll('[data-bj]').forEach(b=>b.onclick=()=>{const i=+b.dataset.bj,k=S.j[i],p=JPRICE[JOK[k].r];if(G.coins<p||G.jok.length>=JMAX)return;const c0=G.coins,fp=gpos(b.closest('.sh4').firstElementChild||b);G.coins-=p;G.jok.push({k});S.j[i]=null;sfx.buy();shop40(T`${JOK[k].n}을(를) 샀어요!`,{c0,fp,h:jicon(k,40),to:'j'})});
+  document.querySelectorAll('[data-bc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.bc,k=S.c[i],p=cPrice(k);if(G.coins<p)return;const C=CONS[k];if(C.map){const c0=G.coins;G.coins-=p;G.hl[C.map]=hlv(C.map)+1;S.c[i]=null;sfx.lvl();flash('#9fd8ff');return shop40(T`${HANDS[C.map][0]} 레벨 ${hlv(C.map)}!`,{c0})}if(G.cons.length>=CMAX)return;const c0=G.coins,fp=gpos(b.closest('.sh4').firstElementChild||b);G.coins-=p;G.cons.push(k);S.c[i]=null;sfx.buy();shop40(T`${C.n}을(를) 샀어요!`,{c0,fp,h:cicon(k,36),to:'c'})});
   document.querySelectorAll('[data-mj]').forEach(b=>b.onclick=()=>jokView(+b.dataset.mj,()=>shop40()));
   $('frg').onclick=()=>{if(S.f||G.coins<fc||l>=RODMAX)return;G.coins-=fc;S.f=1;const ok=Math.random()*100<ENHR[Math.min(l,14)];
-    if(ok){G.rodLv=l+1;sfx.fan();flash('#ffe14d');const m=RMS40.find(x=>x[0]===G.rodLv);shop40(T`강화 성공! 낚싯대 +${G.rodLv}`+(m?' · '+m[1]+'!':''))}
-    else{if(l>=7)G.rodLv=l-1;sfx.snap();shake();shop40(l>=7?T`강화 실패… +${G.rodLv}로 떨어졌어요`:T('강화 실패… 다음 가게에서 다시'))}rodUI()};
-  $('rr').onclick=()=>{if(G.coins<S.rr)return;G.coins-=S.rr;S.rr++;S.j=rollJs(2+U4('shop'));S.c=[rollC(),rollC()];sfx.page();shop40()};
+    const c0=G.coins+fc;if(ok){G.rodLv=l+1;sfx.fan();flash('#ffe14d');const m=RMS40.find(x=>x[0]===G.rodLv);shop40(T`강화 성공! 낚싯대 +${G.rodLv}`+(m?' · '+m[1]+'!':''),{c0,forge:'ok'})}
+    else{if(l>=7)G.rodLv=l-1;sfx.snap();shake();shop40(l>=7?T`강화 실패… +${G.rodLv}로 떨어졌어요`:T('강화 실패… 다음 가게에서 다시'),{c0,forge:'bad'})}rodUI()};
+  $('rr').onclick=()=>{if(G.coins<S.rr)return;const c0=G.coins;G.coins-=S.rr;S.rr++;S.j=rollJs(2+U4('shop'));S.c=[rollC(),rollC()];sfx.page();shop40(null,{c0,rr:1})};
   $('nxt').onclick=$('nxt2').onclick=()=>{G.shop=null;closeModal();nextDay40()};
+  if(fx)shopFx(fx);
 }
+function shopFx(fx){const cE=$('shCoin');if(cE&&fx.c0!=null&&fx.c0!==G.coins){const a=fx.c0,b=G.coins;let k=0;cE.classList.add('dn');const iv=setInterval(()=>{k++;cE.textContent=Math.round(a+(b-a)*Math.min(1,k/8));if(k>=8){clearInterval(iv);cE.classList.remove('dn')}},35)}
+  if(fx.rr)document.querySelectorAll('#panel .sh4g .sh4').forEach((e,i)=>{e.classList.add('rin2');e.style.animationDelay=i*50+'ms'});
+  if(fx.fp&&fx.h){let to=null,hide=null;to=$(fx.to==='j'?'shJs':'shCs');
+    if(to){if(hide)hide.style.visibility='hidden';flyIcon(fx.h,fx.fp,gpos(to),420,()=>{if(hide){hide.style.visibility='';hide.classList.add('pop2')}else{to.classList.remove('pop2');void to.offsetWidth;to.classList.add('pop2')}sfx.plop()},-50,.5)}}}
+
 function jokView(i,back){const j=G.jok[i];if(!j)return;const J=JOK[j.k],sv=Math.floor(JPRICE[J.r]/2);
   modal(`<h2>${jicon(j.k,40)} ${J.n}</h2><p>${J.d}${j.k==='jSeq'?T` (지금 +${j.v||0})`:''}</p><p class="note">${T('유물은 판매할 때 왼쪽부터 차례로 발동해요. 더하기(+)를 먼저, 곱하기(x)를 뒤에 두면 점수가 커져요.')}</p>
   <div class="row"><span><button class="ghost" id="jL" ${i?'':'disabled'}>◀ ${T('왼쪽으로')}</button> <button class="ghost" id="jR" ${i<G.jok.length-1?'':'disabled'}>${T('오른쪽으로')} ▶</button></span><span><button class="ghost" id="jS">${T('팔기')} +${sv}</button> <button class="go" id="jB">${T('닫기')}</button></span></div>`);
