@@ -503,6 +503,7 @@ html[lang=en] #game .items .ih{writing-mode:horizontal-tb;font-size:7px}
 #game .panel .dbar.big{height:18px;margin:6px 0}#game .panel .dbar.big span{font:12px/18px 'Galmuri11',sans-serif}
 #hand40{position:absolute;left:224px;bottom:3px;width:288px;z-index:5;transition:transform .25s,opacity .25s}
 #hand40.off{transform:translateY(80px);opacity:0;pointer-events:none}
+#hand40 .fc.land{animation:fland .28s ease-out}@keyframes fland{0%{transform:translateY(-6px) scale(1.12)}60%{transform:translateY(1px) scale(.97)}100%{transform:none}}
 #hpre{height:13px;margin-bottom:1px;text-align:center;font:9px/13px 'Galmuri9',sans-serif;color:#fff4df;background:#2a1a10e0;border:1px solid #2a0f20;white-space:nowrap;overflow:hidden}
 #hpre b{font-weight:400;color:#ffe08a}#hpre{cursor:pointer}#game .fc em.hh{background:#c0561f;color:#fff}#shl40 .shc.fl{box-shadow:0 2px 0 #2a0f20,0 0 6px #ffb45a}.cc{color:#5cb8ff}.mm{color:#ff7a5a}#game .panel .cc{color:#2f7fd0}#game .panel .mm{color:#d0402f}
 #hcards{display:flex;gap:2px;justify-content:center;align-items:flex-end;height:57px}
@@ -2298,9 +2299,10 @@ function land40(){stopReel();sfx.got();face('happy',1400);const c=F.next;F.next=
   add.forEach(x=>{if(G.net.length<NETCAP())G.net.push(x)});G.netNew=c.id;
   if(add.length>1)banner(TR(c.n)+T(' x2!'),c.t);say(T`${TR(c.n)}${T('을(를) 낚았어요!')} ${SUITS[c.suit].n} ${T('무늬')} · ${T('숫자')} ${c.num}`+(c.t?' · '+EDN[c.t]:''));if(first)setTimeout(()=>popText(CATPOS[G.area][0]+20,CATPOS[G.area][1]-80,T('새 물고기!'),'#ffe14d'),200);
   phase='landing';render();
-  reveal40(c,()=>{phase='idle';render();const sl=document.querySelector(`#hand40 [data-id="${c.id}"]`);
-  const done=()=>{G.netNew=null;sfx.plop();render();afterCast()};
-  if(sl)flyIcon(cardHTML(c),{x:320,y:175},gpos(sl),440,done,30,1,2.2);else done()});
+  reveal40(c,()=>{const H=$('hand40'),wasOff=H.classList.contains('off');H.classList.remove('off');
+  const done=()=>{G.netNew=null;phase='idle';sfx.plop();render();const s2=document.querySelector(`#hand40 [data-id="${c.id}"]`);if(s2){s2.classList.remove('land');void s2.offsetWidth;s2.classList.add('land')}afterCast()};
+  const fly=()=>{const sl=document.querySelector(`#hand40 [data-id="${c.id}"]`);if(sl)flyIcon(cardHTML(c),{x:320,y:175},gpos(sl),420,done,20,1,2.2);else done()};
+  if(wasOff)setTimeout(fly,270);else fly()},()=>$('hand40').classList.remove('off'));
 }
 /* v0.46 낚은 카드 공개 + 조합 알림 */
 function combo40(c){const same=G.net.filter(x=>x.n===c.n).length,suit=G.net.filter(x=>x.suit===c.suit).length,out=[];
@@ -2308,13 +2310,13 @@ function combo40(c){const same=G.net.filter(x=>x.n===c.n).length,suit=G.net.filt
   if(suit>=5)out.push([SUITS[c.suit].n+' '+T('플러시!'),1]);else if(suit>=3)out.push([SUITS[c.suit].n+' '+T('플러시')+` ${suit}/5`,0]);
   const nums=new Set(G.net.map(x=>x.num));let run=1;for(let d=1;nums.has(c.num-d);d++)run++;for(let d=1;nums.has(c.num+d);d++)run++;
   if(run>=5)out.push([T('스트레이트!'),1]);else if(run>=3)out.push([T('스트레이트')+` ${run}/5`,0]);return out}
-function reveal40(c,cb){const old=$('rev40');if(old)old.remove();const tc=c.t?(TIER[c.t].c==='rainbow'?'#ffe14d':TIER[c.t].c):'#fff4df';
+function reveal40(c,cb,pre){const old=$('rev40');if(old)old.remove();const tc=c.t?(TIER[c.t].c==='rainbow'?'#ffe14d':TIER[c.t].c):'#fff4df';
   const tags=combo40(c);const e=document.createElement('div');e.id='rev40';e.style.setProperty('--rc',tc);
   e.innerHTML=(c.t>=2?'<i class="ray"></i>':'')+`<div class="rc"><div class="rvI"><div class="rvF">${cardHTML(c)}</div><div class="rvB">?</div></div></div><div class="rtag">${c.t?`<b class="ed" style="animation-delay:.6s">${EDN[c.t]}</b>`:''}${tags.map((t,i)=>`<b class="${t[1]?'hot':''}" style="animation-delay:${.7+i*.18}s">${t[0]}</b>`).join('')}</div>`;
   $('game').append(e);e.animate([{transform:'scale(.4)',opacity:.4},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.3,1.4,.6,1)'});tone(330,.05,'square',.05);setTimeout(()=>{tone(c.t>=3?880:c.t?660:520,.08,'square',.07);if(c.t>=4){flash(tc);sfx.fan&&sfx.fan()}else if(c.t===3)shake()},420);
   tags.forEach((t,i)=>setTimeout(()=>tone(t[1]?990:740,.07,'pulse',.07),700+i*180));
   let fin=false;const go=()=>{if(fin)return;fin=true;$('game').removeEventListener('pointerdown',go,true);e.remove();cb()};
-  setTimeout(()=>$('game').addEventListener('pointerdown',go,true),250);setTimeout(go,1150+tags.length*260+(c.t?250:0))}
+  setTimeout(()=>$('game').addEventListener('pointerdown',go,true),250);const tot=1150+tags.length*260+(c.t?250:0);setTimeout(()=>{if(!fin&&pre)pre()},tot-300);setTimeout(go,tot)}
 function afterCast40(){if(F.next){F.next=null}if(ST&&phase==='idle')ST.shOk=false;render();if(phase==='idle')setTimeout(checkDay40,300)}
 function act40(){if(phase==='idle'){if(G.casts<=0)return say(G.net.length?T('캐스팅을 다 썼어요. 어망에서 골라 팔아요!'):T('오늘은 끝났어요…'));const L=$('shl40');if(L){L.classList.remove('nudge');void L.offsetWidth;L.classList.add('nudge')}return say(T('물속 카드를 눌러서 어떤 물고기를 낚을지 골라요!'))}
   if(phase==='wait')early();else if(phase==='bite')hook()}
