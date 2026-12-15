@@ -496,6 +496,10 @@ html[lang=en] #game .items .ih{writing-mode:horizontal-tb;font-size:7px}
 @keyframes hsto{to{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(.8)}}
 #game .stot.hot{color:#d0201f;font-size:32px;animation:sth .5s infinite alternate}@keyframes sth{to{text-shadow:0 0 8px #ffd23f;transform:scale(1.06)}}
 #game .stot.big{animation:stb .35s}@keyframes stb{50%{transform:scale(1.25)}}
+#game .nsell .nin.fl{visibility:hidden;animation:none}#game .nsell .nin.arr{animation:narr .18s ease-out}@keyframes narr{0%{transform:scale(1.12)}100%{transform:none}}
+#game .modal.on:not(.cine) .panel{animation:pnin .2s cubic-bezier(.3,1.4,.6,1)}@keyframes pnin{0%{transform:scale(.88);opacity:.3}100%{transform:none;opacity:1}}
+#game .rows.seq>div{animation:rwin .22s backwards}@keyframes rwin{0%{opacity:0;transform:translateX(-14px)}100%{opacity:1;transform:none}}
+#game .rows.seq>.tot{animation:rwtot .35s backwards}@keyframes rwtot{0%{opacity:0;transform:scale(1.4)}70%{transform:scale(.95)}100%{opacity:1;transform:none}}
 #dayp{position:absolute;left:50%;top:70px;transform:translateX(-50%);width:250px;background:#2a1a10e6;border:2px solid #2a0f20;padding:2px 5px 3px;z-index:5;color:#fff4df;font:9px/11px 'Galmuri9',sans-serif;pointer-events:none}
 #dayp .dp1{white-space:nowrap;overflow:hidden;text-align:center}#dayp .dp1 b{font-weight:400;color:#ffe08a}#dayp em{display:block;font-style:normal;color:#ff9a7a;text-align:center}
 .dbar{position:relative;height:12px;background:#120a06;border:1px solid #c98a4a;margin-top:2px}.dbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#b6f5bf,#4fc46a 50%,#2f8a45);transition:width .5s}
@@ -2332,16 +2336,17 @@ function score40(sel,sim){const k=evalHand(sel),[hc,hm]=hv(k),S=[],lr=lordRule()
   if(lr===1&&!G.soldDay){M=+(M/2).toFixed(2);S.push({k:'r',n:T('주인의 방해: 배수 절반'),C,M})}
   return {k,steps:S,chips:C,mult:M,total:Math.round(C*M)}}
 function sell40(){if(phase!=='idle'||modalOn())return;if(!G.sel.length)return say(T('팔 물고기를 어망에서 골라요 (최대 5마리).'));if(G.sells<=0)return say(T('오늘 판매 횟수를 다 썼어요.'));
-  const idx=G.sel.slice().sort((a,b)=>a-b),sel=idx.map(i=>G.net[i]),R=score40(sel);
+  const idx=G.sel.slice().sort((a,b)=>a-b),sel=idx.map(i=>G.net[i]),R=score40(sel);const from=idx.map(i=>{const e=document.querySelector(`#hcards [data-h="${i}"]`);return e?gpos(e):null});
   G.net=G.net.filter((_,i)=>!idx.includes(i));G.sel=[];G.sells--;G.soldDay=(G.soldDay||0)+1;G.sold=(G.sold||0)+1;G.score+=R.total;G.best=Math.max(G.best||0,R.total);
   let esc=null;if(lordRule()===5&&G.net.length){esc=G.net.splice(Math.random()*G.net.length|0,1)[0]}
   if(R.k==='k4'||R.k==='k5')ach('four');if(R.total>=1000)ach('sell1k');if(R.total>=10000)ach('sell10k');
   phase='chest';render();const tg=target();
-  modal(`<h2>${T('판매')} · ${HANDS[R.k][0]}</h2><div class="nsell">${sel.map((x,i)=>`<span class="nin" id="sf${i}" style="animation-delay:${i*70}ms">${cardHTML(x,'mid')}<u></u></span>`).join('')}</div>
+  modal(`<h2>${T('판매')} · ${HANDS[R.k][0]}</h2><div class="nsell">${sel.map((x,i)=>`<span class="nin${from[i]?' fl':''}" id="sf${i}" style="animation-delay:${i*70}ms">${cardHTML(x,'mid')}<u></u></span>`).join('')}</div>
   <div class="cxm"><div class="bx cb" id="sC"><small>${T('칩')}</small><span>0</span></div><b>×</b><div class="bx mb" id="sM"><small>${T('배수')}</small><span>0</span></div></div>
   <div class="slog" id="slog"></div><div class="srel">${G.jok.map((j,ji)=>`<span id="sj${ji}">${jicon(j.k,30)}<em></em></span>`).join('')}</div><div class="stot" id="sTot"></div>
   <div class="dbar big"><i id="sBar" style="width:${Math.min(100,100*(G.score-R.total)/tg)}%"></i><span id="sBarT">${G.score-R.total} / ${tg}</span></div>
   <div class="row"><span class="note">${T('남은 판매')} ${G.sells} · ${T('캐스팅')} ${G.casts}${esc?' · <b style="color:#c0391f;font-weight:400">'+TR(esc.n)+' '+T('도망!')+'</b>':''}</span><span><button class="ghost" id="sellG">${T('족보표')}</button> <button class="go" id="sellOk">${T('좋아!')}</button></span></div>`);
+  sel.forEach((x,i)=>{const e=$('sf'+i);if(!e||!from[i])return;setTimeout(()=>flyIcon(cardHTML(x,'mid'),from[i],gpos(e),300+i*40,()=>{e.classList.remove('fl');e.classList.add('arr');tone(420+i*60,.04,'square',.04)},-40,1,.75),i*60)});
   const bump=(e,v)=>{if(!e)return;e.querySelector('span').textContent=v;e.classList.remove('bp');void e.offsetWidth;e.classList.add('bp')};
   const logT=t=>{const l=$('slog');if(!l)return;l.textContent=t;l.classList.remove('st');void l.offsetWidth;l.classList.add('st')};
   const hitF=(i,txt,m)=>{const e=$('sf'+i);if(!e)return;const u=e.querySelector('u');u.textContent=txt;u.className=m?'m':'';e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit')};
@@ -2365,9 +2370,10 @@ function checkDay40(){if(!G||G.ended||phase!=='idle'||modalOn())return;const tg=
   if(G.sells<=0||(G.casts<=0&&!G.net.length))return fail40()}
 function dayWin40(){phase='chest';const lr=lordRule();sfx.fan();jump(2);face('happy',1500);bubble(T('해냈다!'),1400);banner(T('목표 달성!'),3);
   const base=G.final?0:[3,4,5][G.day],ls=G.sells,it=Math.min(5+2*U4('int'),Math.floor(G.coins/5)),pig=G.jok.filter(j=>j.k==='jPig').length*4,sum=base+ls+it+pig;
-  setTimeout(()=>{modal(`<h2>${T('장사 성공!')}</h2><p class="note">${AREAS[G.area].n} · ${G.final?T('최종 승부'):DAYN[G.day]} · ${T('점수')} ${G.score} / ${target()}</p><div class="rows">
+  setTimeout(()=>{modal(`<h2>${T('장사 성공!')}</h2><p class="note">${AREAS[G.area].n} · ${G.final?T('최종 승부'):DAYN[G.day]} · ${T('점수')} ${G.score} / ${target()}</p><div class="rows seq" id="dwRows">
     ${base?`<div><span>${T('장날 보상')}</span><span>+${base}</span></div>`:''}<div><span>${T('남은 판매')} ${ls} × 1</span><span>+${ls}</span></div><div><span>${T`이자 (코인 5개마다 1, 최대 ${5+2*U4('int')})`}</span><span>+${it}</span></div>${pig?`<div><span>${JOK.jPig.n}</span><span>+${pig}</span></div>`:''}
     <div class="tot"><span><i class="coin"></i> ${T('코인')}</span><span>+${sum}</span></div></div><div class="row"><span></span><button class="go" id="dwOk">${T('계속')}</button></div>`);
+    {const rs=[...$('dwRows').children];rs.forEach((r,i)=>{const d=180+i*230;r.style.animationDelay=d+'ms';setTimeout(()=>tone(r.classList.contains('tot')?880:600+i*50,.07,'square',.06),d)});const tv=rs[rs.length-1]&&rs[rs.length-1].lastElementChild;if(tv){const d0=180+(rs.length-1)*230;tv.textContent='+0';setTimeout(()=>{let k=0;const iv=setInterval(()=>{k++;tv.textContent='+'+Math.round(sum*Math.min(1,k/8));if(k>=8){clearInterval(iv);sfx.cash()}},40)},d0)}}
     $('dwOk').onclick=()=>{G.coins+=sum;coinFly({x:320,y:200},sum);closeModal();phase='chest';
       if(G.final)return win40();
       if(lr!==-1){G.bossDone[G.area]=true;ach('boss1');const nb=G.bossDone.filter(Boolean).length,LS=LORDST[Math.min(nb,6)-1]||LORDST[0];return story(LS[0]+` (${nb}/${BOSS.length})`,LS[1],T('가게로'),()=>shop40(),['boss','catw'])}
