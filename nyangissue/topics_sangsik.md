@@ -86,3 +86,46 @@ Bubbles stay natural chat (Natural chat rules); facts go in narration. Real-cat 
 - ✔✔ Twist: they're mostly for image/tourist areas (Dubai Mall, Burj Khalifa, Jumeirah), not real chases (The National; Jalopnik; Digital Trends).
 - Comment question: "경찰차로 부가티 낭비 vs 홍보 천재"
 - Sources: https://thenationalnews.com/lifestyle/motoring/2026/12/02/dubai-polices-supercar-fleet-from-its-first-lamborghini-to-its-latest-luxury-additions , https://www.jalopnik.com/2239839/dubai-luxurious-police-car-fleet/ , https://digitaltrends.com/cars/dubai-police-bugatti-veyron
+
+## 11. 핀란드엔 사우나가 300만 개다 (Finland)
+- Hook bubble (로또): "핀란드는 사람 둘에 사우나 하나래ㅋㅋ"
+- ✔✔ About 3 million saunas for about 5.5–5.6 million people (finland.fi; National Geographic).
+- ✔ Almost 90% of Finns take a sauna at least once a week (National Geographic). ✔ Recommended 80–100 °C (finland.fi, Finnish Sauna Society).
+- Comment question: "매일 사우나 가능한 나라 vs 매일 찜질방 가능한 나라"
+- Note: 2nd Finland topic after 과속 벌금 (12-15); leave ≥ 2 weeks between them.
+- Sources: https://finland.fi/?p=4099 , https://www.nationalgeographic.com/travel/article/everything-you-need-to-know-about-finnish-sauna
+
+## 12. 아이슬란드엔 맥도날드가 없다, 마지막 버거만 남았다 (Iceland)
+- Hook bubble: "아이슬란드 마지막 맥도날드 버거가 아직 안 썩었대"
+- ✔✔ McDonald's left Iceland in 2009 after the financial crisis drove up its costs (Iceland Review: closed Oct 2009, costs doubled; Lonely Planet).
+- ✔✔ A man bought the last cheeseburger and fries and kept them; 10 years on they "barely" show decay (Iceland Review; Lonely Planet).
+- ✔ Now shown in a South Iceland guesthouse (Snotra House) with a livestream (Iceland Review 2019; older reports say a Reykjavík hostel — say "게스트하우스에 전시" only).
+- Don't name the buyer (private person). Brand mention = facts only, no "몸에 나쁘다" claims.
+- Comment question: "10년 안 썩는 버거 먹을 수 있다 vs 없다"
+- Sources: https://www.icelandreview.com/news/icelands-last-mcdonalds-order-just-turned-ten/ , https://www.lonelyplanet.com/articles/icelands-last-mcdonalds-burger-on-display
+
+## 13. 호주는 투표 안 하면 벌금이다 (Australia)
+- Hook bubble: "호주는 투표 안 하면 벌금 낸대"
+- ✔✔ Not voting in a federal election: $20 administrative penalty (AEC official; SBS).
+- ✔✔ Compulsory since 1924; turnout went from under 60% (1922) to over 91% (1925) (SBS x2 articles; use AEC for the $20).
+- ✔ Unpaid and no valid reason → court, fine up to $180 plus costs (SBS).
+- Politics rule: facts only, no opinion on whether Korea should do it; the comment question asks viewers, we don't take a side.
+- Comment question: "투표 의무화, 여러분 생각은?"
+- Sources: https://www.aec.gov.au/non-voters , https://www.sbs.com.au/news/article/why-does-australia-have-compulsory-voting/a839p5mbk
+
+## 14. 일본엔 여자가 못 들어가는 섬이 있다 (Japan)
+- Hook bubble: "일본에 여자는 아예 못 들어가는 섬이 있대"
+- ✔✔ Okinoshima: women are not allowed on the island by Shinto shrine tradition (Wikipedia; Smithsonian).
+- ✔✔ Men must strip and purify themselves in the sea before landing (Wikipedia; Smithsonian).
+- ✔✔ UNESCO World Heritage since July 2017 (Wikipedia; Smithsonian).
+- ✔ After the listing, the once-a-year visit (about 200 men) was cancelled (Wikipedia).
+- Tone: curiosity, not mockery of religion; 로또 can be indignant ("나 못 가?!").
+- Comment question: "전통이니까 존중 vs 이건 좀 아니다"
+- Sources: https://en.wikipedia.org/wiki/Okinoshima_(Fukuoka) , https://www.smithsonianmag.com/smart-news/island-can-only-be-visited-men-180963245/
+
+## 15. 네덜란드는 사람보다 자전거가 많다 (Netherlands)
+- Hook bubble: "네덜란드는 사람보다 자전거가 더 많대"
+- ✔✔ About 22.7–22.8 million bikes for about 17 million people, roughly 1.3 per person (government.nl; DutchNews/Bovag).
+- ✔ 35,000 km of cycle tracks (government.nl). ✔ About 957,000 bikes sold in 2017, 1 in 3 electric (DutchNews).
+- Comment question: "출퇴근 자전거 가능 vs 절대 불가"
+- Sources: https://government.nl/topics/bicycles , https://www.dutchnews.nl/news/2018/05/dutch-bike-total-tops-22-7-million-or-1-3-bikes-per-person/
