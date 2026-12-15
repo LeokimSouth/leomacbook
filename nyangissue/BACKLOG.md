@@ -5,7 +5,7 @@ Never touch the daily episode pipeline's live uploads; test in a separate sandbo
 Items that change what viewers see, cost more, or post anything public: show 레오 a sample first and wait for a pick.
 
 ## Queue
-- [ ] 1. `~/bin/chatlint.py cfg.json`: flags unnatural bubbles (labels, "1)", colons, "알고 보니", > 22 chars, bubble text repeated in narration, sys bubbles that aren't real Kakao notices). Run it in the daily pipeline before TTS (add to RUNBOOK + daily prompt).
+- [x] 1. `~/bin/chatlint.py cfg.json`: flags unnatural bubbles (labels, "1)", colons, "알고 보니", > 22 chars, bubble text repeated in narration, sys bubbles that aren't real Kakao notices). Run it in the daily pipeline before TTS (add to RUNBOOK + daily prompt).
 - [ ] 2. `~/bin/safezone.py out.mp4`: automate the 6-frame red-zone overlay + a pixel check that reports any non-background text pixels inside the zones; use in the daily QA.
 - [ ] 3. Kakao realism in compose3: real-looking profile pictures (cat faces for 로또/라떼, plain avatar for people), small timestamps and the yellow unread "1" that disappears, date divider. One test render, show 레오 a frame.
 - [ ] 4. First-second test: compare current opening against a bigger first bubble with a short zoom/shake and a notification-ping style pop. Sample for 레오.
@@ -17,3 +17,4 @@ Items that change what viewers see, cost more, or post anything public: show 레
 - [ ] 10. SFX from 레오's folder "효과음모음2" once it's reachable (ask once if still missing).
 
 ## Done
+- 12-15 #1 chatlint.py done: catches 7 errors in the 12-14 field cfg, 0 in the 12-15 Finland cfg; in RUNBOOK and the daily task (run before TTS).

@@ -129,6 +129,7 @@ The 12-14 field episode failed because the bubbles were summaries ("결혼 17년
 - **`sys` only for things KakaoTalk itself shows**: a date line, "OO님이 나갔습니다", 부재중 전화. Show silence with a read message and no reply, or a `typing` bubble that stops.
 - **Write the chat first**, as a real exchange between the two people, then write narration that bridges it. Narration and bubbles must not say the same sentence.
 - 상식 episodes: the room is 로또 and 라떼 chatting. 로또 asks like a friend ("야 스위스 사람들 부자라며. 근데 왜 다 월세 살아?"), 라떼 answers in short casual bursts ("은행이 엄청 깐깐하거든요" / "집값 20%는 현금으로 내야 돼요"), 로또 reacts ("헐 20%?").
+- **Lint before TTS:** `python3 ~/bin/chatlint.py cfg.json` (repo nyangissue/chatlint.py). Fix every ERROR (labels, numbering, colons, narrator words, fake sys notices, > 22 chars, bubble repeating the narration); WARNs are advice. The 12-14 field cfg gives 7 errors, the 12-15 Finland cfg 0.
 - Self-check before TTS: read every bubble aloud. If it sounds like a caption, a summary or a slide, rewrite it.
 - Example (12-14 field story, rewritten): 아내 "당신 감상 때문에 애들 학원 끊을 거야?" → 남편 "또 그 얘기야?" → 아내 "큰애 내년에 고등학생이야" / "학원비 지금 두 배 돼" → 남편 "창고 가 봤는데" / "아버지 장화가 그대로 있더라" / "몇 년만 두자" → 아내 "그래서 애들은?" → 남편 "우리 아버지 땅인데 왜 당신이 팔라 마라야" → (read, no reply) → twist bubble from 아내: "아버님 병원 누가 모시고 다녔는데" → 남편 typing...
 
