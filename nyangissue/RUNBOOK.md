@@ -168,6 +168,7 @@ The 12-14 field episode failed because the bubbles were summaries ("결혼 17년
 - **Track.** Check stayed-to-watch with 레오 once a week (the API does not expose it). The target is 60%+.
 
 ## 해외 상식·역사 format (레오 12-13: replaces ALL 외국썰 days, Tue/Thu/Sat/Sun)
+- Topic bank (12-15): take the first unused topic in nyangissue/topics_sangsik.md, re-check its figures that day, mark it USED; only facts with 2 sources go in the video.
 - **Topic.** A surprising fact or piece of history about another country, framed as a question a Korean viewer has never thought about.
   - Examples: "프랑스엔 왜 부자가 많을까", "일본 편의점은 왜 화장실을 빌려줄까", "스위스는 왜 전쟁을 안 할까".
   - Pick topics people search for and argue about. Use money, daily life and "알고 보니" angles; the audience is women 40+.
