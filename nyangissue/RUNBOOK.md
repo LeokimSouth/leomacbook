@@ -186,3 +186,15 @@ The 12-14 field episode failed because the bubbles were summaries ("결혼 17년
   - Title: the question plus a hint of the answer.
   - Description: sources, plus "자료화면: Pixabay".
   - Hashtags: #썰냥이 #해외상식 #알고보니.
+
+## Real-cat layout (레오 12-15: "AI 슬럽 같은 느낌이 안 들었으면", picked "셋 다 바꾸기" + voice C) — DEFAULT from 12-16
+Supersedes the AI stickers, the fake Kakao screen, the stock ElevenLabs voice and the fixed 냥줄평 ending.
+- cfg: `"layout": "real"`, `"end_title": ""`, `"avatars": {"라떼": "av_latte.jpg"}` (face crops of the real cats for chat partners that are cats; humans get the default letter avatar).
+- Background = REAL footage of 로또/라떼 from 레오's Google Photos, in sandbox `~/cats_real/`. The talking cat's clips go in that segment's `broll` ("lotto_QDzvLQ.mp4:2"); pick offsets where the cat sits in the clear band (y 900–1300); vary clips between episodes and never reuse the same clip+offset twice in one video.
+  - Good: lotto QDzvLQ (stare), 0nJrok (petted squint), TF_cAY / 8Crhl4 (eat/drink), IGBDBG (window), dvaCRp / rhPeyK (flop), uhVwDv (grumpy, first 8 s only); latte SvGnLn (peek from box), qtiowl (drink), ztxB9D (with black cat), kIHjV4, 4lh2Fx; sarang 7No4v5.
+  - NEVER: lotto_2vH-B0, lotto_cO7-Sf (sponsored ads with burned-in text), lotto_lXawOs (person), lotto_pbWReT (dancing, looks AI).
+  - Restore if `~/cats_real` is gone: bundle https://d2ol7oe51mr4n9.cloudfront.net/user_37efSaqiy2zIA3PU4E9OIM2affR/35f102bc-76e8-48a1-bf80-8d6cae69143a.mp4 = 4-byte big-endian header length, 4 pad bytes, JSON index [[name, offset, size]], then the mp4s back to back; split with a few lines of Python.
+  - More clips: built-in browser on photos.google.com, `fetch('/photo/<id>')` → first `photos.fife.usercontent.google.com/pw/...` URL, append `=m22` for 720p mp4, PUT from the page to a Higgsfield upload URL (레오 OK'd using their Google Photos 12-15). Check a contact sheet: no people, no ads.
+- Voice = `seed_audio_1_5` (레오 picked C over elevenlabs_v4 and qwen): `{model, prompt:text, voice_type:"preset", voice_id, voice_style, format:"mp3"}`; 로또 Hana c25f78a0-714e-42af-8da3-a399cef94968 with style "새침하고 얄미운 20대 여자가 친구한테 수다 떨듯, 빠르고 생생하게, 감정 표현 크게"; 라떼 Evan f7a46aa0-183a-5327-b554-e71d8c0071bb with "소심하고 조용한 20대 남자, 살짝 머뭇거리지만 또박또박, 자연스러운 대화체". vnorm tempo 1.15. ~0.3 cr per line.
+- Less formula: no "오늘의 냥줄평" title, no "흥. 썰냥이 끝." every time. End on a natural punchline or reaction that fits the story, varied per episode; the comment question can sit in any of the last two lines.
+- Layout: bubbles float on a top shade (y 300–860), captions low (y≈1410), name tag pill shows who talks. Sample: https://d2ol7oe51mr4n9.cloudfront.net/user_37efSaqiy2zIA3PU4E9OIM2affR/c24d621b-6a60-438b-9f04-be3b63f9055d.mp4 (sandbox ~/r1/cfg.json = template).

@@ -33,6 +33,11 @@ TH = dict(acc=R.choice(ACCENTS), cap_y=R.choice([960, 1000, 1040]), cat_x=R.choi
                           'eq=contrast=1.05:saturation=1.25:brightness=0.02', 'curves=preset=lighter,eq=saturation=1.1']),
           capfont=R.choice(['bh', 'noto']), pan=R.choice([1, -1]))
 ACC = TH['acc']
+# layout 'real' (12-15, 레오: less AI-slop): real footage of the cats as the background, chat bubbles float on a
+# translucent panel instead of a fake Kakao screen, a name tag shows who is talking (no AI stickers),
+# chat partners use real face crops as profile pictures (cfg "avatars": {name: image}).
+REAL = cfg.get('layout') == 'real'
+if REAL: TH['grade'] = 'eq=saturation=1.06:contrast=1.03'
 
 def font(sz, kind=None):
     if CUTE: return ImageFont.truetype(FJ, sz)
@@ -71,7 +76,7 @@ for i, s in enumerate(segs):
                 run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-ss', '1', '-i', src, '-frames:v', '1', f'{TMP}/eb.jpg']); src = f'{TMP}/eb.jpg'
             im = Image.open(src).convert('RGB'); sc = max(W / im.width, H / im.height)
             im = im.resize((int(im.width * sc) + 1, int(im.height * sc) + 1)).crop((0, 0, W, H))
-            bgimg = Image.blend(im.filter(ImageFilter.GaussianBlur(28)), Image.new('RGB', (W, H), (0, 0, 0)), 0.45)
+            bgimg = Image.blend(im.filter(ImageFilter.GaussianBlur(6 if REAL else 28)), Image.new('RGB', (W, H), (0, 0, 0)), 0.35 if REAL else 0.45)
         bgimg.save(f'{TMP}/end.png')
         run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-loop', '1', '-i', f'{TMP}/end.png', '-t', f'{d:.3f}', '-r', str(FPS),
              '-vf', 'format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', f'{TMP}/p{k:03d}.mp4'])
@@ -81,7 +86,8 @@ for i, s in enumerate(segs):
         fn, off = (br[j].split(':') + ['0'])[:2]
         dirn = TH['pan'] * (1 if (k % 2 == 0) else -1)
         # slow push-in + horizontal drift on a 115% cover crop
-        vf = (f"scale={int(W*1.15)}:{int(H*1.15)}:force_original_aspect_ratio=increase,"
+        zf = 1.06 if REAL else 1.15
+        vf = (f"scale={int(W*zf)}:{int(H*zf)}:force_original_aspect_ratio=increase,"
               f"crop={W}:{H}:x='(in_w-{W})/2+{dirn}*(in_w-{W})/2*(t/{sub:.3f}-0.5)':y='(in_h-{H})/2',"
               f"{TH['grade']},fps={FPS},format=yuv420p")
         run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-stream_loop', '-1', '-ss', off, '-i', fn, '-t', f'{sub:.3f}', '-an',
@@ -327,7 +333,8 @@ if bad and os.environ.get('STRICT_SYNC'): sys.exit('sync check failed')
 # the bubble appears (or a number 0..1 = fraction of the segment); optional 4th item = sender name. Consecutive chat segments share one
 # conversation; "chat_new": true starts a fresh one; "chat_name" sets the title (else cfg "chat_name").
 # Segments with "chat_keep": true show the conversation without adding messages.
-KBG = (178, 199, 217, 255); CH_TOP, CH_BOT = 390, 1080
+KBG = (178, 199, 217, 255); CH_TOP, CH_BOT = (300, 860) if REAL else (390, 1080)
+CAP_REAL_Y = 1410  # real layout: captions low, so the band 900-1300 keeps the cat visible
 # Shorts safe zone (12-13, from 레오's phone capture): the player crops ~45 px per side, the top bar covers y<260,
 # the like/comment column covers x>890 below y~1000, and channel name/title cover y>1620. Keep text inside.
 SAFE_R, SAFE_B, CAP_CX = 880, 1600, 480
@@ -347,7 +354,13 @@ def bubble(side, text, name=''):
     col = (254, 229, 0, 255) if side == 'me' else (255, 255, 255, 255)
     if side != 'me':
         dd.rounded_rectangle([0, 0, 80, 80], 30, fill=(150, 175, 200, 255))
-        if name: dd.text((40, 40), name[:1], font=font(40), fill=(255, 255, 255), anchor='mm'); dd.text((av, 2), name, font=font(34), fill=(70, 80, 90))
+        if name:
+            ap = cfg.get('avatars', {}).get(name)
+            if ap and os.path.exists(ap):
+                a = Image.open(ap).convert('RGBA'); m = min(a.size); a = a.crop(((a.width - m) // 2, (a.height - m) // 2, (a.width + m) // 2, (a.height + m) // 2)).resize((80, 80), Image.LANCZOS)
+                mk = Image.new('L', (80, 80), 0); ImageDraw.Draw(mk).rounded_rectangle([0, 0, 79, 79], 30, fill=255); im.paste(a, (0, 0), mk)
+            else: dd.text((40, 40), name[:1], font=font(40), fill=(255, 255, 255), anchor='mm')
+            dd.text((av, 2), name, font=font(34), fill=(240, 240, 245) if REAL else (70, 80, 90))
     dd.rounded_rectangle([av, nh, av + bw, nh + bh], 28, fill=col)
     for li, l in enumerate(lines): dd.text((av + 26, nh + 14 + li * 66), l, font=f, fill=(25, 25, 25))
     return im
@@ -372,10 +385,13 @@ def chat_layer(t, s):
     run = s['chat_run']; ms = [m for m in CHAT if m['run'] == run and m['t'] <= t]
     # a typing bubble disappears once a later message arrives
     ms = [m for i, m in enumerate(ms) if not (m['side'] == 'typing' and any(n['t'] > m['t'] for n in ms[i + 1:]))]
-    lay = Image.new('RGBA', (W, H), KBG); d = ImageDraw.Draw(lay)
-    d.rectangle([0, 0, W, CH_TOP - 10], fill=(166, 188, 208, 255))
-    d.text((W // 2, CH_TOP - 58), s['chat_title'], font=font(52), fill=(30, 30, 40), anchor='mm')
-    d.text((100, CH_TOP - 58), '<', font=font(56), fill=(30, 30, 40), anchor='mm')
+    if REAL:
+        lay = REAL_SHADE.copy(); d = ImageDraw.Draw(lay)
+    else:
+        lay = Image.new('RGBA', (W, H), KBG); d = ImageDraw.Draw(lay)
+        d.rectangle([0, 0, W, CH_TOP - 10], fill=(166, 188, 208, 255))
+        d.text((W // 2, CH_TOP - 58), s['chat_title'], font=font(52), fill=(30, 30, 40), anchor='mm')
+        d.text((100, CH_TOP - 58), '<', font=font(56), fill=(30, 30, 40), anchor='mm')
     y = CH_BOT
     for m in reversed(ms):
         e = min(1, (t - m['t']) / 0.18); e = 1 - (1 - e) ** 3
@@ -395,6 +411,7 @@ def chat_layer(t, s):
         if m['side'] == 'me': x = SAFE_R - im.width
         if y >= CH_TOP - im.height: lay.alpha_composite(im, (int(x), int(y)))
         y -= 24
+    if REAL: return lay
     d.rectangle([0, CH_TOP - 10, W, CH_TOP], fill=(166, 188, 208, 255))
     # input bar closes the chat area so the captions below read as a separate layer
     d.rectangle([0, CH_BOT + 6, W, CH_BOT + 76], fill=(255, 255, 255, 255))
@@ -406,6 +423,19 @@ def chat_layer(t, s):
     d.text((100, CH_TOP - 58), '<', font=font(56), fill=(30, 30, 40), anchor='mm')
     return lay
 
+REAL_SHADE = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+if REAL:
+    rd = ImageDraw.Draw(REAL_SHADE)
+    for y in range(0, CH_BOT + 60): rd.line([(0, y), (W, y)], fill=(0, 0, 0, int(100 * min(1, (CH_BOT + 60 - y) / 160))))
+    for y in range(1180, H): rd.line([(0, y), (W, y)], fill=(0, 0, 0, int(165 * min(1, (y - 1180) / 200))))
+NAMES = {'lotto': '로또', 'latte': '라떼', 'sarang': '사랑'}
+NCOL = {'lotto': (255, 170, 90), 'latte': (130, 200, 255), 'sarang': (255, 120, 150)}
+def name_tag(who):
+    f = font(40); tw = ImageDraw.Draw(Image.new('RGB', (1, 1))).textlength(NAMES.get(who, who), font=f)
+    im = rounded(int(tw) + 70, 64, 32, NCOL.get(who, (255, 255, 255)) + (235,)); dd = ImageDraw.Draw(im)
+    dd.ellipse([20, 26, 32, 38], fill=(40, 30, 50)); dd.text((44 + tw / 2, 32), NAMES.get(who, who), font=f, fill=(40, 30, 50), anchor='mm')
+    return im
+TAGS = {w: name_tag(w) for w in NAMES}
 shade = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(shade)
 for y in range(0, 300): sd.line([(0, y), (W, y)], fill=(0, 0, 0, int(150 * (1 - y / 300))))
 for y in range(760, H): sd.line([(0, y), (W, y)], fill=(0, 0, 0, int(190 * min(1, (y - 760) / 700))))
@@ -426,7 +456,8 @@ def hook_block(lines, gap=14, pad=(50, 36)):
     return im
 HOOK_BLOCK = hook_block(hook_lines)
 HOOK_D = cfg.get('hook_dur', min(2.4, segs[0]['t1']))
-endtitle = text_img('오늘의 냥줄평', 120, ACC + (255,), stroke=12, kind='bh')
+ET = cfg.get('end_title', '오늘의 냥줄평')
+endtitle = text_img(ET, 120, ACC + (255,), stroke=12, kind='bh') if ET else None
 
 def paste_scaled(fr, im, cx, cy, sc, rot=0):
     if sc <= 0.01: return
@@ -452,7 +483,7 @@ def frame(t):
         jx = (R.random() - 0.5) * 8 if t < 0.35 else 0
         if chat:  # chat-first opening: the hook question sits in the dark band under the chat, not over the bubbles
             sc = min(sc, 1.12) * min(1, 760 / HOOK_BLOCK.width, (SAFE_B - CH_BOT - 110) / HOOK_BLOCK.height)
-            paste_scaled(fr, HOOK_BLOCK, CAP_CX + jx, CH_BOT + 96 + HOOK_BLOCK.height * sc / 2, sc)
+            paste_scaled(fr, HOOK_BLOCK, CAP_CX + jx, CAP_REAL_Y if REAL else CH_BOT + 96 + HOOK_BLOCK.height * sc / 2, sc)
         else:
             paste_scaled(fr, HOOK_BLOCK, CAP_CX + jx, 640, sc * min(1, 780 / HOOK_BLOCK.width))
     # card
@@ -462,9 +493,12 @@ def frame(t):
         paste_scaled(fr, s['card_im'], CAP_CX, 560, sc * min(1, 780 / s['card_im'].width))
     # end layout
     if end:
-        paste_scaled(fr, endtitle, CAP_CX, 450, (1 + 0.04 * math.sin(t * 6)) * min(1, 780 / endtitle.width))
+        if endtitle: paste_scaled(fr, endtitle, CAP_CX, 450, (1 + 0.04 * math.sin(t * 6)) * min(1, 780 / endtitle.width))
         x = (t - s['t0']) / 0.3; sc = min(1, 0.5 + 0.5 * x) + (0.08 * math.sin(math.pi * min(1, x)) if x < 1 else 0)
-        paste_scaled(fr, s['stk'], CAP_CX, 900 + 8 * math.sin(t * 4), sc, rot=2 * math.sin(t * 3))
+        if REAL: fr.alpha_composite(TAGS[s['who']], (70, SAFE_B - 150))
+        else: paste_scaled(fr, s['stk'], CAP_CX, 900 + 8 * math.sin(t * 4), sc, rot=2 * math.sin(t * 3))
+    elif REAL:
+        if not (chat and t < HOOK_D): fr.alpha_composite(TAGS[s['who']], (70, SAFE_B - 70))
     else:
         # cat sticker: pops in when (who, mood) changes, then bobs
         prev = segs[segs.index(s) - 1] if segs.index(s) > 0 else None
@@ -479,7 +513,7 @@ def frame(t):
         for a, b, im in s['chunks']:
             if a <= t < b + (GAP if s is not segs[-1] else 0.4):
                 if CUTE:
-                    cxm = CAP_CX; cym = (CH_BOT + 100 + im['h'] / 2) if chat else (1380 if end else TH['cap_y']) - max(0, im['h'] - 200) / 2  # chat: captions start below the chat area
+                    cxm = CAP_CX; cym = (CAP_REAL_Y - max(0, im['h'] - 200) / 2 if REAL else CH_BOT + 100 + im['h'] / 2) if chat else (1380 if end else TH['cap_y']) - max(0, im['h'] - 200) / 2  # chat: captions start below the chat area
                     n = len(im['words']); dt = min(0.09, max(0.03, (b - a) * 0.4 / max(1, n)))
                     for k, (wi, ox, oy, key) in enumerate(im['words']):
                         p = (t - a - k * dt) / 0.2
