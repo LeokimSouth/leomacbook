@@ -9,7 +9,7 @@ Items that change what viewers see, cost more, or post anything public: show 레
 - [x] 2. `~/bin/safezone.py out.mp4`: automate the 6-frame red-zone overlay + a pixel check that reports any non-background text pixels inside the zones; use in the daily QA.
 - [x] 3. (superseded 12-15 by the real-cat layout: real face avatars done; fake Kakao screen dropped) Kakao realism in compose3: real-looking profile pictures (cat faces for 로또/라떼, plain avatar for people), small timestamps and the yellow unread "1" that disappears, date divider. One test render, show 레오 a frame.
 - [ ] 4. (deferred until ~5 real-cat episodes have stats, ~12-20) First-second test: compare current opening against a bigger first bubble with a short zoom/shake and a notification-ping style pop. Sample for 레오.
-- [~] 5. 해외 상식 topic bank (5/15 done): 15 vetted topics (question, twist, 2+ sources each) in nyangissue/topics_sangsik.md so daily runs don't research from zero.
+- [~] 5. 해외 상식 topic bank (10/15 done): 15 vetted topics (question, twist, 2+ sources each) in nyangissue/topics_sangsik.md so daily runs don't research from zero.
 - [ ] 6. Weekly analytics script: compare 냥썰 vs 상식, thumbnail styles, length and hook type from episodes.json + yt_analytics; output the Sunday report table.
 - [ ] 7. Titles/description SEO pass: research what Korean Shorts in these niches use (title length, question form, hashtags); update meta templates.
 - [ ] 8. Pinned comment with the judgment question via API (needs 레오's OK before any public post).
@@ -20,3 +20,4 @@ Items that change what viewers see, cost more, or post anything public: show 레
 - 12-15 #1 chatlint.py done: catches 7 errors in the 12-14 field cfg, 0 in the 12-15 Finland cfg; in RUNBOOK and the daily task (run before TTS).
 - 12-15 #2 safezone.py done: compose3 now writes out.mp4.zones.json (exact overlay-pixel check every 0.5 s); `python3 ~/bin/safezone.py out.mp4 qa` makes qa/zones.jpg (red zones, cyan boxes on hits) + qa/faces_N.jpg (1 fps sheets for the no-face rule), exit 1 on hits. First run caught 2 real bugs in the real-cat layout (top bubble sliding under the Shorts top bar at 12–14 s / 22–24 s / 37–43 s; hook 14 px into the right column at 0 s), both fixed.
 - 12-15 #5 slice 1: nyangissue/topics_sangsik.md with 5 vetted topics (Singapore gum, Norway public tax lists, Swiss bunkers, Denmark name list, Germany Sunday closing), each fact marked 2-source or 1-source with URLs. #3 superseded by the real-cat layout; #4 deferred until real-cat stats exist.
+- 12-15 #5 slice 2: topics 6–10 added (Japan 20-second train apology, Venice day-tripper fee, Bhutan SDF, Iceland Naming Committee, Dubai police supercars), each with 2+ sources; single-source items marked ✔ (e.g. Bhutan's 2029 extension).
