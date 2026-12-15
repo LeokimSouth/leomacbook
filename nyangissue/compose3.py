@@ -409,7 +409,7 @@ def chat_layer(t, s):
         else: x = 80
         if sc < 0.999: im = im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))), Image.LANCZOS)
         if m['side'] == 'me': x = SAFE_R - im.width
-        if y >= CH_TOP - im.height: lay.alpha_composite(im, (int(x), int(y)))
+        if y >= (CH_TOP if REAL else CH_TOP - im.height): lay.alpha_composite(im, (int(x), int(y)))  # real layout has no header to hide overflow: only whole bubbles
         y -= 24
     if REAL: return lay
     d.rectangle([0, CH_TOP - 10, W, CH_TOP], fill=(166, 188, 208, 255))
@@ -482,7 +482,7 @@ def frame(t):
         x = t / 0.18; sc = 1.35 - 0.35 * min(1, x) + (0.05 * math.sin(min(1, x) * math.pi))
         jx = (R.random() - 0.5) * 8 if t < 0.35 else 0
         if chat:  # chat-first opening: the hook question sits in the dark band under the chat, not over the bubbles
-            sc = min(sc, 1.12) * min(1, 760 / HOOK_BLOCK.width, (SAFE_B - CH_BOT - 110) / HOOK_BLOCK.height)
+            sc = min(sc, 1.12) * min(1, 700 / HOOK_BLOCK.width, (SAFE_B - CH_BOT - 110) / HOOK_BLOCK.height)
             paste_scaled(fr, HOOK_BLOCK, CAP_CX + jx, CAP_REAL_Y if REAL else CH_BOT + 96 + HOOK_BLOCK.height * sc / 2, sc)
         else:
             paste_scaled(fr, HOOK_BLOCK, CAP_CX + jx, 640, sc * min(1, 780 / HOOK_BLOCK.width))
@@ -544,7 +544,28 @@ p = subprocess.Popen(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-i', f'
                       '-i', f'{TMP}/nar.wav', '-filter_complex', '[0:v][1:v]overlay=0:0:format=auto,format=yuv420p[v]',
                       '-map', '[v]', '-map', '2:a', '-t', f'{T:.3f}', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20',
                       '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
+# Shorts safe-zone check on the overlay itself (exact, independent of the background video): every 0.5 s,
+# count opaque overlay pixels (alpha > 200) inside the red zones. Flat panel colours of the old Kakao layout and
+# the progress bar (y < 12) are ignored. Result: OUT.zones.json, read by safezone.py.
+import numpy as np
+ZONES = {'top_bar': (0, 12, W, 260), 'right_column': (890, 1000, W, H), 'bottom_title': (0, 1620, W, H),
+         'left_edge': (0, 12, 45, H), 'right_edge': (W - 45, 12, W, H)}
+FLAT = [(178, 199, 217), (166, 188, 208), (255, 255, 255), (238, 238, 238), (254, 229, 0), (40, 44, 60)] if not REAL else []
+zone_hits = []
 for i in range(N):
-    p.stdin.write(frame(i / FPS).tobytes())
+    fr_i = frame(i / FPS)
+    if i % (FPS // 2) == 0:
+        a = np.asarray(fr_i)
+        for zn, (x0, y0, x1, y1) in ZONES.items():
+            sub = a[y0:y1, x0:x1]; m = sub[..., 3] > 200
+            for c in FLAT: m &= ~np.all(sub[..., :3] == c, axis=-1)
+            n = int(m.sum())
+            if n > 40:
+                ys, xs = np.nonzero(m)
+                zone_hits.append({'t': round(i / FPS, 2), 'zone': zn, 'px': n,
+                                  'box': [int(xs.min()) + x0, int(ys.min()) + y0, int(xs.max()) + x0, int(ys.max()) + y0]})
+    p.stdin.write(fr_i.tobytes())
 p.stdin.close(); p.wait()
+json.dump({'hits': zone_hits, 'zones': ZONES}, open(OUT + '.zones.json', 'w'))
+if zone_hits: print('SAFE ZONE WARNING:', len(zone_hits), 'samples with overlay inside zones, see', OUT + '.zones.json', file=sys.stderr)
 print(json.dumps({'out': OUT, 'dur': round(T, 2), 'theme': {k: v for k, v in TH.items()}}, ensure_ascii=False))

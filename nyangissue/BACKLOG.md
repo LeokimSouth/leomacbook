@@ -6,7 +6,7 @@ Items that change what viewers see, cost more, or post anything public: show 레
 
 ## Queue
 - [x] 1. `~/bin/chatlint.py cfg.json`: flags unnatural bubbles (labels, "1)", colons, "알고 보니", > 22 chars, bubble text repeated in narration, sys bubbles that aren't real Kakao notices). Run it in the daily pipeline before TTS (add to RUNBOOK + daily prompt).
-- [ ] 2. `~/bin/safezone.py out.mp4`: automate the 6-frame red-zone overlay + a pixel check that reports any non-background text pixels inside the zones; use in the daily QA.
+- [x] 2. `~/bin/safezone.py out.mp4`: automate the 6-frame red-zone overlay + a pixel check that reports any non-background text pixels inside the zones; use in the daily QA.
 - [ ] 3. Kakao realism in compose3: real-looking profile pictures (cat faces for 로또/라떼, plain avatar for people), small timestamps and the yellow unread "1" that disappears, date divider. One test render, show 레오 a frame.
 - [ ] 4. First-second test: compare current opening against a bigger first bubble with a short zoom/shake and a notification-ping style pop. Sample for 레오.
 - [ ] 5. 해외 상식 topic bank: 15 vetted topics (question, twist, 2+ sources each) in nyangissue/topics_sangsik.md so daily runs don't research from zero.
@@ -18,3 +18,4 @@ Items that change what viewers see, cost more, or post anything public: show 레
 
 ## Done
 - 12-15 #1 chatlint.py done: catches 7 errors in the 12-14 field cfg, 0 in the 12-15 Finland cfg; in RUNBOOK and the daily task (run before TTS).
+- 12-15 #2 safezone.py done: compose3 now writes out.mp4.zones.json (exact overlay-pixel check every 0.5 s); `python3 ~/bin/safezone.py out.mp4 qa` makes qa/zones.jpg (red zones, cyan boxes on hits) + qa/faces_N.jpg (1 fps sheets for the no-face rule), exit 1 on hits. First run caught 2 real bugs in the real-cat layout (top bubble sliding under the Shorts top bar at 12–14 s / 22–24 s / 37–43 s; hook 14 px into the right column at 0 s), both fixed.
