@@ -1,22 +1,136 @@
-{"note": "Real cat clips from 레오's Google Photos (sandbox ~/cats_real). ok=false means never use. No people at all, not even hands.",
+{
+ "note": "Real cat clips from 레오's Google Photos (sandbox ~/cats_real). Hands are OK, human faces never. ok=false = never use; ranges = only these seconds are face-free.",
  "clips": [
-  {"name": "lotto_QDzvLQ", "cat": "lotto", "sec": 11.1, "ok": true, "what": "sits and stares"},
-  {"name": "lotto_TF_cAY", "cat": "lotto", "sec": 21.8, "ok": true, "what": "eats from bowl (check spoon hand: use only if no hand visible)"},
-  {"name": "lotto_8Crhl4", "cat": "lotto", "sec": 10.5, "ok": true, "what": "drinks water"},
-  {"name": "lotto_IGBDBG", "cat": "lotto", "sec": 15.2, "ok": true, "what": "looks out the window"},
-  {"name": "lotto_dvaCRp", "cat": "lotto", "sec": 9.0, "ok": true, "what": "flops on mat"},
-  {"name": "lotto_rhPeyK", "cat": "lotto", "sec": 20.7, "ok": true, "what": "flops, rolls"},
-  {"name": "latte_SvGnLn", "cat": "latte", "sec": 17.3, "ok": true, "what": "peeks from box hole"},
-  {"name": "latte_qtiowl", "cat": "latte", "sec": 37.1, "ok": true, "what": "drinks water"},
-  {"name": "latte_ztxB9D", "cat": "latte", "sec": 50.1, "ok": true, "what": "with black cat on rug"},
-  {"name": "latte_4lh2Fx", "cat": "latte", "sec": 11.5, "ok": true, "what": "eats, square video"},
-  {"name": "sarang_7No4v5", "cat": "sarang", "sec": 11.7, "ok": true, "what": "curled up, wakes"},
-  {"name": "lotto_0nJrok", "cat": "lotto", "ok": false, "why": "petting hand"},
-  {"name": "lotto_uhVwDv", "cat": "lotto", "ok": false, "why": "hands/torso (nail trim)"},
-  {"name": "latte_kIHjV4", "cat": "latte", "ok": false, "why": "hand with coffee"},
-  {"name": "latte_N5cBT1", "cat": "latte", "ok": false, "why": "hand"},
-  {"name": "lotto_lXawOs", "cat": "lotto", "ok": false, "why": "person"},
-  {"name": "lotto_2vH-B0", "cat": "lotto", "ok": false, "why": "sponsored ad, hands, text"},
-  {"name": "lotto_cO7-Sf", "cat": "lotto", "ok": false, "why": "sponsored ad, hands, text"},
-  {"name": "lotto_pbWReT", "cat": "lotto", "ok": false, "why": "dancing, looks AI"}
- ]}
+  {
+   "name": "lotto_QDzvLQ",
+   "cat": "lotto",
+   "sec": 11.1,
+   "ok": true,
+   "what": "sits and stares"
+  },
+  {
+   "name": "lotto_TF_cAY",
+   "cat": "lotto",
+   "sec": 21.8,
+   "ok": true,
+   "what": "eats from spoon (hand OK)"
+  },
+  {
+   "name": "lotto_8Crhl4",
+   "cat": "lotto",
+   "sec": 10.5,
+   "ok": true,
+   "what": "drinks water"
+  },
+  {
+   "name": "lotto_IGBDBG",
+   "cat": "lotto",
+   "sec": 15.2,
+   "ok": true,
+   "what": "looks out the window"
+  },
+  {
+   "name": "lotto_dvaCRp",
+   "cat": "lotto",
+   "sec": 9.0,
+   "ok": true,
+   "what": "flops on mat"
+  },
+  {
+   "name": "lotto_rhPeyK",
+   "cat": "lotto",
+   "sec": 20.7,
+   "ok": true,
+   "what": "flops, rolls"
+  },
+  {
+   "name": "latte_SvGnLn",
+   "cat": "latte",
+   "sec": 17.3,
+   "ok": true,
+   "what": "peeks from box hole"
+  },
+  {
+   "name": "latte_qtiowl",
+   "cat": "latte",
+   "sec": 37.1,
+   "ok": true,
+   "what": "drinks water"
+  },
+  {
+   "name": "latte_ztxB9D",
+   "cat": "latte",
+   "sec": 50.1,
+   "ok": true,
+   "what": "with black cat on rug"
+  },
+  {
+   "name": "latte_4lh2Fx",
+   "cat": "latte",
+   "sec": 11.5,
+   "ok": true,
+   "what": "eats, square video"
+  },
+  {
+   "name": "sarang_7No4v5",
+   "cat": "sarang",
+   "sec": 11.7,
+   "ok": true,
+   "what": "curled up, wakes"
+  },
+  {
+   "name": "lotto_0nJrok",
+   "cat": "lotto",
+   "ok": true,
+   "what": "petted, squints (hand only, face-checked 1 fps)"
+  },
+  {
+   "name": "lotto_uhVwDv",
+   "cat": "lotto",
+   "ok": true,
+   "ranges": [
+    [
+     0,
+     23
+    ]
+   ],
+   "what": "grumpy nail trim; face around 25 s, use 0-23 s only"
+  },
+  {
+   "name": "latte_kIHjV4",
+   "cat": "latte",
+   "ok": true,
+   "what": "jumps on scratcher, coffee hand (face-checked)"
+  },
+  {
+   "name": "latte_N5cBT1",
+   "cat": "latte",
+   "ok": true,
+   "what": "on bed, landscape, hand (face-checked)"
+  },
+  {
+   "name": "lotto_lXawOs",
+   "cat": "lotto",
+   "ok": false,
+   "why": "person"
+  },
+  {
+   "name": "lotto_2vH-B0",
+   "cat": "lotto",
+   "ok": false,
+   "why": "sponsored ad, hands, text"
+  },
+  {
+   "name": "lotto_cO7-Sf",
+   "cat": "lotto",
+   "ok": false,
+   "why": "sponsored ad, hands, text"
+  },
+  {
+   "name": "lotto_pbWReT",
+   "cat": "lotto",
+   "ok": false,
+   "why": "dancing, looks AI"
+  }
+ ]
+}
