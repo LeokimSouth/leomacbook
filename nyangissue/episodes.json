@@ -323,6 +323,81 @@
    "carscoops 2023/06",
    "euronews 2023-01-04",
    "thedrive"
+  ],
+  "stats": [
+   {
+    "date": "2026-12-16",
+    "949k8AVSY0o": [
+     857,
+     7,
+     0
+    ],
+    "gMzaBrhur1Q": [
+     977,
+     0,
+     0,
+     "avg%49.9"
+    ],
+    "gVr3GmQnM9U": [
+     1026,
+     6,
+     0,
+     "avg%67.9"
+    ],
+    "GiBDTnpZiN4": [
+     1030,
+     6,
+     0,
+     "avg%112"
+    ],
+    "y7uiEUgSLd4": [
+     1094,
+     4,
+     2,
+     "avg%72.4"
+    ],
+    "XDXVwtGBaDA": [
+     160,
+     2,
+     0
+    ],
+    "OxFOWEiua1U": [
+     1241,
+     3,
+     0
+    ],
+    "qAUT4EyWk6g": [
+     1194,
+     11,
+     1
+    ]
+   }
   ]
+ },
+ {
+  "date": "2026-12-16",
+  "title": "조카 선물 리스트를 단톡에 올린 새언니, 오빠는 커피 한 잔?",
+  "type": "냥썰 (Nate Pann 375772397, 17k views/63 recs: 새언니 posts 5 gift links in family chat for nephew's 3rd birthday, cheapest 7만; 월급 220 aunt sends 3만 books; mom scolds; brother gave her a coffee gifticon)",
+  "format": "냥썰, REAL-CAT layout (first), seed voice C, natural chat, no fixed ending",
+  "hook": "조카 선물 리스트를 단톡에 올린 새언니 + 새언니 bubble at 0 s",
+  "url": "https://youtube.com/shorts/JcmkqhyGmPw",
+  "publishAt": "2026-12-16 12:00 KST",
+  "credits": 2.9,
+  "thumbnail": "black (real 로또 side-eye frame)",
+  "clips": [
+   "lotto_VUqQSY",
+   "lotto_fub_du",
+   "lotto_TF_cAY",
+   "lotto_IGBDBG",
+   "lotto_8Crhl4",
+   "lotto_uhVwDv",
+   "latte_qtiowl",
+   "lotto_QDzvLQ",
+   "lotto_dvaCRp",
+   "lotto_rhPeyK"
+  ],
+  "voice": "seed_audio_1_5 Hana/Evan",
+  "length_s": 43.8,
+  "ending": "선물은 주는 사람 마음이지, 주문서가 아니거든."
  }
 ]

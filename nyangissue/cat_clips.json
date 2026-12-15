@@ -131,6 +131,57 @@
    "cat": "lotto",
    "ok": false,
    "why": "dancing, looks AI"
+  },
+  {
+   "name": "lotto_VUqQSY",
+   "cat": "lotto",
+   "sec": 19.1,
+   "ok": true,
+   "ranges": [
+    [
+     0,
+     10
+    ],
+    [
+     13.5,
+     19
+    ]
+   ],
+   "what": "walks to food, then stares under table (blur at 10-13 s); added 12-16, face-checked 1 fps"
+  },
+  {
+   "name": "lotto_fub_du",
+   "cat": "lotto",
+   "sec": 33.9,
+   "ok": true,
+   "what": "plays with orange ball-track toy, drinks; added 12-16, face-checked"
+  },
+  {
+   "name": "sarang_tA3WeX",
+   "cat": "sarang",
+   "sec": 58.3,
+   "ok": true,
+   "what": "explores cardboard boxes, rolls on floor (BenQ box print visible); added 12-16, face-checked"
+  },
+  {
+   "name": "c_aq2Xrm",
+   "ok": false,
+   "why": "someone else's reel (Instagram watermark), not our cats"
+  },
+  {
+   "name": "c_gZ6suY",
+   "ok": false,
+   "why": "product shot / sponsored treats"
+  },
+  {
+   "name": "c_Xi5Rsy",
+   "ok": false,
+   "why": "dog + other cat, not ours"
+  },
+  {
+   "name": "c_o-RDtH",
+   "ok": false,
+   "why": "sponsored treat shoot (product boxes in every frame)"
   }
  ]
 }
