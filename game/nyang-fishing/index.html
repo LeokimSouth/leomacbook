@@ -507,6 +507,7 @@ html[lang=en] #game .items .ih{writing-mode:horizontal-tb;font-size:7px}
 #game .sh4.forge.bad{animation:fgbad .45s}@keyframes fgbad{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}0%,100%{background-color:inherit}30%{background-color:#f3b0a0}}
 #game .dkg{display:flex;flex-wrap:wrap;gap:3px;margin:4px 0}#game .dkg .fc.used{opacity:.3}#game .dkg .fc.sel{transform:translateY(-4px)}
 #game .dkb{font-size:10px;padding:0 6px;min-height:0;line-height:16px;margin-left:6px}
+#game #ftip{position:absolute;z-index:90;pointer-events:none;display:none;max-width:200px;padding:4px 7px;background:#2b1d14ee;border:2px solid #f3d9a4;color:#fff4df;font:400 9px/12px 'Galmuri9',sans-serif}#game #ftip.on{display:flex;flex-direction:column}#game #ftip b{font-weight:400;font-size:11px;line-height:14px;color:#ffe14d}#game #ftip .e{color:#c9b6ff}#game #ftip .a{color:#ffd23f}
 #game .fc .ab{position:absolute;right:2px;top:13px;font:400 8px/8px 'Galmuri7',sans-serif;font-style:normal;color:#ffd23f;text-shadow:0 0 2px #000,0 0 2px #000}
 #game .fc .tg{position:absolute;left:0;right:0;top:13px;font:400 8px/10px 'Galmuri7',sans-serif;font-style:normal;color:#fff;background:#c0391fe0;text-align:center;white-space:nowrap}
 #shl40 .fc.vs .tg{background:#7a4fb0e0}#shl40 .fc.fl .tg{background:#2a1a10cc}#shl40 .fc.pr{box-shadow:0 0 0 2px #ffd23f,0 2px 0 #2a0f20}
@@ -2604,6 +2605,13 @@ function fishByName(n){for(const A of AREAS){const f=A.fish.find(f=>f[0]===n);if
 function suitOfN(n){const f=fishByName(n);return f?suitOf(f):'small'}
 function POND0(){const m={'송사리':4,'피라미':4,'버들치':4,'붕어':2,'납자루':2,'민물새우':2,'미꾸라지':2,'메기':1,'가재':1},d=[];Object.keys(m).forEach(n=>{for(let k=0;k<m[n];k++)d.push({id:'d'+(++CID)+'_'+(Math.random()*1e6|0),n,fat:0})});return d}
 dcard=function(d){const f=fishByName(d.n)||AREAS[0].fish[0],avg=(f[2]+f[3])/2;return {n:f[0],t:f[4],tags:f[5],suit:suitOf(f),num:avg<12?3:avg<30?6:10,fat:d.fat||0,cm:Math.round(f[2]+(f[3]-f[2])*Math.random()),ar:G.area,did:d.id,id:(++CID)+'-'+(Date.now()%1e6)}};
+(()=>{let tip=null,cur=null;const hide=()=>{if(tip)tip.classList.remove('on');cur=null};
+  document.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const b=e.target.closest&&e.target.closest('#game .fc[data-tip]');if(b===cur)return;if(!b)return hide();cur=b;
+    if(!tip){tip=document.createElement('div');tip.id='ftip';$('game').append(tip)}const p=b.dataset.tip.split('|');
+    tip.innerHTML=`<b>${p[0]}</b><span>${p[1]}</span>${p[2]?`<span class="e">${p[2]}</span>`:''}${p[3]?`<span class="a">${p[3]}</span>`:''}`;
+    const g=gpos(b),h=b.getBoundingClientRect().height/($('game').getBoundingClientRect().width/640);tip.classList.add('on');const w=tip.offsetWidth,th=tip.offsetHeight;
+    let x=Math.max(4,Math.min(636-w,g.x-w/2)),y=g.y-h/2-th-4;if(y<4)y=g.y+h/2+4;tip.style.left=x+'px';tip.style.top=y+'px'},true);
+  document.addEventListener('pointerdown',hide,true)})();
 const vcard=f=>{const c=dcard({id:null,n:f[0],fat:0});c.vis=1;return c};
 genShadows40=function(){const L=G.lure;G.lure=null;if(!G.pile)G.pile=shufD(G.deck.map(d=>d.id));
   const n=(lordRule()===0?2:3)+(G.rodLv>=3?1:0)+(L==='cGlow'?1:0)+(G.final?1:0),C=L&&CONS[L],pick=[];
@@ -2617,7 +2625,7 @@ genShadows40=function(){const L=G.lure;G.lure=null;if(!G.pile)G.pile=shufD(G.dec
   if(!out.length){G.casts=0;say(T('연못의 물고기가 오늘은 다 나왔어요. 어망에서 골라 팔아요!'))}
   if(G.final&&out.length>1){out.sort((a,b)=>(b.t*5+fchips(b))-(a.t*5+fchips(a)));G.dadTook=out.shift();if(G.dadTook.did)G.pile.push(G.dadTook.did)}
   return out};
-cardHTML=function(x,cls='',attr='',hid,tag){return `<button class="fc t${x.t} ${cls}" ${attr} style="--tc:${x.t?tcol(x.t):'#8a6a50'};--sc:${SUITS[x.suit].c}" title="${TR(x.n)} · ${SUITS[x.suit].n} · ${T('칩')} ${fchips(x)}${x.t?' · '+EDN[x.t]:''}${FAB(x.n)?' · '+fabD(x.n):''}">${FAB(x.n)?'<i class="ab">★</i>':''}<b class="fn">${fchips(x)}</b>${sicon(x.suit,8)}${fishImg(x.n,30)}${tag?`<i class="tg">${tag}</i>`:''}<em>${TR(x.n)}</em></button>`};
+cardHTML=function(x,cls='',attr='',hid,tag){return `<button class="fc t${x.t} ${cls}" ${attr} style="--tc:${x.t?tcol(x.t):'#8a6a50'};--sc:${SUITS[x.suit].c}" data-tip="${TR(x.n)}|${SUITS[x.suit].n} ${T('무리')} · ${T('칩')} ${fchips(x)}${x.fat?' (+'+x.fat+')':''}|${x.t?EDN[x.t]:''}|${FAB(x.n)?'★ '+fabD(x.n):''}">${FAB(x.n)?'<i class="ab">★</i>':''}<b class="fn">${fchips(x)}</b>${sicon(x.suit,8)}${fishImg(x.n,30)}${tag?`<i class="tg">${tag}</i>`:''}<em>${TR(x.n)}</em></button>`};
 labels40=function(){let L=$('shl40');if(!L){$('stage').insertAdjacentHTML('beforeend','<div id="shl40"></div>');L=$('shl40');L.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){e.stopPropagation();castLine40(+b.dataset.s)}})}
   const on=G&&G.shc&&phase==='idle'&&ST&&ST.shs&&ST.shs.length&&!modalOn(),sc={},SY={small:'●',big:'■',long:'◆',hard:'▲'};G.net.forEach(x=>sc[x.suit]=(sc[x.suit]||0)+1);
   L.innerHTML=on?G.shc.map((c,i)=>{const m=G.net.filter(x=>x.n===c.n).length,n=sc[c.suit]||0;const tg=m?[T('짝!'),T('트리플!'),T('포카드!'),T('파이브!')][Math.min(3,m-1)]:c.vis?T('귀한 손님'):n>=2&&n<5?`${SY[c.suit]} ${n+1}/5`:'';return cardHTML(c,'shc'+(m?' pr':c.vis?' vs':tg?' fl':''),'data-s="'+i+'"',0,tg)}).join(''):'';posLabels()};
