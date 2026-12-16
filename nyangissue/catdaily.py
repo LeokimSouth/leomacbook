@@ -56,13 +56,13 @@ spk = cfg.get('speakers', {})
 caps = []
 for i, (t0, t1, who, text) in enumerate(cfg['lines']):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    f = font(70); ls = wrap(d, text, f, 760); y = 1300
+    f = font(84); ls = wrap(d, text, f, 800); y = 1300
     if who:
         col = tuple(spk.get(who, [255, 200, 60]))
-        tf = font(44); tw = d.textlength(who, font=tf) + 44
+        tf = font(50); tw = d.textlength(who, font=tf) + 44
         d.rounded_rectangle([W / 2 - tw / 2, y - 92, W / 2 + tw / 2, y - 36], 26, fill=col + (255,))
         d.text((W / 2, y - 64), who, font=tf, fill=(255, 255, 255), anchor='mm')
-    for k, l in enumerate(ls): outlined(d, (W / 2, y + k * 92), l, f, (255, 255, 255))
+    for k, l in enumerate(ls): outlined(d, (W / 2, y + k * 104), l, f, (255, 255, 255), ow=8)
     p = f'{TMP}/c{i}.png'; im.save(p); caps.append((p, t0, min(t1, dur)))
 
 # 3) compose
