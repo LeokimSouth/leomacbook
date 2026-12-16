@@ -151,6 +151,7 @@ The 12-14 field episode failed because the bubbles were summaries ("결혼 17년
   - For QA, upload the mp4 and run Higgsfield `video_analysis_create` (mode `glance`) with a strict QA prompt about overlaps, cut-off text, word spacing and faces. Also run the numeric caption-gap check.
 
 ## Analytics (connected 12-13)
+- SUNDAY REPORT: `python3 ~/bin/weekly_report.py nyangissue/episodes.json <today>` (copy episodes.json into the sandbox first) prints markdown tables: per episode (views, likes, comments, avg view %, subs) and group averages by format, thumbnail style, layout (sticker/old, kakao, real-cat) and length. Episodes under 2 days old are left out of the comparisons. avg view % over 100 means people re-watched the loop. Paste the group tables into the weekly message in short Korean sentences, not raw.
 - **Setup.** The token has the `yt-analytics.readonly` scope, and the YouTube Analytics API is enabled in the GCP project.
 - **Command.** `python3 ~/bin/yt_analytics.py START END` prints, per video: views, average view duration (s), average % viewed, likes and subscribers gained. It also prints traffic sources. Data lags about 2 days.
 - **Not available.** The API does not expose the Shorts "swiped away" rate.
