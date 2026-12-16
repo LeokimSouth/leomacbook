@@ -1,6 +1,6 @@
 # 썰냥이 improvement backlog (worked by the weekday 2-hour runs, from 12-15)
 Each run: take the FIRST unchecked item, do it (or the next sensible slice of it), tick it with a one-line result, commit + push.
-Budget per run: ≤ 5 Higgsfield credits, no more than one test render. Stop if balance < 500 or month ledger ≥ 750.
+Budget per run: ≤ 5 Higgsfield credits, no more than one test render. Stop if balance < 400 (floor lowered 12-17) or month ledger ≥ 750.
 Never touch the daily episode pipeline's live uploads; test in a separate sandbox dir (~/dev/...).
 Items that change what viewers see, cost more, or post anything public: show 레오 a sample first and wait for a pick.
 
