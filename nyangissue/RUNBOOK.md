@@ -206,8 +206,8 @@ Supersedes the AI stickers, the fake Kakao screen, the stock ElevenLabs voice an
 - compose3 writes `out.mp4.zones.json` while rendering (opaque overlay pixels inside the Shorts zones, every 0.5 s; exact, not fooled by the background video).
 - safezone.py → `qa/zones.jpg` (6 frames, red zones, cyan boxes around hits) and `qa/faces_N.jpg` (1 fps tile sheets of the whole video). Look at both with sandbox_exec image_paths. Exit code 1 = text inside a zone → fix and re-render. Any human face on the sheets → recut.
 
-## Titles and descriptions (BACKLOG #7, researched 12-16; 레오 PICKED "지금처럼 유지" 12-16: keep the current long title + #냥썰/#해외상식 #썰냥이 #shorts format; proposal below is NOT applied)
+## Titles and descriptions (BACKLOG #7, 12-16; 레오 PICKED A "짧게 + 해시태그 2개" — DEFAULT from 12-17)
 - Why it matters little: 99% of our views come from the Shorts feed, only ~1.5% from search. The title mostly shows as one line at the bottom of the player, cut off at ~40 characters on mobile (vidIQ).
 - Data: trending Shorts titles cluster at 20–40 characters without hashtags (TunePocket, 10k+ Shorts). Korean Shorts with fewer hashtags don't get fewer views; median 5, #shorts in only ~17% (SocialCrawl, 452 KR Shorts, correlation only).
-- Proposal: title ≤ 30 Korean characters before hashtags, the hook word first (e.g. "단톡에 선물 리스트 올린 새언니"), then 2 hashtags max (#썰냥이 + one topic tag), drop "#shorts" (vertical ≤ 3 min is detected as a Short anyway). Description line 1 = one plain searchable sentence with the topic words; the comment question on line 2; 3–5 hashtags at the end; tags list unchanged.
+- RULE: title ≤ 30 Korean characters before hashtags, the hook word first (e.g. "단톡에 선물 리스트 올린 새언니"), then 2 hashtags max (#썰냥이 + one topic tag), drop "#shorts" (vertical ≤ 3 min is detected as a Short anyway). Description line 1 = one plain searchable sentence with the topic words; the comment question on line 2; 3–5 hashtags at the end; tags list unchanged.
 - Sources: https://vidiq.com/blog/post/youtube-shorts-titles/ , https://www.tunepocket.com/youtube-shorts-video-titles/ , https://www.socialcrawl.dev/ko/blog/youtube-shorts-hashtag-count-views
