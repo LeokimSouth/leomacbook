@@ -202,6 +202,9 @@ Supersedes the AI stickers, the fake Kakao screen, the stock ElevenLabs voice an
 - Less formula: no "오늘의 냥줄평" title, no "흥. 썰냥이 끝." every time. End on a natural punchline or reaction that fits the story, varied per episode; the comment question can sit in any of the last two lines.
 - Layout: bubbles float on a top shade (y 300–860), captions low (y≈1410), name tag pill shows who talks. Sample: https://d2ol7oe51mr4n9.cloudfront.net/user_37efSaqiy2zIA3PU4E9OIM2affR/c24d621b-6a60-438b-9f04-be3b63f9055d.mp4 (sandbox ~/r1/cfg.json = template).
 
+## Loop ending (레오 picked 12-16, DEFAULT from 12-17)
+- After render + QA: `python3 ~/bin/loopend.py out.mp4 final.mp4` (last 0.4 s fades into the video's own first frame, +0.2 s), upload final.mp4. The last spoken line must end at least 0.5 s before the end (compose3's end hold already does).
+
 ## QA helper (12-15): `python3 ~/bin/safezone.py out.mp4 qa`
 - compose3 writes `out.mp4.zones.json` while rendering (opaque overlay pixels inside the Shorts zones, every 0.5 s; exact, not fooled by the background video).
 - safezone.py → `qa/zones.jpg` (6 frames, red zones, cyan boxes around hits) and `qa/faces_N.jpg` (1 fps tile sheets of the whole video). Look at both with sandbox_exec image_paths. Exit code 1 = text inside a zone → fix and re-render. Any human face on the sheets → recut.
