@@ -11,7 +11,7 @@ Items that change what viewers see, cost more, or post anything public: show 레
 - [ ] 4. (deferred until ~5 real-cat episodes have stats, ~12-20) First-second test: compare current opening against a bigger first bubble with a short zoom/shake and a notification-ping style pop. Sample for 레오.
 - [x] 5. 해외 상식 topic bank (15/15 done): 15 vetted topics (question, twist, 2+ sources each) in nyangissue/topics_sangsik.md so daily runs don't research from zero.
 - [x] 6. Weekly analytics script: compare 냥썰 vs 상식, thumbnail styles, length and hook type from episodes.json + yt_analytics; output the Sunday report table.
-- [~] 7. Titles/description SEO pass (researched 12-16, proposal in RUNBOOK, waiting on 레오's pick): research what Korean Shorts in these niches use (title length, question form, hashtags); update meta templates.
+- [x] 7. Titles/description SEO pass (researched 12-16; 레오 chose to keep current titles): research what Korean Shorts in these niches use (title length, question form, hashtags); update meta templates.
 - [ ] 8. Pinned comment with the judgment question via API (needs 레오's OK before any public post).
 - [ ] 9. Ending: test a 1-second end card that loops back to the opening (rewatch loop) instead of the static 냥줄평 card.
 - [ ] 10. SFX from 레오's folder "효과음모음2" once it's reachable (ask once if still missing).
@@ -23,3 +23,4 @@ Items that change what viewers see, cost more, or post anything public: show 레
 - 12-15 #5 slice 2: topics 6–10 added (Japan 20-second train apology, Venice day-tripper fee, Bhutan SDF, Iceland Naming Committee, Dubai police supercars), each with 2+ sources; single-source items marked ✔ (e.g. Bhutan's 2029 extension).
 - 12-15 #5 done: topics 11–15 added (Finland saunas, Iceland's last McDonald's burger, Australia $20 non-voting penalty, Okinoshima men-only island, Dutch bikes > people). Bank now 15 topics ≈ 3.5 weeks of 상식 days.
 - 12-16 #6 done: nyangissue/weekly_report.py (also ~/bin, md5 849c2502): per-episode + by format/thumbnail/layout/length tables from Data + Analytics API. First run: 냥썰 1,104 avg views / 66% viewed, 상식 1,028 / 68%, 외국썰 795 / 93%; kakao layout 59% viewed vs old sticker 87% (the shorter kakao videos lose people faster); thumbnails red 1,112 > bomb 1,104 > black 594. In RUNBOOK Analytics.
+- 12-16 #7 done: researched Shorts title data (20–40 chars typical, mobile cuts ~40); proposed shorter titles, 레오 picked "지금처럼 유지", so titles stay as they are.
