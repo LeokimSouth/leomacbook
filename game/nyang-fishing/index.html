@@ -507,6 +507,7 @@ html[lang=en] #game .items .ih{writing-mode:horizontal-tb;font-size:7px}
 #game .sh4.forge.bad{animation:fgbad .45s}@keyframes fgbad{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}0%,100%{background-color:inherit}30%{background-color:#f3b0a0}}
 #game .dkg{display:flex;flex-wrap:wrap;gap:3px;margin:4px 0}#game .dkg .fc.used{opacity:.3}#game .dkg .fc.sel{transform:translateY(-4px)}
 #game .dkb{font-size:10px;padding:0 6px;min-height:0;line-height:16px;margin-left:6px}
+#game #hcards{touch-action:none}#game #hcards .fc.dg{opacity:.35}#game .fc.dgh{position:absolute;z-index:95;pointer-events:none;transform:rotate(-6deg) scale(1.12);box-shadow:0 6px 10px #0006;margin:0}
 #game #ftip{position:absolute;z-index:90;pointer-events:none;display:none;max-width:200px;padding:4px 7px;background:#2b1d14ee;border:2px solid #f3d9a4;color:#fff4df;font:400 9px/12px 'Galmuri9',sans-serif}#game #ftip.on{display:flex;flex-direction:column}#game #ftip b{font-weight:400;font-size:11px;line-height:14px;color:#ffe14d}#game #ftip .e{color:#c9b6ff}#game #ftip .a{color:#ffd23f}
 #game .fc .ab{position:absolute;right:2px;top:13px;font:400 8px/8px 'Galmuri7',sans-serif;font-style:normal;color:#ffd23f;text-shadow:0 0 2px #000,0 0 2px #000}
 #game .fc .tg{position:absolute;left:0;right:0;top:13px;font:400 8px/10px 'Galmuri7',sans-serif;font-style:normal;color:#fff;background:#c0391fe0;text-align:center;white-space:nowrap}
@@ -2488,7 +2489,7 @@ function render40(){if(!G)return;ui40();
   G.sel=(G.sel||[]).filter(i=>i<G.net.length);
   const idle=phase==='idle'&&!modalOn();$('hand40').classList.toggle('off',phase!=='idle'&&phase!=='chest'&&phase!=='end');$('hbtn40').classList.toggle('off',!idle);
   $('hcards').innerHTML=Array.from({length:NETCAP()},(_,i)=>{const x=G.net[i];return x?cardHTML(x,(G.sel.includes(i)?'sel ':'')+(G.netNew===x.id?'hid':''),`data-h="${i}" data-id="${x.id}"`):'<i class="fc e"></i>'}).join('');
-  if(G.sel.length){const R=score40(G.sel.map(i=>G.net[i]),true);$('hpre').innerHTML=`<b>${HANDS[R.k][0]}</b>${hlv(R.k)>1?' Lv'+hlv(R.k):''} <span class="cc">${R.chips}</span>×<span class="mm">${R.mult}</span> = <b>${R.total}</b>`}
+  if(G.sel.length){const R=score40(G.sel.slice().sort((a,b)=>a-b).map(i=>G.net[i]),true);$('hpre').innerHTML=`<b>${HANDS[R.k][0]}</b>${hlv(R.k)>1?' Lv'+hlv(R.k):''} <span class="cc">${R.chips}</span>×<span class="mm">${R.mult}</span> = <b>${R.total}</b>`}
   else{const B=G.net.length?best40():null;$('hpre').innerHTML=B?T`지금 팔면 최고: <b>${HANDS[B.R.k][0]}</b> ${B.R.total} · 여기를 누르면 골라 줘요`:T('물속 카드를 눌러 물고기를 낚아요');$('hpre').dataset.b=B?B.idx.join(','):''}
   $('sell40').textContent=T`팔기 ${G.sells}`;$('sell40').disabled=!idle||!G.sel.length||G.sells<=0;
   $('rel40').textContent=relsMax()?T`놓아주기 ${G.rels}`:T('놓아주기 X');$('rel40').disabled=!idle||!G.sel.length||G.rels<=0;
@@ -2612,6 +2613,19 @@ dcard=function(d){const f=fishByName(d.n)||AREAS[0].fish[0],avg=(f[2]+f[3])/2;re
     const g=gpos(b),h=b.getBoundingClientRect().height/($('game').getBoundingClientRect().width/640);tip.classList.add('on');const w=tip.offsetWidth,th=tip.offsetHeight;
     let x=Math.max(4,Math.min(636-w,g.x-w/2)),y=g.y-h/2-th-4;if(y<4)y=g.y+h/2+4;tip.style.left=x+'px';tip.style.top=y+'px'},true);
   document.addEventListener('pointerdown',hide,true)})();
+/* 어망 카드 끌어서 순서 바꾸기 (점수는 왼쪽부터 차례로 계산) */
+(()=>{let D=null,noClick=false;const gk=()=>$('game').getBoundingClientRect().width/640;
+  const gxy=e=>{const g=$('game').getBoundingClientRect(),k=gk();return {x:(e.clientX-g.left)/k,y:(e.clientY-g.top)/k}};
+  document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('#hcards [data-h]');if(!b||phase!=='idle'||modalOn()||e.button>0)return;D={b,from:+b.dataset.h,x0:e.clientX,y0:e.clientY,on:false,to:+b.dataset.h}},true);
+  document.addEventListener('pointermove',e=>{if(!D)return;if(!D.on){if(Math.hypot(e.clientX-D.x0,e.clientY-D.y0)<7)return;D.on=true;const t=$('ftip');if(t)t.classList.remove('on');
+      const r=D.b.getBoundingClientRect(),k=gk();D.gh=D.b.cloneNode(true);D.gh.classList.add('dgh');D.gh.removeAttribute('data-h');D.gh.removeAttribute('data-tip');D.w=r.width/k;D.h=r.height/k;$('game').append(D.gh);D.b.classList.add('dg');tone(520,.03,'square',.04)}
+    const p=gxy(e);D.gh.style.left=(p.x-D.w/2)+'px';D.gh.style.top=(p.y-D.h/2)+'px';
+    const L=[...$('hcards').querySelectorAll('[data-h]')].filter(x=>x!==D.b);let to=0;L.forEach(x=>{if(gpos(x).x<p.x)to++});
+    if(to!==D.to){D.to=to;const ref=L[to]||null;if(ref)$('hcards').insertBefore(D.b,ref);else{const last=L[L.length-1];last?last.after(D.b):0}tone(600+to*40,.025,'square',.03)}},true);
+  const end=e=>{if(!D)return;const d=D;D=null;if(!d.on)return;noClick=true;setTimeout(()=>noClick=false,50);d.gh.remove();
+    if(d.to!==d.from){const ids=G.sel.map(i=>G.net[i].id),x=G.net.splice(d.from,1)[0];G.net.splice(d.to,0,x);G.sel=ids.map(id=>G.net.findIndex(y=>y.id===id)).filter(i=>i>=0);sfx.click()}render()};
+  document.addEventListener('pointerup',end,true);document.addEventListener('pointercancel',end,true);
+  document.addEventListener('click',e=>{if(noClick&&e.target.closest&&e.target.closest('#hcards')){e.stopPropagation();e.preventDefault()}},true)})();
 const vcard=f=>{const c=dcard({id:null,n:f[0],fat:0});c.vis=1;return c};
 genShadows40=function(){const L=G.lure;G.lure=null;if(!G.pile)G.pile=shufD(G.deck.map(d=>d.id));
   const n=(lordRule()===0?2:3)+(G.rodLv>=3?1:0)+(L==='cGlow'?1:0)+(G.final?1:0),C=L&&CONS[L],pick=[];
