@@ -381,6 +381,8 @@ for s in segs:
             CHAT.append(dict(run=run, t=chat_at(s, on), side=side, im=bubble(side, text, nm), title=s['chat_title']))
     prev_chat = has
 CHAT.sort(key=lambda m: m['t'])
+json.dump({'segs': [dict(t0=round(x['t0'], 3), t1=round(x['t1'], 3), who=x.get('who', ''), mood=x.get('mood', '')) for x in segs],
+           'chat': [dict(t=round(m['t'], 3), side=m['side'], run=m['run']) for m in CHAT]}, open(OUT + '.events.json', 'w'))  # for sfxmix.py
 def chat_layer(t, s):
     run = s['chat_run']; ms = [m for m in CHAT if m['run'] == run and m['t'] <= t]
     # a typing bubble disappears once a later message arrives

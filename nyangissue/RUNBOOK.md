@@ -205,6 +205,14 @@ Supersedes the AI stickers, the fake Kakao screen, the stock ElevenLabs voice an
 ## Loop ending (레오 picked 12-16, DEFAULT from 12-17)
 - After render + QA: `python3 ~/bin/loopend.py out.mp4 final.mp4` (last 0.4 s fades into the video's own first frame, +0.2 s), upload final.mp4. The last spoken line must end at least 0.5 s before the end (compose3's end hold already does).
 
+## Sound effects (레오 picked "이대로 쓰기" 12-16, DEFAULT from 12-17)
+- Effects = 16 generic files from 레오's own folder (Desktop/Leo/자료/효과음 모음_2) in sandbox ~/sfx (pop1, pop3, swoosh1/2, whoosh, scratch, ding, tiring, pyong, crash, punch, impact, clap, snap, suspense, heartbeat).
+  NOT in this public repo. If ~/sfx is missing: `mkdir -p ~/sfx && curl -sf -o /tmp/s.zip <SFX zip URL in project memory> && unzip -qj /tmp/s.zip -d ~/sfx`.
+- compose3.py writes out.mp4.events.json (segment starts, bubble times). Then
+  `python3 ~/bin/sfxmix.py out.mp4 sfx.mp4 cfg.json` → `python3 ~/bin/loopend.py sfx.mp4 final.mp4`; upload final.mp4.
+- Defaults: pop3 on "them" bubbles, pop1 on "me" bubbles, swoosh1 on cuts, scratch when a segment starts with "근데 반전"/"반전"; -9 dB under the voice peak; ≤0.6 s each. cfg "sfx_extra": [[t, name]] adds by hand (sparingly).
+- Never add meme/TV sounds (무한도전, SpongeBob, games, Kakao notification) even though the folder has them.
+
 ## QA helper (12-15): `python3 ~/bin/safezone.py out.mp4 qa`
 - compose3 writes `out.mp4.zones.json` while rendering (opaque overlay pixels inside the Shorts zones, every 0.5 s; exact, not fooled by the background video).
 - safezone.py → `qa/zones.jpg` (6 frames, red zones, cyan boxes around hits) and `qa/faces_N.jpg` (1 fps tile sheets of the whole video). Look at both with sandbox_exec image_paths. Exit code 1 = text inside a zone → fix and re-render. Any human face on the sheets → recut.
