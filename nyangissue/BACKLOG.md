@@ -14,7 +14,7 @@ Items that change what viewers see, cost more, or post anything public: show 레
 - [x] 7. Titles/description SEO pass (12-16; 레오 picked A: short titles): research what Korean Shorts in these niches use (title length, question form, hashtags); update meta templates.
 - [x] 8. Pinned comment with the judgment question via API (needs 레오's OK before any public post). 12-16: nyangissue/yt_comment.py ready (dry run by default, --post posts). The Data API has no pin method, so it can only be the channel's own first comment, not pinned. 레오 PICKED "매 편 첫 댓글 달기" 12-16 13:54 KST. First post failed 403 insufficient scopes: needs youtube.force-ssl → re-auth link sent to 레오 (scopes youtube youtube.upload yt-analytics.readonly youtube.force-ssl); after exchange, keep old token as tok_backup_1216.json.
 - [~] 9. Ending (12-16: nyangissue/loopend.py, sample sent, waiting on 레오's pick): test a 1-second end card that loops back to the opening (rewatch loop) instead of the static 냥줄평 card.
-- [ ] 10. SFX from 레오's folder "효과음모음2" once it's reachable (ask once if still missing).
+- [~] 10. SFX from 레오's folder "효과음모음2" once it's reachable (ask once if still missing). 12-16: still not under 숨고 (only client-project 효과음 folders under 윤승재 고객님/, not ours to use); asked 레오 once more.
 
 ## Done
 - 12-15 #1 chatlint.py done: catches 7 errors in the 12-14 field cfg, 0 in the 12-15 Finland cfg; in RUNBOOK and the daily task (run before TTS).
