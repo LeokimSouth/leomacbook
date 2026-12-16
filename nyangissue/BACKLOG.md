@@ -12,7 +12,7 @@ Items that change what viewers see, cost more, or post anything public: show 레
 - [x] 5. 해외 상식 topic bank (15/15 done): 15 vetted topics (question, twist, 2+ sources each) in nyangissue/topics_sangsik.md so daily runs don't research from zero.
 - [x] 6. Weekly analytics script: compare 냥썰 vs 상식, thumbnail styles, length and hook type from episodes.json + yt_analytics; output the Sunday report table.
 - [x] 7. Titles/description SEO pass (12-16; 레오 picked A: short titles): research what Korean Shorts in these niches use (title length, question form, hashtags); update meta templates.
-- [~] 8. Pinned comment with the judgment question via API (needs 레오's OK before any public post). 12-16: nyangissue/yt_comment.py ready (dry run by default, --post posts). The Data API has no pin method, so it can only be the channel's own first comment, not pinned. Asked 레오.
+- [~] 8. Pinned comment with the judgment question via API (needs 레오's OK before any public post). 12-16: nyangissue/yt_comment.py ready (dry run by default, --post posts). The Data API has no pin method, so it can only be the channel's own first comment, not pinned. 레오 PICKED "매 편 첫 댓글 달기" 12-16 13:54 KST. First post failed 403 insufficient scopes: needs youtube.force-ssl → re-auth link sent to 레오 (scopes youtube youtube.upload yt-analytics.readonly youtube.force-ssl); after exchange, keep old token as tok_backup_1216.json.
 - [ ] 9. Ending: test a 1-second end card that loops back to the opening (rewatch loop) instead of the static 냥줄평 card.
 - [ ] 10. SFX from 레오's folder "효과음모음2" once it's reachable (ask once if still missing).
 
