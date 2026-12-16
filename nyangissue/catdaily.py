@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+# Cat daily-life Short (레오 picked 12-17 "고양이 일상 쇼츠로 전환").
+# usage: catdaily.py cfg.json out.mp4
+# cfg: {"clips": [["~/cats_real/latte_bVL01-.mp4", start, end], ...],   # real footage, cut back to back
+#       "hook": "라떼가 배를 보여준 이유",                                 # top line, whole video
+#       "lines": [[t0, t1, "라떼", "오늘은 사랑이랑 친해져 볼까"], ...],   # inner-voice captions (t in output seconds)
+#       "speakers": {"라떼": [120, 190, 255], "사랑": [255, 150, 90]}}   # tag colour per cat
+# Keeps the clips' own sound (real cat noises), no music. Writes out.events.json for sfxmix.py
+# (a "them" bubble event per caption so sfxmix adds a soft pop). Text stays inside the Shorts safe area:
+# hook y 300-470, captions y 1230-1500, x 90-880.
+import json, os, subprocess, sys, tempfile
+from PIL import Image, ImageDraw, ImageFont
+W, H = 1080, 1920
+cfg = json.load(open(sys.argv[1])); OUT = sys.argv[2]
+TMP = tempfile.mkdtemp()
+FONT = next((p for p in [os.path.expanduser('~/.fonts/cute/Jua-Regular.ttf'), os.path.expanduser('~/.fonts/cute/Jua.ttf')] if os.path.exists(p)), None)
+if not FONT:
+    import glob; FONT = (glob.glob(os.path.expanduser('~/.fonts/cute/*.ttf')) or glob.glob(os.path.expanduser('~/.fonts/*.ttf')))[0]
+def font(s): return ImageFont.truetype(FONT, s)
+def run(a): subprocess.run(a, check=True)
+def wrap(d, text, f, maxw):
+    out, cur = [], ''
+    for w in text.split(' '):
+        t = (cur + ' ' + w).strip()
+        if d.textlength(t, font=f) <= maxw or not cur: cur = t
+        else: out.append(cur); cur = w
+    return out + [cur]
+def outlined(d, xy, text, f, fill, anchor='mm', ow=7):
+    x, y = xy
+    for dx in range(-ow, ow + 1, 2):
+        for dy in range(-ow, ow + 1, 2):
+            if dx * dx + dy * dy <= ow * ow: d.text((x + dx, y + dy), text, font=f, fill=(20, 20, 28), anchor=anchor)
+    d.text((x, y), text, font=f, fill=fill, anchor=anchor)
+
+# 1) footage: each clip cropped to fill 1080x1920, concatenated, own audio kept
+parts = []
+for i, (p, a, b) in enumerate(cfg['clips']):
+    o = f'{TMP}/p{i}.mp4'; parts.append(o)
+    run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-ss', str(a), '-to', str(b), '-i', os.path.expanduser(p),
+         '-vf', f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,format=yuv420p',
+         '-af', 'aresample=44100,aformat=channel_layouts=mono', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-c:a', 'aac', o])
+open(f'{TMP}/l.txt', 'w').write(''.join(f"file '{p}'\n" for p in parts))
+run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', f'{TMP}/l.txt', '-c', 'copy', f'{TMP}/base.mp4'])
+dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f'{TMP}/base.mp4'], capture_output=True, text=True).stdout)
+
+# 2) overlays: hook (whole video) + one PNG per caption
+hook = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(hook)
+f = font(78); ls = wrap(d, cfg['hook'], f, 780)
+y0 = 330
+for k, l in enumerate(ls):
+    bw = d.textlength(l, font=f) + 60
+    d.rounded_rectangle([W / 2 - bw / 2, y0 + k * 104 - 50, W / 2 + bw / 2, y0 + k * 104 + 50], 26, fill=(255, 255, 255, 240))
+    d.text((W / 2, y0 + k * 104), l, font=f, fill=(25, 25, 30), anchor='mm')
+hook.save(f'{TMP}/hook.png')
+spk = cfg.get('speakers', {})
+caps = []
+for i, (t0, t1, who, text) in enumerate(cfg['lines']):
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    f = font(70); ls = wrap(d, text, f, 760); y = 1300
+    if who:
+        col = tuple(spk.get(who, [255, 200, 60]))
+        tf = font(44); tw = d.textlength(who, font=tf) + 44
+        d.rounded_rectangle([W / 2 - tw / 2, y - 92, W / 2 + tw / 2, y - 36], 26, fill=col + (255,))
+        d.text((W / 2, y - 64), who, font=tf, fill=(255, 255, 255), anchor='mm')
+    for k, l in enumerate(ls): outlined(d, (W / 2, y + k * 92), l, f, (255, 255, 255))
+    p = f'{TMP}/c{i}.png'; im.save(p); caps.append((p, t0, min(t1, dur)))
+
+# 3) compose
+inp = ['-i', f'{TMP}/base.mp4', '-i', f'{TMP}/hook.png']; fc = ['[0:v][1:v]overlay=0:0[v0]']
+for i, (p, t0, t1) in enumerate(caps):
+    inp += ['-i', p]
+    fc.append(f"[v{i}][{i + 2}:v]overlay=0:0:enable='between(t,{t0},{t1})'[v{i + 1}]")
+fc.append(f'[v{len(caps)}]format=yuv420p[v]')
+run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', *inp, '-filter_complex', ';'.join(fc), '-map', '[v]', '-map', '0:a',
+     '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', OUT])
+json.dump({'segs': [dict(t0=0, t1=dur)], 'chat': [dict(t=c[1], side='them', run=0) for c in caps]}, open(OUT + '.events.json', 'w'))
+print(json.dumps({'out': OUT, 'dur': round(dur, 2), 'captions': len(caps)}))
