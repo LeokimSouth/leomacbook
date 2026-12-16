@@ -3,14 +3,14 @@ Daily runs: take the first unused topic, mark it `USED <date>` here. Only "✔�
 "✔" (1 source) only after a second source is found that day. Re-check figures on the day (they can change).
 Bubbles stay natural chat (Natural chat rules); facts go in narration. Real-cat layout.
 
-## 1. 싱가포르에선 껌을 못 산다? (Singapore)
+## 1. 싱가포르에선 껌을 못 산다? (Singapore) — USED 2026-12-17
 - Hook bubble (로또): "싱가포르 가면 껌 사지 마ㅋㅋ"
 - ✔✔ Since 1992 making, importing and selling chewing gum is banned (Wikipedia; NBC News).
 - ✔✔ Why: gum fouled streets, buses and subway trains; vandals stuck it on MRT door sensors and stopped trains (Wikipedia; NBC News "fouling streets, buildings, buses, and subway trains").
 - ✔✔ About 12 years later (2004) only therapeutic/dental/nicotine gum became legal, sold through pharmacies (Wikipedia; NBC News).
 - ✔ Twist: chewing itself isn't illegal, only importing/selling (Wikipedia). ✔ Selling: fine up to S$2,000 (Wikipedia); pharmacists who sell without taking the buyer's name/ID: up to 2 years jail (NBC).
 - Comment question: "껌 하나 때문에 이렇게까지? vs 깨끗하면 인정?"
-- Sources: https://en.wikipedia.org/wiki/Chewing_gum_sales_ban_in_Singapore , https://www.nbcnews.com/id/wbna5066384
+- Sources: https://en.wikipedia.org/wiki/Chewing_gum_sales_ban_in_Singapore , https://www.nbcnews.com/id/wbna5066384 , https://theculturetrip.com/singapore/articles/why-singapore-banned-chewing-gum (12-17: MRT sensors + bringing a little for yourself confirmed by Culture Trip as 2nd source)
 
 ## 2. 노르웨이에선 옆집 연봉을 조회할 수 있다 (Norway)
 - Hook bubble: "노르웨이는 옆집 연봉이 다 보인대"

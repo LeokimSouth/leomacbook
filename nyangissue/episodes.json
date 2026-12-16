@@ -37,6 +37,11 @@
     "views": 684,
     "likes": 5,
     "comments": 0
+   },
+   "2026-12-17": {
+    "views": 687,
+    "likes": 5,
+    "comments": 0
    }
   }
  },
@@ -115,6 +120,11 @@
     "views": 1192,
     "likes": 11,
     "comments": 1
+   },
+   "2026-12-17": {
+    "views": 1194,
+    "likes": 11,
+    "comments": 1
    }
   }
  },
@@ -141,6 +151,11 @@
    },
    "2026-12-12": {
     "views": 1234,
+    "likes": 3,
+    "comments": 0
+   },
+   "2026-12-17": {
+    "views": 1241,
     "likes": 3,
     "comments": 0
    }
@@ -177,6 +192,14 @@
     "views": 142,
     "likes": 2,
     "comments": 0
+   },
+   "2026-12-17": {
+    "views": 160,
+    "likes": 2,
+    "comments": 0,
+    "avg_view_s": 32,
+    "avg_view_pct": 54.9,
+    "subs": 0
    }
   }
  },
@@ -206,6 +229,14 @@
     "views": 964,
     "likes": 3,
     "comments": 2
+   },
+   "2026-12-17": {
+    "views": 1094,
+    "likes": 4,
+    "comments": 2,
+    "avg_view_s": 41,
+    "avg_view_pct": 72.3,
+    "subs": 1
    }
   }
  },
@@ -233,6 +264,14 @@
   "stats": {
    "2026-12-15": {
     "views": 1027
+   },
+   "2026-12-17": {
+    "views": 1031,
+    "likes": 6,
+    "comments": 0,
+    "avg_view_s": 66,
+    "avg_view_pct": 112.5,
+    "subs": 0
    }
   }
  },
@@ -270,6 +309,14 @@
    },
    "2026-12-15": {
     "views": 1015
+   },
+   "2026-12-17": {
+    "views": 1027,
+    "likes": 6,
+    "comments": 0,
+    "avg_view_s": 27,
+    "avg_view_pct": 68.2,
+    "subs": 2
    }
   }
  },
@@ -296,6 +343,14 @@
   "stats": {
    "2026-12-15": {
     "views": 858
+   },
+   "2026-12-17": {
+    "views": 976,
+    "likes": 0,
+    "comments": 0,
+    "avg_view_s": 33,
+    "avg_view_pct": 80.7,
+    "subs": 0
    }
   }
  },
@@ -371,6 +426,17 @@
      11,
      1
     ]
+   },
+   {
+    "date": "2026-12-17",
+    "949k8AVSY0o": {
+     "views": 976,
+     "likes": 7,
+     "comments": 0,
+     "avg_view_s": 26,
+     "avg_view_pct": 60.7,
+     "subs": 0
+    }
    }
   ]
  },
@@ -399,6 +465,34 @@
   "voice": "seed_audio_1_5 Hana/Evan",
   "length_s": 43.8,
   "ending": "선물은 주는 사람 마음이지, 주문서가 아니거든.",
-  "first_comment": "Ugy1GfY-4KGI4l-pVWJ4AaABAg"
+  "first_comment": "Ugy1GfY-4KGI4l-pVWJ4AaABAg",
+  "stats": {
+   "2026-12-17": {
+    "views": 590,
+    "likes": 5,
+    "comments": 1
+   }
+  }
+ },
+ {
+  "date": "2026-12-17",
+  "title": "껌 사면 불법인 나라가 있다? #썰냥이 #해외상식",
+  "type": "해외 상식 (Singapore gum ban)",
+  "format": "해외 상식, real-cat layout, SFX + loop ending (first)",
+  "status": "MADE, NOT UPLOADED: 레오 switched to cat daily-life Shorts 12-17",
+  "media": "1d5f2b4f-9e07-4a2e-839f-1f1882979320",
+  "credits": 2.5,
+  "length_s": 41.0,
+  "clips": [
+   "lotto_0nJrok",
+   "sarang_RIk38M",
+   "latte_ztxB9D",
+   "latte_bVL01-",
+   "sarang_0sgbPe",
+   "sarang_SYbXZe",
+   "sarang_rNGxcm",
+   "latte_4lh2Fx",
+   "sarang_7No4v5"
+  ]
  }
 ]
