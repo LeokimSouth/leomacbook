@@ -37,7 +37,7 @@ def outlined(d, xy, text, f, fill, anchor='mm', ow=7):
 BAND = cfg.get('layout') == 'band'
 VY = 600 if BAND else 0          # footage top
 VH = H - VY
-TFONT = next((p for p in [os.path.expanduser('~/.fonts/BlackHanSans-Regular.ttf')] if os.path.exists(p)), FONT)
+TFONT = next((p for p in [os.path.expanduser('~/.fonts/BlackHanSans.ttf'), os.path.expanduser('~/.fonts/BlackHanSans-Regular.ttf')] if os.path.exists(p)), FONT)
 
 # 1) footage: each clip cropped to fill 1080x1920 (1080x1320 under the band), concatenated, own audio kept
 parts = []
