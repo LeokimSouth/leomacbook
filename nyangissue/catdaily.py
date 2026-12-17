@@ -7,6 +7,7 @@
 #       "speakers": {"라떼": [120, 190, 255], "사랑": [255, 150, 90]},   # tag colour per cat
 #       "layout": "band", "title": ["배 보여주면 친해질 줄", "알았던 소심남 라떼"]}  # optional (12-17, 레오's reference
 #         channels): black band on top with a 2-line title (white + lime), footage fills y 600-1920, no hook pill.
+# Also writes out.mp4.thumb.jpg (thumbnail, cfg thumb_t optional).
 # Keeps the clips' own sound (real cat noises), no music. Writes out.events.json for sfxmix.py
 # (a "them" bubble event per caption so sfxmix adds a soft pop). Text stays inside the Shorts safe area:
 # hook y 300-470, captions y 1230-1500, x 90-880.
@@ -92,5 +93,18 @@ for i, (p, t0, t1) in enumerate(caps):
 fc.append(f'[v{len(caps)}]format=yuv420p[v]')
 run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', *inp, '-filter_complex', ';'.join(fc), '-map', '[v]', '-map', '0:a',
      '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', OUT])
+# 4) thumbnail (BACKLOG #16): same look as the video = footage frame + band title/hook, no captions.
+#    cfg "thumb_t" = output second of the best frame (default: liveliest second per moments-style frame diff).
+tt = cfg.get('thumb_t')
+if tt is None:
+    import numpy as np
+    raw = subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-i', f'{TMP}/base.mp4', '-vf', 'fps=4,scale=64:112,format=gray',
+                          '-f', 'rawvideo', '-'], capture_output=True).stdout
+    fr = np.frombuffer(raw, np.uint8).reshape(-1, 112, 64).astype(np.int16)
+    mv = np.abs(np.diff(fr, axis=0)).mean(axis=(1, 2)) if len(fr) > 1 else np.zeros(1)
+    k = int(np.argmax(mv[2:-2])) + 2 if len(mv) > 5 else 0
+    tt = max(0.5, (k + 2) / 4)   # just after the peak motion: the pose, not the blur
+run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-ss', str(min(tt, dur - 0.1)), '-i', f'{TMP}/base.mp4', '-i', f'{TMP}/hook.png',
+     '-filter_complex', '[0:v][1:v]overlay=0:0', '-frames:v', '1', '-q:v', '3', OUT + '.thumb.jpg'])
 json.dump({'segs': [dict(t0=0, t1=dur)], 'chat': [dict(t=c[1], side='them', run=0) for c in caps]}, open(OUT + '.events.json', 'w'))
-print(json.dumps({'out': OUT, 'dur': round(dur, 2), 'captions': len(caps)}))
+print(json.dumps({'out': OUT, 'dur': round(dur, 2), 'captions': len(caps), 'thumb': OUT + '.thumb.jpg', 'thumb_t': tt}))
