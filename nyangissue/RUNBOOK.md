@@ -213,6 +213,24 @@ Supersedes the AI stickers, the fake Kakao screen, the stock ElevenLabs voice an
 - Defaults: pop3 on "them" bubbles, pop1 on "me" bubbles, swoosh1 on cuts, scratch when a segment starts with "근데 반전"/"반전"; -9 dB under the voice peak; ≤0.6 s each. cfg "sfx_extra": [[t, name]] adds by hand (sparingly).
 - Never add meme/TV sounds (무한도전, SpongeBob, games, Kakao notification) even though the folder has them.
 
+## Cat daily (레오 12-17: "고양이 일상 쇼츠로 전환", channel renamed 로또라떼사랑) — CURRENT DEFAULT from 12-18
+Story/냥썰/해외 상식 episodes are STOPPED (old ones set private 12-17, not deleted). One Short a day, public 12:00 KST, ~0 credits.
+1. Clips: real 로또/라떼/사랑 footage in ~/cats_real (add 3–5 new from Google Photos daily, method in "Real-cat layout"; newest videos first,
+   레오 keeps filming so new ones appear). Human faces never (1 fps face check), hands OK. Our cats only. No clip reused within 30 days.
+2. Pick: `python3 ~/bin/moments.py clip.mp4` → liveliest 6–15 s windows; look at a 2 fps tile sheet of that window and write what
+   REALLY happens (who moves where). Best: interaction between cats, a reaction, a fail, a funny face. 12–25 s total (1–2 clips).
+3. Script: hook from nyangissue/hooks_catdaily.md (adapt to the footage; mark USED), 4–6 inner-voice captions timed to the action,
+   voices: 로또 새침 반말 공주, 라떼 소심 존댓말, 사랑 신남 엄마바라기; last caption = small reaction "(…)". No narration voice, no TTS.
+   Never invent things the footage doesn't show; no people, no products/brands as the joke.
+4. Render: cfg {clips:[[path,start,end]], hook, speakers, lines:[[t0,t1,who,text]]} → `python3 ~/bin/catdaily.py cfg.json out.mp4`
+   → `python3 ~/bin/sfxmix.py out.mp4 sfx.mp4 cfg.json --level -14` → `python3 ~/bin/loopend.py sfx.mp4 final.mp4`.
+   QA: 6-frame strip (captions readable, nothing in Shorts zones, no faces). Cat's own sound stays (it's the charm); no music.
+5. Upload: yt_up2.py final.mp4 meta.json ~/.sec/tok.json <03:00Z today> thumb.jpg (thumb = best frame + hook text, thumb2.py ok).
+   Title ≤ 30 chars = the hook (+ cat name if not in it) + #로또라떼사랑 #고양이. Description: 1 plain sentence of what happens,
+   a comment question ("여러분 고양이도 이래요?"), 3–5 hashtags. First comment at 12:05 KST via send_later + yt_comment.py (casual, cat voice).
+6. Log in episodes.json: format "cat daily", clips+ranges, hook, length, thumb; stats daily. Sample 1 (12-17, media 417d5d4b,
+   sandbox ~/cd1) = template.
+
 ## QA helper (12-15): `python3 ~/bin/safezone.py out.mp4 qa`
 - compose3 writes `out.mp4.zones.json` while rendering (opaque overlay pixels inside the Shorts zones, every 0.5 s; exact, not fooled by the background video).
 - safezone.py → `qa/zones.jpg` (6 frames, red zones, cyan boxes around hits) and `qa/faces_N.jpg` (1 fps tile sheets of the whole video). Look at both with sandbox_exec image_paths. Exit code 1 = text inside a zone → fix and re-render. Any human face on the sheets → recut.
