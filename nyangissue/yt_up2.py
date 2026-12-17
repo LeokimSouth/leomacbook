@@ -1,7 +1,5 @@
 # usage: yt_up2.py video.mp4 meta.json tokfile publishAt_utc_iso [thumb.jpg]
-# Uploads as private with a scheduled publishAt (03:00Z = 12:00 KST); optional custom thumbnail.
-# Secrets stay in the sandbox: client ~/.sec/yt.json, refresh token = tokfile.
-import json, os, sys, urllib.parse, urllib.request, urllib.error
+import json, os, sys, urllib.parse, urllib.request
 vid,meta,tokf,when=sys.argv[1],json.load(open(sys.argv[2])),os.path.expanduser(sys.argv[3]),sys.argv[4]
 S=json.load(open(os.path.expanduser('~/.sec/yt.json'))); S=S.get('installed',S); T=json.load(open(tokf))
 tok=json.load(urllib.request.urlopen('https://oauth2.googleapis.com/token',urllib.parse.urlencode({

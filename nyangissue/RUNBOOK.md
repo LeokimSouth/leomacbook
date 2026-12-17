@@ -230,7 +230,7 @@ Story/냥썰/해외 상식 episodes are STOPPED (old ones set private 12-17, not
    cfg {layout:"band", title:[l1,l2], hook, clips:[[path,start,end]], speakers, lines:[[t0,t1,who,text]]} → `python3 ~/bin/catdaily.py cfg.json out.mp4`
    → `python3 ~/bin/sfxmix.py out.mp4 sfx.mp4 cfg.json --level -14` → `python3 ~/bin/loopend.py sfx.mp4 final.mp4`.
    QA: 6-frame strip (captions readable, nothing in Shorts zones, no faces). Cat's own sound stays (it's the charm); no music.
-5. Upload: yt_up2.py final.mp4 meta.json ~/.sec/tok.json <03:00Z today> thumb.jpg (thumb = out.mp4.thumb.jpg that catdaily.py writes: sharpest still frame + the band title; look at it, set cfg thumb_t to override).
+5. Upload (meta.json "synthetic": false: real footage, no AI label; 12-18): yt_up2.py final.mp4 meta.json ~/.sec/tok.json <03:00Z today> thumb.jpg (thumb = out.mp4.thumb.jpg that catdaily.py writes: sharpest still frame + the band title; look at it, set cfg thumb_t to override).
    Title ≤ 30 chars = the hook (+ cat name if not in it) + #로또라떼사랑 #고양이. Description: 1 plain sentence of what happens,
    a comment question ("여러분 고양이도 이래요?"), 3–5 hashtags. First comment at 12:05 KST via send_later + yt_comment.py (casual, cat voice).
 6. Log in episodes.json: format "cat daily", clips+ranges, hook, length, thumb; stats daily. Sample 1 (12-17, media 417d5d4b,
