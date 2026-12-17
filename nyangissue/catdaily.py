@@ -96,14 +96,16 @@ run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', *inp, '-filter_complex', 
 # 4) thumbnail (BACKLOG #16): same look as the video = footage frame + band title/hook, no captions.
 #    cfg "thumb_t" = output second of the best frame (default: liveliest second per moments-style frame diff).
 tt = cfg.get('thumb_t')
-if tt is None:
+if tt is None:   # sharpest still frame (Laplacian variance, low motion); the daily run should still look and may override
     import numpy as np
-    raw = subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-i', f'{TMP}/base.mp4', '-vf', 'fps=4,scale=64:112,format=gray',
-                          '-f', 'rawvideo', '-'], capture_output=True).stdout
-    fr = np.frombuffer(raw, np.uint8).reshape(-1, 112, 64).astype(np.int16)
-    mv = np.abs(np.diff(fr, axis=0)).mean(axis=(1, 2)) if len(fr) > 1 else np.zeros(1)
-    k = int(np.argmax(mv[2:-2])) + 2 if len(mv) > 5 else 0
-    tt = max(0.5, (k + 2) / 4)   # just after the peak motion: the pose, not the blur
+    raw = subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-i', f'{TMP}/base.mp4', '-vf',
+                          f'fps=4,crop={W}:{VH}:0:{VY},scale=135:165,format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
+    fr = np.frombuffer(raw, np.uint8).reshape(-1, 165, 135).astype(np.float32)
+    lap = np.abs(4 * fr[:, 1:-1, 1:-1] - fr[:, :-2, 1:-1] - fr[:, 2:, 1:-1] - fr[:, 1:-1, :-2] - fr[:, 1:-1, 2:]).mean(axis=(1, 2))
+    mv = np.r_[0, np.abs(np.diff(fr, axis=0)).mean(axis=(1, 2))]
+    score = lap / (1 + mv)
+    score[:2] = 0; score[-2:] = 0
+    tt = float(np.argmax(score)) / 4
 run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-ss', str(min(tt, dur - 0.1)), '-i', f'{TMP}/base.mp4', '-i', f'{TMP}/hook.png',
      '-filter_complex', '[0:v][1:v]overlay=0:0', '-frames:v', '1', '-q:v', '3', OUT + '.thumb.jpg'])
 json.dump({'segs': [dict(t0=0, t1=dur)], 'chat': [dict(t=c[1], side='them', run=0) for c in caps]}, open(OUT + '.events.json', 'w'))
