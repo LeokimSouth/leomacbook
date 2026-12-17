@@ -4,7 +4,9 @@
 # cfg: {"clips": [["~/cats_real/latte_bVL01-.mp4", start, end], ...],   # real footage, cut back to back
 #       "hook": "라떼가 배를 보여준 이유",                                 # top line, whole video
 #       "lines": [[t0, t1, "라떼", "오늘은 사랑이랑 친해져 볼까"], ...],   # inner-voice captions (t in output seconds)
-#       "speakers": {"라떼": [120, 190, 255], "사랑": [255, 150, 90]}}   # tag colour per cat
+#       "speakers": {"라떼": [120, 190, 255], "사랑": [255, 150, 90]},   # tag colour per cat
+#       "layout": "band", "title": ["배 보여주면 친해질 줄", "알았던 소심남 라떼"]}  # optional (12-17, 레오's reference
+#         channels): black band on top with a 2-line title (white + lime), footage fills y 600-1920, no hook pill.
 # Keeps the clips' own sound (real cat noises), no music. Writes out.events.json for sfxmix.py
 # (a "them" bubble event per caption so sfxmix adds a soft pop). Text stays inside the Shorts safe area:
 # hook y 300-470, captions y 1230-1500, x 90-880.
@@ -32,12 +34,17 @@ def outlined(d, xy, text, f, fill, anchor='mm', ow=7):
             if dx * dx + dy * dy <= ow * ow: d.text((x + dx, y + dy), text, font=f, fill=(20, 20, 28), anchor=anchor)
     d.text((x, y), text, font=f, fill=fill, anchor=anchor)
 
-# 1) footage: each clip cropped to fill 1080x1920, concatenated, own audio kept
+BAND = cfg.get('layout') == 'band'
+VY = 600 if BAND else 0          # footage top
+VH = H - VY
+TFONT = next((p for p in [os.path.expanduser('~/.fonts/BlackHanSans-Regular.ttf')] if os.path.exists(p)), FONT)
+
+# 1) footage: each clip cropped to fill 1080x1920 (1080x1320 under the band), concatenated, own audio kept
 parts = []
 for i, (p, a, b) in enumerate(cfg['clips']):
     o = f'{TMP}/p{i}.mp4'; parts.append(o)
     run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-ss', str(a), '-to', str(b), '-i', os.path.expanduser(p),
-         '-vf', f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,format=yuv420p',
+         '-vf', f'scale={W}:{VH}:force_original_aspect_ratio=increase,crop={W}:{VH},pad={W}:{H}:0:{VY}:black,fps=30,format=yuv420p',
          '-af', 'aresample=44100,aformat=channel_layouts=mono', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-c:a', 'aac', o])
 open(f'{TMP}/l.txt', 'w').write(''.join(f"file '{p}'\n" for p in parts))
 run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', f'{TMP}/l.txt', '-c', 'copy', f'{TMP}/base.mp4'])
@@ -45,7 +52,15 @@ dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=d
 
 # 2) overlays: hook (whole video) + one PNG per caption
 hook = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(hook)
-f = font(78); ls = wrap(d, cfg['hook'], f, 780)
+if BAND:
+    tl = cfg.get('title') or [cfg['hook']]
+    cols = [(255, 255, 255), (170, 255, 60)]
+    for k, l in enumerate(tl[:2]):
+        sz = 96
+        tf = ImageFont.truetype(TFONT, sz)
+        while d.textlength(l, font=tf) > 980 and sz > 60: sz -= 4; tf = ImageFont.truetype(TFONT, sz)
+        outlined(d, (W / 2, 385 + k * 118), l, tf, cols[k % 2], ow=6)
+f = font(78); ls = [] if BAND else wrap(d, cfg['hook'], f, 780)
 y0 = 330
 for k, l in enumerate(ls):
     bw = d.textlength(l, font=f) + 60
