@@ -5,7 +5,7 @@ Never touch the daily episode pipeline's live uploads; test in a separate sandbo
 Items that change what viewers see, cost more, or post anything public: show 레오 a sample first and wait for a pick.
 
 ## Queue (12-17: 레오 switched to CAT DAILY-LIFE Shorts; story/상식 items below are history)
-- [ ] 16. Cat-daily thumbnail: best frame (moments.py peak) full-bleed + hook text in Jua, no AI cutouts; template in thumb2.py style "cat".
+- [x] 16. Cat-daily thumbnail. Done 12-17: catdaily.py writes out.mp4.thumb.jpg = sharpest low-motion frame (Laplacian / motion) + the same band title as the video (레오's picked look), cfg thumb_t overrides; on sample 1 it chose 2.75 s (라떼 belly-up, 사랑 coming), commit 1398d2b.
 - [ ] 17. weekly_report.py: group cat-daily episodes by cat / situation / length and compare with the old formats' averages.
 - [x] 11. Moment finder: `~/bin/moments.py clip.mp4` scores motion per second (frame diff) and prints the 2–3 liveliest 6–15 s windows, so daily runs pick the funny part of a new clip without watching all of it. No credits. Done 12-17: ~/bin/moments.py (repo 72376e7); on latte_bVL01- it picked 8–16 s = the pounce + chase, which is the right bit.
 - [x] 12. Rename kit (after 레오 picks the name): new banner + channel description/keywords via API, old story/상식 Shorts set PRIVATE (not deleted, ~/bin/yt_private.py), step-by-step for 레오 to change title + handle in Studio. Done 12-17: 레오 picked 로또라떼사랑; banner + description + keywords set (yt_brand.py), 11 old Shorts private; API ignores title → 레오 renames in Studio.
