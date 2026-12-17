@@ -37,7 +37,11 @@ def outlined(d, xy, text, f, fill, anchor='mm', ow=7):
 BAND = cfg.get('layout') == 'band'
 VY = 600 if BAND else 0          # footage top
 VH = H - VY
-TFONT = next((p for p in [os.path.expanduser('~/.fonts/BlackHanSans.ttf'), os.path.expanduser('~/.fonts/BlackHanSans-Regular.ttf')] if os.path.exists(p)), FONT)
+TFONT = next((p for p in [os.path.expanduser('~/.fonts/MaplestoryBold.otf'), os.path.expanduser('~/.fonts/BlackHanSans.ttf'), os.path.expanduser('~/.fonts/BlackHanSans-Regular.ttf')] if os.path.exists(p)), FONT)
+
+# Maplestory Bold = 레오's pick 12-17 (free Nexon font, brand.nexon.com/resources/NEXON_Maplestory.zip).
+# Band captions are smaller (레오 12-17: captions covered too much of the cats).
+CS, CY, CLH, TS, OW = (58, 1480, 72, 38, 5) if BAND else (84, 1300, 104, 50, 8)
 
 # 1) footage: each clip cropped to fill 1080x1920 (1080x1320 under the band), concatenated, own audio kept
 parts = []
@@ -71,13 +75,13 @@ spk = cfg.get('speakers', {})
 caps = []
 for i, (t0, t1, who, text) in enumerate(cfg['lines']):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    f = font(84); ls = wrap(d, text, f, 800); y = 1300
+    f = font(CS); ls = wrap(d, text, f, 820); y = CY - (len(ls) - 1) * CLH // 2 if BAND else CY
     if who:
         col = tuple(spk.get(who, [255, 200, 60]))
-        tf = font(50); tw = d.textlength(who, font=tf) + 44
-        d.rounded_rectangle([W / 2 - tw / 2, y - 92, W / 2 + tw / 2, y - 36], 26, fill=col + (255,))
-        d.text((W / 2, y - 64), who, font=tf, fill=(255, 255, 255), anchor='mm')
-    for k, l in enumerate(ls): outlined(d, (W / 2, y + k * 104), l, f, (255, 255, 255), ow=8)
+        tf = font(TS); tw = d.textlength(who, font=tf) + TS * 0.9; th = TS * 1.1
+        d.rounded_rectangle([W / 2 - tw / 2, y - CS * 0.6 - th - 6, W / 2 + tw / 2, y - CS * 0.6 - 6], th / 2, fill=col + (255,))
+        d.text((W / 2, y - CS * 0.6 - 6 - th / 2), who, font=tf, fill=(255, 255, 255), anchor='mm')
+    for k, l in enumerate(ls): outlined(d, (W / 2, y + k * CLH), l, f, (255, 255, 255), ow=OW)
     p = f'{TMP}/c{i}.png'; im.save(p); caps.append((p, t0, min(t1, dur)))
 
 # 3) compose
