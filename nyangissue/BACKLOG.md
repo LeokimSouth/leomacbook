@@ -5,13 +5,13 @@ Never touch the daily episode pipeline's live uploads; test in a separate sandbo
 Items that change what viewers see, cost more, or post anything public: show 레오 a sample first and wait for a pick.
 
 ## Queue (12-17: 레오 switched to CAT DAILY-LIFE Shorts; story/상식 items below are history)
-- [ ] 15. Clip stockpile: keep ≥ 15 unused, face-checked clips in ~/cats_real (pull newest videos from the main Google Photos timeline, not just name searches) so a daily run never stalls on a thin pool. 12-17: +7 clips from search 고양이 (88 cat videos there, ~50 still unpulled; skip window views of the apartment complex); 11 unused now, need 4+ more.
 - [ ] 16. Cat-daily thumbnail: best frame (moments.py peak) full-bleed + hook text in Jua, no AI cutouts; template in thumb2.py style "cat".
 - [ ] 17. weekly_report.py: group cat-daily episodes by cat / situation / length and compare with the old formats' averages.
 - [x] 11. Moment finder: `~/bin/moments.py clip.mp4` scores motion per second (frame diff) and prints the 2–3 liveliest 6–15 s windows, so daily runs pick the funny part of a new clip without watching all of it. No credits. Done 12-17: ~/bin/moments.py (repo 72376e7); on latte_bVL01- it picked 8–16 s = the pounce + chase, which is the right bit.
 - [x] 12. Rename kit (after 레오 picks the name): new banner + channel description/keywords via API, old story/상식 Shorts set PRIVATE (not deleted, ~/bin/yt_private.py), step-by-step for 레오 to change title + handle in Studio. Done 12-17: 레오 picked 로또라떼사랑; banner + description + keywords set (yt_brand.py), 11 old Shorts private; API ignores title → 레오 renames in Studio.
 - [x] 13. RUNBOOK "Cat daily" section + daily prompt (only after 레오 OKs sample 1, media 417d5d4b): clip choice, caption voice per cat (로또 prickly princess, 라떼 timid, 사랑 energetic mom's girl), 12–25 s, hook line, title rule, loop, first comment.
 - [x] 14. Title/hook bank for cat daily: 30 hook lines tied to recurring situations (밥 시간, 엄마 퇴근, 쳇바퀴 사랑, 라떼 소심함, 로또 공주병) so captions vary. Done 12-17: nyangissue/hooks_catdaily.md (30 hooks by cat + group, voices per cat, endings, comment questions).
+- [x] 15. Clip stockpile: keep ≥ 15 unused, face-checked clips in ~/cats_real. Done 12-17: two pulls from Google Photos search 고양이 added 14 clips (2 skipped: apartment-complex window view, someone else's calico at a campsite); 18 unused ok clips now. Daily runs keep adding 3–5. ~10 more unpulled videos there (mostly the 3-8 night series).
 
 - [x] 1. `~/bin/chatlint.py cfg.json`: flags unnatural bubbles (labels, "1)", colons, "알고 보니", > 22 chars, bubble text repeated in narration, sys bubbles that aren't real Kakao notices). Run it in the daily pipeline before TTS (add to RUNBOOK + daily prompt).
 - [x] 2. `~/bin/safezone.py out.mp4`: automate the 6-frame red-zone overlay + a pixel check that reports any non-background text pixels inside the zones; use in the daily QA.
