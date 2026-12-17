@@ -7,7 +7,7 @@ S=json.load(open(os.path.expanduser('~/.sec/yt.json'))); S=S.get('installed',S);
 tok=json.load(urllib.request.urlopen('https://oauth2.googleapis.com/token',urllib.parse.urlencode({
     'client_id':S['client_id'],'client_secret':S['client_secret'],'refresh_token':T['refresh_token'],'grant_type':'refresh_token'}).encode()))['access_token']
 body={'snippet':{'title':meta['title'][:100],'description':meta['description'],'tags':meta.get('tags',[]),'categoryId':'24','defaultLanguage':'ko','defaultAudioLanguage':'ko'},
-      'status':{'privacyStatus':'private','publishAt':when,'selfDeclaredMadeForKids':False,'containsSyntheticMedia':True}}
+      'status':{'privacyStatus':'private','publishAt':when,'selfDeclaredMadeForKids':False,'containsSyntheticMedia':bool(meta.get('synthetic',True))}}
 size=os.path.getsize(vid)
 req=urllib.request.Request('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
     data=json.dumps(body).encode(),method='POST',headers={'Authorization':'Bearer '+tok,'Content-Type':'application/json; charset=UTF-8',
