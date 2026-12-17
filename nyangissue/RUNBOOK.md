@@ -222,7 +222,12 @@ Story/냥썰/해외 상식 episodes are STOPPED (old ones set private 12-17, not
 3. Script: hook from nyangissue/hooks_catdaily.md (adapt to the footage; mark USED), 4–6 inner-voice captions timed to the action,
    voices: 로또 새침 반말 공주, 라떼 소심 존댓말, 사랑 신남 엄마바라기; last caption = small reaction "(…)". No narration voice, no TTS.
    Never invent things the footage doesn't show; no people, no products/brands as the joke.
-4. Render: cfg {clips:[[path,start,end]], hook, speakers, lines:[[t0,t1,who,text]]} → `python3 ~/bin/catdaily.py cfg.json out.mp4`
+4. LAYOUT = "band" (레오 PICKED 12-17 17:07 KST, from reference channels 낚시터 / Fanu Gaming): black band on top with a
+   2-line title, line 1 white = situation, line 2 lime = the punchline/cat ("배 보여주면 친해질 줄" / "알았던 소심남 라떼"),
+   each ≤ 14 chars; title font Maplestory Bold (레오's pick; ~/.fonts/MaplestoryBold.otf, if missing:
+   curl -sfL https://brand.nexon.com/resources/NEXON_Maplestory.zip, unzip, copy "OTF/Maplestory OTF Bold.otf"), small captions
+   (Jua 58) low in the footage so they don't cover the cats (레오: big captions "가린다"). Sample 2: media 5597cf48, ~/dev/band.
+   cfg {layout:"band", title:[l1,l2], hook, clips:[[path,start,end]], speakers, lines:[[t0,t1,who,text]]} → `python3 ~/bin/catdaily.py cfg.json out.mp4`
    → `python3 ~/bin/sfxmix.py out.mp4 sfx.mp4 cfg.json --level -14` → `python3 ~/bin/loopend.py sfx.mp4 final.mp4`.
    QA: 6-frame strip (captions readable, nothing in Shorts zones, no faces). Cat's own sound stays (it's the charm); no music.
 5. Upload: yt_up2.py final.mp4 meta.json ~/.sec/tok.json <03:00Z today> thumb.jpg (thumb = best frame + hook text, thumb2.py ok).
