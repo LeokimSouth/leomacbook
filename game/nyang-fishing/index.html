@@ -2768,6 +2768,8 @@ const st=document.createElement('style');st.textContent=`#game .dkv{display:flex
 #game .dkh{font-style:normal;font-size:11px;color:var(--hc);font-weight:bold;min-width:74px;white-space:nowrap;line-height:14px;padding-top:2px}#game .dk-num .dkh{min-width:0;font-size:13px}#game .dkh em{font-style:normal;color:#8a6a5a;font-size:9px;margin-left:3px}
 #game .dkc{display:flex;flex-wrap:wrap;gap:3px}`;document.head.appendChild(st);
 }
+/* V712: hooked fish = the water card's species (not area[0]) */
+pickFish=()=>{const c=F.next,A=AREAS[G.area];const f=c&&(A.fish.find(f=>f[0]===c.n)||fishByName(c.n));if(!f)return A.fish[0];const t=c.t!=null?Math.max(0,Math.min(4,c.t)):f[4];return [f[0],f[1],f[2],f[3],t,f[5]]};
 {const _r=render40;render=render40=function(){_r();const b=$('dkBtn');if(b&&G&&G.deck)b.textContent=T('낚시터')+' '+pileLeft()}}
 }
 </script>
