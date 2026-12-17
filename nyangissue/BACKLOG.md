@@ -5,7 +5,7 @@ Never touch the daily episode pipeline's live uploads; test in a separate sandbo
 Items that change what viewers see, cost more, or post anything public: show 레오 a sample first and wait for a pick.
 
 ## Queue (12-17: 레오 switched to CAT DAILY-LIFE Shorts; story/상식 items below are history)
-- [ ] 15. Clip stockpile: keep ≥ 15 unused, face-checked clips in ~/cats_real (pull newest videos from the main Google Photos timeline, not just name searches) so a daily run never stalls on a thin pool.
+- [ ] 15. Clip stockpile: keep ≥ 15 unused, face-checked clips in ~/cats_real (pull newest videos from the main Google Photos timeline, not just name searches) so a daily run never stalls on a thin pool. 12-17: +7 clips from search 고양이 (88 cat videos there, ~50 still unpulled; skip window views of the apartment complex); 11 unused now, need 4+ more.
 - [ ] 16. Cat-daily thumbnail: best frame (moments.py peak) full-bleed + hook text in Jua, no AI cutouts; template in thumb2.py style "cat".
 - [ ] 17. weekly_report.py: group cat-daily episodes by cat / situation / length and compare with the old formats' averages.
 - [x] 11. Moment finder: `~/bin/moments.py clip.mp4` scores motion per second (frame diff) and prints the 2–3 liveliest 6–15 s windows, so daily runs pick the funny part of a new clip without watching all of it. No credits. Done 12-17: ~/bin/moments.py (repo 72376e7); on latte_bVL01- it picked 8–16 s = the pounce + chase, which is the right bit.

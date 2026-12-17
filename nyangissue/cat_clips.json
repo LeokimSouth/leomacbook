@@ -1,5 +1,5 @@
 {
- "note": "Real cat clips from 레오's Google Photos (sandbox ~/cats_real). Hands are OK, human faces never. ok=false = never use; ranges = only these seconds are face-free.",
+ "note": "Real cat clips from 레오's Google Photos (sandbox ~/cats_real). Hands are OK, human faces never. ok=false = never use; ranges = only these seconds are face-free. Never use views that show the outside apartment complex (home location).",
  "clips": [
   {
    "name": "lotto_QDzvLQ",
@@ -217,6 +217,68 @@
    "sec": 25.5,
    "ok": true,
    "what": "wide living room at night, sarang sits by toy, 라떼 far back; added 12-17, face-checked"
+  },
+  {
+   "name": "lotto_K0HJY8",
+   "cat": "lotto",
+   "sec": 14.2,
+   "ok": true,
+   "what": "로또 comes out of the cat tunnel, 사랑 in background; added 12-17, 1 fps face-checked (no faces)"
+  },
+  {
+   "name": "lotto_KU84KS",
+   "cat": "lotto",
+   "sec": 9.5,
+   "ok": true,
+   "what": "로또 drinking at glass water bowl, close; added 12-17, 1 fps face-checked (no faces)"
+  },
+  {
+   "name": "lotto_MX8DqY",
+   "cat": "lotto",
+   "sec": 46.0,
+   "ok": true,
+   "what": "로또 sleeping close-up, then pink paw pads in frame; calm/ASMR; added 12-17, 1 fps face-checked (no faces)"
+  },
+  {
+   "name": "lotto__DrlHb",
+   "cat": "lotto",
+   "sec": 7.9,
+   "ok": true,
+   "what": "로또 lying stretched out on the floor; added 12-17, 1 fps face-checked (no faces)"
+  },
+  {
+   "name": "lotto_iZcre1",
+   "cat": "lotto",
+   "sec": 19.5,
+   "ok": true,
+   "what": "로또 sits, looks around, walks to camera (kitchen in last frames); added 12-17, 1 fps face-checked (no faces)"
+  },
+  {
+   "name": "latte_UoogmH",
+   "cat": "latte",
+   "sec": 60.1,
+   "ok": true,
+   "what": "라떼 sniffs and pushes/knocks over a red gift box, 사랑 watches from the wheel; Starbucks logo visible on box (fine as their own stuff, but don't make the brand the joke); added 12-17, 1 fps face-checked (no faces)"
+  },
+  {
+   "name": "lotto_BbMBnB",
+   "cat": "lotto",
+   "sec": 18.6,
+   "ok": true,
+   "what": "로또 at the window; after ~5 s camera pans to sky and the apartment complex outside: PRIVACY, use only 0-5 s; added 12-17, 1 fps face-checked (no faces)",
+   "ranges": [
+    [
+     0,
+     5
+    ]
+   ]
+  },
+  {
+   "name": "skip_PFuZsU",
+   "cat": "lotto",
+   "sec": 20.2,
+   "ok": false,
+   "what": "cat at window, outside apartment complex and city view throughout: home location privacy, never use; added 12-17, 1 fps face-checked (no faces)"
   }
  ]
 }
