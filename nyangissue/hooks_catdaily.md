@@ -49,3 +49,22 @@ Characters (from 레오):
 ## Ending lines (vary; one short reaction, no fixed sign-off)
 - (라떼는 오늘도 친해지기 실패) / (공주님 기분 회복 완료) / (사랑이 엄마 기다리기 3시간째) / 내일 2라운드 예정
 - Comment question ideas: "여러분 고양이도 이래요?" / "누가 이긴 것 같아요?" / "우리 집 서열 1위는?"
+
+## Band titles (2 lines, from 12-18; 레오 picked the band layout 12-17)
+Line 1 (white) = the situation, line 2 (lime) = the payoff/cat. Each ≤ 14 chars, Maplestory Bold. Only what the clip shows.
+Ready for clips in stock (see `plan_clips.py`); mark USED like the hooks above.
+- latte_QPDz5_: 사랑이 쳇바퀴에 / 라떼가 올라탔다
+- latte_51shpK: 간식 하나 두고 / 로또 vs 라떼 신경전
+- latte_7Pfgv4: 박스 구멍으로만 / 싸우는 소심남 라떼
+- latte_UoogmH: 선물 상자를 발견한 / 라떼의 선택은?
+- latte_0ncqsq: 벽에 붙은 공이랑 / 혼자 싸우는 라떼
+- latte_fGj_Hz: 물 마시다 눈 마주친 / 라떼 반응
+- sarang_hjQzLy: 소시지 상자에 들어간 / 사랑이 (자발적)
+- sarang_tA3WeX: 박스만 보면 / 일단 들어가는 사랑이
+- lotto_hfJMI7: 공주님 그루밍 중엔 / 아무도 못 건드림
+- lotto_K0HJY8: 터널에서 등장한 / 서열 1위 공주님
+- lotto_z4Ol7y: 밥그릇에 얼굴 묻은 / 공주님 먹방
+- lotto_MX8DqY: 공주님 자는 얼굴 / 그리고 젤리 공개
+- lotto_JjeNMt: 이동장 안에서 / 꿀잠 자는 공주님
+- lotto_8SAEqe: 소파 위 공주님 / 내려오는 데 3초
+- 배 보여주면 친해질 줄 / 알았던 소심남 라떼 (USED 2026-12-18, latte_bVL01-)
