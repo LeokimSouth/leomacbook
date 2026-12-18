@@ -7,7 +7,7 @@ Items that change what viewers see, cost more, or post anything public: show 레
 ## Queue (12-17: 레오 switched to CAT DAILY-LIFE Shorts; story/상식 items below are history)
 - [x] 16. Cat-daily thumbnail. Done 12-17: catdaily.py writes out.mp4.thumb.jpg = sharpest low-motion frame (Laplacian / motion) + the same band title as the video (레오's picked look), cfg thumb_t overrides; on sample 1 it chose 2.75 s (라떼 belly-up, 사랑 coming), commit 1398d2b.
 - [x] 17. weekly_report.py for cat daily. Done 12-18 (78d0f24): format 고양이일상, layout band, lengths <20/20-30/30s+, extra tables by cat (clip prefixes) and situation (episodes.json "situation"); old private videos stay as baseline (status column). Baseline: story/상식 ~600-1,000 views each.
-- [ ] 18. MYBOX puller: once 레오 pastes the wife's MYBOX share link, open it in the built-in browser, find how files are served, and pull 5-10 videos/day like Google Photos (bundle → Higgsfield → split, face check, our cats only). Write the method into RUNBOOK "Real-cat layout".
+- [-] 18. MYBOX puller: DROPPED 12-18 (레오: "와이프 영상은 일단은 없다 셈 치고 내껄로만 진행해"). Only 레오's own Google Photos.
 - [x] 19. Clip planner. Done 12-18: ~/bin/plan_clips.py ranks unused ok clips (multi-cat first, then the main cat idle longest, then liveliest window from moments.py); 23 unused today, top: lotto_K0HJY8, lotto_hfJMI7 (로또 hasn't starred yet). Daily RUNBOOK step 1 uses it.
 - [ ] 20. After 7 cat-daily episodes (~12-24): compare with the baseline in weekly_report and propose the next change to 레오 (length, hook style, which cat).
 - [x] 21. Two-line band titles for the clips in stock. Done 12-18: hooks_catdaily.md "Band titles" (14 ready titles, white situation / lime payoff, ≤ 14 chars a line).
