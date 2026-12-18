@@ -1612,7 +1612,7 @@ function reelTick(dt,now){
     if(F.pat==='whirl'){extra=0;const good=F.ten>=35&&F.ten<=75;if(good)F.prog+=7*dt;else{F.prog-=13*dt;e.bad=(e.bad||0)+dt}sx+=Math.cos(ef*Math.PI*8)*20;sy+=Math.sin(ef*Math.PI*8)*8}
   }
   F.rt+=dt;const tire=F.rt>12?Math.max(.4,1-(F.rt-12)*.05):1;if(tire<1&&!F.tired){F.tired=true;bubble(T('지쳐간다!'),900)}
-  if(F.hold){if(!noProg)F.prog+=34*Math.min(r,2.2)*dt;F.ten+=(38/Math.max(r,.35)/L+(act?extra/L:0))*tire*(W('storm')?1.25:1)*(1-.12*PK('band'))*(G.rodLv>=3?.9:1)*dt}
+  if(F.hold){if(!noProg)F.prog+=34*Math.min(G.v70?Math.max(r,.9):r,2.2)*dt;F.ten+=(38/Math.max(G.v70?r/(1+.18*F.tier):r,.3)/L+(act?extra/L:0))*tire*(W('storm')?1.25:1)*(1-.12*PK('band'))*(G.rodLv>=3?.9:1)*dt}
   else if(act&&F.pat==='whirl')F.ten+=10*dt;
   else{F.ten-=75*dt;if(!noDecay)F.prog-=(5+2.4*Math.min(F.str,4))*dt}
   F.ten=Math.max(0,F.ten);
