@@ -54,7 +54,7 @@ Characters (from 레오):
 Line 1 (white) = the situation, line 2 (lime) = the payoff/cat. Each ≤ 14 chars, Maplestory Bold. Only what the clip shows.
 Ready for clips in stock (see `plan_clips.py`); mark USED like the hooks above.
 - latte_QPDz5_: 사랑이 쳇바퀴에 / 라떼가 올라탔다
-- latte_51shpK: 간식 하나 두고 / 로또 vs 라떼 신경전
+- latte_51shpK: 간식 하나 두고 / 로또 vs 라떼 신경전 (USED 2026-12-19)
 - latte_7Pfgv4: 박스 구멍으로만 / 싸우는 소심남 라떼
 - latte_UoogmH: 선물 상자를 발견한 / 라떼의 선택은?
 - latte_0ncqsq: 벽에 붙은 공이랑 / 혼자 싸우는 라떼

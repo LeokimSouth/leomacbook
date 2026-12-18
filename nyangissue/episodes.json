@@ -518,9 +518,40 @@
   "publishAt": "2026-12-18T03:00:00Z",
   "credits": 0,
   "synthetic": false,
-  "stats": {},
+  "stats": {
+   "2026-12-19 08:40": {
+    "views": 2,
+    "likes": 1,
+    "comments": 1
+   }
+  },
   "situation": "친해지기 실패",
   "first_comment": "UgzLgnaC0rk7CH1JCQR4AaABAg",
   "status": "public 12:00 KST"
+ },
+ {
+  "date": "2026-12-19",
+  "format": "cat daily",
+  "layout": "band",
+  "situation": "간식 신경전",
+  "title": "간식 하나 두고 로또 vs 라떼 신경전 #로또라떼사랑 #고양이",
+  "band_title": [
+   "간식 하나 두고",
+   "로또 vs 라떼 신경전"
+  ],
+  "clips": [
+   [
+    "latte_51shpK",
+    0,
+    24
+   ]
+  ],
+  "len": 24.2,
+  "thumb": "auto t=11.25",
+  "video": "https://youtu.be/WPHh7nWnLlE",
+  "publishAt": "2026-12-19T03:00:00Z",
+  "credits": 0,
+  "synthetic": false,
+  "stats": {}
  }
 ]
