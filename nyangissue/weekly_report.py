@@ -1,7 +1,8 @@
 # usage: weekly_report.py episodes.json [END_DATE]  -> markdown tables for the Sunday report
 # Per-episode: lifetime views/likes/comments (Data API), avg view % / duration / subs (Analytics API,
 # from the first episode date to END, data lags ~2 days), then group averages by format, thumbnail
-# style, layout and length. Token: ~/.sec/tok.json (needs yt-analytics.readonly), client ~/.sec/yt.json.
+# style, layout and length. Cat-daily episodes (12-18 on) also by cat and situation; old story/상식 videos are
+# private since 12-17 but kept in the tables as the baseline (status column). Token: ~/.sec/tok.json (needs yt-analytics.readonly), client ~/.sec/yt.json.
 import json, sys, re, datetime, urllib.request, urllib.parse
 
 TOK, CLI = '/home/user/.sec/tok.json', '/home/user/.sec/yt.json'
@@ -23,12 +24,13 @@ def get(url, at):
 
 
 def vid(ep):
-    m = re.search(r'(?:shorts/|youtu\.be/|v=)([\w-]{11})', ep.get('url') or ep.get('youtube') or '')
+    m = re.search(r'(?:shorts/|youtu\.be/|v=)([\w-]{11})', ep.get('url') or ep.get('youtube') or ep.get('video') or '')
     return m.group(1) if m else None
 
 
 def fmt(ep):
     s = (ep.get('format') or '') + ' ' + (ep.get('type') or '')
+    if 'cat daily' in s: return '고양이일상'
     if '상식' in s: return '상식'
     if '외국썰' in s: return '외국썰'
     if '냥썰' in s: return '냥썰'
@@ -37,6 +39,7 @@ def fmt(ep):
 
 def layout(ep):
     s = ep.get('format') or ''
+    if ep.get('layout') == 'band': return 'band'
     if 'REAL-CAT' in s or 'real' in s.lower().split(','): return 'real-cat'
     if 'Kakao' in s or 'chat' in s: return 'kakao'
     return 'sticker/old'
@@ -48,9 +51,17 @@ def thumb(ep):
 
 
 def length(ep):
-    L = ep.get('length_s')
+    L = ep.get('length_s') or ep.get('len')
     if not L: return '?'
+    if fmt(ep) == '고양이일상': return '<20s' if L < 20 else ('20-30s' if L < 30 else '30s+')
     return '<45s' if L < 45 else ('45-55s' if L < 55 else '55s+')
+
+
+def cats(ep):
+    # which cats are in it: clip name prefixes, e.g. latte_bVL01- → 라떼; a clip noted with others counts once
+    names = {'lotto': '로또', 'latte': '라떼', 'sarang': '사랑'}
+    cs = sorted({names.get(str(c[0]).split('/')[-1].split('_')[0], '?') for c in ep.get('clips', []) if c})
+    return '+'.join(cs) if cs else '-'
 
 
 def main():
@@ -75,24 +86,26 @@ def main():
     rows = []
     for e in eps:
         v = vid(e); s = stats.get(v, {}); a = ana.get(v, [None] * 5)
-        if s.get('status') not in (None, 'public'): continue  # skip videos set private
+        st = s.get('status') or '?'
         age = max(1, (datetime.date.fromisoformat(end) - datetime.date.fromisoformat(e['date'])).days)
         rows.append(dict(date=e['date'], id=v, title=(e.get('title') or '')[:22], fmt=fmt(e), layout=layout(e),
                          thumb=thumb(e), length=length(e), views=s.get('viewCount', 0), likes=s.get('likeCount', 0),
-                         comments=s.get('commentCount', 0), avgpct=a[2], avgdur=a[1], subs=a[4], age=age))
+                         comments=s.get('commentCount', 0), avgpct=a[2], avgdur=a[1], subs=a[4], age=age, status=st,
+                         cat=cats(e), sit=e.get('situation') or '-'))
 
     out = ['## Episodes (lifetime views; avg view % from Analytics, lags ~2 days)', '',
-           '| date | format | layout | thumb | len | views | likes | cmts | avg view % | subs+ |',
-           '|---|---|---|---|---|---|---|---|---|---|']
+           '| date | format | layout | thumb | len | views | likes | cmts | avg view % | subs+ | status |',
+           '|---|---|---|---|---|---|---|---|---|---|---|']
     for x in rows:
         pct = f"{x['avgpct']:.0f}%" if x['avgpct'] is not None else '-'
         out.append(f"| {x['date']} {x['title']} | {x['fmt']} | {x['layout']} | {x['thumb']} | {x['length']} | "
-                   f"{x['views']:,} | {x['likes']} | {x['comments']} | {pct} | {x['subs'] if x['subs'] is not None else '-'} |")
+                   f"{x['views']:,} | {x['likes']} | {x['comments']} | {pct} | {x['subs'] if x['subs'] is not None else '-'} | {x['status']} |")
 
-    def group(key, label):
+    def group(key, label, only=None):
         g = {}
         for x in rows:
             if x['age'] < 2: continue  # too new to compare
+            if only and x['fmt'] != only: continue
             g.setdefault(x[key], []).append(x)
         out.extend(['', f'## By {label} (episodes 2+ days old)', '', f'| {label} | n | avg views | avg view % | likes/1k views |', '|---|---|---|---|---|'])
         for k, xs in sorted(g.items(), key=lambda kv: -sum(x['views'] for x in kv[1]) / len(kv[1])):
@@ -102,6 +115,8 @@ def main():
                        if pcts else f"| {k} | {len(xs)} | {vs / len(xs):,.0f} | - | {1000 * sum(x['likes'] for x in xs) / max(vs, 1):.1f} |")
 
     group('fmt', 'format'); group('thumb', 'thumbnail'); group('layout', 'layout'); group('length', 'length')
+    if any(x['fmt'] == '고양이일상' for x in rows):
+        group('cat', 'cat (cat daily)', '고양이일상'); group('sit', 'situation (cat daily)', '고양이일상')
     out += ['', f"Total views {sum(x['views'] for x in rows):,}, subs gained {sum(x['subs'] or 0 for x in rows)} "
                 f"({start} to {end}). Not in the API: stayed-to-watch / swiped away (ask 레오 for Studio numbers)."]
     print('\n'.join(out))
