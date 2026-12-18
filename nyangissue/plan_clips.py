@@ -37,7 +37,7 @@ for c in clips:
     if not c.get('ok') or c['name'] in recent: continue
     main = names.get(c['cat'], c['cat'])
     inside = {main} | {k for k in TEXT_CATS if k in (c.get('what') or '')}
-    idle = min((today - last_star[k]).days if k in last_star else 99 for k in inside)
+    idle = (today - last_star[main]).days if main in last_star else 99   # rotate by the clip's main cat
     win = ''
     path = os.path.join(REAL, c['name'] + '.mp4')
     if '--no-moments' not in sys.argv and os.path.exists(MOM) and os.path.exists(path):
@@ -52,7 +52,7 @@ for c in clips:
 
 rows.sort(key=lambda r: (-min(r['n'], 2), -r['idle'], r['name']))
 print(f'Unused ok clips: {len(rows)} (used in last 30 days: {len(recent)})')
-print('| clip | cats | days since cat starred | len | liveliest | what |')
+print('| clip | cats | days since main cat starred | len | liveliest | what |')
 print('|---|---|---|---|---|---|')
 for r in rows:
     print(f"| {r['name']} | {r['cats']} | {r['idle'] if r['idle'] < 99 else 'never'} | {r['sec']} | {r['win']} | {r['what']} |")

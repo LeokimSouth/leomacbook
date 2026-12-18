@@ -217,7 +217,8 @@ Supersedes the AI stickers, the fake Kakao screen, the stock ElevenLabs voice an
 Story/냥썰/해외 상식 episodes are STOPPED (old ones set private 12-17, not deleted). One Short a day, public 12:00 KST, ~0 credits.
 1. Clips: real 로또/라떼/사랑 footage in ~/cats_real (add 3–5 new from Google Photos daily, method in "Real-cat layout"; newest videos first,
    레오 keeps filming so new ones appear). Human faces never (1 fps face check), hands OK. Our cats only. No clip reused within 30 days.
-2. Pick: `python3 ~/bin/moments.py clip.mp4` → liveliest 6–15 s windows; look at a 2 fps tile sheet of that window and write what
+2. Pick: `python3 ~/bin/plan_clips.py <repo>/nyangissue/cat_clips.json <repo>/nyangissue/episodes.json` ranks unused clips:
+   multi-cat first, rotate the main cat. Then `python3 ~/bin/moments.py clip.mp4` → liveliest 6–15 s windows; look at a 2 fps tile sheet of that window and write what
    REALLY happens (who moves where). Best: interaction between cats, a reaction, a fail, a funny face. 12–25 s total (1–2 clips).
 3. Script: hook from nyangissue/hooks_catdaily.md (adapt to the footage; mark USED), 4–6 inner-voice captions timed to the action,
    voices: 로또 새침 반말 공주, 라떼 소심 존댓말, 사랑 신남 엄마바라기; last caption = small reaction "(…)". No narration voice, no TTS.
