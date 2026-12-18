@@ -2274,7 +2274,7 @@ const cicon=(k,sz=28)=>CONS[k].map?ricon('map',sz):bicon(CONS[k].b,sz);
 const TGT=[600,1300,2200,3800,6000,9000],DAYN=[T('작은 장'),T('큰 장'),T('주인의 날'),T('아빠와 승부')];
 const LRULE=[T('물속 카드가 2개만 나와요'),T('첫 판매는 배율이 절반'),T('▲ 바닥 친구는 값이 0'),T('놓아주기를 못 해요'),T('판매가 3번뿐'),T('팔 때마다 남은 물고기 1마리가 도망쳐요')],DADRULE=T('아빠가 제일 좋은 물속 카드를 먼저 채가요');
 const lordRule=()=>G.final?'dad':G.day===2?G.area:-1;
-const target=()=>Math.round((G.final?(G.v71?TGTR[2]*(1+.3*G.area)*3:TGT[SEA]*3):G.v71?TGTR[G.round||0]*(1+.3*G.area):TGT[G.area])*(G.final?1:[1,1.5,2][G.day])*(1+.25*(META.rank||0)));
+const target=()=>Math.round((G.final?(G.v71?TGTR[2]*(1+.1*G.area)*2.5:TGT[SEA]*3):G.v71?TGTR[G.round||0]*(1+.1*G.area*((G.round||0)+1)/3):TGT[G.area])*(G.final?1:[1,1.5,2][G.day])*(1+.25*(META.rank||0)));
 const castsMax40=()=>8+(G.rodLv>=5?1:0)+U4('cast')-(G.v71&&G.area===2?2:0);
 const sellsMax=()=>(lordRule()===4?3:4)+(G.rodLv>=7?1:0)+(G.v71&&G.area===2?1:0);
 const relsMax=()=>lordRule()===3?0:3+U4('rel');
