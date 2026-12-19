@@ -523,6 +523,10 @@
     "views": 2,
     "likes": 1,
     "comments": 1
+   },
+   "2026-12-19 12:05": {
+    "views": 2,
+    "likes": 1
    }
   },
   "situation": "친해지기 실패",
@@ -552,6 +556,11 @@
   "publishAt": "2026-12-19T03:00:00Z",
   "credits": 0,
   "synthetic": false,
-  "stats": {}
+  "stats": {
+   "2026-12-19 12:05": {
+    "views": 6
+   }
+  },
+  "first_comment": "UgyYFvK_in6m7Pe2kjx4AaABAg"
  }
 ]
