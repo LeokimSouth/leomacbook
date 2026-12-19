@@ -561,6 +561,38 @@
     "views": 6
    }
   },
-  "first_comment": "UgyYFvK_in6m7Pe2kjx4AaABAg"
+  "first_comment": "UgyYFvK_in6m7Pe2kjx4AaABAg",
+  "status": "private (replaced 12-19 19:36 KST: lines did not match the action)"
+ },
+ {
+  "date": "2026-12-19",
+  "format": "cat daily",
+  "layout": "band",
+  "situation": "간식 신경전",
+  "title": "간식 하나 두고 로또 vs 라떼 신경전 #로또라떼사랑 #고양이",
+  "band_title": [
+   "간식 하나 두고",
+   "로또 vs 라떼 신경전"
+  ],
+  "clips": [
+   [
+    "latte_51shpK",
+    0,
+    24
+   ]
+  ],
+  "len": 24.2,
+  "thumb": "auto t=11.25",
+  "video": "zA5CQ_CE_tU",
+  "publishAt": "2026-12-19T03:00:00Z",
+  "credits": 0,
+  "synthetic": false,
+  "stats": {},
+  "first_comment": "UgyrJuE0lr1a5ZzTdOd4AaABAg",
+  "status": "public 19:45 KST 12-19",
+  "url": "https://youtu.be/zA5CQ_CE_tU",
+  "hook": "간식 하나 두고 로또 vs 라떼 냥펀치",
+  "sandbox": "~/ep1219v2",
+  "note": "remake: action-matched lines, captions next to speaker"
  }
 ]
