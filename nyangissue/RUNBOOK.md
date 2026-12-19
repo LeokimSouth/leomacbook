@@ -223,6 +223,11 @@ Story/냥썰/해외 상식 episodes are STOPPED (old ones set private 12-17, not
 3. Script: hook from nyangissue/hooks_catdaily.md (adapt to the footage; mark USED), 4–6 inner-voice captions timed to the action,
    voices: 로또 새침 반말 공주, 라떼 소심 존댓말, 사랑 신남 엄마바라기; last caption = small reaction "(…)". No narration voice, no TTS.
    Never invent things the footage doesn't show; no people, no products/brands as the joke.
+   CAT IDs (레오 12-19): 로또 = munchkin (short legs, cream/ginger + white), 라떼 = pure white, 사랑 = 카오스/tortie. Clip filename
+   prefixes are NOT reliable; identify cats on the frames. 레오 12-19: "둘이 투닥투닥하는데 내용과 대사가 안 맞더라" → write each line
+   from a 1 fps tile sheet of THAT exact second (who raises a paw, who backs off, who eats); a line must describe what its speaker is doing.
+   Put each line next to its speaker: lines [t0,t1,who,text,x,y] (x,y = caption centre in output px above the cat's head; footage area
+   y 600–1920; catdaily keeps it inside the safe zone). Narration "(…)" lines without x,y stay low centre. Example ~/ep1219v2/cfg.json.
 4. LAYOUT = "band" (레오 PICKED 12-17 17:07 KST, from reference channels 낚시터 / Fanu Gaming): black band on top with a
    2-line title, line 1 white = situation, line 2 lime = the punchline/cat ("배 보여주면 친해질 줄" / "알았던 소심남 라떼"),
    each ≤ 14 chars; title font Maplestory Bold (레오's pick; ~/.fonts/MaplestoryBold.otf, if missing:

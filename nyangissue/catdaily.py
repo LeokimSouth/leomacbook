@@ -42,7 +42,7 @@ TFONT = next((p for p in [os.path.expanduser('~/.fonts/MaplestoryBold.otf'), os.
 
 # Maplestory Bold = 레오's pick 12-17 (free Nexon font, brand.nexon.com/resources/NEXON_Maplestory.zip).
 # Band captions are smaller (레오 12-17: captions covered too much of the cats).
-CS, CY, CLH, TS, OW = (58, 1480, 72, 38, 5) if BAND else (84, 1300, 104, 50, 8)
+CS, CY, CLH, TS, OW = (60, 1480, 74, 46, 5) if BAND else (84, 1300, 104, 50, 8)
 
 # 1) footage: each clip cropped to fill 1080x1920 (1080x1320 under the band), concatenated, own audio kept
 parts = []
@@ -74,15 +74,21 @@ for k, l in enumerate(ls):
 hook.save(f'{TMP}/hook.png')
 spk = cfg.get('speakers', {})
 caps = []
-for i, (t0, t1, who, text) in enumerate(cfg['lines']):
+for i, ln in enumerate(cfg['lines']):
+    t0, t1, who, text = ln[:4]
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    f = font(CS); ls = wrap(d, text, f, 820); y = CY - (len(ls) - 1) * CLH // 2 if BAND else CY
+    f = font(CS); ls = wrap(d, text, f, 820 if len(ln) < 6 else 600); y = CY - (len(ls) - 1) * CLH // 2 if BAND else CY
+    cx = W / 2
+    if len(ln) >= 6:  # optional [.., x, y]: put the caption next to the speaking cat (inside Shorts safe zone)
+        hw = max(d.textlength(l, font=f) for l in ls) / 2 + OW + 10
+        y = int(ln[5]); rmax = 880 if y + len(ls) * CLH > 1000 else W - 50
+        cx = max(50 + hw, min(rmax - hw, float(ln[4])))
     if who:
         col = tuple(spk.get(who, [255, 200, 60]))
         tf = font(TS); tw = d.textlength(who, font=tf) + TS * 0.9; th = TS * 1.1
-        d.rounded_rectangle([W / 2 - tw / 2, y - CS * 0.6 - th - 6, W / 2 + tw / 2, y - CS * 0.6 - 6], th / 2, fill=col + (255,))
-        d.text((W / 2, y - CS * 0.6 - 6 - th / 2), who, font=tf, fill=(255, 255, 255), anchor='mm')
-    for k, l in enumerate(ls): outlined(d, (W / 2, y + k * CLH), l, f, (255, 255, 255), ow=OW)
+        d.rounded_rectangle([cx - tw / 2, y - CS * 0.6 - th - 6, cx + tw / 2, y - CS * 0.6 - 6], th / 2, fill=col + (255,))
+        d.text((cx, y - CS * 0.6 - 6 - th / 2), who, font=tf, fill=(255, 255, 255), anchor='mm')
+    for k, l in enumerate(ls): outlined(d, (cx, y + k * CLH), l, f, (255, 255, 255), ow=OW)
     p = f'{TMP}/c{i}.png'; im.save(p); caps.append((p, t0, min(t1, dur)))
 
 # 3) compose
