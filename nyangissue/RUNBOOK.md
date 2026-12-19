@@ -228,6 +228,10 @@ Story/냥썰/해외 상식 episodes are STOPPED (old ones set private 12-17, not
    from a 1 fps tile sheet of THAT exact second (who raises a paw, who backs off, who eats); a line must describe what its speaker is doing.
    Put each line next to its speaker: lines [t0,t1,who,text,x,y] (x,y = caption centre in output px above the cat's head; footage area
    y 600–1920; catdaily keeps it inside the safe zone). Narration "(…)" lines without x,y stay low centre. Example ~/ep1219v2/cfg.json.
+   Clip entry [path,start,end,anchor]: optional vertical crop anchor 0=top..1=bottom (default 0.5). The band crops 1320 of 1920 px:
+   check every speaking cat is IN the crop on the 6-frame strip (12-20: 사랑 below the wheel was cut off at 0.5, fixed with 1.0).
+   LEARNINGS (week 12-14..12-20): two cats in conflict + "A vs B" title took off (12-19 간식 로또 vs 라떼: 1,291 views in ~7 h);
+   a solo/slow clip died (12-18: 6 views). Prefer 2-cat clashes. NEVER replace or hide a video without checking its current views first.
 4. LAYOUT = "band" (레오 PICKED 12-17 17:07 KST, from reference channels 낚시터 / Fanu Gaming): black band on top with a
    2-line title, line 1 white = situation, line 2 lime = the punchline/cat ("배 보여주면 친해질 줄" / "알았던 소심남 라떼"),
    each ≤ 14 chars; title font Maplestory Bold (레오's pick; ~/.fonts/MaplestoryBold.otf, if missing:

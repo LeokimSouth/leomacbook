@@ -594,5 +594,31 @@
   "hook": "간식 하나 두고 로또 vs 라떼 냥펀치",
   "sandbox": "~/ep1219v2",
   "note": "remake: action-matched lines, captions next to speaker"
+ },
+ {
+  "date": "2026-12-20",
+  "format": "cat daily",
+  "layout": "band",
+  "situation": "쳇바퀴 뺏기",
+  "video": "eS9kIH5Hiis",
+  "url": "https://youtu.be/eS9kIH5Hiis",
+  "clips": [
+   [
+    "latte_QPDz5_",
+    0,
+    24,
+    1.0
+   ]
+  ],
+  "hook": "사랑이 쳇바퀴를 라떼가 접수했다",
+  "cats": [
+   "라떼",
+   "사랑"
+  ],
+  "length": 24.2,
+  "thumb": "auto t=14.75",
+  "publishAt": "2026-12-20T03:00:00Z",
+  "sandbox": "~/ep1220",
+  "stats": {}
  }
 ]

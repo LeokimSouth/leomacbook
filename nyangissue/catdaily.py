@@ -46,10 +46,11 @@ CS, CY, CLH, TS, OW = (60, 1480, 74, 46, 5) if BAND else (84, 1300, 104, 50, 8)
 
 # 1) footage: each clip cropped to fill 1080x1920 (1080x1320 under the band), concatenated, own audio kept
 parts = []
-for i, (p, a, b) in enumerate(cfg['clips']):
+for i, cl in enumerate(cfg['clips']):
+    p, a, b = cl[:3]; ay = float(cl[3]) if len(cl) > 3 else 0.5  # optional 4th: vertical crop anchor 0=top .. 1=bottom
     o = f'{TMP}/p{i}.mp4'; parts.append(o)
     run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-ss', str(a), '-to', str(b), '-i', os.path.expanduser(p),
-         '-vf', f'scale={W}:{VH}:force_original_aspect_ratio=increase,crop={W}:{VH},pad={W}:{H}:0:{VY}:black,fps=30,format=yuv420p',
+         '-vf', f'scale={W}:{VH}:force_original_aspect_ratio=increase,crop={W}:{VH}:0:(ih-oh)*{ay},pad={W}:{H}:0:{VY}:black,fps=30,format=yuv420p',
          '-af', 'aresample=44100,aformat=channel_layouts=mono', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-c:a', 'aac', o])
 open(f'{TMP}/l.txt', 'w').write(''.join(f"file '{p}'\n" for p in parts))
 run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', f'{TMP}/l.txt', '-c', 'copy', f'{TMP}/base.mp4'])
