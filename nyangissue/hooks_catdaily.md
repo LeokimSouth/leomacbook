@@ -62,7 +62,7 @@ Ready for clips in stock (see `plan_clips.py`); mark USED like the hooks above.
 - sarang_hjQzLy: 소시지 상자에 들어간 / 사랑이 (자발적)
 - sarang_tA3WeX: 박스만 보면 / 일단 들어가는 사랑이
 - lotto_hfJMI7: 공주님 그루밍 중엔 / 아무도 못 건드림
-- lotto_K0HJY8: 터널에서 등장한 / 서열 1위 공주님
+- lotto_K0HJY8: 수상한 상자 검사하는 로또 / 뒤에서 다 보는 사랑이 (USED 2026-12-21, anchor 0.25)
 - lotto_z4Ol7y: 밥그릇에 얼굴 묻은 / 공주님 먹방
 - lotto_MX8DqY: 공주님 자는 얼굴 / 그리고 젤리 공개
 - lotto_JjeNMt: 이동장 안에서 / 꿀잠 자는 공주님
