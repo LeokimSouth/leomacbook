@@ -2970,6 +2970,18 @@ function adjUI(){if(!G||!G.v71){const a=$('adj40');if(a)a.style.display='none';r
  for(const k in NG){JOK[k]=NG[k];JSLOT[k]=NG[k].s;JKEYS.push(k)}}
 {const _d=dayWin40;dayWin40=function(){if(G&&hasJ('gSpare')&&(G.tas||0)>0){const n=G.tas*2;G.coins+=n;G.tas=0;say(T`손맛 저금통: 남은 손맛으로 코인 +${n}`)}return _d.apply(this,arguments)}}
 {const st=document.createElement('style');st.textContent=`#game .fc.hb.ln{background:#eaf6ff}#game .fc.hb.ln .qm{font-size:8px}`;document.head.appendChild(st)}
+/* V726: number roll on reveal (hidden-number gamble moment) */
+{const _rv=reveal40;reveal40=function(c,cb,pre){if(!G||!G.v71||c.wild||!c.r)return _rv.apply(this,arguments);
+  const old=$('rev40');if(old)old.remove();const b=BAND(c.r),tc=BANDC[b],X=.75,tags=combo40(c),e=document.createElement('div');e.id='rev40';e.className='roll';e.style.setProperty('--rc',tc);
+  e.innerHTML=(c.r>=11?'<i class="ray"></i>':'')+`<div class="rc"><div class="rvI" style="animation-delay:${.22+X}s"><div class="rvF">${cardHTML(c)}</div><div class="rvB" style="color:${tc}">?</div></div></div><div class="rtag">${c.vin?`<b class="hot" style="animation-delay:${.68+X}s">${T('귀한 손님이 낚시터에 들어왔어요!')}</b>`:''}${tags.map((t,i)=>`<b class="${t[1]?'hot':''}" style="animation-delay:${.7+X+i*.18}s">${t[0]}</b>`).join('')}</div>`;
+  $('game').append(e);e.animate([{transform:'scale(.4)',opacity:.4},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.3,1.4,.6,1)'});
+  const B=e.querySelector('.rvB'),lo=[1,5,10][b],hi=[4,9,13][b],seq=[];let r=lo+(Math.random()*(hi-lo+1)|0);for(let k=0;k<9;k++){r=r>=hi?lo:r+1;seq.push(r)}
+  let t=120;seq.forEach((v,k)=>{t+=40+k*k*1.5;setTimeout(()=>{if(B.isConnected){B.textContent=RL[v];tone(400+v*30,.03,'square',.04)}},t)});
+  setTimeout(()=>{if(B.isConnected){B.textContent=RL[c.r];tone(c.r>=11?880:660,.09,'square',.08);if(c.r===13){flash(tc)}else if(c.r>=11)shake()}},(.22+X)*1000);
+  tags.forEach((g,i)=>setTimeout(()=>tone(g[1]?990:740,.07,'pulse',.07),(.7+X)*1000+i*180));
+  let fin=false;const go=()=>{if(fin)return;fin=true;$('game').removeEventListener('pointerdown',go,true);e.remove();cb()};
+  setTimeout(()=>$('game').addEventListener('pointerdown',go,true),250);const tot=1150+X*1000+tags.length*260;setTimeout(()=>{if(!fin&&pre)pre()},tot-300);setTimeout(go,tot)}}
+{const st=document.createElement('style');st.textContent=`#rev40.roll .rvB{font-size:30px;text-shadow:0 2px 0 #2a0f20}`;document.head.appendChild(st)}
 {const _r=render40;render=render40=function(){_r();const b=$('dkBtn');if(b&&G&&G.deck)b.textContent=T('낚시터')+' '+pileLeft()}}
 }
 </script>
