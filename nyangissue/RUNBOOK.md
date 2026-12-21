@@ -232,6 +232,11 @@ Story/냥썰/해외 상식 episodes are STOPPED (old ones set private 12-17, not
    check every speaking cat is IN the crop on the 6-frame strip (12-20: 사랑 below the wheel was cut off at 0.5, fixed with 1.0).
    LEARNINGS (week 12-14..12-20): two cats in conflict + "A vs B" title took off (12-19 간식 로또 vs 라떼: 1,291 views in ~7 h);
    a solo/slow clip died (12-18: 6 views). Prefer 2-cat clashes. NEVER replace or hide a video without checking its current views first.
+   SPLIT-SCREEN VS (레오 PICKED 12-21 13:15 KST "두 냥이 없는 날만 사용"): if no unused multi-cat clip, pair two SOLO clips of
+   different cats doing the same kind of thing (drinking, boxes, napping) into top/bottom panes, title "<상황> / A vs B":
+   ffmpeg -i top.mp4 -i bottom.mp4 -filter_complex "[0:v]scale=1080:-2,crop=1080:658:0:(ih-oh)*AY,setsar=1[a];[1:v]scale=1080:-2,crop=1080:658:0:(ih-oh)*BY,setsar=1[b];color=white:1080x4[l];[a][l][b]vstack=3,fps=30,format=yuv420p[v];[0:a][1:a]amix=2:duration=shortest[aa]" -map "[v]" -map "[aa]" -t <shorter> vs.mp4
+   → catdaily clip [vs.mp4,0,len]. Top cat's captions y ≈ 700, bottom cat's y ≈ 1300 (top of its pane, never over a face). Check BOTH panes
+   at 2 fps for people/brands (12-21: a person showed through a tunnel). Example ~/dev/vs/cfg2.json (media 497b7d30). Real 2-cat footage always first.
 4. LAYOUT = "band" (레오 PICKED 12-17 17:07 KST, from reference channels 낚시터 / Fanu Gaming): black band on top with a
    2-line title, line 1 white = situation, line 2 lime = the punchline/cat ("배 보여주면 친해질 줄" / "알았던 소심남 라떼"),
    each ≤ 14 chars; title font Maplestory Bold (레오's pick; ~/.fonts/MaplestoryBold.otf, if missing:
