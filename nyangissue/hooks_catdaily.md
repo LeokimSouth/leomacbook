@@ -28,9 +28,9 @@ Characters (from 레오):
 15. 라떼는 오늘도 양보했다
 16. 하얀 고양이가 사라지는 곳
 
-## 사랑 (쳇바퀴·엄마바라기)
+## 사랑 (캣휠·엄마바라기)
 17. 엄마 퇴근 5분 전 사랑이
-18. 쳇바퀴 하루 몇 km 뛰는지 아세요?
+18. 캣휠 하루 몇 km 뛰는지 아세요?
 19. 엄마 없을 때 vs 엄마 왔을 때
 20. 사랑이한테 빈틈 보이면 안 되는 이유
 21. 운동 끝나고 물 마시는 고양이
@@ -53,7 +53,7 @@ Characters (from 레오):
 ## Band titles (2 lines, from 12-18; 레오 picked the band layout 12-17)
 Line 1 (white) = the situation, line 2 (lime) = the payoff/cat. Each ≤ 14 chars, Maplestory Bold. Only what the clip shows.
 Ready for clips in stock (see `plan_clips.py`); mark USED like the hooks above.
-- latte_QPDz5_: 사랑이 쳇바퀴를 / 라떼가 접수했다 (USED 2026-12-20; crop anchor 1.0 so 사랑 below shows)
+- latte_QPDz5_: 사랑이 캣휠을 / 라떼가 접수했다 (USED 2026-12-20; crop anchor 1.0 so 사랑 below shows)
 - latte_51shpK: 간식 하나 두고 / 로또 vs 라떼 신경전 (USED 2026-12-19)
 - latte_7Pfgv4: 박스 구멍으로만 / 싸우는 소심남 라떼
 - latte_UoogmH: 선물 상자를 발견한 / 라떼의 선택은?
