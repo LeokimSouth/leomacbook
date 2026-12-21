@@ -232,6 +232,12 @@ Story/냥썰/해외 상식 episodes are STOPPED (old ones set private 12-17, not
    check every speaking cat is IN the crop on the 6-frame strip (12-20: 사랑 below the wheel was cut off at 0.5, fixed with 1.0).
    LEARNINGS (week 12-14..12-20): two cats in conflict + "A vs B" title took off (12-19 간식 로또 vs 라떼: 1,291 views in ~7 h);
    a solo/slow clip died (12-18: 6 views). Prefer 2-cat clashes. NEVER replace or hide a video without checking its current views first.
+   MUSIC (레오 12-21: "귀여운 노래도 걸 수 있잖아", Envato picks "다 좋네 적당하게") — DEFAULT from 12-22: after sfxmix run
+   `python3 ~/bin/musicmix.py sfx.mp4 mus.mp4 ~/music/<track>.mp3` then `loopend.py mus.mp4 final.mp4`. Tracks (licensed to 레오's Envato
+   account, project 로또라떼사랑; files ONLY in sandbox ~/music, never in this public repo): sneakycat, sneakypets (sneaking/stealing/
+   takeover), pizzicato, funnycats (clash, 투닥투닥), playful, playfulfun (play, zoomies), whimsical (sleepy, cute, slow). Don't repeat the
+   previous day's track; log "music" in episodes.json. If ~/music is gone, re-license is NOT needed: ask in the thread (files are in 레오's
+   Envato downloads). Old "no baked-in music" rule (12-06) is replaced.
    SPLIT-SCREEN VS (레오 PICKED 12-21 13:15 KST "두 냥이 없는 날만 사용"): if no unused multi-cat clip, pair two SOLO clips of
    different cats doing the same kind of thing (drinking, boxes, napping) into top/bottom panes, title "<상황> / A vs B":
    ffmpeg -i top.mp4 -i bottom.mp4 -filter_complex "[0:v]scale=1080:-2,crop=1080:658:0:(ih-oh)*AY,setsar=1[a];[1:v]scale=1080:-2,crop=1080:658:0:(ih-oh)*BY,setsar=1[b];color=white:1080x4[l];[a][l][b]vstack=3,fps=30,format=yuv420p[v];[0:a][1:a]amix=2:duration=shortest[aa]" -map "[v]" -map "[aa]" -t <shorter> vs.mp4
