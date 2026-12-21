@@ -370,6 +370,52 @@
    "sec": 10.6,
    "ok": true,
    "what": "로또 eating wet food from a bowl, close; added 12-18, 1 fps face-checked (no faces)"
+  },
+  {
+   "name": "lotto_Xs-hIm",
+   "cat": "lotto",
+   "sec": 35.4,
+   "ok": true,
+   "what": "로또 face peeking out of the white cat tunnel, close-up, looks around (solo)",
+   "added": "2026-12-21"
+  },
+  {
+   "name": "lotto_o9rjwG",
+   "cat": "lotto",
+   "sec": 32.8,
+   "ok": true,
+   "only": [
+    [
+     0,
+     9
+    ]
+   ],
+   "what": "로또 by the wheel, walks past tunnel/scratcher; after ~10 s stares at dark glass doors (possible window view: skip)",
+   "added": "2026-12-21"
+  },
+  {
+   "name": "sarang_-F9eGF",
+   "cat": "sarang",
+   "sec": 5.8,
+   "ok": true,
+   "what": "사랑 curled inside a white storage bin by the chair",
+   "added": "2026-12-21"
+  },
+  {
+   "name": "sarang_325InX",
+   "cat": "sarang",
+   "sec": 7.9,
+   "ok": true,
+   "what": "사랑 hiding in a cardboard box under packing paper, peeks out (box print with brand: keep it small)",
+   "added": "2026-12-21"
+  },
+  {
+   "name": "skip_Rr3uxQ",
+   "cat": "none",
+   "sec": 42.1,
+   "ok": false,
+   "what": "green-laser vacuum on the floor, no cat",
+   "added": "2026-12-21"
   }
  ]
 }
