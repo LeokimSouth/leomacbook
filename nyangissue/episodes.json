@@ -655,5 +655,34 @@
   "sandbox": "~/ep1221",
   "stats": {},
   "first_comment": "UgxhfLBIef0g3_lnlDF4AaABAg"
+ },
+ {
+  "date": "2026-12-22",
+  "format": "cat daily",
+  "layout": "band",
+  "situation": "상자 밀기 + 구경",
+  "url": "https://youtu.be/lFqcbSZKbM4",
+  "title": "상자랑 씨름하는 라떼, 구경 나온 사랑이 #로또라떼사랑 #고양이",
+  "hook": "상자랑 씨름하는 라떼 / 구경 나온 사랑이",
+  "clips": [
+   [
+    "latte_UoogmH",
+    31.0,
+    44.8,
+    0.55
+   ]
+  ],
+  "cats": [
+   "라떼",
+   "사랑"
+  ],
+  "length": 14.0,
+  "music": "sneakycat",
+  "thumb": "auto t=4.25",
+  "publishAt": "2026-12-22T03:00:00Z",
+  "credits": 0,
+  "sandbox": "~/ep1222",
+  "note": "31 s start avoids the Starbucks logo side of the box",
+  "video": "lFqcbSZKbM4"
  }
 ]

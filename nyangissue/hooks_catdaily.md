@@ -56,7 +56,7 @@ Ready for clips in stock (see `plan_clips.py`); mark USED like the hooks above.
 - latte_QPDz5_: 사랑이 캣휠을 / 라떼가 접수했다 (USED 2026-12-20; crop anchor 1.0 so 사랑 below shows)
 - latte_51shpK: 간식 하나 두고 / 로또 vs 라떼 신경전 (USED 2026-12-19)
 - latte_7Pfgv4: 박스 구멍으로만 / 싸우는 소심남 라떼
-- latte_UoogmH: 선물 상자를 발견한 / 라떼의 선택은?
+- latte_UoogmH: 선물 상자를 발견한 / 라떼의 선택은? (USED 2026-12-22 as 상자랑 씨름하는 라떼 / 구경 나온 사랑이, 31–44.8 s, anchor 0.55; earlier part shows a Starbucks logo)
 - latte_0ncqsq: 벽에 붙은 공이랑 / 혼자 싸우는 라떼
 - latte_fGj_Hz: 물 마시다 눈 마주친 / 라떼 반응
 - sarang_hjQzLy: 소시지 상자에 들어간 / 사랑이 (자발적)
