@@ -570,7 +570,7 @@ table.ht{width:100%;border-collapse:collapse;font-size:11px}table.ht td{padding:
 .stv .spt{height:60px;gap:36px;margin:2px 0 2px;padding-top:4px}.stv .spc{height:56px}.stv .spc.boss .pic{transform:scale(.8)}
 #game .stv h2{margin:0 0 4px}#game .sty{max-height:160px}#modal.cine .panel{margin:24px auto}
 #game.ttl .modal{z-index:58}
-#game .sg .dpc{font-size:9px;opacity:.85;margin-left:6px;font-weight:normal}#dayp em.lr{pointer-events:auto;cursor:help}</style>
+#game .sg .dpc{font-size:9px;opacity:.85;margin-left:6px;font-weight:normal}#dayp em.lr{pointer-events:auto;cursor:help}#game .fc.hb .sil{display:block;filter:brightness(0);opacity:.45;margin:1px auto 0;line-height:0}#game .fc.hb .bn{position:relative;z-index:1}</style>
 </head>
 <body>
 <div id="game"><div class="stage" id="stage">
@@ -2949,7 +2949,7 @@ const tasMax=()=>3+2*U4('perf')+(hasJ('gGlove')?2:0);
 {const _sd=startDay40;startDay40=function(){_sd.apply(this,arguments);if(G)G.tas=Math.min(tasMax(),(hasJ('gGlove')?1:0)+U4('tstart'))}}
 {const _l=labels40;labels40=function(){_l.apply(this,arguments);const L=$('shl40');if(!L||!G||!G.v71||lordRule()===0||!L.children.length||!G.shc)return;
   L.innerHTML=G.shc.map((c,i)=>{if(c.wild)return `<button class="fc t3 shc hc hb wd" data-s="${i}" style="--sc:#ffd23f" data-tip="${qa(TR(c.n))}|${qa(T('황금 물고기: 어떤 모양·숫자로도 쳐 줘요'))}||">${sicon('small',10)}<i class="bn">★</i></button>`;
-    const b=BAND(c.r);return `<button class="fc t0 shc hc hb${LENS(i)?' ln':''}" data-s="${i}" style="--tc:${BANDC[b]};--sc:${SUITS[c.suit].c}" data-tip="${qa(SUITS[c.suit].n+' · '+BANDN[b])}|${qa(LENS(i)?T`숫자 ${RL[c.r]} (맑은 안경)`:T`숫자 ${BANDR[b]} 중 하나`)}||">${sicon(c.suit,10)}<i class="bn">${LENS(i)?RL[c.r]:BANDN[b]}</i><i class="qm">${LENS(i)?'👓':'?'}</i></button>`}).join('');posLabels()}}
+    const b=BAND(c.r);return `<button class="fc t0 shc hc hb${LENS(i)?' ln':''}" data-s="${i}" style="--tc:${BANDC[b]};--sc:${SUITS[c.suit].c}" data-tip="${qa(SUITS[c.suit].n+' · '+BANDN[b])}|${qa(LENS(i)?T`숫자 ${RL[c.r]} (맑은 안경)`:T`숫자 ${BANDR[b]} 중 하나`)}||">${sicon(c.suit,10)}<i class="bn">${LENS(i)?RL[c.r]:BANDN[b]}</i>${LENS(i)?'<i class="qm">👓</i>':`<span class="sil">${fishImg(C52[c.suit][[3,7,11][b]-1],[18,22,26][b])}</span>`}</button>`}).join('');posLabels()}}
 {const _l=land40;land40=function(){const c=F.next;if(c&&G.v71&&!F.boss&&!c.wild){const n=(F.hookG===2||(F.perf||0)>0)?1:0;if(n){const m=tasMax(),g=Math.max(0,Math.min(n,m-(G.tas||0)));G.tas=(G.tas||0)+g;if(g)setTimeout(()=>{popText(F.bx||200,(F.by||150)-34,T`손맛 ✦+${g}`,'#ffe14d');sfx.coin&&sfx.coin();setTimeout(()=>{const A=$('adj40');if(A){A.classList.remove('gain');void A.offsetWidth;A.classList.add('gain')}},1600)},300)}}return _l.apply(this,arguments)};land=land40}
 function adjSel(){if(!G||!G.sel||G.sel.length!==1)return null;const c=G.net[G.sel[0]];return c&&!c.wild&&C52I[c.n]?c:null}
 const adjOk=(c,d)=>{const o=c.r0||c.r,r=c.r+d;return r>=1&&r<=13&&Math.abs(r-o)<=1};
