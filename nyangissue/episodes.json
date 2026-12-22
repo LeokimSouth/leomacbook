@@ -684,6 +684,41 @@
   "sandbox": "~/ep1222",
   "note": "31 s start avoids the Starbucks logo side of the box",
   "video": "lFqcbSZKbM4",
-  "first_comment": "UgzERhygUM_OIKEWGZR4AaABAg"
+  "first_comment": "UgzERhygUM_OIKEWGZR4AaABAg",
+  "stats": {
+   "2026-12-23": {
+    "views": 1367,
+    "likes": 26
+   }
+  }
+ },
+ {
+  "date": "2026-12-23",
+  "format": "cat daily",
+  "layout": "band",
+  "situation": "장난감 뺏기",
+  "video": "FGndxvma5xw",
+  "url": "https://youtu.be/FGndxvma5xw",
+  "title": "라떼가 놀던 장난감, 사랑이가 가로챘다 #로또라떼사랑 #고양이",
+  "hook": "라떼가 놀던 장난감 / 사랑이가 가로챘다",
+  "clips": [
+   [
+    "sarang_S_KYKh2F",
+    0,
+    27.0,
+    0.5
+   ]
+  ],
+  "cats": [
+   "사랑",
+   "라떼",
+   "로또"
+  ],
+  "length": 27.2,
+  "music": "playful",
+  "thumb": "auto",
+  "publishAt": "2026-12-23T03:00:00Z",
+  "credits": 0,
+  "sandbox": "~/ep1223"
  }
 ]
