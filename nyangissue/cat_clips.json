@@ -416,6 +416,46 @@
    "ok": false,
    "what": "green-laser vacuum on the floor, no cat",
    "added": "2026-12-21"
+  },
+  {
+   "name": "sarang_QFarwARF",
+   "cat": "sarang",
+   "sec": 31.0,
+   "ok": true,
+   "what": "3 cats around a yellow treat puzzle toy: 사랑 (dark) waits behind, 로또 left, 라떼 right; 12-17 22:16, uploaded by 레오 ~12-21; 1 fps checked, no people",
+   "added": "2026-12-22"
+  },
+  {
+   "name": "sarang_S_KYKh2F",
+   "cat": "sarang",
+   "sec": 29.0,
+   "ok": true,
+   "what": "사랑 paws balls in a green track toy while 라떼 watches beside, 로또 on the sofa behind; 12-17 22:11; 1 fps checked, no people",
+   "added": "2026-12-22"
+  },
+  {
+   "name": "latte_YbpD4dy-",
+   "cat": "latte",
+   "sec": 45.3,
+   "ok": true,
+   "what": "라떼 and 사랑 take turns at the green track toy, 로또 watches from the cushion then walks in at the end; 12-17 22:06; 1 fps checked, no people",
+   "added": "2026-12-22"
+  },
+  {
+   "name": "pending_RGlTlMfN",
+   "cat": "?",
+   "sec": null,
+   "ok": false,
+   "what": "12-17 22:16 video; =m22 download fails (Failed to fetch), retry later",
+   "added": "2026-12-22"
+  },
+  {
+   "name": "pending_vyOqp1XY",
+   "cat": "?",
+   "sec": null,
+   "ok": false,
+   "what": "12-17 22:07 video; =m22 download fails (Failed to fetch), retry later",
+   "added": "2026-12-22"
   }
  ]
 }
