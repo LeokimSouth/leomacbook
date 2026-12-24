@@ -3527,10 +3527,13 @@ const ABUF={};let VB=null,VNOW=null,VLAST={},VLOAD=0;
 if(!Number.isFinite(SND.v))SND.v=.9;
 function vbus(){if(!VB&&AC){VB=AC.createGain();VB.connect(AC.destination)}if(VB)VB.gain.value=SND.mute?0:SND.v*1.15;return VB}
 {const _v=sndVol;sndVol=function(){_v();vbus()}}
-function abuf(k,u){if(!ABUF[k])ABUF[k]=fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((y,n)=>AC.decodeAudioData(b,y,n))).catch(()=>null);return ABUF[k]}
-function vload(){if(VLOAD||!AC)return;VLOAD=1;SFXN.forEach(n=>abuf('s_'+n,'sfx/'+n+'.mp3'));let i=0;const L=VOXN.filter(n=>!/^(map|duel|end|intro)/.test(n)),go=()=>{if(i<L.length)abuf('v_'+L[i]+LANG,`voice/${L[i++]}_${LANG}.mp3`).then(go)};go();go();go()}
+const APACK={"ko":{"big1":[0,15221],"big2":[15221,16501],"bite1":[31722,12844],"bite2":[44566,9735],"boon":[54301,6627],"buy1":[60928,9918],"buy2":[70846,11929],"buy3":[82775,6992],"bye":[89767,10832],"cast1":[100599,7907],"cast2":[108506,11015],"cast3":[119521,10832],"chest":[130353,7358],"duel":[137711,20707],"end":[158418,27289],"extra":[185707,7541],"fail":[193248,14672],"fin1":[207920,6078],"good1":[213998,6627],"good2":[220625,13027],"good3":[233652,13392],"intro":[247044,29849],"last":[276893,17049],"lord":[293942,13758],"lost1":[307700,14307],"lost2":[322007,11747],"map0":[333754,25827],"map1":[359581,32592],"map2":[392173,30947],"map3":[423120,33324],"map4":[456444,34055],"map5":[490499,31861],"perf":[522360,8089],"poor":[530449,11747],"sell1":[542196,13027],"sell2":[555223,11564],"sellbig":[566787,15404],"shop1":[582191,10284],"shop2":[592475,6809],"shop3":[599284,11747],"shop4":[611031,15769],"start":[626800,18147],"title":[644947,11564],"win":[656511,13575]},"en":{"big1":[0,15587],"big2":[15587,21804],"bite1":[37391,8455],"bite2":[45846,11015],"boon":[56861,6809],"buy1":[63670,9552],"buy2":[73222,14672],"buy3":[87894,7175],"bye":[95069,10101],"cast1":[105170,8821],"cast2":[113991,10101],"cast3":[124092,9004],"chest":[133096,7541],"duel":[140637,25644],"end":[166281,30581],"extra":[196862,9735],"fail":[206597,12661],"fin1":[219258,5529],"good1":[224787,6627],"good2":[231414,13575],"good3":[244989,14489],"intro":[259478,29118],"last":[288596,16684],"lord":[305280,12295],"lost1":[317575,15952],"lost2":[333527,15587],"map0":[349114,30581],"map1":[379695,35335],"map2":[415030,34421],"map3":[449451,25644],"map4":[475095,42649],"map5":[517744,30398],"perf":[548142,7541],"poor":[555683,10832],"sell1":[566515,10649],"sell2":[577164,8455],"sellbig":[585619,13758],"shop1":[599377,9187],"shop2":[608564,8272],"shop3":[616836,15221],"shop4":[632057,15587],"start":[647644,18147],"title":[665791,12478],"win":[678269,13392]},"sfx":{"boss":[0,23867],"cast":[23867,8194],"cheer":[32061,20524],"chest":[52585,11746],"coins":[64331,10075],"door":[74406,12582],"flop":[86988,9657],"splash":[96645,11746],"stamp":[108391,4641]}};
+const AFILE={};function afile(n){return AFILE[n]=AFILE[n]||fetch('audio/'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{AFILE[n]=null;return null})}
+/* one clip cut out of a pack; decoded once */
+function abuf(pk,k){const id=pk+k;if(!ABUF[id])ABUF[id]=afile(pk).then(b=>{const o=APACK[pk][k];if(!b||!o)return null;return new Promise((y,n)=>AC.decodeAudioData(b.slice(o[0],o[0]+o[1]),y,n))}).catch(()=>null).then(b=>{if(!b)delete ABUF[id];return b});return ABUF[id]}
+function vload(){if(VLOAD||!AC)return;VLOAD=1;afile('sfx');afile(LANG).then(()=>['cast1','cast2','cast3','bite1','bite2'].forEach(n=>abuf(LANG,n)));SFXN.forEach(n=>abuf('sfx',n))}
 /* recorded effect */
-function rec(n,v=.6,rate=1){if(!ac()||SND.mute)return;vload();abuf('s_'+n,'sfx/'+n+'.mp3').then(b=>{if(!b)return;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.value=v;s.connect(g).connect(SB);s.start()})}
+function rec(n,v=.6,rate=1){if(!ac()||SND.mute)return;vload();abuf('sfx',n).then(b=>{if(!b)return;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.value=v;s.connect(g).connect(SB);s.start()})}
 /* one voice at a time; pr = priority, ch = chance */
 function vox(n,pr=1,ch=1){
   if(!AC||AC.state!=='running'||SND.mute||SND.v<=0||Math.random()>ch)return;vload();const t=performance.now();
@@ -3539,7 +3542,7 @@ function vox(n,pr=1,ch=1){
   else if(pr<2&&VNOW&&t-VNOW.end<900)return;
   let k=L[Math.random()*L.length|0];if(L.length>1&&k===VLAST[n])k=L[(L.indexOf(k)+1)%L.length];VLAST[n]=k;
   const me=VNOW={pr,end:t+1500,s:null};
-  abuf('v_'+k+LANG,`voice/${k}_${LANG}.mp3`).then(b=>{if(!b||VNOW!==me)return;const s=AC.createBufferSource();s.buffer=b;s.connect(vbus());s.start();me.s=s;me.end=performance.now()+b.duration*1000;
+  abuf(LANG,k).then(b=>{if(!b||VNOW!==me)return;const s=AC.createBufferSource();s.buffer=b;s.connect(vbus());s.start();me.s=s;me.end=performance.now()+b.duration*1000;
     if(MB&&!SND.mute){const g=MB.gain,c=AC.currentTime,m=SND.m*.5;g.cancelScheduledValues(c);g.setTargetAtTime(m*.45,c,.05);g.setTargetAtTime(m,c+b.duration,.3)}})}
 function voxOff(){if(VNOW&&VNOW.s)try{VNOW.s.stop()}catch(e){}VNOW=null}
 /* where they speak */
