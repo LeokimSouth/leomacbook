@@ -1,6 +1,6 @@
 {
   "name": "nyang-fishing",
-  "productName": "냥이 운빨 낚시",
+  "productName": "아빠는 낚시 중",
   "version": "0.22.1",
   "description": "Cat luck-fishing roguelike",
   "main": "main.js",

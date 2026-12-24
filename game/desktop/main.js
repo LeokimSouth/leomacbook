@@ -1,10 +1,10 @@
-// 냥이 운빨 낚시 - 데스크톱(Electron) 실행 파일
+// 아빠는 낚시 중 - 데스크톱(Electron) 실행 파일
 const {app,BrowserWindow,protocol,net,Menu}=require('electron');
 const path=require('path');const {pathToFileURL}=require('url');
 // app:// 프로토콜: localStorage(저장)와 이미지 로딩이 웹과 똑같이 동작하게
 protocol.registerSchemesAsPrivileged([{scheme:'app',privileges:{standard:true,secure:true,supportFetchAPI:true}}]);
 function createWindow(){
-  const win=new BrowserWindow({width:1280,height:720,minWidth:640,minHeight:360,backgroundColor:'#06121c',title:'냥이 운빨 낚시',autoHideMenuBar:true,
+  const win=new BrowserWindow({width:1280,height:720,minWidth:640,minHeight:360,backgroundColor:'#06121c',title:'아빠는 낚시 중',autoHideMenuBar:true,
     webPreferences:{contextIsolation:true,sandbox:true,backgroundThrottling:false}});
   win.loadURL('app://game/index.html');
   win.webContents.on('before-input-event',(e,i)=>{
