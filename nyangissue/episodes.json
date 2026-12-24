@@ -729,6 +729,10 @@
    "2026-12-24": {
     "views": 1151,
     "likes": 9
+   },
+   "2026-12-25": {
+    "views": 1386,
+    "likes": 10
    }
   }
  },
@@ -760,6 +764,41 @@
   "publishAt": "2026-12-24T03:00:00Z",
   "credits": 0,
   "sandbox": "~/ep1224",
-  "first_comment": "Ugx1YarUwSD1ezlYs3V4AaABAg"
+  "first_comment": "Ugx1YarUwSD1ezlYs3V4AaABAg",
+  "stats": {
+   "2026-12-25": {
+    "views": 961,
+    "likes": 14
+   }
+  }
+ },
+ {
+  "date": "2026-12-25",
+  "format": "cat daily",
+  "layout": "band",
+  "situation": "장난감 쟁탈전, 로또 승",
+  "video": "-TVmcNcSg1M",
+  "url": "https://youtu.be/-TVmcNcSg1M",
+  "title": "라떼·사랑 장난감 쟁탈전, 결국 로또가 가져감 #로또라떼사랑 #고양이",
+  "hook": "라떼·사랑 장난감 쟁탈전 / 결국 로또가 가져감",
+  "clips": [
+   [
+    "latte_YbpD4dy-",
+    18.0,
+    44.0,
+    0.5
+   ]
+  ],
+  "cats": [
+   "라떼",
+   "사랑",
+   "로또"
+  ],
+  "length": 26.2,
+  "music": "funnycats",
+  "thumb": "t=16",
+  "publishAt": "2026-12-25T03:00:00Z",
+  "credits": 0,
+  "sandbox": "~/ep1225"
  }
 ]
