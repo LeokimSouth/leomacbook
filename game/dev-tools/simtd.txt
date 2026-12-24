@@ -2,9 +2,9 @@
  const pileCards=()=>(G.pile||[]).map(dget).filter(Boolean).map(d=>C52I[d.n]).filter(Boolean);
  while(G.casts>0&&G.net.length<8){fillW();const sh=G.shc;if(!sh.length)break;const pc=pileCards().concat(sh.filter(c=>!c.wild).map(c=>({suit:c.suit,r:c.r})));const cnt={};G.net.forEach(x=>{if(!x.wild)cnt[x.r]=(cnt[x.r]||0)+1});
   let bi=0,bv=-1;sh.forEach((c,i)=>{let v;if(c.wild)v=40;else{const b=BAND(c.r),pool=pc.filter(x=>x.suit===c.suit&&BAND(x.r)===b);let ev=0,er=0;pool.forEach(x=>{ev+=((cnt[x.r]||0)+.5*((cnt[x.r-1]||0)+(cnt[x.r+1]||0)))*10;er+=x.r});ev/=Math.max(1,pool.length);er/=Math.max(1,pool.length);const ss=G.net.filter(x=>x.suit===c.suit).length;v=ev+ss*3+er/3+Math.random()*2}if(v>bv){bv=v;bi=i}});
-  const c=sh[bi];sh.splice(bi,1);G.casts--;if(!c.wild){c.pf=PF[Math.random()*PF.length|0]+(TD==='star'?1:0);c.pf=Math.min(3,c.pf);if(G.tdn>0&&!c.m){G.tdn--;c.m=rt79()};c.fat=(c.fat||0)+4*c.pf+(PF.length>5?8:4)}G.net.push(c);
+  const c=sh[bi];sh.splice(bi,1);G.casts--;if(c.wp&&!c.m)c.m=c.wp;if(A===2){if(bi)G.flow=1;else c.fl=15}if(A===5)G.wv=(G.wv||0)+1;if(!c.wild){c.pf=PF[Math.random()*PF.length|0]+(TD==='star'?1:0);c.pf=Math.min(3,c.pf);if(G.tdn>0&&!c.m){G.tdn--;c.m=rt79()};c.fat=(c.fat||0)+4*c.pf+(PF.length>5?8:4)}if(c.fl)c.fat+=15;G.net.push(c);
   const g=Math.random()<SK?1:0;G.tas=Math.min(tasMax(),G.tas+g);
   if(!c.wild&&G.tas>0){const cn={};G.net.slice(0,-1).forEach(x=>{if(!x.wild)cn[x.r]=(cn[x.r]||0)+1});if(!cn[c.r]){for(const d of [1,-1]){const r=c.r+d;if(r>=1&&r<=13&&cn[r]){c.r=r;c.n=C52[c.suit][r-1];c.t=rkT(r);G.tas-=Math.abs(d);break}}}}}
  while(G.sells>0&&G.net.length){const n=G.net.length;let best=null,bt=-1,bk;for(let m=1;m<(1<<n);m++){const idx=[];for(let i=0;i<n;i++)if(m>>i&1)idx.push(i);if(idx.length>5)continue;const R=score40(idx.map(i=>G.net[i]),true);if(R.total>bt){bt=R.total;best=idx;bk=R.k}}
   hs[bk]=(hs[bk]||0)+1;sz[best.length]=(sz[best.length]||0)+1;G.net=G.net.filter((_,i)=>!best.includes(i));G.sells--;G.soldDay++;tot+=bt}
- res.push(tot)}res.sort((a,b)=>a-b);return [TD||'-',RD||0,D,J.length,target(),Math.round(100*res.filter(x=>x>=target()).length/N)+'%',res[0],res[N>>2],res[N>>1],res[3*N>>2],res[N-1]]})
+ res.push(tot)}res.sort((a,b)=>a-b);return [A,TD||'-',RD||0,D,J.length,target(),Math.round(100*res.filter(x=>x>=target()).length/N)+'%',res[0],res[N>>2],res[N>>1],res[3*N>>2],res[N-1]]})
