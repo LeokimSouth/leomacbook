@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:960,height:540}});const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.addInitScript(`localStorage.setItem('nyangLang','ko')`);await p.goto('http://localhost:8765/tt.html');await p.waitForTimeout(2500);
+const X=c=>p.evaluate(c=>__T.x(c),c);const st=async()=>{for(let i=0;i<14;i++){const e=await p.$('#stOk');if(!e||!(await e.isVisible()))break;await e.click({force:true}).catch(()=>{});await p.waitForTimeout(250)}await p.waitForTimeout(600)};p.setDefaultTimeout(6000);
+await X("$('title').classList.remove('on');META.runs=3;META.spots={1:1,2:1,3:1,4:1,5:1};META.spotWin={0:1,1:1,2:1,3:1,4:1};META.spot=5;saveMeta();closeModal&&closeModal();1");await X("newRun40(true);1");await p.waitForTimeout(2500);
+console.log(await X("closeModal();G.day=2;G.round=2;G.score=99999;phase='idle';dayWin40();G.area"));await p.waitForTimeout(2000);await p.click('#dwOk');await p.waitForTimeout(1500);
+await p.screenshot({path:'/tmp/v40/dad1.png'});await st();await p.screenshot({path:'/tmp/v40/dad2.png'});await st();
+console.log(await X("'dadNext '+G.dadNext+' shop '+!!G.shop"));await p.screenshot({path:'/tmp/v40/dad3.png'});
+await p.click('#nxt2',{force:true});await p.waitForTimeout(1500);await p.screenshot({path:'/tmp/v40/dad4.png'});await st();await p.waitForTimeout(1500);
+console.log(await X("'final '+G.final+' tgt '+target()+' water '+G.shc.length+' casts '+G.casts+' lr '+lordRule()+' lb '+JSON.stringify(G.lb)"));await p.screenshot({path:'/tmp/v40/dad5.png'});
+console.log(await X("G.score=99999;phase='idle';dayWin40();'w'"));await p.waitForTimeout(2000);await p.click('#dwOk');await p.waitForTimeout(1500);await p.screenshot({path:'/tmp/v40/dad6.png'});
+console.log(await X("'dadWin '+META.dadWin"));await st();await p.waitForTimeout(1500);await p.screenshot({path:'/tmp/v40/dad7.png'});
+console.log('errs',errs.join('\n'));await b.close()})();
