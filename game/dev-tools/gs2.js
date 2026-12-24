@@ -1,0 +1,7 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:960,height:540}});const er=[];p.on('pageerror',e=>er.push(e.stack.slice(0,300)));await p.addInitScript(`localStorage.setItem('nyangLang','ko');localStorage.setItem('nyangMeta1',JSON.stringify({tut:9,runs:3}))`);await p.goto('http://localhost:8765/tt.html');const X=c=>p.evaluate(c=>__T.x(c),c),W=t=>p.waitForTimeout(t);await W(2300);
+await X("$('title').classList.remove('on');newRun40(true);closeModal();dayCard40();G.tdO=null;G.coins=30;G.net=[dcard({id:G.deck[0].id,n:G.deck[0].n,fat:0})];render();1");await W(4000);
+const st=()=>X("JSON.stringify([phase,(G.shc||[]).length,$('shl40').children.length,getComputedStyle($('shl40')).visibility,G.casts])");
+console.log(await st());await p.screenshot({path:'/tmp/v40/g0.png'});await X("roll76=()=>Object.assign({k:'dig'},DL76.dig.roll());G.vq=[G.casts];checkDay40();1");await W(900);await X("document.querySelector('[data-o76]').click();1");await W(300);await p.screenshot({path:'/tmp/v40/g1.png'});await X("[...document.querySelectorAll('[data-o76]')].pop().click();1");await W(2600);console.log(await st());await p.screenshot({path:'/tmp/v40/g2.png'});
+await X("roll76=()=>Object.assign({k:'hunt'},DL76.hunt.roll());G.vq=[G.casts];checkDay40();1");await W(700);await X("$('ok76').click();1");await W(2300);
+await X("castLine40(0);1");await W(6000);console.log(await st(),await X("JSON.stringify(G.mp)"));await p.screenshot({path:'/tmp/v40/g3.png'});
+console.log('ERR',er.join('\n'));await b.close()})()

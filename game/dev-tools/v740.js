@@ -4,14 +4,14 @@ const TD80={
  flood:{i:1,n:T('풍어'),g:T('캐스팅 +3'),b:T('목표 점수 +20%'),t:1.2,w:3,f:()=>{G.casts+=3}},
  fog:{i:2,n:T('짙은 안개'),g:T('바로 코인 +6'),b:T('물속 카드의 크기가 안 보여요'),w:3,f:()=>{G.coins+=6;rec('coins',.7)}},
  gold:{i:3,n:T('황금 물때'),g:T('황금 물고기가 4배로 자주 와요'),b:T('캐스팅 -2'),w:2,f:()=>{G.casts=Math.max(4,G.casts-2)}},
- small:{i:4,n:T('잔챙이 떼'),g:T('숫자 1~5가 몰려오고 값 +12'),b:T('J·Q·K는 값이 0'),w:3},
- big:{i:5,n:T('대물의 날'),g:T('J·Q·K가 몰려오고 값 +12'),b:T('캐스팅 -2'),w:3,f:()=>{G.casts=Math.max(4,G.casts-2)}},
- star:{i:6,n:T('별이 비친 물'),g:T('낚는 물고기마다 ★ +1'),b:T('목표 점수 +30%'),t:1.3,w:3},
+ small:{i:4,n:T('잔챙이 떼'),g:T('숫자 1~5가 몰려오고 값 +6'),b:T('J·Q·K는 값이 0'),w:3},
+ big:{i:5,n:T('대물의 날'),g:T('J·Q·K가 몰려오고 값 +6'),b:T('캐스팅 -2'),w:3,f:()=>{G.casts=Math.max(4,G.casts-2)}},
+ star:{i:6,n:T('별이 비친 물'),g:T('낚는 물고기마다 ★ +1'),b:T('목표 점수 +45%'),t:1.45,w:3},
  trade:{i:7,n:T('큰손이 온 날'),g:T('장날 보상 코인 3배'),b:T('목표 점수 +40%'),t:1.4,w:3},
  magic:{i:8,n:T('신비한 물빛'),g:T('처음 낚는 3마리에 특성이 영영 붙어요'),b:T('캐스팅 -3'),w:2,f:()=>{G.casts=Math.max(4,G.casts-3);G.tdn=3}},
  bait:{i:9,n:T('미끼 장수의 날'),g:T('미끼를 가방 가득 받아요'),b:T('놓아주기를 못 해요'),w:3,ok:()=>G.cons.length<=1&&relsMax()>0,f:()=>{while(G.cons.length<CMAX)G.cons.push(rollBait79(G.cons));G.rels=0}},
  free:{i:10,n:T('방생의 날'),g:T('놓아주기 +4'),b:T('목표 점수 +15%'),t:1.15,w:2,ok:()=>relsMax()>0,f:()=>{G.rels+=4}},
- storm:{i:11,n:T('폭풍'),g:T('첫 판매 배율 x2'),b:T('그다음 판매부터 배율 x0.7'),w:3}};
+ storm:{i:11,n:T('폭풍'),g:T('첫 판매 배율 x1.7'),b:T('그다음 판매부터 배율 x0.6'),w:3}};
 const tdT80=()=>G&&G.td&&TD80[G.td]&&TD80[G.td].t||1;
 function roll80(){const ks=Object.keys(TD80).filter(k=>k!==G.tdL&&(!TD80[k].ok||TD80[k].ok())&&!(k==='fog'&&lordRule()===0)),o=[];while(o.length<3&&ks.length){let r=Math.random()*ks.reduce((a,k)=>a+TD80[k].w,0),i=0;for(;i<ks.length-1&&(r-=TD80[ks[i]].w)>0;i++);o.push(ks.splice(i,1)[0])}return o}
 {const _s=startDay40;startDay40=function(){if(G){G.tdL=G.td;G.td=null;G.tdn=0}const r=_s.apply(this,arguments);if(G&&G.v71){G.tdO=(META.runs||0)>0||G.day>0||G.round>0?roll80():null;G.dl={n:0,s:0,b:0,h:''}}return r}}
@@ -19,19 +19,19 @@ const tdImg80=(k,w)=>{const i=TD80[k].i,q=w/280;return `<i class="ti80" style="w
 function tide80(){const L=G.tdO;if(!L)return;phase='chest';sfx.page();const T0=target();
   modal(`<div class="bn74h"><b>${T('오늘의 물때')}</b><span>${T('오늘 하루를 어떻게 보낼지 골라요')}</span></div><div class="td80">${L.map((k,i)=>{const D=TD80[k];return `<button class="tc80" data-td="${i}" style="animation-delay:${i*80}ms">${tdImg80(k,170)}<b>${D.n}</b><span class="g">${D.g}</span>${D.b?`<span class="b">${D.b}</span>`:`<span class="z">${T('나쁜 점이 없어요')}</span>`}<em>${T('목표')} ${n78(Math.round(T0*(D.t||1)))}</em></button>`}).join('')}</div>`);$('panel').classList.add('p80t');
   let ok=0;document.querySelectorAll('[data-td]').forEach(b=>b.onclick=()=>{if(ok)return;ok=1;const k=L[+b.dataset.td];b.classList.add('pick');sfx.star(2);G.td=k;G.tdO=null;setTimeout(()=>{closeModal();phase='idle';if(TD80[k].f)TD80[k].f();
-    if(k==='small'||k==='big'){retShc();frontF80(k,6);if(ST)ST.shOk=false}render();banner(TD80[k].n,1);saveRun()},260)})}
+    if(k==='small'||k==='big'){retShc();frontF80(k,4);if(ST)ST.shOk=false}render();banner(TD80[k].n,1);saveRun()},260)})}
 setInterval(()=>{if(G&&G.tdO&&G.v71&&!G.ended&&phase==='idle'&&!modalOn()&&!$('cine71')&&!$('bcut').classList.contains('on')&&!$('game').classList.contains('ttl')&&!G.net.length&&!(G.t80&&Date.now()<G.t80))tide80()},300);
 {const _c=castLine40;castLine40=function(){if(G&&G.tdO&&G.v71&&phase==='idle'&&!modalOn()){if(!$('bcut').classList.contains('on')&&!$('cine71'))tide80();return}return _c.apply(this,arguments)}}
 {const _d=dayCard40;dayCard40=function(){if(G){const l=lordRule();G.t80=Date.now()+(l!==-1&&l!=='dad'?5500:1900)}return _d.apply(this,arguments)}}
 function frontF80(k,n){if(!G.pile)G.pile=shufD(G.deck.map(d=>d.id));const f=k==='small'?r=>r<=5:r=>r>=11,a=[];for(let i=0;i<G.pile.length&&a.length<n;i++){const d=dget(G.pile[i]),q=d&&C52I[d.n];if(q&&f(q.r)){a.push(G.pile[i]);G.pile.splice(i--,1)}}G.pile.unshift(...a)}
-{const _g=genShadows40;genShadows40=function(){if(G&&(G.td==='small'||G.td==='big')&&G.pile&&G.shc&&G.shc.length)frontF80(G.td,1);return _g.apply(this,arguments)}}
+{const _g=genShadows40;genShadows40=function(){if(G&&(G.td==='small'||G.td==='big')&&G.pile&&G.shc&&G.shc.length)Math.random()<.5&&frontF80(G.td,1);return _g.apply(this,arguments)}}
 {const _l=land40;land40=function(){const c=F.next;if(c&&G&&G.v71){if(G.td==='star'&&!c.wild)F.perf=Math.min(3,(F.perf||0)+1);
     if(G.tdn>0&&!c.wild&&!c.m){G.tdn--;c.m=rt79();const d=c.did&&G.deck.find(x=>x.id===c.did);if(d)d.m=c.m;setTimeout(()=>popText(F.bx||200,(F.by||150)-34,TR79[c.m].n+'!','#d8b4ff'),900)}
     if(G.dl){G.dl.n++;if((F.hookG===2?1:0)+(F.perf||0)>=3)G.dl.s++}}return _l.apply(this,arguments)};land=land40}
 /* score side, called from trait79 */
 function tideScore80(sel,C,M,S){const k=G&&G.td;if(!k)return [C,M];
-  if(k==='small'||k==='big'){let c=0;sel.forEach(x=>{if(x.wild)return;const n=1+rep72(x,sel);if(k==='small'){if(x.r<=5)c+=12*n;else if(x.r>=11)c-=fchips(x)*n}else if(x.r>=11)c+=12*n});if(c){C=Math.max(1,C+c);S.push({k:'r',n:TD80[k].n+' '+T('값')+' '+(c>0?'+':'')+c,C,M})}}
-  if(k==='storm'){const v=G.soldDay?.7:2;M=+(M*v).toFixed(2);S.push({k:'r',n:TD80.storm.n+' x'+v,C,M})}return [C,M]}
+  if(k==='small'||k==='big'){let c=0;sel.forEach(x=>{if(x.wild)return;const n=1+rep72(x,sel);if(k==='small'){if(x.r<=5)c+=6*n;else if(x.r>=11)c-=fchips(x)*n}else if(x.r>=11)c+=6*n});if(c){C=Math.max(1,C+c);S.push({k:'r',n:TD80[k].n+' '+T('값')+' '+(c>0?'+':'')+c,C,M})}}
+  if(k==='storm'){const v=G.soldDay?.6:1.7;M=+(M*v).toFixed(2);S.push({k:'r',n:TD80.storm.n+' x'+v,C,M})}return [C,M]}
 {const _l=labels40;labels40=function(){_l.apply(this,arguments);const L=$('shl40');if(!L||!G||G.td!=='fog'||!G.shc||lordRule()===0)return;L.querySelectorAll('[data-s]').forEach(b=>{const i=+b.dataset.s,c=G.shc[i];if(!c||c.wild||LENS(i))return;const e=b.querySelector('.bn');if(e)e.textContent='?';const s=b.querySelector('.sil');if(s)s.remove();b.style.setProperty('--tc','#8a94a0');b.classList.add('fg80');b.dataset.tip=qa(SUITS[c.suit].n)+'|'+qa(T('안개 때문에 크기가 안 보여요'))+'||'})}}
 const tdChip80=()=>{const k=G&&G.td;return k&&TD80[k]?`<i class="set7 on td" style="--sc7:#4a90a8" data-tip="${qa(TD80[k].n)}|${qa(TD80[k].g)}${TD80[k].b?'<br>'+qa(TD80[k].b):''}||">${TD80[k].n}</i>`:''};
 /* ---- pond on one screen ---- */
