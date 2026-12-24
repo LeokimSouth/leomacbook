@@ -20,7 +20,7 @@ function trait79(sel,C,M,S){const lr=lordRule();sel.forEach((x,i)=>{if(!x.m)retu
    else if(x.m==='hot'){M+=5*n;S.push({k:'f',i,t:TR79.hot.n+' '+T('배율')+' +'+5*n,m:1,C,M})}
    else if(x.m==='glass'){M=+(M*1.6).toFixed(2);S.push({k:'f',i,t:TR79.glass.n+' x1.6',m:1,C,M})}});
   const H=(sel.net||(G&&G.net)||[]).filter(x=>x.m==='drum'&&!sel.includes(x)).length;if(H){const v=+(1.3**H).toFixed(2);M=+(M*v).toFixed(2);S.push({k:'r',n:TR79.drum.n+' x'+v,C,M})}
-  return [C,M]}
+  return tideScore80(sel,C,M,S)}
 {const _s=sell40;sell40=function(){const a=G&&G.score,L=G?G.sel.map(i=>G.net[i]).filter(Boolean):[],had=G&&G.sells,r=_s.apply(this,arguments);if(!G||G.sells===had)return r;
   let co=0;const br=[];L.forEach(x=>{if(x.m==='roe')co+=2;if(x.m==='glass'&&Math.random()<.2&&x.did&&G.deck.length>12){const i=G.deck.findIndex(d=>d.id===x.did);if(i>=0){G.deck.splice(i,1);br.push(TR(x.n))}}});
   if(co){G.coins+=co;setTimeout(()=>rec('coins',.5),900)}

@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:960,height:540}});const er=[];p.on('pageerror',e=>er.push(e.stack.slice(0,300)));await p.goto('http://localhost:8765/tt.html');const X=c=>p.evaluate(c=>__T.x(c),c),W=t=>p.waitForTimeout(t);await W(2300);
+await X("$('title').classList.remove('on');newRun40(true);closeModal();G.day=1;nextDay40();1");const t=Date.now();let l='';while(Date.now()-t<16000){const s=await X("JSON.stringify([!!$('cine71'),$('bcut').classList.contains('on'),modalOn()&&$('panel').className])");if(s!==l)console.log(((Date.now()-t)/1000).toFixed(1),l=s);await W(100)}
+await p.screenshot({path:'/tmp/v40/lord.png'});console.log('ERR',er.join('\n'));await b.close()})()

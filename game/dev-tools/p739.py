@@ -2,6 +2,7 @@ import json,subprocess
 F='/home/user/leomacbook/game/nyang-fishing/index.html'
 s=open(F,encoding='utf-8').read()
 A="{const _r=render40;render=render40=function(){_r();const b=$('dkBtn')"
+if '/* V740' in s:A='/* V740'
 j=s.index(A);i=s.find('/* V739');first=i<0
 s=s[:j if first else i]+open('/tmp/v739.js',encoding='utf-8').read()+s[j:]
 en=json.load(open('/tmp/en739.json'))
