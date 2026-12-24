@@ -1212,7 +1212,7 @@ function catCast(){if(!ST||!ST.cat)return;const c=ST.cat;clearTimeout(faceT);ST.
   faceT=setTimeout(()=>face(phase==='wait'?'focus':'idle'),750)}
 function bubble(t,ms=1500){if(!ST)return;const b=ST.bub;b.setText(t).setPosition(ST.cat.x+24,ST.cat.y-70*ST.cat.scaleY).setVisible(true);clearTimeout(bubT);bubT=setTimeout(()=>b.setVisible(false),ms)}
 function jump(n=1,h=14){if(!ST)return;const c=ST.cat;ST.tweens.killTweensOf(c);c.y=c.y0;ST.tweens.add({targets:c,y:c.y0-h,duration:170,yoyo:true,repeat:n-1,ease:'Quad.out',onComplete:()=>c.y=c.y0})}
-function popText(x,y,t,c='#ffffff'){if(!ST)return;const tx=ST.add.text(x,y,t,{fontFamily:'Galmuri14, Jua, sans-serif',fontSize:'18px',color:c,stroke:'#3b1f2b',strokeThickness:5}).setOrigin(.5).setDepth(11).setResolution(2);ST.tweens.add({targets:tx,y:y-28,alpha:{from:1,to:0},duration:900,ease:'Quad.out',onComplete:()=>tx.destroy()})}
+function popText(x,y,t,c='#ffffff'){if(!ST)return;const tx=ST.add.text(x,y,t,{fontFamily:'Galmuri14, Jua, sans-serif',fontSize:'18px',color:c,stroke:'#3b1f2b',strokeThickness:5}).setOrigin(.5).setDepth(11).setResolution(2);{const hw=tx.width/2+3,L=VX+hw,R=VX+640/ZM-hw;if(R>L)tx.x=Math.max(L,Math.min(R,tx.x))}ST.tweens.add({targets:tx,y:y-28,alpha:{from:1,to:0},duration:900,ease:'Quad.out',onComplete:()=>tx.destroy()})}
 function fishJump(x,y,name,ms){if(!ST)return;const bs=F&&F.boss&&ST.textures.exists(BFR()[0]);const i=sprIdx(name);if(i==null&&!bs)return;const im=bs?ST.add.image(x,y,...BFR()).setScale(.55).setDepth(8):ST.add.image(x,y,SHT(i).k,SHT(i).i).setScale(.6).setDepth(8);splash(x,y,null);ST.tweens.add({targets:im,y:y-70,angle:{from:-25,to:25},duration:ms/2,yoyo:true,ease:'Quad.out',onComplete:()=>{splash(x,y,null);im.destroy()}})}
 function dadSay(t,ms=1800){if(!ST)return;if(ST.dad&&ST.dad.active){ST.dad.setTexture('dad_cast');clearTimeout(ST.dad._t);ST.dad._t=setTimeout(()=>ST.dad.active&&ST.dad.setTexture('dad_idle'),ms)}const b=ST.dadB;b.setText(t).setPosition(250,150).setVisible(true);clearTimeout(b._t);b._t=setTimeout(()=>b.setVisible(false),ms)}
 function boot(){$('game').classList.add('ready');i18nStatic();$('title').classList.add('on');newRun(true);title();requestAnimationFrame(loop)}
@@ -1244,7 +1244,7 @@ function endRun(win){clearRun();
 }
 function prep(){
   const ups=Object.keys(UPG).map(k=>{const u=UPG[k],l=UL(k),max=u.cost.length,c=u.cost[l];
-    return `<div class="item up">${micon(UPI[k],28)}<div><span class="kind">${'■'.repeat(l)}${'□'.repeat(max-l)}</span> <b>${u.n}</b><p>${l<max?`<em>${u.d(l+1)}</em>`:u.d(l)}</p></div><button data-u="${k}" ${l>=max||META.shells<c?'disabled':''}>${l>=max?T('최대'):c+T(' 조개')}</button></div>`}).join('');
+    return `<div class="item up">${micon(UPI[k],28)}<div><span class="kind">${'■'.repeat(Math.max(0,Math.min(l,max)))}${'□'.repeat(Math.max(0,max-l))}</span> <b>${u.n}</b><p>${l<max?`<em>${u.d(l+1)}</em>`:u.d(l)}</p></div><button data-u="${k}" ${l>=max||META.shells<c?'disabled':''}>${l>=max?T('최대'):c+T(' 조개')}</button></div>`}).join('');
   const sr=UL('bag')?T`<h3 class="dexh">들고 갈 장비</h3>${META.seenR.length?`<div class="srow">${META.seenR.map(k=>`<button class="sr${META.start===k?' on':''}" data-r="${k}" title="${RELICS[k].n}: ${RELICS[k].d}">${ricon(k,32)}</button>`).join('')}</div><p class="note">${META.start?`${RELICS[META.start].n}: ${RELICS[META.start].d}`:T('예전 판에서 얻은 장비 중 하나를 골라요.')}</p>`:T('<p class="note">장비를 얻고 판을 끝내면 여기에 생겨요.</p>')}`:'';
   const bags=T`<h3 class="dexh">시작 가방</h3><div class="bagg">${BAGS.map(b=>{const op=!b.need||(META.ach&&META.ach[b.need]);return `<button class="bg${(META.bag||'basic')===b.k?' on':''}" data-b="${b.k}" ${op?'':'disabled'}>${micon(b.ic,24)}<b>${op?b.n:T('잠김')}</b><span>${op?b.d:T('도전과제 「')+ACH.find(a=>a[0]===b.need)[1]+T('」 달성 시 열림')}</span></button>`}).join('')}</div>`;
   const RL=META.rods||['bamboo'];const rods=T`<h3 class="dexh">낚싯대 종류</h3><div class="bagg">${Object.keys(RODT).map(k=>{const R=RODT[k],op=RL.includes(k);return `<button class="bg rt${(META.rodT||'bamboo')===k&&op?' on':''}" data-rt="${k}" ${!op&&META.shells<R.cost?'disabled':''}>${micon(2,24)}<b>${R.n}</b><span>${R.d}${op?'':' · '+R.cost+T(' 조개로 열기')}</span></button>`}).join('')}</div>`;
@@ -2547,7 +2547,7 @@ const UP4={
 };
 const U4=k=>(META.up4&&META.up4[k])||0;
 function prep40(){if(!META.up4)META.up4={};
-  const ups=Object.keys(UP4).map(k=>{const u=UP4[k],l=U4(k),max=u.cost.length,c=u.cost[l];
+  const ups=Object.keys(UP4).map(k=>{const u=UP4[k],max=u.cost.length,l=Math.min(U4(k),max),c=u.cost[l];
     return `<div class="sh4">${micon(u.ic,32)}<div><b>${u.n} <small style="color:#c0561f">${'■'.repeat(l)}${'□'.repeat(max-l)}</small></b><p>${l<max?u.d(l+1):u.d(l)}</p></div><button data-u4="${k}" ${l>=max||META.shells<c?'disabled':''}>${l>=max?T('최대'):c+T(' 조개')}</button></div>`}).join('');
   const rk=`<div class="srow">${RANKN.map((n,i)=>`<button class="rk${META.rank===i?' on':''}" data-k="${i}" ${i>META.maxRank?'disabled':''}>${i>META.maxRank?T('잠김'):n}</button>`).join('')}</div><p class="note">${T`목표 점수 x${(1+.25*META.rank).toFixed(2)} · 아빠를 이기면 다음 난이도가 열려요`}</p>`;
   modal(`<div class="row" style="margin:0 0 4px"><h2 style="margin:0">${T('출발 준비')}</h2><span>${micon(0,22)} ${T('추억 조개')} <b style="color:#c0561f;font-weight:400;font-size:18px">${META.shells}</b></span><span class="note shm">${T`${META.runs}번째 도전`}</span><button class="go" id="goRun">${T('낚시하러 가기')}</button></div>
@@ -3044,7 +3044,7 @@ function slotXY(i,n){const w=38,gap=Math.max(4,Math.min(14,(SLOTR-SLOTL-n*w)/Mat
   if(!on){if(H&&H.style.display!=='none')H.style.display='none';return}
   if(!H){$('stage').insertAdjacentHTML('beforeend',`<div id="hk71"><em>${T('완벽')}</em><div class="hb"><i class="z2"></i><i class="z1"></i><b></b></div></div>`);H=$('hk71')}
   const pz=G.rodLv>=7?.42:.3,gz=G.rodLv>=7?.75:.6,fr=Math.min(1,(performance.now()-F.biteT0)/(F.winEnd-F.biteT0)),p=w2s(F.bx,F.by);
-  H.style.display='block';H.style.left=Math.round(p.x+16)+'px';H.style.top=Math.round(p.y-44)+'px';
+  H.style.display='block';H.style.left=Math.round(p.x+16+72>634?p.x-16-72:p.x+16)+'px';H.style.top=Math.round(p.y-44)+'px';
   H.querySelector('.z2').style.width=pz*100+'%';const z1=H.querySelector('.z1');z1.style.left=pz*100+'%';z1.style.width=(gz-pz)*100+'%';
   H.querySelector('b').style.left=(fr*100)+'%';H.classList.toggle('pf',fr<pz)})();
 {const st=document.createElement('style');st.textContent=`
