@@ -1,0 +1,91 @@
+head|jMoon|새벽 이슬 모자|Dawn Dew Cap|pale blue cap with glistening dew drops
+head|jCast|구름 모자|Cloud Hat|fluffy white cloud shaped hat
+head|jBook|낚시 일기 모자|Diary Cap|brown cap with a small open notebook tucked in the band
+head|jSchool|물고기 떼 모자|School Hat|blue bucket hat with a school of tiny fish swimming around it
+head|jMain|단골 모자|Regular's Hat|green fisherman hat with a big conch shell on the front
+head|jGuest|손님맞이 모자|Greeter's Hat|red bellhop hat with a golden fish badge
+head|gCompass|나침반 모자|Compass Hat|navy captain hat with a brass compass on the front
+head|gPlainH|밀짚모자|Straw Hat|plain straw hat with a red ribbon
+head|gLens|맑은 안경|Clear Goggles|round brass goggles with clear blue lenses
+head|gStackH|숫자 수집 모자|Collector's Cap|purple cap covered with small round pins
+head|gCrownH|임금님 모자|King's Hat|golden royal crown with red velvet and jewels
+chest|jRich|두툼한 지갑 조끼|Fat Wallet Vest|brown leather vest with an overstuffed wallet in the pocket
+chest|jPurse|코인 주머니 조끼|Coin Pouch Vest|green vest with a round coin pouch spilling gold coins
+chest|jTrade|흥정꾼 조끼|Haggler's Vest|red striped merchant vest with a price tag
+chest|jBank|복리 통장 조끼|Savings Vest|navy suit vest with a bank book in the pocket
+chest|jCoupon|손질 쿠폰 조끼|Coupon Vest|yellow apron with paper coupons pinned on it
+chest|jPig|돼지 저금통 조끼|Piggy Vest|pink vest with a cute piggy bank face
+chest|gMono|한 색 조끼|One-Color Vest|plain solid sky blue padded fishing vest
+chest|gSpare|손맛 저금통 조끼|Feel Saver Vest|teal vest with a glass jar full of glowing sparkles on the chest
+chest|gSchoolV|떼 지어 조끼|Shoal Vest|sea blue vest with a pattern of many small fish
+chest|gRelC|배웅 조끼|Send-off Vest|white and mint sailor vest with a little waving fish emblem
+hand|jOne|외톨이 장갑|Loner's Glove|one single grey fingerless glove with a lone fish patch
+hand|jCopy|거울 장갑|Mirror Glove|silver glove with a round mirror on the back of the hand
+hand|jHead|선두 장갑|Leader's Glove|red glove holding a small flag
+hand|jTail|꼬리 지느러미 장갑|Tailfin Glove|teal glove shaped like a fish tail fin
+hand|jThick|두꺼운 비늘 장갑|Thick Scale Glove|heavy armored gauntlet of green fish scales
+hand|gOdd|홀짝 장갑|Odd-Even Gloves|pair of gloves, one black and one white, with dice pips
+hand|gFull|만선 그물 장갑|Full Catch Glove|brown glove wrapped in fishing net with fish in it
+hand|gGlove|손맛 장갑|Feel Glove|orange cat paw glove with golden sparkles
+hand|gSmallN|피라미 그물 장갑|Minnow Glove|light green mesh glove with tiny minnows
+hand|gFaceA|임금님 장갑|King's Glove|white royal glove with gold trim and a ruby ring
+hand|gMix|모둠 장갑|Patchwork Glove|patchwork glove made of many colored cloth pieces
+pants|jRel|깃털 바지|Feather Pants|light white pants with feathers at the hem
+pants|jSlim|맑은 물 바지|Clear Water Pants|slim pale blue pants with clear water ripples pattern
+pants|jCut|방생 기념 바지|Release Pants|green pants with a gold medal hanging from the belt
+pants|jRelM|작별 편지 바지|Farewell Pants|beige pants with a sealed letter in the pocket
+pants|jNet|큰 어망 바지|Big Net Pants|brown waders with a big fishing net hanging at the side
+pants|gStair|계단 무늬 바지|Stair Pants|blue pants with zigzag stair step pattern
+pants|gGoldP|황금 비늘 바지|Gold Scale Pants|shiny pants made of golden fish scales
+pants|gPairP|짝짝이 바지|Mismatched Pants|pants with one red leg and one blue leg
+shoes|jFive|만선 장화|Full Boat Boots|red rubber boots with a small victory flag
+shoes|jLeft|여유 슬리퍼|Easy Slippers|relaxed cozy fluffy slippers
+shoes|jLast|노을 장화|Sunset Boots|boots with orange to purple sunset gradient and small bells
+shoes|jSeq|단골 장화|Regular's Boots|worn brown leather boots with stamp marks
+shoes|jFarm|양식장 장화|Fish Farm Boots|tall green waders boots with water and a tiny fish peeking out
+shoes|gLowB|조약돌 장화|Pebble Boots|grey boots studded with round pebbles
+shoes|gLight|가벼운 샌들|Light Sandals|simple light wooden sandals with straps
+shoes|gNewB|새 식구 장화|Newcomer Boots|shiny brand new yellow boots with a gift ribbon
+shoes|gStarS|별똥 장화|Comet Boots|dark blue boots with a shooting star trail
+shoes|gSmear|번진 장화|Smudged Boots|white boots smeared with red and green paint
+shoes|gSkip|징검 장화|Stepping Boots|boots with spring soles
+rod|jSmall|송사리 낚싯대|Minnow Rod|short slim green fishing rod with a tiny fish charm
+rod|jBig|거인의 낚싯대|Giant's Rod|huge thick wooden fishing rod with a giant iron hook
+rod|jLong|장어 낚싯대|Eel Rod|long wavy black eel shaped fishing rod
+rod|jHard|게 집게 낚싯대|Crab Claw Rod|red fishing rod with a crab claw at the tip
+rod|jOdd|홀수 낚싯대|Odd Rod|orange fishing rod with a dice charm on its handle
+rod|jLow|조약돌 낚싯대|Pebble Rod|grey fishing rod with pebbles tied on
+rod|jWhet|살찐 낚싯대|Plump Rod|chubby round bulging brown fishing rod with a bait bag
+rod|gAce|외톨이 바늘 낚싯대|Loner's Rod|plain thin bamboo rod with one single shiny needle hook
+rod|gTooth|황금 이빨 낚싯대|Gold Tooth Rod|golden fishing rod with sharp tooth on the handle
+rod|gStarR|별빛 낚싯대|Starlight Rod|midnight blue fishing rod glowing with stars
+rod|gStepR|물결 낚싯대|Wave Rod|sea blue fishing rod with a wave shaped curl
+rod|gCoinR|큰손 낚싯대|High Roller Rod|black and gold luxury fishing rod with a gold coin charm
+reel|jFlat|행운 발바닥 릴|Lucky Paw Reel|fishing reel with a pink cat paw pad on its side
+reel|jPair|쌍둥이 릴|Twin Reel|fishing reel with two identical twin spools
+reel|jEven|짝수 릴|Even Reel|white fishing reel with two dice dots
+reel|jHigh|황금 이빨 릴|Gold Tooth Reel|golden fishing reel with teeth like a gear
+reel|jShowc|귀한 손님 릴|Honored Guest Reel|elegant pearl and silver fishing reel
+reel|jPairG|짝꿍 리본 릴|Buddy Ribbon Reel|pink fishing reel tied with a ribbon bow
+reel|jFhG|거인의 저울 릴|Giant's Scale Reel|heavy iron fishing reel with a weighing scale dial
+reel|jStar|별 수집가 릴|Star Collector Reel|dark blue fishing reel with a gold star in the center
+reel|jEcho|메아리 릴|Echo Reel|fishing reel shaped like a spiral conch shell
+reel|jBaitB|미끼 상자 릴|Bait Box Reel|green fishing reel attached to a small bait box with worms
+reel|gTune|조율 릴|Tuning Reel|wooden fishing reel with tuning knobs like a violin
+reel|gSeven|행운의 7 릴|Lucky 7 Reel|green fishing reel with a four leaf clover in the center
+reel|gFace|화려한 릴|Fancy Reel|purple fishing reel covered with jewels
+reel|gMidR|딱 맞는 릴|Just Right Reel|simple neat blue fishing reel with a bullseye mark
+reel|gLowR|딸랑이 릴|Rattle Reel|yellow fishing reel with little jingle bells
+reel|gRelR|작별 릴|Farewell Reel|pale mint fishing reel with a little white bird wing
+line|jTrip|세 마리 낚싯줄|Triple Line|spool of green line with three fish hanging in a row
+line|jFlush|물감 낚싯줄|Paint Line|spool of line dripping with bright paint
+line|jStr|눈금 낚싯줄|Ruler Line|spool of yellow line marked like a measuring tape
+line|jRare|반짝 비늘 낚싯줄|Sparkle Line|spool of glittering silver blue scaly line
+line|jCrown|왕관 낚싯줄|Crown Line|spool of red line with a small golden crown on top
+line|jPaint|무지개 낚싯줄|Rainbow Line|spool of rainbow colored line
+line|jFlG|조개 낚싯줄|Seashell Line|spool of pink line with an open pearl clam
+line|gKing|왕의 낚싯줄|King's Line|spool of thick gold line with purple royal ends and a jewel
+line|gTwoP|쌍 갈고리 줄|Double Hook Line|spool of grey line ending in two steel hooks
+line|gPerf|명인의 낚싯줄|Master's Line|elegant black lacquered spool of white line with a gold seal
+line|gTiny|솜털 낚싯줄|Fluff Line|spool of soft white fluffy cotton line
+line|gCoinL|금실 낚싯줄|Gold Thread Line|spool of gold thread with a stack of coins

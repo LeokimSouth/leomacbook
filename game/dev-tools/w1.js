@@ -1,0 +1,6 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:960,height:540}});const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.addInitScript(`localStorage.setItem('nyangLang','${process.env.L||'ko'}');localStorage.setItem('nyangMeta1',JSON.stringify({tut:9,runs:3}))`);await p.goto('http://localhost:8765/tt.html');await p.waitForTimeout(2500);
+const X=c=>p.evaluate(c=>__T.x(c),c);
+await X("$('title').classList.remove('on');newRun40(true);G.coins=30;G.jok=[{k:'jPair'},{k:'gStarR'},{k:'gStackH'},{k:'jPig'}];G.hl={p1:3};closeModal();render();1");await p.waitForTimeout(3500);
+await X("closeModal();1");for(const t of ['족보','Hands']){await p.click("#hbBtn",{force:true}).catch(()=>{});break}await p.waitForTimeout(700);await p.screenshot({path:'/tmp/v40/w'+(process.env.L||'ko')+'_h.png'});
+const t0=Date.now();await X("guide40(null,'s');1");await p.waitForTimeout(400);await p.screenshot({path:'/tmp/v40/w'+(process.env.L||'ko')+'_b.png'});console.log('ms',await X("{const t=performance.now();P78=null;pow78();hands78();Math.round(performance.now()-t)}"));await X("closeModal();shop40();1");await p.waitForTimeout(900);await p.screenshot({path:'/tmp/v40/w'+(process.env.L||'ko')+'_s.png'});
+console.log('errs',errs.join('\n'));await b.close()})()
