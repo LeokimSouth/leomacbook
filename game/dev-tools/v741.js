@@ -1,8 +1,8 @@
 /* V741: six more visitors, three of them small games; gear window with its set, partners and share */
 const cb76=(h,s)=>`<div class="hl81">${h}<div>${s}</div></div>`,num76=not=>{const L=G.deck.filter(d=>C52I[d.n]&&C52I[d.n].r!==not);return L[rnd76(L.length)]},PT81=[0,2,4,7,11,16],RK81=[10,20,30,40,50,60];
-const hiGo81=(v,up)=>{if(!v.st){G.coins-=2;v.st=0}const a=v.c.r;v.o=v.c;v.c=dcard(num76(a));const w=up?v.c.r>a:v.c.r<a;if(!w){sfx.bad();shake();return T`${RL[v.c.r]}! 틀렸구나. 코인은 내가 가지마.`}v.st++;sfx.star(Math.min(3,v.st));
+const hiGo81=(v,up)=>{if(!v.st){G.coins-=2;v.st=0}const a=v.c.r;v.o=v.c;v.c=dcard(num76(a));const w=up?v.c.r>a:v.c.r<a;rec('flip',.8);if(!w){sfx.bad();shake();v.vx='qhiloL';return T`${RL[v.c.r]}! 틀렸구나. 코인은 내가 가지마.`}v.st++;sfx.star(Math.min(3,v.st));
   if(v.st>=5){G.coins+=PT81[5];rec('coins',.9);return T`다섯 번을 다 맞혔어요! 코인 +${PT81[5]}`}return {more:T`${RL[v.c.r]}! 맞았어. 더 해 보겠니?`}};
-const digGo81=v=>{if(!v.st){G.casts--;v.st=0}if(Math.random()*100<RK81[v.st]){sfx.snap();shake();return T('와르르! 굴이 무너져서 빈손으로 나왔어요.')}const g=1+v.st+rnd76(2);v.pot=(v.pot||0)+g;v.st++;sfx.coin();if(v.st>=RK81.length){G.coins+=v.pot;rec('coins',.9);return T`굴 끝까지 팠어요! 코인 +${v.pot}`}return {more:T`코인 ${g}개가 나왔어! 더 깊이 파 볼까?`}};
+const digGo81=v=>{if(!v.st){G.casts--;v.st=0}if(Math.random()*100<RK81[v.st]){rec('cave',.9);shake();v.vx='qdigL';return T('와르르! 굴이 무너져서 빈손으로 나왔어요.')}const g=1+v.st+rnd76(2);v.pot=(v.pot||0)+g;v.st++;rec('dig',.9);setTimeout(()=>sfx.coin(),180);if(v.st>=RK81.length){G.coins+=v.pot;rec('coins',.9);return T`굴 끝까지 팠어요! 코인 +${v.pot}`}return {more:T`코인 ${g}개가 나왔어! 더 깊이 파 볼까?`}};
 Object.assign(DL76,{
  hilo:{g:3,ok:()=>G.coins>=2&&G.deck.length>12,roll:()=>({c:dcard(num76(0))}),say:()=>T('네 낚시터의 물고기를 한 장씩 넘겨 보마. 다음 숫자는 더 클까, 작을까?'),
   goods:v=>cb76(cardHTML(v.c,'',''),`<b>${T('높을까, 낮을까')}</b><p>${v.st?T`지금 그만두면 코인 ${PT81[v.st]}개`:T('판돈 코인 2개')}</p><p class="st81">${PT81.slice(1).map((n,i)=>`<i class="${i<(v.st||0)?'f':''}">${n}</i>`).join('')}</p>`),
@@ -11,7 +11,7 @@ Object.assign(DL76,{
   goods:v=>cb76('<span class="qk76 cv81"><i class="coin"></i></span>',`<b>${T('반짝이는 굴')}</b><p>${v.st?T`지금까지 코인 ${v.pot}개`:T('캐스팅 1번을 써요')}</p><p class="${RK81[v.st]>=40?'r81':''}">${T`무너질 위험 ${RK81[v.st]}%`}</p>`),
   opts:v=>[[v.st?T('더 판다'):T('파 본다'),digGo81],v.st?[T`코인 ${v.pot}개 갖고 나가기`,v=>{G.coins+=v.pot;rec('coins',.7);return T`코인 ${v.pot}개를 받았어요!`}]:[T('안 할래요'),()=>T('손님을 돌려보냈어요.'),1]]},
  spice:{g:1,keep:1,ok:()=>G.coins>=3&&G.net.some(c=>!c.wild&&!c.m),roll:()=>({t:rt79(),p:4,lim:2+rnd76(2),dir:-1}),need:(v,c)=>!c.wild&&!c.m,goods:v=>`${pk79(v.t,36)}<div><b>${TR79[v.t].n}</b><p>${TR79[v.t].d}</p></div>`,say:()=>T('제 비법 양념이에요. 한 마리에 바르면 평생 가요!'),
-  go:v=>{const c=v.pk[0],d=c.did&&dget(c.did);c.m=v.t;if(d)d.m=v.t;sfx.got();return T`${TR(c.n)}에게 ${TR79[v.t].n} 특성이 붙었어요!`}},
+  go:v=>{const c=v.pk[0],d=c.did&&dget(c.did);c.m=v.t;if(d)d.m=v.t;rec('spice',.8);sfx.got();return T`${TR(c.n)}에게 ${TR79[v.t].n} 특성이 붙었어요!`}},
  snack:{g:6,ok:()=>G.net.length>1&&G.cons.length<CMAX-1,roll:()=>({b:(a=>[a,rollBait79([a])])(rollBait79([]))}),need:()=>1,goods:v=>`${v.b.map(k=>pk79(k,32)).join('')}<div><b>${v.b.map(k=>CONS[k].n).join(' + ')}</b><p>${T('미끼 2개')}</p></div>`,say:()=>T('저녁거리 한 마리만 다오. 할미가 만든 미끼를 주마.'),go:v=>{v.b.forEach(k=>{if(G.cons.length<CMAX)G.cons.push(k)});return T('미끼 2개를 받았어요!')}},
  upg:{g:4,ok:()=>G.coins>=3&&up81().length>0,roll:()=>{const L=up81(),[o,ks]=L[rnd76(L.length)],p=4+JOK[o.k].r*2;return {o:o.k,j:ks[rnd76(ks.length)],p,lim:p-2,dir:-1}},goods:v=>`${gear78(v.o,34)}<b class="ar81">▶</b>${gear78(v.j,40)}<div><b>${JOK[v.j].n} <small>${SLN[jSlot(v.j)]}</small></b><p>${JOK[v.j].d}</p></div>`,say:v=>T`그 ${JOK[v.o].n}, 더 귀한 걸로 바꿔 줄까? 이번엔 진짜 진품이야.`,
   go:v=>{const o=G.jok.find(j=>j.k===v.o);if(o)G.jok.splice(G.jok.indexOf(o),1);G.jok.push({k:v.j});jSortS();stashAdd(v.j);return T`${JOK[v.j].n}을(를) 장비했어요!`}},
