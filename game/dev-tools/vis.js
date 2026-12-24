@@ -1,0 +1,13 @@
+// natural visits: no cheating of cast loop, just fast-forward with land via flow; checks save/load + bet + loan + box + fake
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:960,height:540}});p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,300)));await p.goto('http://localhost:8765/tt.html');const X=c=>p.evaluate(c=>__T.x(c),c),W=t=>p.waitForTimeout(t);await W(3000);await X("$('title').classList.remove('on');newRun40(true);1");await W(3500);
+// bets
+console.log('bets',await X(`(()=>{const t=(t,s,L)=>{G.coins=0;G.bt={t,s,p:7,n:t==='star'?2:3,L};betRes76();return [t,G.coins,!!G.bt]};return JSON.stringify([t('star','',[{p:2},{p:3}]),t('star','',[{p:1}]),t('star','',[{p:2}]),t('pair','',[{r:3},{r:5},{r:3}]),t('pair','',[{r:3},{r:5},{r:4}]),t('pair','',[{r:3},{r:99,w:1}]),t('suit','big',[{s:'big'},{s:'big'},{s:'big'}]),t('suit','big',[{s:'small'}]),t('pair','',[{r:0,p:0},{r:0,p:0}])])})()`));
+// fake gear breaks after sale
+await X("G.bt=null;G.jok=[{k:'gKing',fk:1},{k:'gCompass'}];G.net=[1,2,3].map((r,i)=>dcard({id:'q'+i,n:C52.small[r-1],fat:0}));G.sel=[0,1];phase='idle';render();sell40();1");await W(2500);console.log('jok after',await X("JSON.stringify(G.jok)+G.score"));await X("(document.querySelector('#panel .go')||{click(){}}).click();1");await W(600);console.log(await X("$('banner').textContent"));
+// box reduces net, loan pays at 2nd shop
+console.log('box',await X("(()=>{const a=NETCAP();G.bx=8;const b=NETCAP();return [a,b]})()"));
+await X("closeModal();G.loan={p:9,t:2};G.coins=20;G.shop=null;shop40();1");await W(300);console.log('shop1',await X("JSON.stringify([G.coins,G.loan,G.bx,$('bs75').textContent])"));await X("closeModal();G.shop=null;G.coins=5;shop40();1");await W(300);console.log('shop2',await X("JSON.stringify([G.coins,G.loan,$('bs75').textContent])"));await X("closeModal();G.shop=null;G.coins=5;shop40();1");console.log('shop3',await X("JSON.stringify([G.coins,G.loan])"));
+// thanks chain
+await X("closeModal();G.shop=null;G.dk=1;G.day=0;startDay40();phase='idle';render();1");console.log('dk',await X("JSON.stringify([G.vq,G.dkT])"));await X("G.casts=9;G.score=0;checkDay40();1");await W(400);console.log(await X("G.vs.k"));await X("document.querySelectorAll('[data-o76]')[1].click();1");await W(1900);console.log(await X("JSON.stringify([phase,modalOn(),G.coins])"));
+// save + reload
+await X("G.bt={t:'pair',s:'big',p:8,n:3,L:[{r:3}]};saveRun();1");await p.reload();await W(3000);await X("document.querySelector('#title .go,#title button').click();1");await W(1500);console.log('reload',await X("JSON.stringify([G.v71,G.vq,G.bt,phase])"));await b.close()})()
