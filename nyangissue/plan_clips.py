@@ -18,6 +18,7 @@ clips = json.load(open(CC))['clips']
 eps = json.load(open(EP))
 eps = eps if isinstance(eps, list) else eps.get('episodes', [])
 recent, last_star = set(), {}
+uses = {}   # clip -> times used in the last 30 days
 names = {'lotto': '로또', 'latte': '라떼', 'sarang': '사랑'}
 for e in eps:
     try:
@@ -26,7 +27,8 @@ for e in eps:
         continue
     for c in e.get('clips', []) or []:
         n = str(c[0] if isinstance(c, list) else c).split('/')[-1].replace('.mp4', '')
-        if (today - d).days < 30: recent.add(n)
+        if (today - d).days < 30:
+            recent.add(n); uses[n] = uses.get(n, 0) + 1
         cat = names.get(n.split('_')[0])
         if cat and (e.get('format') or '').startswith('cat daily'):
             last_star[cat] = max(last_star.get(cat, d), d)
@@ -34,7 +36,9 @@ for e in eps:
 TEXT_CATS = {'로또': '로또', '라떼': '라떼', '사랑': '사랑'}
 rows = []
 for c in clips:
-    if not c.get('ok') or c['name'] in recent: continue
+    # 12-25: ~15 s episodes, so a clip of 28 s+ used once still has a second window
+    second = c['name'] in recent and uses.get(c['name']) == 1 and (c.get('sec') or 0) >= 28
+    if not c.get('ok') or (c['name'] in recent and not second): continue
     main = names.get(c['cat'], c['cat'])
     inside = {main} | {k for k in TEXT_CATS if k in (c.get('what') or '')}
     idle = (today - last_star[main]).days if main in last_star else 99   # rotate by the clip's main cat
@@ -48,6 +52,7 @@ for c in clips:
         except Exception as ex:
             win = 'err'
     if c.get('ranges'): win += f" only {c['ranges']}"
+    if second: win += ' (2nd window: skip the one already used)'
     rows.append(dict(name=c['name'], cats='+'.join(sorted(inside)), n=len(inside), idle=idle, sec=c.get('sec'), win=win,
                      what=(c.get('what') or '').split(';')[0][:70]))
 
