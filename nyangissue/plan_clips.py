@@ -42,8 +42,9 @@ for c in clips:
     path = os.path.join(REAL, c['name'] + '.mp4')
     if '--no-moments' not in sys.argv and os.path.exists(MOM) and os.path.exists(path):
         try:
-            r = json.loads(subprocess.run([sys.executable, MOM, path, '6', '15', '1'], capture_output=True, text=True, timeout=60).stdout or '[]')
-            if r: win = f"{r[0]['start']:.0f}-{r[0]['end']:.0f}s ({r[0]['score']:.2f})"
+            r = json.loads(subprocess.run([sys.executable, MOM, path, '6', '15', '2'], capture_output=True, text=True, timeout=60).stdout or '[]')
+            # up to 2 non-overlapping windows: a long 2-cat clip can make two ~15 s episodes (review 12-25)
+            if r: win = ' + '.join(f"{x['start']:.0f}-{x['end']:.0f}s ({x['score']:.2f})" for x in r[:2])
         except Exception as ex:
             win = 'err'
     if c.get('ranges'): win += f" only {c['ranges']}"
