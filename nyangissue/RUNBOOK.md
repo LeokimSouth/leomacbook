@@ -220,7 +220,9 @@ Story/냥썰/해외 상식 episodes are STOPPED (old ones set private 12-17, not
    레오 keeps filming so new ones appear). Human faces never (1 fps face check), hands OK. Our cats only. No clip reused within 30 days.
 2. Pick: `python3 ~/bin/plan_clips.py <repo>/nyangissue/cat_clips.json <repo>/nyangissue/episodes.json` ranks unused clips:
    multi-cat first, rotate the main cat. Then `python3 ~/bin/moments.py clip.mp4` → liveliest 6–15 s windows; look at a 2 fps tile sheet of that window and write what
-   REALLY happens (who moves where). Best: interaction between cats, a reaction, a fail, a funny face. 12–25 s total (1–2 clips).
+   REALLY happens (who moves where). Best: interaction between cats, a reaction, a fail, a funny face. LENGTH (레오 PICKED 12-25 "15초 안팎으로 줄이기"): 13–17 s, only the funniest beat,
+   3–4 captions. A long 2-cat clip can make TWO episodes: plan_clips.py lists 2 non-overlapping windows; use the second one
+   ≥ 4 days later with a different hook, and log both windows in episodes.json (a clip counts as used per window).
 3. Script: hook from nyangissue/hooks_catdaily.md (adapt to the footage; mark USED), 4–6 inner-voice captions timed to the action,
    voices: 로또 새침 반말 공주, 라떼 소심 존댓말, 사랑 신남 엄마바라기; last caption = small reaction "(…)". No narration voice, no TTS.
    Never invent things the footage doesn't show; no people, no products/brands as the joke.
