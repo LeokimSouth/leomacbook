@@ -54,3 +54,21 @@ treeHTML=function(){const W=74,H=24.6,ox=26,oy=14,X=t=>ox+t.x*W,Y=t=>oy+t.y*H;
 #game #panel.shopC .sh4.j87>div>p{grid-row:3!important;-webkit-line-clamp:7!important}
 #game #panel.shopC .sh4.j87>button{grid-column:1/3!important;grid-row:4!important;margin:0!important;width:100%!important}
 `;document.head.appendChild(st)}
+/* V748: a fake that breaks says so in a note that stays until it is read, and the gear it replaced comes back */
+function fake88(L){const f=L[0];let n=0;const go=()=>{if(modalOn()&&$('panel').querySelector('#sellOk,.nsell')&&n++<200)return void setTimeout(go,200);
+  const o=$('fk88');if(o)o.remove();sfx.snap();const e=document.createElement('div');e.id='fk88';
+  e.innerHTML=`<section><span>${jicon(f.k,40)}</span><div><b>${T`${JOK[f.k].n}이(가) 부서졌어요!`}</b><p>${T('손님에게 산 가짜 장비였어요. 가짜는 한 번 팔고 나면 부서져요.')}${f.old?'<br>'+T`전에 끼던 ${JOK[f.old.k].n}을(를) 다시 꼈어요.`:''}</p></div><button class="go">${T('확인')}</button></section>`;
+  e.querySelector('button').onclick=()=>e.remove();$('game').append(e)};setTimeout(go,600)}
+{const D=DL76.gear,_g=D.goods;D.goods=v=>{const h=_g(v);return v.k==='gear'&&!v.seen?h.replace(/<\/p><\/div>$/,`<br><u class="fw88">${T('가짜일 수도 있어요. 가짜는 한 번 팔면 부서져요.')}</u></p></div>`):h}}
+{const st=document.createElement('style');st.textContent=`
+#fk88{position:absolute;inset:0;z-index:70;background:#0a1420c0;display:flex;align-items:center;justify-content:center;animation:mx84b .3s}#fk88 section{display:flex;align-items:center;gap:12px;width:400px;box-sizing:border-box;background:#fff6dc;border:3px solid #b0392a;box-shadow:0 4px 0 #2a0f20;padding:12px 16px}#fk88 section>span{flex:none;filter:grayscale(1)}#fk88 section>div{flex:1;min-width:0}#fk88 b{display:block;font:400 13px/18px 'Galmuri11B',sans-serif;color:#b0392a}#fk88 p{margin:2px 0 0;font:11px/15px 'Galmuri11',sans-serif;color:#3b1f2b;word-break:keep-all}#game #fk88 button{flex:none;white-space:nowrap}
+.fw88{text-decoration:none;color:#b0392a}
+`;document.head.appendChild(st)}
+/* a filled gear slot is light, so brown gear does not vanish into the wood, and a new piece flashes */
+let NW88={g:null,k:[],t:{}};
+{const _r=render40;render=render40=function(){_r.apply(this,arguments);if(!G||!G.jok||!$('shelf'))return;const ks=G.jok.map(j=>j.k),now=Date.now();if(NW88.g===G&&!modalOn())ks.forEach(k=>{if(!NW88.k.includes(k))NW88.t[k]=now});if(NW88.g!==G||!modalOn())NW88={g:G,k:ks,t:NW88.g===G?NW88.t:{}};
+  document.querySelectorAll('#shelf .g8c').forEach((e,i)=>{const j=G.jok.find(x=>jSlot(x.k)===SLK[i]);if(j&&now-(NW88.t[j.k]||0)<2400){e.classList.add('nw88');e.style.animationDelay=-(now-NW88.t[j.k])+'ms'}})}}
+{const st=document.createElement('style');st.textContent=`
+#game .hshelf .g8c:not(.e){background:#f3e0b8;box-shadow:inset 0 0 0 1px #3a1f0c}#game .hshelf .g8c.st7{box-shadow:inset 0 -3px 0 var(--sc7),inset 0 0 0 1px #3a1f0c}#game .hshelf .g8c.on7{background:color-mix(in srgb,var(--sc7) 42%,#fff3d0)}
+#game .hshelf .g8c.nw88{animation:nw88 .6s ease-in-out 4}@keyframes nw88{50%{background:#fff;box-shadow:0 0 0 2px #ffe14d,0 0 9px 3px #ffe14d;transform:scale(1.12)}}
+`;document.head.appendChild(st)}
