@@ -769,6 +769,10 @@
    "2026-12-25": {
     "views": 961,
     "likes": 14
+   },
+   "2026-12-26": {
+    "views": 1123,
+    "likes": 15
    }
   }
  },
@@ -800,6 +804,42 @@
   "publishAt": "2026-12-25T03:00:00Z",
   "credits": 0,
   "sandbox": "~/ep1225",
-  "first_comment": "UgystblPA9ylZ2e2BEl4AaABAg"
+  "first_comment": "UgystblPA9ylZ2e2BEl4AaABAg",
+  "stats": {
+   "2026-12-26": {
+    "views": 1123,
+    "likes": 8
+   }
+  }
+ },
+ {
+  "date": "2026-12-26",
+  "format": "cat daily",
+  "layout": "band",
+  "situation": "장난감 되찾기 (12-23 속편)",
+  "video": "vmV3aFnwvt4",
+  "url": "https://youtu.be/vmV3aFnwvt4",
+  "title": "어제 뺏긴 장난감, 라떼가 되찾으러 옴 #로또라떼사랑 #고양이",
+  "hook": "어제 뺏긴 장난감 / 라떼가 되찾으러 옴",
+  "clips": [
+   [
+    "latte_YbpD4dy-",
+    6.0,
+    19.2,
+    0.5
+   ]
+  ],
+  "cats": [
+   "라떼",
+   "사랑",
+   "로또"
+  ],
+  "length": 13.4,
+  "music": "sneakypets",
+  "thumb": "t=2",
+  "publishAt": "2026-12-26T03:00:00Z",
+  "credits": 0,
+  "sandbox": "~/ep1226",
+  "note": "first ~15 s episode (레오 picked 12-25); 2nd window of latte_YbpD4dy-"
  }
 ]
