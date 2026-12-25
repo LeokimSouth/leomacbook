@@ -1,0 +1,8 @@
+/* difficulty: unlock by a spot win, record dots, shells bonus, dad again per difficulty */
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();await Promise.all([['ko',960],['en',1728]].map(async([l,V])=>{const p=await b.newPage({viewport:{width:V,height:V*.5625}});p.on('pageerror',e=>console.log(l,'ERR',e.stack.slice(0,400)));await p.addInitScript(`localStorage.setItem('nyangLang','${l}');if(!localStorage.getItem('nyangMeta1'))localStorage.setItem('nyangMeta1',JSON.stringify({tut:9,v40:1,runs:3,shells:5,spots:{1:1,2:1,3:1,4:1,5:1},spotWin:{0:1,1:1,2:1,3:1,4:1,5:1},dadWin:1}))`);await p.goto('http://localhost:8765/tt.html');const X=c=>p.evaluate(c=>__T.x(c),c),W=t=>p.waitForTimeout(t),S=n=>p.screenshot({path:`/tmp/v40/rk_${n}${l}.png`});await W(2600);
+console.log(l,'migrate',await X("JSON.stringify([META.maxRank,META.rkNew,META.rkW,META.dadR])"));
+await X("$('title').classList.remove('on');TAB75='map';prep40();1");await W(500);await S(1);await X("META.rank=1;TAB75='rank';prep40();1");await W(400);await S(2);
+await X("META.spot=0;newRun40(true);G.round=2;G.day=2;startDay40();G.vq=[];G.tdO=null;1");console.log(l,'targets',await X("[0,1,2].map(r=>{G.round=r;return target()}).join()"));
+await X("G.round=2;closeModal();spotWin40();1");await W(1500);await S(3);console.log(l,await p.evaluate(()=>document.getElementById('modal').innerText.slice(0,200)));
+await X("closeModal();META.dadWin=1;G.final=false;endRun40(true);1");await W(1600);await p.click('#end51');await W(4500);await S(4);await p.click('#e51Home');await W(5200);await S(5);
+console.log(l,'after',await X("JSON.stringify([META.maxRank,META.rkNew,META.rkW,META.rank])"));await X("META.rank=0;1")}));await b.close()})()
