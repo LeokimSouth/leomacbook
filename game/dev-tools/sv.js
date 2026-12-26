@@ -1,0 +1,6 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:960,height:540}});p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,300)));await p.addInitScript(`if(!localStorage.getItem('nyangMeta1')){localStorage.setItem('nyangLang','ko');localStorage.setItem('nyangMeta1',JSON.stringify({runs:5,v30:1,v40:1,tut:{cast:1,bite:1,reel:1,net:1}}))}`);
+const X=c=>p.evaluate(c=>__T.x(c),c);await p.goto('http://localhost:8765/tt.html');await p.waitForTimeout(1500);
+await X(`$("title").classList.remove("on");closeModal();newRun40(true);G.vq=[];G.tdO=null;G.coins=30;closeModal();G.jok=[{k:"gSkip",x:9,e:[1,1],im:{low:2,royal:2}}];G.ch={k:"few",d:2,c:1,s:0};phase="idle";closeModal();saveRun40();1`);await p.waitForTimeout(100);
+const f="JSON.stringify([G.jok,G.ch,G.dr63||null,phase])";console.log(await X(f));
+await p.reload();await p.waitForTimeout(2500);console.log(await p.evaluate(()=>document.querySelector('#title').innerText.slice(0,200)));
+await p.evaluate(()=>{const b=[...document.querySelectorAll('#title button')].find(x=>/이어/.test(x.innerText));b&&b.click()});await p.waitForTimeout(3500);console.log(await X(f));await p.screenshot({path:'c_sv.png'});await b.close()})()
