@@ -233,6 +233,7 @@ Story/냥썰/해외 상식 episodes are STOPPED (old ones set private 12-17, not
    y 600–1920; catdaily keeps it inside the safe zone). Narration "(…)" lines without x,y stay low centre. Example ~/ep1219v2/cfg.json.
    Clip entry [path,start,end,anchor]: optional vertical crop anchor 0=top..1=bottom (default 0.5). The band crops 1320 of 1920 px:
    check every speaking cat is IN the crop on the 6-frame strip (12-20: 사랑 below the wheel was cut off at 0.5, fixed with 1.0).
+   LEARNINGS (week 12-21..12-27): the 2-cat toy series sits at a ~1.0–1.4k ceiling per episode (12-22 1,380 · 12-23 1,388 · 12-24 1,123 · 12-25 1,137 · 12-26 13 s cut 996 on day 1), so cutting to 13–15 s did not lift day-1 views but keeps avg view % high (14 s = 127%, 26 s = 61%). Four of five episodes used the same green track toy: vary the situation (new toy, new room, sleep/wake, string) before viewers tire of it; 12-27 tests a solo 로또 vs string. Google Photos: new uploads show first in /search/_tra_ (recently added; _tv_ sorts by capture date), and a fresh video's =m22 download fails for hours after upload (thumbnails work), so retry next run.
    LEARNINGS (12-18..12-24 analytics): every 2-cat clash got ~1k–1.8k views in 1–2 days; solo and a re-uploaded remake got <10.
    Short cuts loop: 14 s = 127% average viewed, 27 s = 105%, 24 s = 67%. Background music (from 12-22) made no visible difference.
    LEARNINGS (week 12-14..12-20): two cats in conflict + "A vs B" title took off (12-19 간식 로또 vs 라떼: 1,291 views in ~7 h);
