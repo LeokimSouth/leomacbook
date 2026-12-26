@@ -78,7 +78,7 @@ function draw63(c,next){const t=CH63[c.k].t,D=G.dr63||(G.dr63={L:deal63(t),nu:1}
 {const _s=shop40;shop40=function(){const a=arguments,me=this;if(!G||!G.v71)return _s.apply(me,a);phase='chest';const next=()=>shop40.apply(me,a),c=G.ch;
   if(c&&c.ok){G.ch=null;return draw63(c,next)}if(c&&c.bad){G.chX=CH63[c.k].n;G.ch=null}
   const j=G.jok.find(j=>!j.fk&&nx62(j)&&(j.x||0)>=nx62(j));if(j)return evoPick62(j,next);
-  if(!G.shop&&!G.ch&&!G.dadNext&&G.chD!==day63()&&((META.runs||0)>0||(G.round||0)>0)){G.chD=day63();const L=roll63();if(L.length)return offer63(L,next)}
+  if(!G.shop&&!G.ch&&!G.dadNext&&G.chR!==(G.round||0)+1&&G.chD!==day63()&&((META.runs||0)>0||(G.round||0)>0)){G.chD=day63();const L=roll63();if(L.length)return offer63(L,next)}
   G.chX=null;const r=_s.apply(me,a);if(!META.fd62&&G.jok.length&&$('bs75')&&$('panel').querySelector('.fd62')){const p=$('bs75').querySelector('p');if(p)p.textContent=T('필요 없는 장비도 싸게 사서 네 장비에게 먹여 봐. 경험이 쌓이면 진화하지!')}
   if(G.ch){const n=$('nxt2');if(n&&!$('cs63'))n.insertAdjacentHTML('afterend',`<div id="cs63">${di63(CH63[G.ch.k].i,18)}<span>${CH63[G.ch.k].n}${CH63[G.ch.k].q?` ${G.ch.c||0}/${CH63[G.ch.k].q}`:''}</span></div>`);const e=$('cs63');if(e){e.dataset.tip=`${qa(CH63[G.ch.k].n)}|${qa(CH63[G.ch.k].x+' · '+dl63(G.ch.d))}||`;e.style.top=($('nx52')?$('nx52').offsetTop+$('nx52').offsetHeight+2:85)+'px';const b=$('bs75');if(b)b.style.top=e.offsetTop+e.offsetHeight+4+'px'}}return r}}
 {const _f=feedW62;feedW62=function(f,cost,back,take){return _f.call(this,f,cost,back,()=>{take&&take();META.fd62=1;if(G.ch&&G.ch.k==='feed')add63(1);rec('gulp',1)})}}
