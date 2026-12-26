@@ -1,5 +1,11 @@
 /* Galmuri by Lee Minseo, SIL Open Font License 1.1 (see OFL-Galmuri.md) */
-@font-face{font-family:Galmuri14;font-style:normal;font-weight:400;font-display:swap;src:url('./Galmuri14.woff2') format('woff2')}
+/* Galmuri14 is drawn very thin, so big text uses the bold cut */
+@font-face{font-family:Galmuri14;font-style:normal;font-weight:400;font-display:swap;src:url('./Galmuri11-Bold.woff2') format('woff2')}
 @font-face{font-family:Galmuri11;font-style:normal;font-weight:400;font-display:swap;src:url('./Galmuri11.woff2') format('woff2')}
 @font-face{font-family:Galmuri9;font-style:normal;font-weight:400;font-display:swap;src:url('./Galmuri9.woff2') format('woff2')}
 @font-face{font-family:Galmuri7;font-style:normal;font-weight:400;font-display:swap;src:url('./Galmuri7.woff2') format('woff2')}
+/* Small text: NanumSquareRound ExtraBold by NAVER, SIL Open Font License 1.1 (see OFL-NanumSquareRound.md).
+   It takes over letters and digits only, sized to sit where Galmuri sat; symbols still come from Galmuri. */
+@font-face{font-family:Galmuri11;font-style:normal;font-weight:400;font-display:swap;src:url('./NanumSquareRoundEB.woff2') format('woff2');size-adjust:107%;ascent-override:88%;descent-override:19%;line-gap-override:0%;unicode-range:U+20-7E,U+B7,U+2013-2014,U+2018-201D,U+2026,U+3131-318E,U+AC00-D7A3}
+@font-face{font-family:Galmuri9;font-style:normal;font-weight:400;font-display:swap;src:url('./NanumSquareRoundEB.woff2') format('woff2');size-adjust:107%;ascent-override:88%;descent-override:19%;line-gap-override:0%;unicode-range:U+20-7E,U+B7,U+2013-2014,U+2018-201D,U+2026,U+3131-318E,U+AC00-D7A3}
+@font-face{font-family:Galmuri7;font-style:normal;font-weight:400;font-display:swap;src:url('./NanumSquareRoundEB.woff2') format('woff2');size-adjust:107%;ascent-override:88%;descent-override:19%;line-gap-override:0%;unicode-range:U+20-7E,U+B7,U+2013-2014,U+2018-201D,U+2026,U+3131-318E,U+AC00-D7A3}
