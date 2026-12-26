@@ -1,0 +1,23 @@
+F='/home/user/leomacbook/game/nyang-fishing/index.html';s=open(F,encoding='utf-8').read()
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(a[:60],s.count(a));s=s.replace(a,b)
+r("집주인 <em>뚱냥 사장</em>은 아빠가 남긴 빚을 매주 집세로 받아 가요. 빚이 불어나는 만큼 집세도 매주 올라요. \\\"못 내면 방 빼라냥.\\\"","집주인 <em>뚱냥 사장</em>이 아빠가 남긴 빚 장부를 들고 찾아왔어요. \\\"장날마다 <em>목표</em>만큼 팔아 오면 기다려 주마. 못 채우면 거기서 여행은 끝이다냥.\\\"",2)
+r("치즈는 아빠의 낡은 낚싯대를 들었어요. 집세를 벌면서 아빠가 지나간 물길을 따라가,","치즈는 아빠의 낡은 낚싯대를 들었어요. 장날마다 물고기를 팔면서 아빠가 지나간 물길을 따라가,",2)
+r("뚱냥 사장에게는 마지막 집세를 시원하게 던져줬고요.","뚱냥 사장에게는 남은 빚을 시원하게 갚아 줬고요.",2)
+r("return story(T('아빠와의 승부'),STORY[5]+'<br><br>'+T`<em>규칙: ${DADRULE}. 목표 ${target()}점을 넘기면 아빠가 집에 돌아와요!</em>`,T('승부!'),()=>{dayCard40();render()},['cat','dadw'])}return _n","return story(T('아빠와의 승부'),duelS60(),T('승부!'),()=>{dayCard40();render()},['cat','dadw'])}return _n")
+r("i===0&&G&&G.final?'duel':null]","G&&G.final?(META.dadM>1?(i===0?'duel2':null):i===1?'duel':null):null]")
+r("saveMeta();story(T('아빠를 이겼어요!'),STORY.end,","saveMeta();story(T('아빠를 이겼어요!'),Object.keys(META.dadR).length>1?dadEnd60():STORY.end,")
+r("  if(k==='dad')return [T('아빠와 함께 집으로'),[","  if(k==='dad'&&Object.keys(META.dadR||{}).length>1)return [T('오늘도 내가 이겼다!'),[T`${RANKN[META.rank||0]} 난이도에서도 아빠를 이겼어요.`,T('\"다음엔 안 진다냥!\" 아빠는 웃으며 노를 저었어요.'),T('두 고양이는 주황 돛을 올리고 집으로 돌아갑니다.')]];\n  if(k==='dad')return [T('아빠와 함께 집으로'),[")
+r("The landlord, <em>Boss Chubbs</em>, collects Dad's debt as weekly rent, and it grows every week. \\\"Can't pay? Move out, meow.\\\"","The landlord, <em>Boss Chubby</em>, shows up with Dad's debt book. \\\"Sell enough to hit the <em>goal</em> every market day and I'll wait. Miss it, and the trip ends there, meow.\\\"")
+r("Dad's old rod: earn the rent, follow Dad's route,","Dad's old rod: sell fish on market days, follow Dad's route,")
+r("he got his last rent tossed right at him.","he got the rest of the debt paid in full.")
+r("  if(h===STORY.end)return","  if(h===dadEnd60())return [['art/duel.webp'],['art/duel.webp']];\n  if(h===STORY.end)return")
+r("i===0?['art/duel.webp']:['art/end.webp',i===1?'end':null]","i<2?['art/duel.webp',i===1?'end':null]:['art/end.webp']")
+r("({'art/st1.webp':88,'art/map.webp':45,'art/st0.webp':30,'art/duel.webp':25})","({'art/st1.webp':75,'art/map.webp':45,'art/st0.webp':62,'art/duel.webp':66,'art/st2.webp':92,'art/st3.webp':74,'art/end.webp':94})")
+r(".sb75 i{inset:-3%;",".sb75 i{inset:0;")
+r("@keyframes sk75{from{transform:scale(1.08)}","@keyframes sk75{from{transform:scale(1.04)}")
+r("@keyframes sl75{from{transform:translateX(2.4%)}to{transform:translateX(-2.4%)}}","@keyframes sl75{from{transform:scale(1.03) translateX(1.2%)}to{transform:scale(1.03) translateX(-1.2%)}}")
+r("}#end51 .pg:before{","}#end51.win .pg{left:4px;width:338px;box-shadow:0 0 0 2px #2a0f20,2px 6px 0 #2a0f2066}#end51 .pg:before{")
+i=s.index("const VOXN='");s=s[:i+12]+"duel2 "+s[i+12:]
+open(F,'w',encoding='utf-8').write(s)
