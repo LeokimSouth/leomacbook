@@ -450,11 +450,11 @@
    "added": "2026-12-22"
   },
   {
-   "name": "pending_vyOqp1XY",
-   "cat": "?",
-   "sec": null,
-   "ok": false,
-   "what": "12-17 22:07 video; =m22 download fails (Failed to fetch), retry later",
+   "name": "lotto_vyOqp1XY",
+   "cat": "lotto",
+   "sec": 29.2,
+   "ok": true,
+   "what": "all 3 cats at the green track toy: 로또 and 라떼 nose-to-nose over it, 사랑 (dark) watches then dives in at ~12 s; 12-17 22:07; 3 s frames checked, no people; pulled 12-26 on retry",
    "added": "2026-12-22"
   }
  ]
