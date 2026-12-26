@@ -1,0 +1,8 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();await Promise.all([['ko',1728],['en',960]].map(async([l,V])=>{const p=await b.newPage({viewport:{width:V,height:Math.round(V*.5625)}});p.on('pageerror',e=>console.log(l,'ERR',e.stack.slice(0,500)));await p.addInitScript(`localStorage.setItem('nyangLang','${l}');localStorage.setItem('nyangMeta1',JSON.stringify({tut:9,v40:1,runs:13,od50:1,fd62:1,isc:{},bs:2000}))`);await p.goto('http://localhost:8765/tt.html');const X=c=>p.evaluate(c=>__T.x(c),c),W=t=>p.waitForTimeout(t),S=n=>p.screenshot({path:`/tmp/v40/aw_${n}${l}.png`});await W(1800);
+await X("$('title').classList.remove('on');newRun40(true);G.vq=[];G.tdO=null;G.coins=99;closeModal();G.jok=['jCrown','jPair','gKing','gSkip','oApron','gCrownH','gSpare','oThree'].map((k,i)=>({k,x:i?60:11,e:[1,i%2],im:{low:2,royal:3,pair:1}}));G.hc70={fl:3};1");
+await X("feedW62({k:'jFlush'},fdP62('jFlush'),()=>{window.BK=1},()=>{});1");await W(500);await S('feed');
+console.log(l,await X("(()=>{const P=$('panel');return JSON.stringify({sh:P.scrollHeight,ch:P.clientHeight,x:G.jok.map(j=>[j.x,nx62(j)]),price:fdP62('jFlush')})})()"));
+for(let r=0;r<4&&!(await p.$('[data-aw]'));r++){await X("feedW62({k:'jFlush',x:8},fdP62('jFlush'),()=>{window.BK=1},()=>{});1");await W(200);await p.click('[data-fh="1"]');await W(1300)}
+await W(500);await S('pick');console.log(l,await X("score40([],1)&&JSON.stringify([G.coins,G.jok[1],pow78(),fdP62('jFlush')])"));
+await p.click('[data-aw="1"]');await W(1200);await S('done');await W(1200);console.log(l,await X("JSON.stringify([G.jok[1].aw,tip69(G.jok[1]),window.BK,pow78(),jtip72(G.jok[1]).length])"));
+await X("jokView(1,()=>{});1");await W(300);await S('view')}));await b.close()})();
