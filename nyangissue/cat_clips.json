@@ -456,6 +456,28 @@
    "ok": true,
    "what": "all 3 cats at the green track toy: 로또 and 라떼 nose-to-nose over it, 사랑 (dark) watches then dives in at ~12 s; 12-17 22:07; 3 s frames checked, no people; pulled 12-26 on retry",
    "added": "2026-12-22"
+  },
+  {
+   "name": "lotto_mYtF_ETC",
+   "cat": "lotto",
+   "sec": 30.8,
+   "ok": true,
+   "ranges": [
+    [
+     0,
+     25
+    ]
+   ],
+   "what": "로또 on her back wrestling and biting a string toy (0–14 best), lies down 14–25; 26+ shows 라떼 on rug with glass doors to outside = do not use 26+; 12-26 02:21; 1 fps checked, no people",
+   "added": "2026-12-27"
+  },
+  {
+   "name": "lotto_y7YzsD2",
+   "cat": "lotto",
+   "sec": 20.2,
+   "ok": true,
+   "what": "로또 sleeping curled by a carrier bag, stirs and opens eyes at ~16 s; calm; 12-25 23:52; no people",
+   "added": "2026-12-27"
   }
  ]
 }

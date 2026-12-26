@@ -809,6 +809,11 @@
    "2026-12-26": {
     "views": 1123,
     "likes": 8
+   },
+   "2026-12-27": {
+    "views": 1137,
+    "likes": 8,
+    "avg_view_pct": 61
    }
   }
  },
@@ -841,6 +846,40 @@
   "credits": 0,
   "sandbox": "~/ep1226",
   "note": "first ~15 s episode (레오 picked 12-25); 2nd window of latte_YbpD4dy-",
-  "first_comment": "UgxvvYbEVTMDWF5tUF94AaABAg"
+  "first_comment": "UgxvvYbEVTMDWF5tUF94AaABAg",
+  "stats": {
+   "2026-12-27": {
+    "views": 996,
+    "likes": 13
+   }
+  }
+ },
+ {
+  "date": "2026-12-27",
+  "format": "cat daily",
+  "layout": "band",
+  "situation": "로또 vs 줄 장난감 (solo, new footage)",
+  "video": "qEinuW3sW2Q",
+  "url": "https://youtu.be/qEinuW3sW2Q",
+  "title": "줄 하나랑 3라운드 뜬 로또 #로또라떼사랑 #고양이",
+  "hook": "줄 하나랑 / 3라운드 뜬 로또",
+  "clips": [
+   [
+    "lotto_mYtF_ETC",
+    0.0,
+    14.0,
+    0.5
+   ]
+  ],
+  "cats": [
+   "로또"
+  ],
+  "length": 14.2,
+  "music": "whimsical",
+  "thumb": "t=3",
+  "publishAt": "2026-12-27T03:00:00Z",
+  "credits": 0,
+  "sandbox": "~/ep1227",
+  "note": "first solo 로또 clash with an object; tests whether a fresh situation beats the 2-cat toy series"
  }
 ]
