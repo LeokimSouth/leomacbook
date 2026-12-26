@@ -16,12 +16,12 @@ const WK68={
  trait:{n:T('특성 뿌리기'),i:'pM',p:5,b:5,s:'star',o:()=>({m:rt79()}),d:(o,n)=>T`${n}마리에게 '${TR79[o.m].n}' 특성: ${ts68(o.m)}`,ok:(D,o,n)=>D.filter(d=>qr68(d)&&!d.m).length>=n,f:(D,o,n)=>{const b=cnt68(D,q=>q.suit)[0][0];return swap68(D,ord68(D,q=>(q.suit===b?0:20)-q.r).filter(d=>!d.m).slice(0,n),d=>d.m=o.m)}},
  fat:{n:T('먹이 배'),i:'bfat',p:4,b:12,s:'run',o:()=>({}),d:(o,n)=>T`숫자가 큰 ${n}마리의 값이 영영 +15`,f:(D,o,n)=>swap68(D,ord68(D,q=>-q.r).slice(0,n),d=>d.fat=(d.fat||0)+15)},
  seq:{n:T('차례로 줄 세우기'),i:'guide',p:4,b:10,s:'run',o:()=>({r:3+rnd76(6)}),d:(o,n)=>T`${n}마리가 숫자 ${RL[o.r]}~${RL[o.r+4]}(으)로 고르게 바뀌어요`,f:(D,o,n)=>{let i=0;return swap68(D,ord68(D,q=>-Math.abs(q.r-o.r-2)).slice(0,n),(d,q)=>d.n=C52[q.suit][o.r+i++%5-1])}},
- crowd:{n:T('한 배 풀기'),i:'pF',p:4,b:12,s:'shape',o:D=>({s:cnt68(D,q=>q.suit)[rnd76(2)][0]}),d:(o,n)=>T`${sicon(o.s,10)} 물고기 ${n}마리가 새로 들어와요`,f:(D,o,n)=>add68(D,Array.from({length:n},(_,i)=>mk68(o.s,1+(i*5+3)%13)))},
+ crowd:{n:T('한 배 풀기'),i:'pF',p:4,b:12,s:'shape',o:D=>({s:(L=>L[rnd76(Math.min(2,L.length))])(cnt68(D,q=>q.suit))[0]}),d:(o,n)=>T`${sicon(o.s,10)} 물고기 ${n}마리가 새로 들어와요`,f:(D,o,n)=>add68(D,Array.from({length:n},(_,i)=>mk68(o.s,1+(i*5+3)%13)))},
  gold:{n:T('황금 손님'),i:'cGold',p:6,b:3,s:'trade',o:()=>({}),d:(o,n)=>T`황금 물고기 ${n}마리가 낚시터에 살아요`,f:(D,o,n)=>{const g=GOLDF();return add68(D,Array.from({length:n},(_,i)=>({id:nid68(),n:g[i%g.length][0],fat:0,nw:1})))}}};
 const lv68=k=>(G.wl||{})[k]||0,n68=k=>k==='x'?0:WK68[k].b+(WK68[k].b>5?2:1)*lv68(k)+(WK68[k].b>5?2:1)*U4('repick'),wp68=o=>Math.max(1,(o.k==='x'?1:WK68[o.k].p+lv68(o.k))-U4('pack'));
 const X68=['bswap','bsuit','bfat','bdebt','bfour','bglass','bhand'];
-function mkW68(k){if(k==='x'){const L=X68.filter(b=>BD84[b]&&(!BD84[b].ok||BD84[b].ok())),b=L[rnd76(L.length)];return {k,b,x:BD84[b].x?BD84[b].x():null}}return Object.assign({k},WK68[k].o(G.deck))}
-const okW68=o=>o.k==='x'||!WK68[o.k].ok||WK68[o.k].ok(G.deck,o,n68(o.k));
+function mkW68(k){if(k==='x'){const L=X68.filter(b=>BD84[b]&&(!BD84[b].ok||BD84[b].ok())),b=L[rnd76(L.length)];return {k,b,x:BD84[b].x?BD84[b].x():null}}try{return Object.assign({k},WK68[k].o(G.deck))}catch(e){return null}}
+const okW68=o=>!!o&&(o.k==='x'||!WK68[o.k].ok||WK68[o.k].ok(G.deck,o,n68(o.k)));
 /* average sale with another pond: every fish keeps its own luck, so both ponds are compared on the same draws */
 const h68=(id,q)=>{let h=2166136261^q*7919;for(let i=0;i<id.length;i++)h=Math.imul(h^id.charCodeAt(i),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return (h^h>>>13)>>>0};
 function powD68(D){const G0=G.deck,P0=P78;G.deck=D;PNC68=null;try{const L=D.filter(qr68),nets=[];if(L.length<8)return 0;for(let q=0;q<30;q++){const a=L.map((d,i)=>[h68(d.nw?'n'+i:d.id,q),d]).sort((x,y)=>x[0]-y[0]).slice(0,8);nets.push(a.map(([,d],i)=>{const c=dcard(d);c.pf=[1,2,0,3,1,2,1,0][i];return c}))}

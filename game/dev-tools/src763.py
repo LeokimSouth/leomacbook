@@ -62,7 +62,7 @@ r("${G.v71?mvp63():''}","${G.v71?hyR69()+mvp63():''}")
 r("VOXN='duel2","VOXN='m5 m6 m7 m8 duel2");r("SFXN='gulp","SFXN='boom riser gulp")
 open(F,'w',encoding='utf-8').write(s)
 
-s=open(F,encoding='utf-8').read();r("const TGTR=[500,3500,12000];","const TGTR=[500,5000,22000];");open(F,'w',encoding='utf-8').write(s)
+s=open(F,encoding='utf-8').read();r("const TGTR=[500,3500,12000];","const TGTR=[500,5500,32000,65000];");open(F,'w',encoding='utf-8').write(s)
 
 s=open(F,encoding='utf-8').read();n=s.count("지금 쓰면 3번 더 써요");assert n>=2,n;s=s.replace("지금 쓰면 3번 더 써요","지금 쓰면 6번 더 써요")
 open(F,'w',encoding='utf-8').write(s)
@@ -73,3 +73,17 @@ for a,b in [("!s.some(c=>!c.wild&&(c.r0||c.r)>=11)","!s.some(c=>!c.wild&&c.r>=11
 open(F,'w',encoding='utf-8').write(s)
 
 s=open(F,encoding='utf-8').read();assert s.count("<label>${T('목소리')}<input")==1;s=s.replace("<label>${T('목소리')}<input","<label>${T('말소리')}<input");open(F,'w',encoding='utf-8').write(s)
+
+s=open(F,encoding='utf-8').read()
+def R(a,b,n=1):
+    global s
+    assert s.count(a)==n,(a,s.count(a));s=s.replace(a,b)
+R("if(G.v71&&lr!==-1&&(G.round||0)>=2)return spotWin40();","if(G.v71&&lr!==-1&&G.vy&&!G.rem)return lord72();if(G.v71&&lr!==-1&&(G.round||0)>=2)return spotWin40();")
+R("G.v71?TGTR[2]*(1+.1*G.area)*(3.5+(META.rank||0))","G.v71?(G.vy?TGTR[3]*(3.6+(META.rank||0)):TGTR[2]*(1+.1*G.area)*(3.5+(META.rank||0)))")
+R("G.v71?TGTR[G.round||0]*(1+.1*G.area*((G.round||0)+1)/3)","G.v71?TGTR[G.round||0]*(G.vy?1:1+.1*G.area*((G.round||0)+1)/3)")
+R("days=G.final?9+","days=G.final?(G.vy?10:9)+")
+R("days=G.rem?1:G.final?9+","days=G.rem?1:G.final?(G.vy?10:9)+")
+R("el.textContent=Math.round(to*(1-Math.pow(1-k,3)))","el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('en-US')");R("const spChip83=","let spChip83=");R("const dadOpen59=","let dadOpen59=")
+R("${(G.round||0)+1}/3라운드","${(G.round||0)+1}/4구간")
+R("${T('3라운드 · 장날 9번')}","${T('갈림길을 지나 바다의 아빠에게')}")
+open(F,'w',encoding='utf-8').write(s)

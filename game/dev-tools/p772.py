@@ -1,0 +1,20 @@
+# 여행 하나로 이어지는 이야기에 맞게 문장 고치기 (한글은 원문과 번역 열쇠가 함께 바뀌어요)
+F='/home/user/leomacbook/game/nyang-fishing/index.html';s=open(F,encoding='utf-8').read()
+L=[("산길 너머 <em>호수</em>가 그려져 있어요.","<em>호수</em>와 <em>큰 강</em>으로 갈라지는 길이 그려져 있어요."),("On the back, a <em>lake</em> beyond the mountain path is drawn.","On the back, a path forks to a <em>lake</em> and a <em>big river</em>."),
+("조각에는 굽이치는 <em>큰 강</em>이 이어져 있어요.","조각에는 <em>늪</em>과 <em>항구</em>로 갈라지는 물길이 그려져 있어요."),("The piece continues into a winding <em>big river</em>.","The piece shows a channel that forks to a <em>marsh</em> and a <em>harbor</em>."),
+("강 하류, 안개 낀 <em>늪</em>으로 가는 길이 표시돼 있어요.","강 하류에서 <em>늪</em>과 <em>항구</em>로 길이 갈라져요."),("It marks the way downstream to a foggy <em>swamp</em>.","Downstream, the way forks to a <em>marsh</em> and a <em>harbor</em>."),
+("늪 끝 물길이 <em>항구</em>로 이어져요.","늪 끝 물길이 <em>바다</em>로 이어져요."),("The swamp's channel leads on to the <em>harbor</em>.","The swamp's channel leads out to the <em>sea</em>."),
+("여섯 조각을 맞추자 <em>고래섬</em>","조각을 이어 맞추자 <em>고래섬</em>"),("With all six together, the way","Pieced together, the way"),
+('단, 내 해도 <em>여섯 조각</em>을 모두 되찾아 와라. 내가 한 번도 못 이긴 주인들을 네가 이겼다면, 그때는 진지하게 상대해 주마.','단, 이 바다의 <em>주인</em>부터 이겨 봐라. 내가 한 번도 못 이긴 녀석이다. 그러면 진지하게 상대해 주마.'),
+("But first, win back all <em>six pieces</em> of my chart. If you beat the lords I never could, I'll take you on for real.","But first, beat the <em>lord</em> of this sea. I never could. Do that, and I'll take you on for real."),
+("<br><br>해도 조각 6개를 모은 뒤, 바다에서 한 주를 시작할 때 <em>아빠에게 도전</em>할 수 있어요. 다섯 번씩 낚아서 합계가 높은 쪽이 이겨요.","<br><br>바다의 주인을 이기면 바로 <em>아빠와의 승부</em>예요."),("Once you hold all 6 chart pieces, you can <em>challenge Dad</em> when starting a week at sea. Five catches each, highest total wins.","Beat the lord of the sea, and the <em>match with Dad</em> comes next."),
+("여섯 조각의 해도를 따라간","찢어진 해도를 이어 붙여 따라간"),("where the six chart pieces lead","where the mended chart leads"),("Six chart pieces later, Cheese","One mended chart later, Cheese"),
+("여섯 조각을 정말 다 모아 왔구나!","그 주인들을 정말 다 이기고 왔구나!"),("You really found all six pieces!","You really beat them all!"),
+("해도 첫 조각","해도 조각을 찾았어요"),("해도 두 번째 조각","해도 조각을 찾았어요"),("해도 세 번째 조각","해도 조각을 찾았어요"),("해도 네 번째 조각","해도 조각을 찾았어요"),("해도 다섯 번째 조각","해도 조각을 찾았어요"),
+("First chart piece","Found a chart piece"),("Second chart piece","Found a chart piece"),("Third chart piece","Found a chart piece"),("Fourth chart piece","Found a chart piece"),("Fifth chart piece","Found a chart piece"),
+("라운드 ${(G.round||0)+1}`","${(G.round||0)+1}번째 구간`")]
+for a,b in L:
+    n=s.count(a)
+    if not n: print('no:',a[:60])
+    s=s.replace(a,b)
+open(F,'w',encoding='utf-8').write(s)
