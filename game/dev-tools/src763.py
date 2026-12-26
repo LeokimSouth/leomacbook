@@ -22,4 +22,5 @@ r("sellbig win fail","sellbig evolve legend bottle win fail");r("SFXN='splash","
 r("1+[.6,.25,.15][Math.min(2,rd)]*k","1+[.6,.4,.3][Math.min(2,rd)]*k")
 r("TGTR[2]*(1+.1*G.area)*3.5:","TGTR[2]*(1+.1*G.area)*(3.5+(META.rank||0)):")
 r("TGTR[2]*(1+.1*a)*3.5*","TGTR[2]*(1+.1*a)*(3.5+(META.rank||0))*")
+r("${G.v71?T('열어서 골라요'):T('낚시터 가꾸기')} · ${G.deck.length}${T('마리')}","${G.v71?T('열어서 골라요'):T('낚시터 가꾸기')+' · '+G.deck.length+T('마리')}")
 open(F,'w',encoding='utf-8').write(s)
