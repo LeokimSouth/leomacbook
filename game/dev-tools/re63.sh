@@ -1,1 +1,1 @@
-cd /home/user/leomacbook/game/nyang-fishing && rm -f tt.html && git checkout -q index.html && python3 /tmp/src763.py && python3 /tmp/p762.py && python3 /tmp/p763.py && python3 ../audio-src/pack.py && bash /tmp/v40/mk.sh
+cd /home/user/leomacbook/game/nyang-fishing && rm -f tt.html && git show 8d56f09:game/nyang-fishing/index.html > /home/user/leomacbook/game/nyang-fishing/index.html && python3 /tmp/src763.py && python3 /tmp/p762.py && python3 /tmp/p763.py && python3 ../audio-src/pack.py && bash /tmp/v40/mk.sh
