@@ -214,6 +214,16 @@ Supersedes the AI stickers, the fake Kakao screen, the stock ElevenLabs voice an
 - Never add meme/TV sounds (무한도전, SpongeBob, games, Kakao notification) even though the folder has them.
 
 ## Cat daily (레오 12-17: "고양이 일상 쇼츠로 전환", channel renamed 로또라떼사랑) — CURRENT DEFAULT from 12-18
+- DESIGN v2 (12-27, 레오: "니가 전부 바꿔" after the analysis of 13 top cat Shorts) — DEFAULT from 12-28, overrides step 4 below:
+  render with `python3 ~/bin/catdaily2.py cfg.json out.mp4` (repo nyangissue/catdaily2.py), cfg "style":"viral"
+  (black frame, 2-line title white + yellow, red tag strip under the footage). Template: cfg in catdaily2.py header / ~/design/cfg_viral.json.
+  * "title": [setup line, payoff line]; payoff in yellow promises the result ("~했더니", "~하면 생기는 일", "~의 최후", "~인 줄 알고 ~한 고양이").
+  * "narr": 2–3 white narrator lines [t0,t1,text] telling the situation like a 집사 ("~하는데", "그때", "근데").
+  * "lines": 2–4 cat lines [t0,t1,who,text,x,y], next to the speaking cat, away from other cats' heads (frame-check that second).
+  * "sfx": 2–3 sound words [t0,t1,"(덥석)",x,y] on the action beat ("(쑤욱)", "???", "(휙!)"); no ·/①② in Jua text.
+  * "tag": one reaction line shown the whole video ("줄 하나에 진심인 먼치킨 ㅋㅋ").
+  * then sfxmix --level -14 → musicmix ... --lufs -14 → loopend. Keep 13–17 s.
+  * Typecast narrator voice: NOT yet (needs 레오's OK on a sample).
 - VOCABULARY (레오 12-21): always "캣휠", never "쳇바퀴" (titles, captions, descriptions, voice lines).
 Story/냥썰/해외 상식 episodes are STOPPED (old ones set private 12-17, not deleted). One Short a day, public 12:00 KST, ~0 credits.
 1. Clips: real 로또/라떼/사랑 footage in ~/cats_real (add 3–5 new from Google Photos daily, method in "Real-cat layout"; newest videos first,
