@@ -1,6 +1,6 @@
 # 여행 하나로 이어지는 이야기에 맞게 문장 고치기 (한글은 원문과 번역 열쇠가 함께 바뀌어요)
 F='/home/user/leomacbook/game/nyang-fishing/index.html';s=open(F,encoding='utf-8').read()
-L=[("산길 너머 <em>호수</em>가 그려져 있어요.","<em>호수</em>와 <em>큰 강</em>으로 갈라지는 길이 그려져 있어요."),("On the back, a <em>lake</em> beyond the mountain path is drawn.","On the back, a path forks to a <em>lake</em> and a <em>big river</em>."),
+L=[("A가 있으면 배율 x1.7","숫자 1 물고기가 있으면 배율 x1.7"),("x1.7 mult if you sell an Ace","x1.7 mult if you sell a fish numbered 1"),("산길 너머 <em>호수</em>가 그려져 있어요.","<em>호수</em>와 <em>큰 강</em>으로 갈라지는 길이 그려져 있어요."),("On the back, a <em>lake</em> beyond the mountain path is drawn.","On the back, a path forks to a <em>lake</em> and a <em>big river</em>."),
 ("조각에는 굽이치는 <em>큰 강</em>이 이어져 있어요.","조각에는 <em>늪</em>과 <em>항구</em>로 갈라지는 물길이 그려져 있어요."),("The piece continues into a winding <em>big river</em>.","The piece shows a channel that forks to a <em>marsh</em> and a <em>harbor</em>."),
 ("강 하류, 안개 낀 <em>늪</em>으로 가는 길이 표시돼 있어요.","강 하류에서 <em>늪</em>과 <em>항구</em>로 길이 갈라져요."),("It marks the way downstream to a foggy <em>swamp</em>.","Downstream, the way forks to a <em>marsh</em> and a <em>harbor</em>."),
 ("늪 끝 물길이 <em>항구</em>로 이어져요.","늪 끝 물길이 <em>바다</em>로 이어져요."),("The swamp's channel leads on to the <em>harbor</em>.","The swamp's channel leads out to the <em>sea</em>."),
