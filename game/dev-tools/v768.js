@@ -20,8 +20,8 @@ const WK68={
  gold:{n:T('황금 손님'),i:'cGold',p:6,b:3,s:'trade',o:()=>({}),d:(o,n)=>T`황금 물고기 ${n}마리가 낚시터에 살아요`,f:(D,o,n)=>{const g=GOLDF();return add68(D,Array.from({length:n},(_,i)=>({id:nid68(),n:g[i%g.length][0],fat:0,nw:1})))}}};
 const lv68=k=>(G.wl||{})[k]||0,n68=k=>k==='x'?0:WK68[k].b+(WK68[k].b>5?2:1)*lv68(k)+(WK68[k].b>5?2:1)*U4('repick'),wp68=o=>Math.max(1,(o.k==='x'?1:WK68[o.k].p+lv68(o.k))-U4('pack'));
 const X68=['bswap','bsuit','bfat','bdebt','bfour','bglass','bhand'];
-function mkW68(k){if(k==='x'){const L=X68.filter(b=>BD84[b]&&(!BD84[b].ok||BD84[b].ok())),b=L[rnd76(L.length)];return {k,b,x:BD84[b].x?BD84[b].x():null}}try{return Object.assign({k},WK68[k].o(G.deck))}catch(e){return null}}
-const okW68=o=>!!o&&(o.k==='x'||!WK68[o.k].ok||WK68[o.k].ok(G.deck,o,n68(o.k)));
+let mkW68=function(k){if(k==='x'){const L=X68.filter(b=>BD84[b]&&(!BD84[b].ok||BD84[b].ok())),b=L[rnd76(L.length)];return {k,b,x:BD84[b].x?BD84[b].x():null}}try{return Object.assign({k},WK68[k].o(G.deck))}catch(e){return null}};
+let okW68=o=>!!o&&(o.k==='x'||!WK68[o.k].ok||WK68[o.k].ok(G.deck,o,n68(o.k)));
 /* average sale with another pond: every fish keeps its own luck, so both ponds are compared on the same draws */
 const h68=(id,q)=>{let h=2166136261^q*7919;for(let i=0;i<id.length;i++)h=Math.imul(h^id.charCodeAt(i),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return (h^h>>>13)>>>0};
 function powD68(D){const G0=G.deck,P0=P78;G.deck=D;PNC68=null;try{const L=D.filter(qr68),nets=[];if(L.length<8)return 0;for(let q=0;q<30;q++){const a=L.map((d,i)=>[h68(d.nw?'n'+i:d.id,q),d]).sort((x,y)=>x[0]-y[0]).slice(0,8);nets.push(a.map(([,d],i)=>{const c=dcard(d);c.pf=[1,2,0,3,1,2,1,0][i];return c}))}
@@ -29,9 +29,9 @@ function powD68(D){const G0=G.deck,P0=P78;G.deck=D;PNC68=null;try{const L=D.filt
 const base68=()=>{const k=G.deck.map(d=>d.n+(d.fat||0)+(d.m||'')).join()+G.jok.map(j=>j.k+(j.x||0)+JSON.stringify(j.im||0)).join()+JSON.stringify(G.hl);if(!base68.c||base68.k!==k){base68.k=k;base68.c=powD68(G.deck)}return base68.c};
 const res68=o=>o.k==='x'?null:WK68[o.k].f(G.deck,o,n68(o.k));
 const pct68=o=>{const r=res68(o),b=r&&base68();return b?Math.round(100*(powD68(r.deck)/b-1)):null};
-function rollW68(){const w=k=>k==='x'?1:(setN(WK68[k].s)>0?2.5:1),ks=Object.keys(WK68).concat('x'),out=[];while(out.length<6&&ks.length){let r=Math.random()*ks.reduce((a,k)=>a+w(k),0),i=0;for(;i<ks.length-1&&(r-=w(ks[i]))>0;i++);const o=mkW68(ks.splice(i,1)[0]);if(okW68(o))out.push(o)}
+let rollW68=function(){const w=k=>k==='x'?1:(setN(WK68[k].s)>0?2.5:1),ks=Object.keys(WK68).concat('x'),out=[];while(out.length<6&&ks.length){let r=Math.random()*ks.reduce((a,k)=>a+w(k),0),i=0;for(;i<ks.length-1&&(r-=w(ks[i]))>0;i++);const o=mkW68(ks.splice(i,1)[0]);if(okW68(o))out.push(o)}
   /* one of the three is always the best fit for the present gear */
-  let bi=0,bv=-1e9;out.forEach((o,i)=>{const v=o.k==='x'?-1e6:pct68(o);if(v>bv){bv=v;bi=i}});const b=out.splice(bi,1);return b.concat(out.slice(0,2)).sort(()=>Math.random()-.5)}
+  let bi=0,bv=-1e9;out.forEach((o,i)=>{const v=o.k==='x'?-1e6:pct68(o);if(v>bv){bv=v;bi=i}});const b=out.splice(bi,1);return b.concat(out.slice(0,2)).sort(()=>Math.random()-.5)};
 rollPacks=()=>{if(G&&G.shop)G.shop.w=null;return []};
 {const _r=roll2C;roll2C=function(){const L=_r.apply(this,arguments);if(!L.some(k=>HB79[k]))L[0]=rollBait79(L);return L}}
 /* ---- pond names ---- */
