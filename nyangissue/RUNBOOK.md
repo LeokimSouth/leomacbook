@@ -224,6 +224,7 @@ Supersedes the AI stickers, the fake Kakao screen, the stock ElevenLabs voice an
   * "tag": one reaction line shown the whole video ("줄 하나에 진심인 먼치킨 ㅋㅋ").
   * then sfxmix --level -14 → musicmix ... --lufs -14 → loopend. Keep 13–17 s.
   * Typecast narrator voice: NOT yet (needs 레오's OK on a sample).
+  * Description: line 1 topic sentence, line 2 comment question, line 3 "📷 인스타그램 @lotto_latte_love" (레오 12-27).
 - VOCABULARY (레오 12-21): always "캣휠", never "쳇바퀴" (titles, captions, descriptions, voice lines).
 Story/냥썰/해외 상식 episodes are STOPPED (old ones set private 12-17, not deleted). One Short a day, public 12:00 KST, ~0 credits.
 1. Clips: real 로또/라떼/사랑 footage in ~/cats_real (add 3–5 new from Google Photos daily, method in "Real-cat layout"; newest videos first,
