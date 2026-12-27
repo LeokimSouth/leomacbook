@@ -881,6 +881,36 @@
   "credits": 0,
   "sandbox": "~/ep1227",
   "note": "first solo 로또 clash with an object; tests whether a fresh situation beats the 2-cat toy series",
-  "first_comment": "UgxO8dXvaP954PeSTwV4AaABAg"
+  "first_comment": "UgxO8dXvaP954PeSTwV4AaABAg",
+  "stats": {
+   "d1": {
+    "views": 931,
+    "likes": 35
+   }
+  }
+ },
+ {
+  "date": "2026-12-28",
+  "format": "cat_daily",
+  "design": "v2_viral",
+  "video": "UaG0axuqVnQ",
+  "title": "로또 혼자 먹던 간식 장난감, 5초 만에 세 냥이 회식 #로또라떼사랑 #고양이",
+  "clip": "lotto_vyOqp1XY",
+  "range": [
+   8.0,
+   23.0
+  ],
+  "anchor": 0.5,
+  "dur": 15.2,
+  "cats": [
+   "로또",
+   "사랑",
+   "라떼"
+  ],
+  "situation": "treat toy",
+  "music": "playfulfun",
+  "lufs": -14.3,
+  "publishAt": "2026-12-28T03:00:00Z",
+  "credits": 0
  }
 ]
