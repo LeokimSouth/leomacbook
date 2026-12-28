@@ -914,6 +914,34 @@
   "credits": 0,
   "narrator": "Seohyeon",
   "replaced": "UaG0axuqVnQ (said 간식 장난감; 레오: just a toy) set private before publish, 0 views",
-  "first_comment": "Ugy2kxkTDi7c9AjIYPF4AaABAg"
+  "first_comment": "Ugy2kxkTDi7c9AjIYPF4AaABAg",
+  "stats": {
+   "d1": {
+    "views": 942,
+    "likes": 3
+   }
+  }
+ },
+ {
+  "date": "2026-12-29",
+  "format": "cat_daily",
+  "design": "v2_viral",
+  "video": "WcP8FBjgT9g",
+  "title": "벽에 붙은 장난감 보고 10초 고민한 라떼의 선택 #로또라떼사랑 #고양이",
+  "clip": "latte_0ncqsq",
+  "range": [
+   7.5,
+   22.5
+  ],
+  "anchor": 0.7,
+  "dur": 15.2,
+  "cats": [
+   "라떼"
+  ],
+  "situation": "wall toy standoff",
+  "music": "sneakycat",
+  "narrator": "Seohyeon",
+  "publishAt": "2026-12-29T03:00:00Z",
+  "credits": 0
  }
 ]
