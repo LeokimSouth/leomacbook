@@ -2741,7 +2741,7 @@ const SPOTS=[
   {c:{long:18,hard:16,small:10,big:8},b:'face',d:T('J·Q·K가 두 배로 살아요')},
   {c:{hard:20,big:14,long:10,small:8},b:'even',d:T('가게에 장비가 1개 더 나와요')},
   {c:{small:13,big:13,long:13,hard:13},b:'even',d:T('황금 물고기가 두 배로 자주 떠요')}];
-const TGTR=[500,5500,32000,65000];
+const TGTR=[500,8000,48000,105000];
 function spotK(){const k=META.spot|0;return k===0||(META.spots||{})[k]?k:0}
 function spotBuild(si){const S=SPOTS[si],d=[];Object.keys(S.c).forEach(s=>{const c=S.c[s],w=r=>S.b==='low'?14-r:S.b==='mid'?7-Math.abs(r-7)+2:S.b==='face'?(r>10?2:1):1;
   let rs=[];if(c>=13){for(let r=1;r<=13;r++)rs.push(r);if(S.b==='face')rs.push(11,12,13)}

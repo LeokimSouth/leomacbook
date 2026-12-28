@@ -97,4 +97,6 @@ R("잘 받아칠수록 카드에 <b>★</b>이 붙어요 (최대 3개, 하나에
 R("Good answers add <b>★</b>","Good answers, or landing it before it moves, add <b>★</b>",s.count("Good answers add <b>★</b>"))
 R("transform:translateX(-50%);white-space:nowrap;font:400 15px/18px 'Galmuri14'","transform:translateX(-50%);white-space:pre;text-align:center;font:400 15px/18px 'Galmuri14'")
 R("up=q.fin?q.y-q.R*2-26:","up=q.fin?q.y-q.R*2-26-(q.fin.sw?18:0):")
+import re as _re
+s,_n=_re.subn(r"TGTR=\[[0-9,]+\]","TGTR=[500,8000,48000,105000]",s);assert _n>=1,_n
 open(F,'w',encoding='utf-8').write(s)
