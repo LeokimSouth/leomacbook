@@ -91,7 +91,7 @@ R("if(F.prog>=100){F.prog=100;const st=(F.hookG===2?1:0)+F.perf;\n    if((t>=2||
 """if(F.prog>=100){F.prog=100;let st=(F.hookG===2?1:0)+F.perf,sw=0;
     /* a fish landed before it could make its move is a star too, so a strong rod never costs stars; every fish gets the landing blow */
     if(!q.bad&&st<3&&(q.ev||!F.perf)){F.perf++;st++;sw=1;sfx.star(Math.min(4,F.perf));sparkles(s2w(q.x,q.y).x,s2w(q.x,q.y).y,'#fff6c8',10);q.burst.push({x:q.x,y:q.y,t:0,c:0xffe14d});if(st>=3)pop72(q.x,q.y-40,T('날쌔다!')+' '+'★'.repeat(st),'#ffe14d')}
-    if(st<3){q.ev=null;q.air=0;q.fin={t0:now,k:0,sw:sw?st:0};""")
+    if(st<(q.cap||3)){q.ev=null;q.air=0;q.fin={t0:now,k:0,sw:sw?st:0};""")
 R("s=T('딱 맞을 때 탭!');cl='#ffe14d'","s=(q.fin.sw?T('날쌔다!')+' '+'★'.repeat(q.fin.sw)+'\\n':'')+T('딱 맞을 때 탭!');cl='#ffe14d'")
 R("잘 받아칠수록 카드에 <b>★</b>이 붙어요 (최대 3개, 하나에 값 +6, ★★★는 배율 x1.2).","잘 받아치거나, 물고기가 움직이기 전에 재빨리 낚으면 카드에 <b>★</b>이 붙어요 (최대 3개, 하나에 값 +6, ★★★는 배율 x1.2).",s.count("잘 받아칠수록 카드에 <b>★</b>이 붙어요 (최대 3개, 하나에 값 +6, ★★★는 배율 x1.2)."))
 R("Good answers add <b>★</b>","Good answers, or landing it before it moves, add <b>★</b>",s.count("Good answers add <b>★</b>"))
