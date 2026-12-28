@@ -893,8 +893,8 @@
   "date": "2026-12-28",
   "format": "cat_daily",
   "design": "v2_viral",
-  "video": "UaG0axuqVnQ",
-  "title": "로또 혼자 먹던 간식 장난감, 5초 만에 세 냥이 회식 #로또라떼사랑 #고양이",
+  "video": "n3w_p7FYnlE",
+  "title": "로또 혼자 놀던 장난감, 5초 만에 세 냥이 다 모임 #로또라떼사랑 #고양이",
   "clip": "lotto_vyOqp1XY",
   "range": [
    8.0,
@@ -907,10 +907,12 @@
    "사랑",
    "라떼"
   ],
-  "situation": "treat toy",
+  "situation": "ball-track toy",
   "music": "playfulfun",
   "lufs": -14.3,
   "publishAt": "2026-12-28T03:00:00Z",
-  "credits": 0
+  "credits": 0,
+  "narrator": "Seohyeon",
+  "replaced": "UaG0axuqVnQ (said 간식 장난감; 레오: just a toy) set private before publish, 0 views"
  }
 ]
