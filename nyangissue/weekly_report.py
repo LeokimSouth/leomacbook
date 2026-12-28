@@ -39,6 +39,7 @@ def fmt(ep):
 
 def layout(ep):
     s = ep.get('format') or ''
+    if str(ep.get('design', '')).startswith('v2'): return 'viral-v2'  # design v2 from 12-28 (backlog 28)
     if ep.get('layout') == 'band': return 'band'
     if 'REAL-CAT' in s or 'real' in s.lower().split(','): return 'real-cat'
     if 'Kakao' in s or 'chat' in s: return 'kakao'
@@ -51,7 +52,7 @@ def thumb(ep):
 
 
 def length(ep):
-    L = ep.get('length_s') or ep.get('len')
+    L = ep.get('length_s') or ep.get('len') or ep.get('dur')
     if not L: return '?'
     if fmt(ep) == '고양이일상': return '<20s' if L < 20 else ('20-30s' if L < 30 else '30s+')
     return '<45s' if L < 45 else ('45-55s' if L < 55 else '55s+')
@@ -59,6 +60,7 @@ def length(ep):
 
 def cats(ep):
     # which cats are in it: clip name prefixes, e.g. latte_bVL01- → 라떼; a clip noted with others counts once
+    if ep.get('cats'): return '+'.join(sorted(ep['cats']))  # frame-checked list (v2 episodes)
     names = {'lotto': '로또', 'latte': '라떼', 'sarang': '사랑'}
     cs = sorted({names.get(str(c[0]).split('/')[-1].split('_')[0], '?') for c in ep.get('clips', []) if c})
     return '+'.join(cs) if cs else '-'

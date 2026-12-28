@@ -52,3 +52,4 @@ Items that change what viewers see, cost more, or post anything public: show 레
 - [x] 25. catdaily2 auto thumbnail came out blank (footage missing): now grabs the finished frame at thumb_t (12-28).
 - [~] 26. Narrator hook samples 12-28: A Seohyeon tc_69f2e455ea79fd197aa0476f (media 6d05e145), B Kangil tc_68d4b115f0486108a7eefb37 (1b927bdd); first narr line at 0.3 s, atempo 1.1, bed ducked, -14 LUFS (sandbox ~/dev/narr). 레오 PICKED A → narrhook.py, default from 12-29.
 - [x] 27. 12-28: the 3 pending videos spin forever even in the Google Photos player (no <video> element loads) = the upload itself is unfinished on Google's side, not our download path. Asked 레오 to check the app; retry in daily runs.
+- [x] 28a. weekly_report.py now groups design v2 episodes as layout 'viral-v2' (episodes.json design field), reads dur and cats (12-28). Comparison itself (28) after ~01-03.
