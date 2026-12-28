@@ -145,7 +145,7 @@ fc.append(f'[v{len(paths)}]format=yuv420p[v]')
 run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', *inp, '-filter_complex', ';'.join(fc), '-map', '[v]', '-map', '1:a',
      '-t', str(dur), '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', OUT])
 tt = float(cfg.get('thumb_t', 1.0))
-run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-loop', '1', '-i', f'{TMP}/bg.png', '-ss', str(min(tt, dur - 0.1)), '-i', f'{TMP}/base.mp4',
-     '-i', f'{TMP}/fr.png', '-filter_complex', f'[0:v][1:v]overlay={VX}:{VY}[a];[a][2:v]overlay=0:0', '-frames:v', '1', '-q:v', '3', OUT + '.thumb.jpg'])
+# thumbnail = the finished frame at thumb_t (12-28 fix: the old bg+base overlay grabbed a frame before the footage arrived -> blank box)
+run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-ss', str(min(tt, dur - 0.1)), '-i', OUT, '-frames:v', '1', '-q:v', '3', OUT + '.thumb.jpg'])
 json.dump({'segs': [dict(t0=0, t1=dur)], 'chat': [dict(t=c[1], side='them', run=0) for c in paths]}, open(OUT + '.events.json', 'w'))
 print(json.dumps({'out': OUT, 'dur': round(dur, 2), 'overlays': len(paths), 'style': STYLE}))
