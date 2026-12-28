@@ -36,7 +36,7 @@ function sail72(i){const P=$('panel');if(P.dataset.bz)return;P.dataset.bz=1;sfx.
 {const _n=nextDay40;nextDay40=function(){if(G&&G.vy&&!G.rem&&!G.dadNext&&!G.final&&G.day===2&&G.round<3)return route72();return _n.apply(this,arguments)}}
 {const _s=shop40;shop40=function(){const r=_s.apply(this,arguments);if(G&&G.vy&&!G.dadNext&&!G.final&&G.day===2){document.querySelectorAll('#nxt2,#nxt').forEach(b=>{if(b)b.textContent=T('해도 펼치기')+' →'})}return r}}
 {const _p=odPeek52;odPeek52=function(){return G&&G.vy&&!G.rem&&G.day===2?null:_p.apply(this,arguments)}}
-{const _s=spChip83;spChip83=()=>{const K=(G&&G.kp)||[];return _s()+(K.length?`<i class="set7 on td" style="--sc7:#c88a2a" data-tip="${qa(T('주인의 선물'))}|${K.map(a=>qa(`${KP72[a].n}: ${KP72[a].d}`)).join('<br>')}||">${T('선물')} ${K.length}</i>`:'')}}
+{const _s=spChip83;spChip83=()=>{const K=(G&&G.kp)||[];return _s()+(K.length?`<i class="set7 on td" style="--sc7:#c88a2a" data-tip="${qa(T('주인의 선물'))}|${[...new Set(K)].map(a=>{const c=K.filter(x=>x===a).length;return qa(`${KP72[a].n}${c>1?' ×'+c:''}: ${KP72[a].d}`)}).join('<br>')}||">${T('선물')} ${K.length}</i>`:'')}}
 endStory51=(f=>function(k){if(!G.vy)return f.apply(this,arguments);const n=(G.kp||[]).length;if(k==='lose'){const lack=Math.max(0,target()-G.score);return [T('이번 여행은 여기까지'),[G.final?T('아빠의 돛단배가 다시 멀어졌어요.'):T`${AREAS[G.area].n}, ${DAYN[G.day]}에서 발길을 돌렸어요.`,T`목표까지 ${n57(lack)}점이 모자랐어요.`,n?T`이번에는 주인 ${n}마리를 이겼어요. 다음에는 더 멀리 갈 수 있어요.`:T('빈 양동이를 들고, 그래도 불 켜진 집으로 돌아갑니다.')]]}return f.apply(this,arguments)})(endStory51);
 /* home: the chart only shows the way, difficulty sits next to the button */
 dadOpen59=()=>false;

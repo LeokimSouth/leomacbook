@@ -1,7 +1,7 @@
 /* V776: one gift from a beaten lord may come along from home. its owner wants it back: that lord day is 40% harder, and beating it doubles the gift */
 const KPX=1.4,kpOwn=()=>[0,1,2,3,4,5].filter(i=>(META.spotWin||{})[i]),kpT=()=>{const k=META.kpT;return k!=null&&(META.spotWin||{})[k]?k:null};
 {const _n=newRun40;newRun40=function(){const k=kpT(),r=_n.apply(this,arguments);if(G&&G.vy){G.kp0=k;if(k!=null){G.kp=[k];if(k===1)G.casts+=2;if(k===4)G.coins+=5;render()}}return r}}
-{const _s=startDay40;startDay40=function(){const r=_s.apply(this,arguments);if(G&&G.vy&&!G.rem&&G.kp){const n=k=>G.kp.filter(x=>x===k).length;if(n(1)>1)G.casts+=2;if(n(4)>1)G.coins+=5;if(G.kp0!=null&&G.kp0===G.area&&G.day===2&&!G.final)G.tm84=(G.tm84||1)*KPX}return r}}
+{const _s=startDay40;startDay40=function(){const r=_s.apply(this,arguments);if(G&&G.vy&&!G.rem&&G.kp){const n=k=>G.kp.filter(x=>x===k).length;if(n(1)>1)G.casts+=2*Math.min(3,n(1)-1);if(n(4)>1)G.coins+=5*(n(4)-1);if(G.kp0!=null&&G.kp0===G.area&&G.day===2&&!G.final&&!G.deep)G.tm84=(G.tm84||1)*KPX}return r}}
 {const _l=lord72;lord72=function(){const i=G.area,own=G.kp0===i&&G.kp.filter(x=>x===i).length===1,r=_l.apply(this,arguments);if(own)G.kp.push(i);return r}}
 endStory51=(f=>function(k){const K=G.kp;if(!G.vy||!K||G.kp0==null)return f.apply(this,arguments);G.kp=K.slice(1);const r=f.apply(this,arguments);G.kp=K;return r})(endStory51);
 {const _r=route72;route72=function(){const r=_r.apply(this,arguments),b=G.kp0!=null&&document.querySelector(`[data-go72="${G.kp0}"] .kp`);if(b)b.innerHTML=`<u class="rv">${T('되찾으러 와요')}</u> ${T('목표 +40%, 이기면 선물이 2배')}`;return r}}

@@ -12,7 +12,7 @@ L=[("A가 있으면 배율 x1.7","숫자 1 물고기가 있으면 배율 x1.7"),
 ("여섯 조각을 정말 다 모아 왔구나!","그 주인들을 정말 다 이기고 왔구나!"),("You really found all six pieces!","You really beat them all!"),
 ("해도 첫 조각","해도 조각을 찾았어요"),("해도 두 번째 조각","해도 조각을 찾았어요"),("해도 세 번째 조각","해도 조각을 찾았어요"),("해도 네 번째 조각","해도 조각을 찾았어요"),("해도 다섯 번째 조각","해도 조각을 찾았어요"),
 ("First chart piece","Found a chart piece"),("Second chart piece","Found a chart piece"),("Third chart piece","Found a chart piece"),("Fourth chart piece","Found a chart piece"),("Fifth chart piece","Found a chart piece"),
-("라운드 ${(G.round||0)+1}`","${(G.round||0)+1}번째 구간`")]
+("라운드 ${(G.round||0)+1}`","${(G.round||0)+1}번째 구간`"),("T`${(G.round||0)+1}번째 구간`","(G.deep?T`먼바다 ${G.deep}번째`:T`${(G.round||0)+1}번째 구간`)")]
 for a,b in L:
     n=s.count(a)
     if not n: print('no:',a[:60])

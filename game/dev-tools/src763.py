@@ -99,4 +99,10 @@ R("transform:translateX(-50%);white-space:nowrap;font:400 15px/18px 'Galmuri14'"
 R("up=q.fin?q.y-q.R*2-26:","up=q.fin?q.y-q.R*2-26-(q.fin.sw?18:0):")
 import re as _re
 s,_n=_re.subn(r"TGTR=\[[0-9,]+\]","TGTR=[500,8000,48000,105000]",s);assert _n>=1,_n
+R("*tdT80()*(G.hy||1));","*tdT80()*(G.hy||1)*(G.deep?deepX():1));")
+R("(G.v71?G.round:G.area)+1+'-'+(G.day+1)}</b>`","(G.deep&&!G.final?T('먼바다')+' '+G.deep:(G.v71?G.round:G.area)+1+'-'+(G.day+1))}</b>`")
+R("${G.v71&&!G.final?T`${(G.round||0)+1}/4구간`","${G.v71&&!G.final?(G.deep?T`먼바다 ${G.deep}번째`:T`${(G.round||0)+1}/4구간`)")
+R("if(d<2)G.day=d+1;else{G.day=0;","if(G.deep){}else if(d<2)G.day=d+1;else{G.day=0;")
+R("if(dad)L.push([T('아빠를 이겼다!'),60]);","if(dad)L.push([T('아빠를 이겼다!'),60]);if(G.deepW){const a=L.pop(),b=L.pop();L.push([a[0],a[1]+b[1]],[T`먼바다 ${G.deepW}곳`,G.deepW*15])}")
+R("d.k==='dad'?T('아빠를 이겼다!')","d.dp?T`먼바다 ${d.dp}곳`:d.k==='dad'?T('아빠를 이겼다!')")
 open(F,'w',encoding='utf-8').write(s)
