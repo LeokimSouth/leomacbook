@@ -222,8 +222,10 @@ Supersedes the AI stickers, the fake Kakao screen, the stock ElevenLabs voice an
   * "lines": 2–4 cat lines [t0,t1,who,text,x,y], next to the speaking cat, away from other cats' heads (frame-check that second).
   * "sfx": 2–3 sound words [t0,t1,"(덥석)",x,y] on the action beat ("(쑤욱)", "???", "(휙!)"); no ·/①② in Jua text.
   * "tag": one reaction line shown the whole video ("줄 하나에 진심인 먼치킨 ㅋㅋ").
-  * then sfxmix --level -14 → musicmix ... --lufs -14 → loopend. Keep 13–17 s.
-  * Typecast narrator voice: NOT yet (needs 레오's OK on a sample).
+  * then sfxmix --level -14 → musicmix ... --lufs -14 → narrhook → loopend. Keep 13–17 s.
+  * NARRATOR HOOK (레오 PICKED A 12-28, from 12-29): voice the FIRST narr line with Typecast Seohyeon:
+    after musicmix run `python3 ~/bin/narrhook.py mus.mp4 nar.mp4 "<first narr line>요."` then loopend nar.mp4 final.mp4.
+    Keep that line ≤ ~18 chars so it ends by ~3 s; it must match the first white caption. Cat voices still NOT used.
   * Description: line 1 topic sentence, line 2 comment question, line 3 "📷 인스타그램 @lotto_latte_love" (레오 12-27).
 - VOCABULARY (레오 12-21): always "캣휠", never "쳇바퀴" (titles, captions, descriptions, voice lines).
 Story/냥썰/해외 상식 episodes are STOPPED (old ones set private 12-17, not deleted). One Short a day, public 12:00 KST, ~0 credits.
