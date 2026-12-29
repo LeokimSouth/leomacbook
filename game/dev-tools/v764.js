@@ -613,7 +613,9 @@ const sw80=j=>JKEYS.filter(k=>k!==j.k&&jSlot(k)===jSlot(j.k)&&fam62({k})&&JOK[k]
    R.querySelectorAll('.tl64.j[data-gk]').forEach(e=>put(e,SET_OF[e.dataset.gk]===cur.s,c))}
   else if(cur.j)R.querySelectorAll('[data-fs]').forEach(e=>{if(inSet(cur.j,e.dataset.fs))put(e,true,SETS[e.dataset.fs].c)})};
  const at=t=>{if(!G||!G.jok||!t||!t.closest)return null;const a=t.closest('#game [data-fs]');if(a)return {s:a.dataset.fs};const b=t.closest('#panel [data-mj],#shelf .g8c'),j=b&&gear(b);return j?{j}:null};
- document.addEventListener('pointerover',e=>{const n=at(e.target);if((n&&cur&&n.s===cur.s&&n.j===cur.j)||(!n&&!cur))return;cur=n;paint()},true);
+ document.addEventListener('pointerover',e=>{const n=at(e.target);if((n&&cur&&n.s===cur.s&&n.j===cur.j)||(!n&&!cur))return;cur=n;paint();
+  /* in the setup window the hint must not cover the gear it talks about */
+  const row=n&&n.s&&e.target.closest('.st78'),t=$('ftip'),g=document.querySelector('#panel .gs78');if(row&&t&&g){const G0=$('game').getBoundingClientRect(),k=G0.width/640,r=row.getBoundingClientRect();if(t.getBoundingClientRect().top<g.getBoundingClientRect().bottom)t.style.top=(r.bottom-G0.top)/k+4+'px'}},true);
  document.addEventListener('pointerleave',()=>{cur=null;clr()});
  document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'&&cur){cur=null;clr()}},true);
  {const _r=render40;render=render40=function(){const r=_r.apply(this,arguments);if(cur&&cur.s)paint();return r}}
@@ -623,3 +625,25 @@ const sw80=j=>JKEYS.filter(k=>k!==j.k&&jSlot(k)===jSlot(j.k)&&fam62({k})&&JOK[k]
 #game .g8c.in81{transform:translateY(-3px)}#game #panel .sr.in81,#game #panel .gs78.in81{transform:translateY(-2px)}
 #game [data-fs].in81{box-shadow:0 0 0 2px #fff,0 0 7px 2px var(--in81)!important;position:relative;z-index:6}
 #set72{flex-wrap:wrap;align-content:flex-start;max-height:180px}#game:has(#ch63) #set72{top:156px!important;max-height:150px}#game #panel .m64{align-items:flex-start}#game #panel .m64 .set7{height:13px;line-height:11px}`;document.head.appendChild(st)}
+/* V782: when the same fish can be several hands (gold fish, bent rules), sell them as the hand that fits the order, then as the one worth most */
+{const SU=['small','big','long','hard'],C=new Map();let force=null,D=null;
+ const id=s=>s.map(x=>[x.id,x.r,x.suit,x.wild?1:0,x.m||'',x.pf||0].join()).join(';'),
+ all=sel=>{const out=new Set(),W=sel.filter(x=>x.wild),N=sel.filter(x=>!x.wild);let top='hi';
+  const see=L=>{const k=ev70(L);out.add(k);if(HR40.indexOf(k)>HR40.indexOf(top))top=k;
+   /* the top name hides a family or a run in the same fish: give every fish its own look for one of the two */
+   if(k!=='hi'&&k!=='p1'&&k!=='p2'&&k!=='t3'){if(k==='sf'){out.add('fl');out.add('st');return}
+    if(k!=='fl'&&fam(L))out.add('fl');if(k!=='st'&&run(L))out.add('st')}};
+  const go=(i,acc)=>{if(i>=W.length||i>=2)return see(N.concat(acc,W.slice(2).map(()=>({r:acc[0].r,suit:acc[0].suit}))));
+   for(let r=1;r<=13;r++)for(const s of SU)go(i+1,acc.concat([{r,suit:s}]))};go(0,[]);return {top,out}},
+ /* same tests as ev70 */
+ fam=L=>{const su={};let rn=0;L.forEach(x=>{if(x.m==='rain'){rn++;return}const s=suit72(x.suit);su[s]=(su[s]||0)+1});return rn+Math.max(0,...Object.values(su))>=(G&&G.jok&&setN('shape')>=3?4:5)},
+ run=L=>{const gap=G&&G.jok&&hasJ('gSkip')?2:1,rs=[...new Set(L.map(x=>x.r))].sort((a,b)=>a-b);let n=rs.length?1:0,mx=n;for(let i=1;i<rs.length;i++){n=rs[i]-rs[i-1]<=gap?n+1:1;mx=Math.max(mx,n)}return mx>=(G&&G.jok&&setN('run')>=3?4:5)};
+ evalHand=function(sel){if(!sel.length)return 'hi';const s=id(sel);if(force&&force.s===s)return force.k;
+  if(!G||!G.jok)return all(sel).top;
+  const key=s+'|'+G.jok.map(j=>j.k+(j.ev||'')+JSON.stringify(j.im||0)).join()+'|'+JSON.stringify([G.od&&G.od.L,G.odH,G.hl,G.casts,G.rels,G.coins,G.sells,G.bait||0]),h=C.get(key);if(h)return h;
+  const {top,out}=all(sel);let best=top;
+  /* small hands stay as they are unless the order asks for one of them */
+  const cand=[...out].filter(k=>k===top||k==='fl'||k==='st'||(G.od&&odOk(G.od,sel,k)));
+  if(cand.length>1&&!D){D=1;const f0=force;try{let bv=null;cand.forEach(k=>{force={s,k};const o=G.od&&odOk(G.od,sel,k)?1:0,v=score40(sel,true).total;if(!bv||o>bv[0]||(o===bv[0]&&(v>bv[1]||(v===bv[1]&&k===top))))bv=[o,v],best=k})}finally{force=f0;D=null}}
+  if(C.size>4000)C.clear();C.set(key,best);return best};
+ {const _s=sell40;sell40=function(){const r=_s.apply(this,arguments);C.clear();return r}}}

@@ -8,7 +8,9 @@
    R.querySelectorAll('.tl64.j[data-gk]').forEach(e=>put(e,SET_OF[e.dataset.gk]===cur.s,c))}
   else if(cur.j)R.querySelectorAll('[data-fs]').forEach(e=>{if(inSet(cur.j,e.dataset.fs))put(e,true,SETS[e.dataset.fs].c)})};
  const at=t=>{if(!G||!G.jok||!t||!t.closest)return null;const a=t.closest('#game [data-fs]');if(a)return {s:a.dataset.fs};const b=t.closest('#panel [data-mj],#shelf .g8c'),j=b&&gear(b);return j?{j}:null};
- document.addEventListener('pointerover',e=>{const n=at(e.target);if((n&&cur&&n.s===cur.s&&n.j===cur.j)||(!n&&!cur))return;cur=n;paint()},true);
+ document.addEventListener('pointerover',e=>{const n=at(e.target);if((n&&cur&&n.s===cur.s&&n.j===cur.j)||(!n&&!cur))return;cur=n;paint();
+  /* in the setup window the hint must not cover the gear it talks about */
+  const row=n&&n.s&&e.target.closest('.st78'),t=$('ftip'),g=document.querySelector('#panel .gs78');if(row&&t&&g){const G0=$('game').getBoundingClientRect(),k=G0.width/640,r=row.getBoundingClientRect();if(t.getBoundingClientRect().top<g.getBoundingClientRect().bottom)t.style.top=(r.bottom-G0.top)/k+4+'px'}},true);
  document.addEventListener('pointerleave',()=>{cur=null;clr()});
  document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'&&cur){cur=null;clr()}},true);
  {const _r=render40;render=render40=function(){const r=_r.apply(this,arguments);if(cur&&cur.s)paint();return r}}
