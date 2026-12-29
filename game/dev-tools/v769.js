@@ -18,10 +18,10 @@ function boom69(e,R,tg,rest){const big=R.total>=1e4||R.total>=tg,old=$('bm69');i
   setTimeout(()=>{if(!alive())return B.remove();if(fin)return;B.classList.add('go69');shake();rec('stamp',.6);const D=(550+L.length*430)*fast,t0=performance.now(),lo=Math.log(Math.max(10,Math.min(R.total*.2,900))),hi=Math.log(Math.max(11,R.total));if(L.length>1)rec('riser',.5,Math.max(.8,3600/Math.max(1400,D)));
     (function tick(){if(fin)return;if(!alive()){B.remove();return}const k=Math.min(1,(performance.now()-t0)/D),v=Math.exp(lo+(hi-lo)*k);N.textContent=Math.round(k<1?v:R.total).toLocaleString('en-US');while(i<L.length&&v>=L[i][0]*.999)hit(L[i],i++);if(k<1)requestAnimationFrame(tick);else setTimeout(end,240*fast)})()},620*fast)}
 /* a day won by far: word spreads, the next goals rise, and it pays */
-const hy69=()=>{const r=G.score/Math.max(1,target());if(G.final||r<5||!G.v71)return null;return {f:Math.max(1.3,+Math.sqrt(r/3).toPrecision(2)),c:Math.min(12,2+Math.round(2*Math.log10(r)))}};
+const hy69=()=>{const r=G.score/Math.max(1,target());if(G.final||r<5||!G.v71)return null;return {f:Math.floor(r),c:Math.min(12,2+Math.round(2*Math.log10(r)))}};
 function hyC69(){const h=hy69();G.hyN=h?h.f:0;G.hyC=h?h.c:0;return G.hyC}
-const hyR69=()=>G.hyC?`<div class="hy69"><span>${T('소문이 퍼졌어요!')} <b>${T`다음 목표 x${n57(G.hyN)}`}</b></span><span>+${G.hyC}</span></div>`:'';
-{const _s=shop40;shop40=function(){if(G&&G.hyN){G.hy=(G.hy||1)*G.hyN;G.hyN=0}return _s.apply(this,arguments)}}
+const hyR69=()=>G.hyC?`<div class="hy69"><span>${T('소문이 퍼졌어요!')} <b>${T`목표의 ${n57(G.hyN)}배`}</b></span><span>+${G.hyC}</span></div>`:'';
+{const _s=shop40;shop40=function(){if(G){G.hyN=0;G.hy=1}return _s.apply(this,arguments)}}
 {const st=document.createElement('style');st.textContent=`
 #bm69{position:absolute;inset:0;z-index:140;overflow:hidden;cursor:pointer;background:radial-gradient(circle at 50% 48%,#3a1a3cf0,#0c0716fa 75%);color:#fff;text-align:center;animation:bi69 .18s}#bm69.out{opacity:0;transition:opacity .2s}@keyframes bi69{from{opacity:0}}
 #bm69 .ry69{position:absolute;left:50%;top:48%;width:900px;height:900px;margin:-450px;background:repeating-conic-gradient(var(--rc,#ffffff14) 0 9deg,transparent 9deg 24deg);opacity:0;transition:opacity .3s;animation:ry69 14s linear infinite;-webkit-mask:radial-gradient(circle,#000 20%,transparent 65%);mask:radial-gradient(circle,#000 20%,transparent 65%)}@keyframes ry69{to{transform:rotate(360deg)}}#bm69.go69 .ry69{opacity:1}
