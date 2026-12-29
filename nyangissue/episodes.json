@@ -943,6 +943,36 @@
   "narrator": "Seohyeon",
   "publishAt": "2026-12-29T03:00:00Z",
   "credits": 0,
-  "first_comment": "UgwnniA3hRlF_iApLNx4AaABAg"
+  "first_comment": "UgwnniA3hRlF_iApLNx4AaABAg",
+  "stats": {
+   "d1": {
+    "views": 1330,
+    "likes": 1
+   }
+  }
+ },
+ {
+  "date": "2026-12-30",
+  "format": "cat_daily",
+  "design": "v2_viral",
+  "video": "-_GwrBVLV_k",
+  "title": "노란 장난감에 코 박은 라떼, 옆에서 다 보고 있던 로또 #로또라떼사랑 #고양이",
+  "clip": "latte_RGlTlMfN",
+  "range": [
+   4.0,
+   19.0
+  ],
+  "anchor": 0.8,
+  "dur": 15.2,
+  "cats": [
+   "라떼",
+   "로또",
+   "사랑"
+  ],
+  "situation": "yellow puzzle toy",
+  "music": "funnycats",
+  "narrator": "Seohyeon",
+  "publishAt": "2026-12-30T03:00:00Z",
+  "credits": 0
  }
 ]

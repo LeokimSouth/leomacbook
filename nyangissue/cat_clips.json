@@ -478,6 +478,16 @@
    "ok": true,
    "what": "로또 sleeping curled by a carrier bag, stirs and opens eyes at ~16 s; calm; 12-25 23:52; no people",
    "added": "2026-12-27"
+  },
+  {
+   "name": "skip_6_lQa",
+   "status": "skip",
+   "note": "12-27 Google Photos item AF1Qip..W6_lQa is an already-edited illustrated 'letter to mom' video with window/outside view: never use"
+  },
+  {
+   "name": "pending_GwhOkw",
+   "status": "pending",
+   "note": "12-29 video AF1QipOq9EGnelSHjsGv06snlkJUbUkPboPcyxGwhOkw (로또 drinking, 0:44): =m22 failed 12-30, retry"
   }
  ]
 }
