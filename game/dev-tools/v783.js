@@ -4,22 +4,22 @@ const ENG83=['xHeld','xEcho','xSolo','xSet','xTwin','xOne','xMix','xEgg','xLvl',
 const st83=J=>J.filter(j=>JOK[j.k]&&JOK[j.k].x83).length;
 const own83=()=>META.eng||(META.eng={}),cost83=()=>{const n=Object.keys(own83()).length;return n?12+6*n:0};
 {const g=(n,i,s,name,d,cur)=>{JOK[n]={n:name,d,r:2,ic:'paw',s,f:null,x83:1};if(cur)JOK[n].cur=cur;JSLOT[n]=s;GI78[n]=300+i;GN78[n]=name};
- g('xHeld',0,'head',T('어망지기 모자'),T('팔지 않고 어망에 남긴 물고기의 값도 모두 더하고, 남긴 물고기마다 배율 x1.35'));
+ g('xHeld',0,'head',T('어망지기 모자'),T('어망에 남긴 물고기도 값을 더하고, 1마리마다 배율 x1.35'));
  g('xEcho',1,'head',T('메아리 모자'),T('맨 왼쪽 물고기를 4번 더 세요'));
  g('xSolo',2,'chest',T('홑겹 조끼'),T('비어 있는 장비 칸마다 배율 x2'));
  g('xSet',3,'chest',T('가문의 조끼'),T('가장 많이 모은 세트의 장비마다 배율 x1.3'));
- g('xTwin',4,'hand',T('쌍거울 장갑'),T('신발과 낚싯대의 기본 효과를 3번 더 일으켜요'));
- g('xOne',5,'hand',T('도장 장갑'),T('팔고 나면 맨 오른쪽 물고기가 낚시터에서 맨 왼쪽 물고기와 똑같아져요'));
+ g('xTwin',4,'hand',T('쌍거울 장갑'),T('신발과 낚싯대 효과를 3번 더 일으켜요'));
+ g('xOne',5,'hand',T('도장 장갑'),T('팔고 나면 맨 오른쪽 물고기가 맨 왼쪽과 똑같아져요'));
  g('xMix',6,'pants',T('소중대 바지'),T('소·중·대를 한 번에 섞어 팔면 배율 x6'));
- g('xEgg',7,'pants',T('알주머니 바지'),T('팔 때마다 맨 왼쪽 물고기가 낚시터에 1마리 더 생기고, 그때마다 배율이 +8씩 영영 커져요'),j=>T`지금 배율 +${8*(j.v||0)}`);
+ g('xEgg',7,'pants',T('알주머니 바지'),T('팔면 맨 왼쪽이 1마리 늘고, 배율이 +8씩 영영 커져요'),j=>T`지금 배율 +${8*(j.v||0)}`);
  g('xLvl',8,'shoes',T('족보 등산화'),T('팔 때마다 그 족보의 레벨이 2 올라가요'));
- g('xSac',9,'shoes',T('작별의 장화'),T('팔 때마다 맨 오른쪽 물고기가 낚시터를 영영 떠나고, 배율이 x0.4씩 영영 커져요'),j=>T`지금 x${+(1+.4*(j.v||0)).toFixed(2)}`);
- g('xGold',10,'rod',T('연금술 낚싯대'),T('그날 첫 판매의 맨 왼쪽 물고기가 황금 물고기로 변하고, 황금 물고기를 팔 때마다 배율 x2'));
+ g('xSac',9,'shoes',T('작별의 장화'),T('팔면 맨 오른쪽이 떠나고, 배율이 x0.4씩 영영 커져요'),j=>T`지금 x${+(1+.4*(j.v||0)).toFixed(2)}`);
+ g('xGold',10,'rod',T('연금술 낚싯대'),T('첫 판매의 맨 왼쪽이 황금으로 변해요. 황금을 팔면 배율 x2'));
  g('xBase',11,'rod',T('저울 낚싯대'),T('판매 값 100마다 배율 x1.25 (10번까지)'));
  g('xPlus',12,'reel',T('톱니 릴'),T('배율 +를 준 다른 장비마다 배율 x1.6'));
- g('xAll',13,'reel',T('되감기 릴'),T('판 물고기를 모두 2번 더 세요. 대신 장날마다 캐스팅 -2'));
- g('xLast',14,'line',T('배수진 낚싯줄'),T('남은 판매를 모두 써서 한 번에 팔아요. 함께 쓴 판매마다 배율 x4'));
- g('xGrow',15,'line',T('눈덩이 낚싯줄'),T('바로 전 판매보다 높은 점수로 팔 때마다 배율이 x0.5씩 영영 커져요'),j=>T`지금 x${+(1+.5*(j.v||0)).toFixed(2)}`)}
+ g('xAll',13,'reel',T('되감기 릴'),T('판 물고기를 2번 더 세요. 대신 캐스팅 -2'));
+ g('xLast',14,'line',T('배수진 낚싯줄'),T('남은 판매를 한 번에 다 써요. 더 쓴 판매마다 배율 x4'));
+ g('xGrow',15,'line',T('눈덩이 낚싯줄'),T('바로 전보다 비싸게 팔 때마다 배율이 x0.5씩 영영 커져요'),j=>T`지금 x${+(1+.5*(j.v||0)).toFixed(2)}`)}
 {const _g=gear78;gear78=function(k,sz){const i=GI78[k];if(!(i>=300))return _g(k,sz);const n=i-300;return `<i class="pic ric2 g78i" style="width:${sz}px;height:${sz}px;background-image:url(art/eng.webp);background-size:${4*sz}px ${4*sz}px;background-position:-${n%4*sz}px -${(n>>2)*sz}px"></i>`}}
 /* fish counted again (called from rep72) */
 function rep83(x,sel){return (hasJ('xEcho')&&sel[0]===x?4:0)+(hasJ('xAll')?2:0)}
@@ -54,7 +54,7 @@ function rep83(x,sel){return (hasJ('xEcho')&&sel[0]===x?4:0)+(hasJ('xAll')?2:0)}
  return r}}
 {const _s=startDay40;startDay40=function(){const r=_s.apply(this,arguments);if(G&&G.v71&&hasJ('xAll'))G.casts=Math.max(4,G.casts-2);return r}}
 /* opened pieces come up in shops */
-{const _r=rollJs;rollJs=function(n){const L=_r.apply(this,arguments);if(!G||!G.v71||n<3||Math.random()>.55)return L;const P=ENG83.filter(k=>own83()[k]&&!hasJ(k)&&!L.includes(k));if(!P.length)return L;const k=P[rnd76(P.length)],i=L.findIndex(q=>jSlot(q)===jSlot(k));L[i<0?rnd76(L.length):i]=k;return L}}
+{const _r=rollJs;rollJs=function(n){const L=_r.apply(this,arguments);if(!G||!G.v71||n<3||(!U4('sec')&&Math.random()>.55))return L;const P=ENG83.filter(k=>own83()[k]&&!hasJ(k)&&!L.includes(k));if(!P.length)return L;const k=P[rnd76(P.length)],i=L.findIndex(q=>jSlot(q)===jSlot(k));L[i<0?rnd76(L.length):i]=k;return L}}
 {const _s=shop40;shop40=function(){const r=_s.apply(this,arguments);document.querySelectorAll('#panel .tl64.j[data-gk]').forEach(b=>{if(JOK[b.dataset.gk].x83&&!b.classList.contains('en83')){b.classList.add('en83');const e=b.querySelector('.e64');if(e){e.classList.remove('e64');e.classList.add('tg83');e.textContent=T('비법')}}});return r}}
 /* the page on the home chart */
 let SEL83=null;

@@ -655,22 +655,22 @@ const ENG83=['xHeld','xEcho','xSolo','xSet','xTwin','xOne','xMix','xEgg','xLvl',
 const st83=J=>J.filter(j=>JOK[j.k]&&JOK[j.k].x83).length;
 const own83=()=>META.eng||(META.eng={}),cost83=()=>{const n=Object.keys(own83()).length;return n?12+6*n:0};
 {const g=(n,i,s,name,d,cur)=>{JOK[n]={n:name,d,r:2,ic:'paw',s,f:null,x83:1};if(cur)JOK[n].cur=cur;JSLOT[n]=s;GI78[n]=300+i;GN78[n]=name};
- g('xHeld',0,'head',T('어망지기 모자'),T('팔지 않고 어망에 남긴 물고기의 값도 모두 더하고, 남긴 물고기마다 배율 x1.35'));
+ g('xHeld',0,'head',T('어망지기 모자'),T('어망에 남긴 물고기도 값을 더하고, 1마리마다 배율 x1.35'));
  g('xEcho',1,'head',T('메아리 모자'),T('맨 왼쪽 물고기를 4번 더 세요'));
  g('xSolo',2,'chest',T('홑겹 조끼'),T('비어 있는 장비 칸마다 배율 x2'));
  g('xSet',3,'chest',T('가문의 조끼'),T('가장 많이 모은 세트의 장비마다 배율 x1.3'));
- g('xTwin',4,'hand',T('쌍거울 장갑'),T('신발과 낚싯대의 기본 효과를 3번 더 일으켜요'));
- g('xOne',5,'hand',T('도장 장갑'),T('팔고 나면 맨 오른쪽 물고기가 낚시터에서 맨 왼쪽 물고기와 똑같아져요'));
+ g('xTwin',4,'hand',T('쌍거울 장갑'),T('신발과 낚싯대 효과를 3번 더 일으켜요'));
+ g('xOne',5,'hand',T('도장 장갑'),T('팔고 나면 맨 오른쪽 물고기가 맨 왼쪽과 똑같아져요'));
  g('xMix',6,'pants',T('소중대 바지'),T('소·중·대를 한 번에 섞어 팔면 배율 x6'));
- g('xEgg',7,'pants',T('알주머니 바지'),T('팔 때마다 맨 왼쪽 물고기가 낚시터에 1마리 더 생기고, 그때마다 배율이 +8씩 영영 커져요'),j=>T`지금 배율 +${8*(j.v||0)}`);
+ g('xEgg',7,'pants',T('알주머니 바지'),T('팔면 맨 왼쪽이 1마리 늘고, 배율이 +8씩 영영 커져요'),j=>T`지금 배율 +${8*(j.v||0)}`);
  g('xLvl',8,'shoes',T('족보 등산화'),T('팔 때마다 그 족보의 레벨이 2 올라가요'));
- g('xSac',9,'shoes',T('작별의 장화'),T('팔 때마다 맨 오른쪽 물고기가 낚시터를 영영 떠나고, 배율이 x0.4씩 영영 커져요'),j=>T`지금 x${+(1+.4*(j.v||0)).toFixed(2)}`);
- g('xGold',10,'rod',T('연금술 낚싯대'),T('그날 첫 판매의 맨 왼쪽 물고기가 황금 물고기로 변하고, 황금 물고기를 팔 때마다 배율 x2'));
+ g('xSac',9,'shoes',T('작별의 장화'),T('팔면 맨 오른쪽이 떠나고, 배율이 x0.4씩 영영 커져요'),j=>T`지금 x${+(1+.4*(j.v||0)).toFixed(2)}`);
+ g('xGold',10,'rod',T('연금술 낚싯대'),T('첫 판매의 맨 왼쪽이 황금으로 변해요. 황금을 팔면 배율 x2'));
  g('xBase',11,'rod',T('저울 낚싯대'),T('판매 값 100마다 배율 x1.25 (10번까지)'));
  g('xPlus',12,'reel',T('톱니 릴'),T('배율 +를 준 다른 장비마다 배율 x1.6'));
- g('xAll',13,'reel',T('되감기 릴'),T('판 물고기를 모두 2번 더 세요. 대신 장날마다 캐스팅 -2'));
- g('xLast',14,'line',T('배수진 낚싯줄'),T('남은 판매를 모두 써서 한 번에 팔아요. 함께 쓴 판매마다 배율 x4'));
- g('xGrow',15,'line',T('눈덩이 낚싯줄'),T('바로 전 판매보다 높은 점수로 팔 때마다 배율이 x0.5씩 영영 커져요'),j=>T`지금 x${+(1+.5*(j.v||0)).toFixed(2)}`)}
+ g('xAll',13,'reel',T('되감기 릴'),T('판 물고기를 2번 더 세요. 대신 캐스팅 -2'));
+ g('xLast',14,'line',T('배수진 낚싯줄'),T('남은 판매를 한 번에 다 써요. 더 쓴 판매마다 배율 x4'));
+ g('xGrow',15,'line',T('눈덩이 낚싯줄'),T('바로 전보다 비싸게 팔 때마다 배율이 x0.5씩 영영 커져요'),j=>T`지금 x${+(1+.5*(j.v||0)).toFixed(2)}`)}
 {const _g=gear78;gear78=function(k,sz){const i=GI78[k];if(!(i>=300))return _g(k,sz);const n=i-300;return `<i class="pic ric2 g78i" style="width:${sz}px;height:${sz}px;background-image:url(art/eng.webp);background-size:${4*sz}px ${4*sz}px;background-position:-${n%4*sz}px -${(n>>2)*sz}px"></i>`}}
 /* fish counted again (called from rep72) */
 function rep83(x,sel){return (hasJ('xEcho')&&sel[0]===x?4:0)+(hasJ('xAll')?2:0)}
@@ -705,7 +705,7 @@ function rep83(x,sel){return (hasJ('xEcho')&&sel[0]===x?4:0)+(hasJ('xAll')?2:0)}
  return r}}
 {const _s=startDay40;startDay40=function(){const r=_s.apply(this,arguments);if(G&&G.v71&&hasJ('xAll'))G.casts=Math.max(4,G.casts-2);return r}}
 /* opened pieces come up in shops */
-{const _r=rollJs;rollJs=function(n){const L=_r.apply(this,arguments);if(!G||!G.v71||n<3||Math.random()>.55)return L;const P=ENG83.filter(k=>own83()[k]&&!hasJ(k)&&!L.includes(k));if(!P.length)return L;const k=P[rnd76(P.length)],i=L.findIndex(q=>jSlot(q)===jSlot(k));L[i<0?rnd76(L.length):i]=k;return L}}
+{const _r=rollJs;rollJs=function(n){const L=_r.apply(this,arguments);if(!G||!G.v71||n<3||(!U4('sec')&&Math.random()>.55))return L;const P=ENG83.filter(k=>own83()[k]&&!hasJ(k)&&!L.includes(k));if(!P.length)return L;const k=P[rnd76(P.length)],i=L.findIndex(q=>jSlot(q)===jSlot(k));L[i<0?rnd76(L.length):i]=k;return L}}
 {const _s=shop40;shop40=function(){const r=_s.apply(this,arguments);document.querySelectorAll('#panel .tl64.j[data-gk]').forEach(b=>{if(JOK[b.dataset.gk].x83&&!b.classList.contains('en83')){b.classList.add('en83');const e=b.querySelector('.e64');if(e){e.classList.remove('e64');e.classList.add('tg83');e.textContent=T('비법')}}});return r}}
 /* the page on the home chart */
 let SEL83=null;
@@ -723,3 +723,42 @@ function page83(){const O=own83(),c=cost83(),k=SEL83||ENG83.find(k=>!O[k])||ENG8
 .dt83{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;background:#fffaf0;border:2px solid #c9a878;padding:8px 9px;box-sizing:border-box;height:236px}#game .dt83 small{font:9px/12px 'Galmuri9',sans-serif;color:#8a6a4a}#game .dt83 b{font:400 14px/18px 'Galmuri14',sans-serif;color:#7a3a1c;white-space:nowrap}#game .dt83 p{font:11px/16px 'Galmuri11',sans-serif;color:#4a2c1a;margin:0;word-break:keep-all;flex:1}#game .dt83 .al83{flex:none;font:9px/12px 'Galmuri9',sans-serif;color:#8a5a00}#game .dt83 em{font:normal 11px/16px 'Galmuri11',sans-serif;color:#3a8f5a}
 #game .dt83 .go83{width:100%;font:11px/16px 'Galmuri11B',sans-serif;background:#ffc94a;color:#3a2010;border:2px solid #7a4a10;padding:4px 0;box-shadow:none}#game .dt83 .go83:disabled{background:#cdbb98;color:#7a6a50;border-color:#a8926a}.dt83.up{animation:up83 .5s}@keyframes up83{0%{box-shadow:0 0 0 0 #ffd23f}40%{box-shadow:0 0 0 6px #ffd23f}}
 #game .tl64.en83{border-color:#d9a400!important;background:#fff3c4!important}#game .tg83{background:#8a5a00!important;color:#fff!important}`;document.head.appendChild(st)}
+/* V784: the growth tree keeps few steps, and each one is felt; everything spent on the old one comes back */
+{const old={};TREE.forEach(t=>old[t.id]=t.c||0);
+ const N=(id,p,c,ic,n,d,u)=>({id,p,c,ic,n,d,u,k:null,x:0,y:0});
+ TREE.length=0;for(const k in TRI)delete TRI[k];
+ TREE.push({id:'r',k:null,c:0,ic:10,n:T('첫 낚시'),d:''},
+ N('A1','r',8,2,T('아빠의 낚싯대'),T('낚싯대 +2에 감는 힘 +10%로 시작'),{rod:2,rpow:2}),
+ N('A2','A1',20,15,T('밝은 눈'),T('물속 카드 +2장'),{water:2}),
+ N('A3','A2',35,7,T('물속을 꿰뚫는 눈'),T('물속 카드 왼쪽 2장의 숫자가 보여요'),{lens:2}),
+ N('A4','A3',60,13,T('한 번 더!'),T('장날마다 판매 +1번'),{sell:1}),
+ N('B1','r',6,1,T('든든한 비상금'),T('시작 코인 +6'),{coin:2}),
+ N('B2','B1',15,13,T('단골 장터'),T('장날을 마칠 때 코인 +3'),{pay:3}),
+ N('B3','B2',30,7,T('큰 가게'),T('가게 장비 진열 +2칸'),{shop:2}),
+ N('B4','B3',50,6,T('비법 상인'),T('열어 둔 비법 장비가 가게마다 꼭 1개 나와요'),{sec:1}),
+ N('C1','r',10,8,T('창고 1칸'),T('창고 장비 1개를 끼고 출발'),{carry:1}),
+ N('C2','C1',25,8,T('창고 2칸'),T('창고 장비 2개를 끼고 출발'),{carry:1}),
+ N('C3','C2',45,8,T('창고 3칸'),T('창고 장비 3개를 끼고 출발'),{carry:1}),
+ N('C4','C3',60,10,T('가문의 비결'),T('끼고 있는 세트마다 1개 더 낀 걸로 쳐요'),{set:1}),
+ N('D1','r',8,4,T('너그러운 마음'),T('장날마다 놓아주기 +2번'),{rel:2}),
+ N('D2','D1',18,5,T('새벽 낚시'),T('장날마다 캐스팅 +2번'),{cast:2}),
+ N('D3','D2',35,14,T('공사 단골'),T('낚시터 공사가 1코인 싸고 물고기를 더 많이 바꿔요'),{pack:1,repick:1}),
+ N('D4','D3',55,9,T('족보 달인'),T('모든 족보를 Lv3으로 시작'),{hl:2}),
+ N('E1','r',8,11,T('미끼 주머니'),T('미끼 칸 +1, 미끼 2개를 들고 출발'),{bstart:1,bslot:1}),
+ N('E2','E1',20,3,T('야무진 바늘'),T('미끼를 캐스팅 2번 더, 섞은 미끼는 2번 더 써요'),{bcast:2,bmix:1}),
+ N('E3','E2',30,9,T('주문 전문가'),T('주문을 맞추면 캐스팅 +1, 코인 +1'),{ocast:1,ocoin:1,hag:1}),
+ N('E4','E3',50,6,T('입소문'),T('맞춘 주문의 배율이 0.9 더 커져요'),{omul:3,reg:1,osave:1}));
+ TREE.forEach(t=>TRI[t.id]=t);
+ {const _t=treeSync;treeSync=function(){_t.apply(this,arguments);const u=META.up4||{};TREE.forEach(t=>{if(t.u&&tOwn(t.id))for(const k in t.u)u[k]=(u[k]||0)+t.u[k]});META.up4=u;CMAX=3+(u.bslot||0);for(const k in HB79){const C=CONS[k];if(!C||!C.d87)continue;const w=T('다음 6번 동안');C.d=C.d87.replace(w,w.replace('6',6+(u.bcast||0)))}}}
+ if(!META.t84){let b=0;for(const id in (META.tree||{}))b+=old[id]||0;META.tree={};META.t84=1;if(b){META.shells=(META.shells||0)+b;META.t84b=b}treeSync();saveMeta()}else treeSync()}
+{const _n=newRun40;newRun40=function(){const r=_n.apply(this,arguments);if(META.t84b&&Object.keys(META.tree||{}).length){META.t84b=0;saveMeta()}if(G&&U4('hl')){for(const k in HANDS)G.hl[k]=hlv(k)+U4('hl');render()}return r}}
+{const _s=startDay40;startDay40=function(){const r=_s.apply(this,arguments);if(G&&G.v71&&U4('sell'))G.sells+=U4('sell');return r}}
+treeHTML=function(){const R=[['A',T('낚시')],['B',T('장사')],['C',T('장비')],['D',T('낚시터')],['E',T('미끼')]];
+ return `<div class="tr84">${R.map(([q,n])=>`<b class="h84">${n}</b>`+[1,2,3,4].map(i=>{const t=TRI[q+i],own=tOwn(t.id),rd=!own&&tOwn(t.p);return `<button data-tn="${t.id}" class="n84 ${own?'own':rd?META.shells>=t.c?'ok':'rd':'no84'}"><span><b>${t.n}</b><small>${t.d}</small></span>${own?'':`<em>${t.c}</em>`}</button>`}).join('')).join('')}</div>`};
+{const _p=prep40;prep=prep40=function(){const r=_p.apply(this,arguments);if(TAB75==='tree'){const f=$('modal').querySelector('.ft75>div');if(f){const p=f.querySelector('p');if(META.t84b&&p)p.textContent=T`나무를 새로 심고, 전에 쓴 조개 ${META.t84b}개를 모두 돌려줬어요.`;if(TUNDO.length){const c=$('modal').querySelector('.pc75');(c||f).insertAdjacentHTML('afterend',undoB());if(c)c.style.display='none';$('tUndo').onclick=()=>{const id=TUNDO.pop();if(!id||!META.tree[id])return treeRe();delete META.tree[id];META.shells+=TRI[id].c;treeSync();saveMeta();sfx.plop();treeRe()}}}}return r}}
+{const st=document.createElement('style');st.textContent=`.tr84{display:grid;grid-template-columns:44px repeat(4,1fr);grid-auto-rows:44px;gap:4px 8px;align-items:stretch}#game .tr84 .h84{font:400 14px/44px 'Galmuri14',sans-serif;color:#7a3a1c}
+#game .tr84 .n84{position:relative;display:flex;align-items:center;gap:4px;text-align:left;background:#fffaf0;border:1px solid #dcc49a;box-shadow:none;border-radius:0;padding:1px 4px 1px 6px;min-height:0;min-width:0;height:44px;color:#4a2c1a;transform:none}#game .tr84 .n84 span{display:flex;flex-direction:column;min-width:0;flex:1}
+#game .tr84 .n84 b{font:10px/13px 'Galmuri11B',sans-serif;color:#7a3a1c;white-space:nowrap}#game .tr84 .n84 small{font:9px/11px 'Galmuri9',sans-serif;color:#5a3a22;white-space:normal;word-break:keep-all}#game .tr84 .n84 em{position:absolute;right:0;top:0;font:normal 9px/12px 'Galmuri9',sans-serif;background:#6a4a30;color:#fff;padding:0 3px}
+#game .tr84 .own{background:#dcefc8;border-color:#6aa84f}#game .tr84 .ok{background:#fff3c4;border-color:#d9a400}#game .tr84 .ok em{background:#c0561f}#game .tr84 .no84{background:#e6dac4}#game .tr84 .no84>*{opacity:.6}#game .tr84 .n84+.n84::before{content:'';position:absolute;left:-9px;top:21px;width:8px;height:2px;background:#b99a6a}#game .tr84 .n84.own::before,#game .tr84 .n84.ok::before,#game .tr84 .n84.rd::before{background:#6aa84f!important}
+#game .ft75 #tUndo{font:10px/14px 'Galmuri11',sans-serif;min-height:0;padding:1px 6px;margin:0}
+#game.en57 .tr84 .h84,.en57 .tr84 .h84{font-size:11px!important}#game .tr84 .n84 .pic{flex:none}`;document.head.appendChild(st)}
