@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();for(const l of ['ko','en']){const p=await b.newPage({viewport:{width:1728,height:972}});p.on('pageerror',e=>console.log('ERR',e.message));await p.addInitScript(`localStorage.setItem('nyangLang','${l}')`);
+await p.goto('http://127.0.0.1:8765/tt.html');await p.waitForTimeout(2500);await p.evaluate(()=>window.__T.x("$('title').classList.remove('on');newRun40(true);1"));await p.waitForTimeout(500);
+console.log(l,await p.evaluate(()=>window.__T.x("(()=>{const P=JKEYS.filter(ok85),m={};P.forEach(k=>m[jSlot(k)]=(m[jSlot(k)]||0)+1);let bad=0,dup=0;for(let i=0;i<300;i++){const L=rollJs();bad+=L.filter(k=>k&&!ok85(k)).length;dup+=L.length-new Set(L.map(jSlot)).size}return JKEYS.length+' ok '+P.length+' '+JSON.stringify(m)+' bad '+bad+' dup '+dup+' | '+P.map(k=>JOK[k].d.replace(/<[^>]+>/g,'')).join(' / ')})()")));}
+await b.close()})()

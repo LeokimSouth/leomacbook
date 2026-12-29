@@ -112,4 +112,6 @@ R("""return n+(n&&J.some(j=>j.k==='gMix')?1:0)""","""return n+(n?st83(J)+U4('set
 R("const rkM56=(k,rd)=>1+[.6,.4,.3][Math.min(2,rd)]*k;","const rkM56=(k,rd)=>[1.6,2.2,3][Math.min(2,rd)]**k;")
 R("a=rkM56(i,2),b=rkM56(i,0),f=x=>+x.toFixed(2)","a=rkM56(i,0),b=rkM56(i,2),f=x=>x<10?+x.toFixed(1):Math.round(x)")
 R("up4:{},tree:{},rkW","up4:{},tree:{},t84:1,rkW")
+R("*(G.deep?deepX():1));","*(G.deep?deepX():1)*(nv85()?1:.6));")
+R("if(!G.final&&G.cons&&G.cons.length<CMAX){const L=['cSmall'","if(!G.final&&nv85()>1&&G.cons&&G.cons.length<CMAX){const L=['cSmall'")
 open(F,'w',encoding='utf-8').write(s)
