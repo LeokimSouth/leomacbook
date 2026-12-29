@@ -105,4 +105,6 @@ R("${G.v71&&!G.final?T`${(G.round||0)+1}/4구간`","${G.v71&&!G.final?(G.deep?T`
 R("if(d<2)G.day=d+1;else{G.day=0;","if(G.deep){}else if(d<2)G.day=d+1;else{G.day=0;")
 R("if(dad)L.push([T('아빠를 이겼다!'),60]);","if(dad)L.push([T('아빠를 이겼다!'),60]);if(G.deepW){const a=L.pop(),b=L.pop();L.push([a[0],a[1]+b[1]],[T`먼바다 ${G.deepW}곳`,G.deepW*15])}")
 R("d.k==='dad'?T('아빠를 이겼다!')","d.dp?T`먼바다 ${d.dp}곳`:d.k==='dad'?T('아빠를 이겼다!')")
+R("""style="--sc7:${SETS[s].c}" data-tip="${setTip(s)}">${SETS[s].n} ${Math""","""style="--sc7:${SETS[s].c}" data-fs="${s}" data-tip="${setTip(s)}">${SETS[s].n} ${Math""")
+R("""style="--sc7:${SETS[s].c}" data-tip="${setTip(s)}"><b>""","""style="--sc7:${SETS[s].c}" data-fs="${s}" data-tip="${setTip(s)}"><b>""")
 open(F,'w',encoding='utf-8').write(s)

@@ -3433,7 +3433,7 @@ function rel72(n){G.relAll=(G.relAll||0)+n;const j=G.jok.find(x=>x.k==='gRelR');
 /* what the player sees */
 const setLvl=n=>n>=4?4:n>=3?3:n>=2?2:0;
 const setTip=s=>{const S=SETS[s],n=setN(s);return qa(S.n+' '+T('세트')+' '+Math.min(4,n)+'/4')+'|'+qa((n>=2?'✔ ':'')+'2: '+S.d2)+'<br>'+qa((n>=3?'✔ ':'')+'3: '+S.d3)+'<br>'+qa((n>=4?'✔ ':'')+'4: '+S.d4)+'||'};
-const setChips=()=>Object.keys(SETS).map(s=>[s,setN(s)]).filter(a=>a[1]>0).sort((a,b)=>b[1]-a[1]).map(([s,n])=>`<i class="set7${n>=2?' on':''}" style="--sc7:${SETS[s].c}" data-tip="${setTip(s)}">${SETS[s].n} ${Math.min(4,n)}<b>${[1,2,3,4].map(i=>`<u${i<=n?' class="f"':''}></u>`).join('')}</b></i>`).join('');
+const setChips=()=>Object.keys(SETS).map(s=>[s,setN(s)]).filter(a=>a[1]>0).sort((a,b)=>b[1]-a[1]).map(([s,n])=>`<i class="set7${n>=2?' on':''}" style="--sc7:${SETS[s].c}" data-fs="${s}" data-tip="${setTip(s)}">${SETS[s].n} ${Math.min(4,n)}<b>${[1,2,3,4].map(i=>`<u${i<=n?' class="f"':''}></u>`).join('')}</b></i>`).join('');
 {const _t=jtip;jtip72=j=>{let h=_t(j);const s=SET_OF[j.k];if(!s)return h;const a=h.split('|');a[3]=qa(SETS[s].n+' '+T('세트'))+' '+Math.min(4,setN(s))+'/4';return a.join('|')}}
 {const _r=render40;render=render40=function(){_r.apply(this,arguments);if(!G||!G.v71)return;let B=$('set72');if(!B){$('stage').insertAdjacentHTML('beforeend','<div id="set72"></div>');B=$('set72')}const h=nxChip84()+spChip83()+tdChip80()+setChips();if(B._h!==h){B._h=h;B.innerHTML=h}
   document.querySelectorAll('#shelf .g8c').forEach((e,i)=>{const j=G.jok.find(x=>jSlot(x.k)===SLK[i]),s=j&&SET_OF[j.k];if(s){e.classList.add('st7');e.style.setProperty('--sc7',SETS[s].c);if(setN(s)>=2)e.classList.add('on7')}})}}
@@ -3911,7 +3911,7 @@ function handsHTML78(){const H=hands78(),mx=Math.max(1,...Object.values(H).map(x
 const nextT78=()=>{if(G.score<target()&&!G.shop)return {n:T('오늘 목표'),t:Math.max(0,target()-G.score),s:Math.max(1,G.sells)};const d=G.day,r=G.round,td=G.td;G.td=null;try{if(G.dadNext){const f=G.final;G.final=true;G.day=3;const t=target();G.final=f;G.day=d;return {n:T('다음 목표'),t,s:sellsMax()}}if(G.deep){}else if(d<2)G.day=d+1;else{G.day=0;G.round=Math.min(2,(r||0)+1)}return {n:T('다음 목표'),t:target(),s:sellsMax()}}finally{G.day=d;G.round=r;G.td=td}};
 function setupHTML78(){const base=pow78(),g=nextT78(),need=Math.ceil(g.t/g.s),H=hands78(),top=HORD.filter(k=>!H[k].no&&H[k].f>=.1).sort((a,b)=>H[b].avg-H[a].avg).slice(0,3),mx=Math.max(1,...top.map(k=>H[k].avg)),ok=base>=need;
   const gear=SLK.map(sk=>{const j=G.jok.find(x=>jSlot(x.k)===sk);if(!j)return `<div class="gs78 e"><small>${SLN[sk]}</small><span></span><em>${T('비었어요')}</em></div>`;const w=pow78(G.jok.filter(x=>x!==j)),p=w?Math.round(100*(base/w-1)):0;return `<div class="gs78" data-mj="${G.jok.indexOf(j)}" data-tip="${jtip(j)}"><small>${SLN[sk]}</small>${gear78(j.k,34)}<em class="${p>0?'up':''}">${p>0?'+'+p+'%':T('점수 외')}</em></div>`}).join('');
-  const sets=Object.keys(SETS).map(s=>[s,setN(s)]).sort((a,b)=>b[1]-a[1]).map(([s,n])=>`<div class="st78${n>=2?' on':''}${n?'':' z'}" style="--sc7:${SETS[s].c}" data-tip="${setTip(s)}"><b>${SETS[s].n}</b><span>${[1,2,3,4].map(i=>`<u${i<=n?' class="f"':''}></u>`).join('')}</span><p>${n>=4?'✔ '+SETS[s].d4:n>=3?'4: '+SETS[s].d4:n>=2?'3: '+SETS[s].d3:'2: '+SETS[s].d2}</p></div>`).join('');
+  const sets=Object.keys(SETS).map(s=>[s,setN(s)]).sort((a,b)=>b[1]-a[1]).map(([s,n])=>`<div class="st78${n>=2?' on':''}${n?'':' z'}" style="--sc7:${SETS[s].c}" data-fs="${s}" data-tip="${setTip(s)}"><b>${SETS[s].n}</b><span>${[1,2,3,4].map(i=>`<u${i<=n?' class="f"':''}></u>`).join('')}</span><p>${n>=4?'✔ '+SETS[s].d4:n>=3?'4: '+SETS[s].d4:n>=2?'3: '+SETS[s].d3:'2: '+SETS[s].d2}</p></div>`).join('');
   return `<div class="pw78 ${ok?'ok':'lo'}"><div><small>${T('한 번 팔 때 평균')}</small><b>${n78(base)}</b></div><div class="vs">${ok?'≥':'&lt;'}</div><div><small>${g.n} ${n78(g.t)} ÷ ${T`판매 ${g.s}번`}</small><b>${n78(need)}</b></div><div class="tp78">${top.map(k=>`<p><span>${HANDS[k][0]}</span><i><u style="width:${Math.round(100*H[k].avg/mx)}%"></u></i><em>${n78(H[k].avg)}</em></p>`).join('')}</div></div>
   <h3 class="h378">${T('장비가 보태는 힘')} <small>${T('빼면 평균 점수가 얼마나 줄어드는지로 재요')}</small></h3><div class="gw78">${gear}</div><h3 class="h378">${T('세트 효과')} <small>${T('같은 세트를 2개, 3개, 4개 모으면 효과가 붙어요')}</small></h3><div class="sw78">${sets}</div>`}
 const rulesHTML78=()=>`<div class="g40 ru78"><p>${T('① 물속 카드는 <b>내 낚시터</b>에 사는 물고기 중에서 떠올라요. 카드 숫자는 그 물고기의 점수(값)예요. 귀한 물고기일수록 점수가 크지만 끌어올리기 어려워요. 오른쪽 <b>낚시터</b> 버튼으로 오늘 남은 물고기를 볼 수 있어요.')}</p><p>${T('② 어망에서 최대 5마리를 골라 <b>팔면</b> 족보대로 <b>값 × 배율</b> 점수가 나와요.')}</p><p>${T('③ 하루 판매 횟수 안에 <b>오늘 목표</b>를 넘기면 장사 성공! 못 넘기면 쫓겨나요.')}</p><p>${T('④ 놓아주면 그 수만큼 캐스팅이 돌아오고, 어망에 남은 물고기와 숫자나 모양이 맞는 <b>친구</b>가 숫자를 보이며 물속에 찾아와요 (한 번에 3마리까지).')}</p><p>${T('주문이 걸린 판매는 조건에 맞춰 팔아야 해요. 맞추면 배율 x1.5에 코인 +2, 어기면 배율이 x0.2로 깎여요.')}</p><p>${T('⑤ 낚을 때는 고리로 물고기를 따라가고, 물고기가 움직이면 받아쳐요. 잘 받아치거나, 물고기가 움직이기 전에 재빨리 낚으면 카드에 <b>★</b>이 붙어요 (최대 3개, 하나에 값 +6, ★★★는 배율 x1.2).')}</p><p class="sl">${SK.map(s=>`${sicon(s,10)} ${SUITS[s].n}`).join(' &nbsp; ')}</p></div>`;
@@ -5667,6 +5667,26 @@ const sw80=j=>JKEYS.filter(k=>k!==j.k&&jSlot(k)===jSlot(j.k)&&fam62({k})&&JOK[k]
   if(M.length)setTimeout(()=>{if(G&&!G.ended){banner(M[0]);say(M.join(' '));sfx.coin()}},3400);return r}}
 /* classes of one window must not stay on the next */
 {const _m=modal;modal=function(){$('panel').classList.remove('s73','w73','p68','pn67');return _m.apply(this,arguments)}}
+/* V781: point at a set and its gear stands out everywhere on screen; point at gear and its set stands out */
+{let cur=null;const inSet=(j,s)=>!!j&&(SET_OF[j.k]===s||(j.im&&j.im[s]>=3)||j.k==='gMix'),
+ gear=e=>e.dataset.mj!=null?G.jok[+e.dataset.mj]:e.classList.contains('g8c')?G.jok.find(j=>jSlot(j.k)===SLK[[...e.parentNode.children].indexOf(e)]):null,
+ clr=()=>document.querySelectorAll('.in81,.un81').forEach(e=>{e.classList.remove('in81','un81');e.style.removeProperty('--in81')}),
+ put=(e,on,c)=>{e.classList.add(on?'in81':'un81');if(on)e.style.setProperty('--in81',c)},
+ paint=()=>{clr();if(!cur||!G||!G.jok)return;const shop=modalOn(),R=shop?$('panel'):$('game');
+  if(cur.s){const c=SETS[cur.s].c;R.querySelectorAll(shop?'[data-mj]':'#shelf .g8c').forEach(e=>{const j=gear(e);if(j||e.classList.contains('g8c'))put(e,inSet(j,cur.s),c)});
+   R.querySelectorAll('.tl64.j[data-gk]').forEach(e=>put(e,SET_OF[e.dataset.gk]===cur.s,c))}
+  else if(cur.j)R.querySelectorAll('[data-fs]').forEach(e=>{if(inSet(cur.j,e.dataset.fs))put(e,true,SETS[e.dataset.fs].c)})};
+ const at=t=>{if(!G||!G.jok||!t||!t.closest)return null;const a=t.closest('#game [data-fs]');if(a)return {s:a.dataset.fs};const b=t.closest('#panel [data-mj],#shelf .g8c'),j=b&&gear(b);return j?{j}:null};
+ document.addEventListener('pointerover',e=>{const n=at(e.target);if((n&&cur&&n.s===cur.s&&n.j===cur.j)||(!n&&!cur))return;cur=n;paint()},true);
+ document.addEventListener('pointerleave',()=>{cur=null;clr()});
+ document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'&&cur){cur=null;clr()}},true);
+ {const _r=render40;render=render40=function(){const r=_r.apply(this,arguments);if(cur&&cur.s)paint();return r}}
+ {const _m=modal;modal=function(){cur=null;clr();return _m.apply(this,arguments)}}}
+{const st=document.createElement('style');st.textContent=`#game .un81{opacity:.3!important;filter:saturate(.4)}
+#game .in81:not([data-fs]){position:relative;z-index:6;background:color-mix(in srgb,var(--in81) 38%,#fffaf0)!important;box-shadow:0 0 0 2px var(--in81),0 0 8px 3px var(--in81)!important}
+#game .g8c.in81{transform:translateY(-3px)}#game #panel .sr.in81,#game #panel .gs78.in81{transform:translateY(-2px)}
+#game [data-fs].in81{box-shadow:0 0 0 2px #fff,0 0 7px 2px var(--in81)!important;position:relative;z-index:6}
+#set72{flex-wrap:wrap;align-content:flex-start;max-height:180px}#game:has(#ch63) #set72{top:156px!important;max-height:150px}#game #panel .m64{align-items:flex-start}#game #panel .m64 .set7{height:13px;line-height:11px}`;document.head.appendChild(st)}
 {const _r=render40;render=render40=function(){_r();const b=$('dkBtn');if(b&&G&&G.deck)b.textContent=T('낚시터')+' '+pileLeft()}}
 }
 </script>
