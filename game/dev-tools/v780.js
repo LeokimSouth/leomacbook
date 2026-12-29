@@ -24,3 +24,5 @@ const sw80=j=>JKEYS.filter(k=>k!==j.k&&jSlot(k)===jSlot(j.k)&&fam62({k})&&JOK[k]
   if(G.ic&&G.day===2){G.net.push(G.ic);G.ic=null;M.push(T('얼음 굴의 물고기가 어망으로 돌아왔어요!'))}
   const W=(G.gw||[]).filter(x=>x.rd<G.round);if(W.length){W.forEach(x=>{const d=mk68(x.s,13,rt79());d.nw=1;G.deck.push(d);if(G.pile)G.pile.unshift(d.id)});G.gw=G.gw.filter(x=>x.rd>=G.round);M.push(T('할머니가 키운 K가 낚시터로 돌아왔어요!'))}
   if(M.length)setTimeout(()=>{if(G&&!G.ended){banner(M[0]);say(M.join(' '));sfx.coin()}},3400);return r}}
+/* classes of one window must not stay on the next */
+{const _m=modal;modal=function(){$('panel').classList.remove('s73','w73','p68','pn67');return _m.apply(this,arguments)}}

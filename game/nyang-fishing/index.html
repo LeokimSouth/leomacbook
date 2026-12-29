@@ -5396,7 +5396,7 @@ function route72(){const L=NX72[G.round]||[5],cur=G.area,rd=G.round+1;MUSOV='pre
   P.querySelectorAll('[data-go72]').forEach(b=>{const i=+b.dataset.go72;b.onmouseenter=()=>hl(i);b.onclick=()=>sail72(i)});P.querySelectorAll('.pn75.op').forEach(b=>{const i=+b.dataset.v72;b.onmouseenter=()=>hl(i);b.onclick=()=>sail72(i)})}
 function sail72(i){const P=$('panel');if(P.dataset.bz)return;P.dataset.bz=1;sfx.stamp();const b=P.querySelector('.bt72'),l=P.querySelector(`path[data-l="${i}"]`);P.querySelectorAll('[data-go72]').forEach(x=>x.classList.toggle('no',+x.dataset.go72!==i));rec('splash',.4);
   if(l&&b){const n=l.getTotalLength(),t0=performance.now(),D=1500;(function f(t){if(!b.isConnected)return;const u=Math.min(1,(t-t0)/D),e=u<.5?2*u*u:1-2*(1-u)*(1-u),p=l.getPointAtLength(n*e);b.style.left=p.x/6.4+'%';b.style.top=p.y/3.6+'%';b.style.transform=`translate(-50%,-88%) rotate(${Math.sin(t/90)*5}deg)`;if(u<1)requestAnimationFrame(f)})(t0)}
-  setTimeout(()=>{delete P.dataset.bz;MUSOV=null;wipe(()=>{closeModal();G.rt.push(i);G.area=i;G.round++;G.day=i===5?2:0;if(i===3)for(const r of [11,12,13])G.deck.push({id:'d'+(++CID)+'_m'+r,n:C52[SK[rnd76(4)]][r-1],fat:0});startDay40();drawScene();render();saveRun()},()=>{META.vs=META.vs||{};const go=()=>{phase='idle';dayCard40();hint40()};if(!META.vs[i]&&STORY[i]){META.vs[i]=1;saveMeta();story(AREAS[i].n,STORY[i],T('낚시 시작'),go,i===5?['cat','dad']:['cat'])}else go()})},1650)}
+  setTimeout(()=>{MUSOV=null;wipe(()=>{closeModal();G.rt.push(i);G.area=i;G.round++;G.day=i===5?2:0;if(i===3)for(const r of [11,12,13])G.deck.push({id:'d'+(++CID)+'_m'+r,n:C52[SK[rnd76(4)]][r-1],fat:0});startDay40();drawScene();render();saveRun()},()=>{META.vs=META.vs||{};const go=()=>{phase='idle';dayCard40();hint40()};if(!META.vs[i]&&STORY[i]){META.vs[i]=1;saveMeta();story(AREAS[i].n,STORY[i],T('낚시 시작'),go,i===5?['cat','dad']:['cat'])}else go()})},1650)}
 {const _n=nextDay40;nextDay40=function(){if(G&&G.vy&&!G.rem&&!G.dadNext&&!G.final&&G.day===2&&G.round<3)return route72();return _n.apply(this,arguments)}}
 {const _s=shop40;shop40=function(){const r=_s.apply(this,arguments);if(G&&G.vy&&!G.dadNext&&!G.final&&G.day===2){document.querySelectorAll('#nxt2,#nxt').forEach(b=>{if(b)b.textContent=T('해도 펼치기')+' →'})}return r}}
 {const _p=odPeek52;odPeek52=function(){return G&&G.vy&&!G.rem&&G.day===2?null:_p.apply(this,arguments)}}
@@ -5665,6 +5665,8 @@ const sw80=j=>JKEYS.filter(k=>k!==j.k&&jSlot(k)===jSlot(j.k)&&fam62({k})&&JOK[k]
   if(G.ic&&G.day===2){G.net.push(G.ic);G.ic=null;M.push(T('얼음 굴의 물고기가 어망으로 돌아왔어요!'))}
   const W=(G.gw||[]).filter(x=>x.rd<G.round);if(W.length){W.forEach(x=>{const d=mk68(x.s,13,rt79());d.nw=1;G.deck.push(d);if(G.pile)G.pile.unshift(d.id)});G.gw=G.gw.filter(x=>x.rd>=G.round);M.push(T('할머니가 키운 K가 낚시터로 돌아왔어요!'))}
   if(M.length)setTimeout(()=>{if(G&&!G.ended){banner(M[0]);say(M.join(' '));sfx.coin()}},3400);return r}}
+/* classes of one window must not stay on the next */
+{const _m=modal;modal=function(){$('panel').classList.remove('s73','w73','p68','pn67');return _m.apply(this,arguments)}}
 {const _r=render40;render=render40=function(){_r();const b=$('dkBtn');if(b&&G&&G.deck)b.textContent=T('낚시터')+' '+pileLeft()}}
 }
 </script>
