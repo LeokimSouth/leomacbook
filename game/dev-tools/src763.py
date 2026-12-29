@@ -107,4 +107,6 @@ R("if(dad)L.push([T('아빠를 이겼다!'),60]);","if(dad)L.push([T('아빠를 
 R("d.k==='dad'?T('아빠를 이겼다!')","d.dp?T`먼바다 ${d.dp}곳`:d.k==='dad'?T('아빠를 이겼다!')")
 R("""style="--sc7:${SETS[s].c}" data-tip="${setTip(s)}">${SETS[s].n} ${Math""","""style="--sc7:${SETS[s].c}" data-fs="${s}" data-tip="${setTip(s)}">${SETS[s].n} ${Math""")
 R("""style="--sc7:${SETS[s].c}" data-tip="${setTip(s)}"><b>""","""style="--sc7:${SETS[s].c}" data-fs="${s}" data-tip="${setTip(s)}"><b>""")
+R("""let n=x.m==='echo'?1:0;""","""let n=(x.m==='echo'?1:0)+rep83(x,sel);""")
+R("""return n+(n&&J.some(j=>j.k==='gMix')?1:0)""","""return n+(n?st83(J):0)+(n&&J.some(j=>j.k==='gMix')?1:0)""")
 open(F,'w',encoding='utf-8').write(s)
