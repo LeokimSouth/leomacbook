@@ -1,0 +1,16 @@
+/* V791: overlaps found by ov.js: banner under the order card, last row of the setup window, piled names in the pond window */
+{const s=document.createElement('style');s.textContent=`#game:has(#od50) .banner{top:158px}#game:has(#lb77:not([style*="none"])) .banner{top:256px}#game.bn87:not(:has(#en85)) #lb77{opacity:1}#game .srel.ct63 .p88{display:none}#game .srel span em.c91{background:#2f6fb8}
+#game .gs78{height:62px}#game #panel .h378{margin:3px 0 1px}#game .st78{height:19px}#game .sw78{gap:2px 6px}
+#game .pr80.t91 .fc>em{visibility:hidden}#game .pr80.t91 .n91{display:inline-block;transform:scaleX(var(--x91,.72));transform-origin:0 50%}`;document.head.appendChild(s)}
+/* cards that cover each other in the pond window lose their names (the tip still tells it) */
+new MutationObserver(()=>document.querySelectorAll('#panel .pr80:not(.k91)').forEach(r=>{r.classList.add('k91');const c=r.querySelectorAll('.fc');if(c.length>1&&c[1].offsetLeft-c[0].offsetLeft<c[0].offsetWidth-1){r.classList.add('t91');c.forEach(e=>{const w=document.createTreeWalker(e,4);let t;while(t=w.nextNode())if(t.textContent.trim()==='10'){const q=t.parentElement;q.classList.add('n91');q.style.setProperty('--x91',Math.max(.4,Math.min(.9,(c[1].offsetLeft-c[0].offsetLeft-4)/(q.offsetWidth||15))).toFixed(2));break}})}})).observe($('panel'),{childList:true,subtree:true});
+/* sale window: short marks under the gear, blue for value and red for multiplier, so neighbours never touch */
+new MutationObserver(()=>document.querySelectorAll('#panel .srel:not(.ct63) span.fire>em').forEach(e=>{const m=/^\D*([+x][\d.,]+)\D*$/.exec(e.textContent);if(m&&m[1]!==e.textContent){e.classList.toggle('c91',new RegExp('^'+T('값')+'|'+(LANG==='en'?'Chips':'값'),'i').test(e.textContent));e.textContent=m[1]}else if(e.textContent[0]==='x')e.classList.remove('c91')})).observe($('panel'),{childList:true,subtree:true});
+/* shop: with many sets, those with a single piece give way so that the plates stay on two rows */
+{const fit=()=>{document.querySelectorAll('.vw64 .tl64>b').forEach(b=>{let z=0;while(b.scrollWidth>b.clientWidth&&z<8)b.style.letterSpacing=-(++z*.12)+'px'});const B=document.querySelector('.vw64 #setS');if(B){const lim=()=>{const b=B.parentElement.getBoundingClientRect(),k=[...B.children].map(e=>e.getBoundingClientRect());return k.some(q=>q.bottom>b.bottom+1||q.top<b.top-1)||new Set(k.map(q=>Math.round(q.top))).size>2};
+  while(lim()){const L=[...B.querySelectorAll('.set7')].filter(e=>/ 1$/.test(e.textContent.trim()));if(!L.length)break;L.pop().remove()}}};
+ for(const f of ['tidy64','shop40']){const _t=f==='tidy64'?tidy64:shop40,w=function(){const r=_t.apply(this,arguments);fit();return r};if(f==='tidy64')tidy64=w;else shop40=w}}
+/* header line: shrink instead of cutting the lord's rule */
+{const _r=render40;render=render40=function(){_r.apply(this,arguments);const e=document.querySelector('.dp1');if(!e||!e.clientWidth)return;let z=0;while(e.scrollWidth>e.clientWidth&&z<9)e.style.letterSpacing=-(++z*.12)+'px'}}
+/* a long banner on a lord's day stays clear of the sell button */
+{const _b=banner;banner=function(){const b=$('banner');b.style.font='';const r=_b.apply(this,arguments);if($('lb77')&&$('lb77').offsetWidth&&b.offsetWidth>290)b.style.font="400 11px/16px 'Galmuri11',sans-serif";return r}}

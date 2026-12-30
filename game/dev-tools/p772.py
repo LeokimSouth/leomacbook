@@ -17,4 +17,7 @@ for a,b in L:
     n=s.count(a)
     if not n: print('no:',a[:60])
     s=s.replace(a,b)
+for a,b in [('"바닥 친구 값 0":"Bottom-dwellers worth 0"','"바닥 친구 값 0":"▲ worth 0"'),('"팔 때마다 1마리 도망":"1 fish flees per sale"','"팔 때마다 1마리 도망":"1 flees per sale"'),('"각인 새기기":"Engrave a mark"','"각인 새기기":"Engrave"'),('"완벽 x{}":"Perfect x{}"','"완벽 x{}":"★3 x{}"')]:
+    if a not in s: print('no:',a)
+    s=s.replace(a,b)
 open(F,'w',encoding='utf-8').write(s)
