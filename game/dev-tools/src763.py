@@ -98,7 +98,7 @@ R("Good answers add <b>★</b>","Good answers, or landing it before it moves, ad
 R("transform:translateX(-50%);white-space:nowrap;font:400 15px/18px 'Galmuri14'","transform:translateX(-50%);white-space:pre;text-align:center;font:400 15px/18px 'Galmuri14'")
 R("up=q.fin?q.y-q.R*2-26:","up=q.fin?q.y-q.R*2-26-(q.fin.sw?18:0):")
 import re as _re
-s,_n=_re.subn(r"TGTR=\[[0-9,]+\]","TGTR=[500,8000,48000,105000]",s);assert _n>=1,_n
+s,_n=_re.subn(r"TGTR=\[[0-9,]+\]","TGTR=[500,9000,66000,150000]",s);assert _n>=1,_n
 R("*tdT80()*(G.hy||1));","*tdT80()*(G.hy||1)*(G.deep?deepX():1));")
 R("(G.v71?G.round:G.area)+1+'-'+(G.day+1)}</b>`","(G.deep&&!G.final?T('먼바다')+' '+G.deep:(G.v71?G.round:G.area)+1+'-'+(G.day+1))}</b>`")
 R("${G.v71&&!G.final?T`${(G.round||0)+1}/4구간`","${G.v71&&!G.final?(G.deep?T`먼바다 ${G.deep}번째`:T`${(G.round||0)+1}/4구간`)")
@@ -114,4 +114,6 @@ R("a=rkM56(i,2),b=rkM56(i,0),f=x=>+x.toFixed(2)","a=rkM56(i,0),b=rkM56(i,2),f=x=
 R("up4:{},tree:{},rkW","up4:{},tree:{},t84:1,rkW")
 R("*(G.deep?deepX():1));","*(G.deep?deepX():1)*(nv85()?1:.6));")
 R("if(!G.final&&G.cons&&G.cons.length<CMAX){const L=['cSmall'","if(!G.final&&nv85()>1&&G.cons&&G.cons.length<CMAX){const L=['cSmall'")
+R("['s',T('내 세팅')],","['s',T('내 세팅')],['g',T('장비 족보')],")
+R("TAB78==='m'?mixHTML84()","TAB78==='g'?ghHTML86():TAB78==='m'?mixHTML84()")
 open(F,'w',encoding='utf-8').write(s)
