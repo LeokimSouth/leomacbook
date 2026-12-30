@@ -4,19 +4,19 @@ const GH86=[['p2',[2,2],1.2,T('두 쌍 차림'),T('두 세트를 2개씩')],['p3
 function gh86(J){J=J||(G&&G.jok)||[];const m={};let w=0;for(const j of J){const q=JOK[j.k];if(q&&q.x83)w++;else{const s=SET_OF[j.k];if(s)m[s]=(m[s]||0)+1}}
  const c=Object.values(m).sort((a,b)=>b-a);for(let i=GH86.length-1;i>=0;i--){const h=GH86[i];if(ms86(h,c,w)<=0)return h}return null}
 function ms86(h,c,w){return (typeof h.p==='number'?h.p-c.length:h.p.reduce((s,v,i)=>s+Math.max(0,v-(c[i]||0)),0))-w}
-{const _e=evo62;evo62=function(sel,k,C,M,S){[C,M]=_e(sel,k,C,M,S);if(sel.length){const h=gh86();if(h){M=+(M*h.x).toFixed(2);S.push({k:'r',n:h.n+' x'+h.x,C,M})}}return [C,M]}}
+{const _e=evo62;evo62=function(sel,k,C,M,S){[C,M]=_e(sel,k,C,M,S);if(sel.length){const h=gh86();if(h){M=+(M*h.x).toFixed(2);S.push({k:'r',gh:h.k,n:h.n+' x'+h.x,C,M})}}return [C,M]}}
 /* the pattern page, next to the setup page */
 function pt86(h){const P=['#d85a86','#3f7fd0','#4f9a46','#d9a400','#9150c8','#1f9aa8','#c8761c','#5f8a8f'],L=typeof h.p==='number'?Array.from({length:h.p},(_,i)=>i):h.p.flatMap((n,i)=>Array(n).fill(i));return `<span class="pt86">${Array.from({length:8},(_,i)=>`<i style="${L[i]==null?'':'background:'+P[L[i]]+';border-color:#4a2c1a'}"></i>`).join('')}</span>`}
 function ghHTML86(){const m={};let w=0;G.jok.forEach(j=>{if(JOK[j.k]&&JOK[j.k].x83)w++;else{const s=SET_OF[j.k];if(s)m[s]=(m[s]||0)+1}});const K=Object.keys(m).sort((a,b)=>m[b]-m[a]),c=K.map(k=>m[k]),h=gh86();
  return `<div class="gh86"><p>${T('물고기처럼 장비도 족보가 돼요. 낀 장비의 세트 색으로 만들고, 가장 높은 하나가 모든 판매에 곱해져요.')}${ENG83.some(k=>own83()[k])?' '+T('비법 장비는 어떤 세트로도 쳐요.'):''}</p>
  <div class="nw86"><b>${T('지금')}</b>${K.map(k=>`<span class="set7" style="--sc7:${SETS[k].c}">${SETS[k].n} ${m[k]}</span>`).join('')}${w?`<span class="set7" style="--sc7:#8a5a00">${T('비법')} ${w}</span>`:''}${K.length||w?'':`<small>${T('아직 낀 장비가 없어요')}</small>`}</div>
- ${GH86.map(q=>{const l=ms86(q,c,w);return `<div class="rw86${q===h?' on':''}">${pt86(q)}<b>${q.n}</b><small>${q.d}</small><u>${l<=0?q===h?T('적용 중'):T('완성'):T`${l}개 더`}</u><em>x${q.x}</em></div>`}).join('')}</div>`}
+ ${GH86.map(q=>{const l=ms86(q,c,w);return `<div class="rw86${q===h?' on':''}">${pt86(q)}<b>${q.n}</b><small>${q.d}${(META.ghD||{})[q.k]?'':`<em>${T('처음 만들면 조개 +3')}</em>`}</small><u>${l<=0?q===h?T('적용 중'):T('완성'):T`${l}개 더`}</u><em>x${q.x}</em></div>`}).join('')}</div>`}
 /* HUD: a plate on the gear shelf; shop: a chip beside the worn gear, and a line on the piece that would lift the pattern */
 const chip86=h=>`<span class="ch86" data-tip="${qa(T('장비 족보')+': '+h.n)}|${qa(h.d+' · '+T('모든 판매의 배율')+' x'+h.x)}||">${h.n} x${h.x}</span>`;
 {const _r=render40;render=render40=function(){_r.apply(this,arguments);if(!G||!G.v71)return;let B=$('gh86');if(!B){$('stage').insertAdjacentHTML('beforeend','<div id="gh86"></div>');B=$('gh86')}const h=gh86(),t=h?chip86(h):'';if(B._t!==t){B._t=t;B.innerHTML=t}}}
 let LH86=null;
 {const _s=shop40;shop40=function(){const r=_s.apply(this,arguments),V=$('panel').querySelector('.vw64');if(!V||!G.shop)return r;const h=gh86(),m=V.querySelector('.m64'),x=h?h.x:0;
- if(h&&m&&!m.querySelector('.ch86')){const g=m.querySelector('.gear8'),z=[...m.children].find(e=>e!==g&&e.querySelector('.set7'));if(z)z.insertAdjacentHTML('afterbegin',chip86(h));else g.insertAdjacentHTML('afterend',chip86(h));if(LH86&&LH86.g===G&&LH86.x<x){m.querySelector('.ch86').classList.add('up86');rec('boon',.7)}}
+ if(h&&m&&!m.querySelector('.ch86')){const g=m.querySelector('.gear8'),z=[...m.children].find(e=>e!==g&&e.querySelector('.set7'));if(z)z.insertAdjacentHTML('afterbegin',chip86(h));else g.insertAdjacentHTML('afterend',chip86(h));if(LH86&&LH86.g===G&&LH86.x<x){m.querySelector('.ch86').classList.add('up86');shop88(h)}}
  LH86={g:G,x};
  V.querySelectorAll('.tl64.j[data-gk]').forEach(b=>{if(b.querySelector('.to86'))return;const k=b.dataset.gk,s=jSlot(k),n=gh86(G.jok.filter(j=>jSlot(j.k)!==s).concat({k}));if(n&&n.x>x){const p=b.querySelector('p');if(p)p.insertAdjacentHTML('afterend',`<span class="to86">${n.n} x${n.x}</span>`);if(p){let z=9.5;p.style.cssText='';while(z>(LANG==='en'?6.5:7.5)&&p.scrollHeight>p.clientHeight+1)p.style.cssText=`font-size:${z-=.5}px!important;line-height:${Math.round(z+1.5)}px!important`}}});return r}}
 {const _t=tabs78;tabs78=function(){const h=_t.apply(this,arguments);return nv85()>1?h:h.replace(/<button data-t78="g".*?<\/button>/,'')}}
