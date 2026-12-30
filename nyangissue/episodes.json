@@ -974,6 +974,49 @@
   "narrator": "Seohyeon",
   "publishAt": "2026-12-30T03:00:00Z",
   "credits": 0,
-  "first_comment": "UgxvFC4Cq9E2TCgSVGt4AaABAg"
+  "first_comment": "UgxvFC4Cq9E2TCgSVGt4AaABAg",
+  "stats": {
+   "d1": {
+    "views": 968,
+    "likes": 7
+   }
+  }
+ },
+ {
+  "date": "2026-12-31",
+  "format": "cat_daily",
+  "design": "v2_viral",
+  "video": "jT9notFUHgw",
+  "title": "올해 마지막 날 풀단장하는 로또, 뒤에서 다 지켜보는 사랑이 #로또라떼사랑 #고양이",
+  "clip": "lotto_hfJMI7",
+  "range": [
+   [
+    8.0,
+    14.0
+   ],
+   [
+    14.0,
+    18.0
+   ],
+   [
+    18.5,
+    23.5
+   ]
+  ],
+  "anchor": [
+   0.95,
+   0.15,
+   0.95
+  ],
+  "dur": 15.25,
+  "cats": [
+   "로또",
+   "사랑"
+  ],
+  "situation": "grooming, year-end",
+  "music": "whimsical",
+  "narrator": "Seohyeon",
+  "publishAt": "2026-12-31T03:00:00Z",
+  "credits": 0
  }
 ]
