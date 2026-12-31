@@ -2399,9 +2399,9 @@ function sell40(){if(phase!=='idle'||modalOn())return;if(!G.sel.length)return sa
   R.steps.forEach((s,n)=>{at(t,()=>{
     if(s.k==='h'){logT(s.n);bump($('sC'),s.C);bump($('sM'),s.M);sfx.stamp();if(HR40.indexOf(R.k)>=3){const m=$('panel');const st=document.createElement('div');st.className='hstamp';st.textContent=HANDS[R.k][0]+'!';m.append(st);shake();setTimeout(()=>st.remove(),1600)}}
     else if(s.k==='f'){hitF(s.i,s.t,s.m);bump($('sC'),s.C);if(s.m)bump($('sM'),s.M);sfx.chip(n)}
-    else if(s.k==='r'){logT(s.gh?T('장비 족보'):s.n);bump($('sC'),s.C);if(s.gh){sale88(s.gh);at0(420,()=>bump($('sM'),s.M))}else{bump($('sM'),s.M);sfx.stamp()}}
+    else if(s.x9){logT(T('비법 장비'));s97(s,()=>{if(done)return;bump($('sC'),s.C);bump($('sM'),s.M)})}else if(s.k==='r'){logT(s.gh?T('장비 족보'):s.n);bump($('sC'),s.C);if(s.gh){sale88(s.gh);at0(420,()=>bump($('sM'),s.M))}else{bump($('sM'),s.M);sfx.stamp()}}
     else{const e=$('sj'+s.ji);if(e){e.querySelector('em').textContent=s.o==='c'?T`값 +${s.v}`:s.o==='m'?T`배율 +${s.v}`:'x'+s.v;e.classList.remove('fire');void e.offsetWidth;e.classList.add('fire')}logT(JOK[G.jok[s.ji]?G.jok[s.ji].k:'jFlat'].n);bump(s.o==='c'?$('sC'):$('sM'),s.o==='c'?s.C:s.M);sfx[s.o==='x'?'xm':'mul'](n)}
-  });t+=s.gh?1000:s.k==='f'?150:s.k==='j'?360:320});
+  });t+=s.gh?1000:s.x9?Math.max(480,800-90*R.steps.slice(0,n).filter(q=>q.x9).length):s.k==='f'?150:s.k==='j'?360:320});
   const fin=()=>{const e=$('sTot');if(!e)return;if(R.chips!=null){bump($('sC'),R.chips);bump($('sM'),R.mult)}boom69(e,R,tg,()=>{sfx.cash();const b=$('sBar');if(b){b.style.width=Math.min(100,100*G.score/tg)+'%';$('sBarT').textContent=`${n57(G.score)} / ${n57(tg)}`}if(G.score>=tg&&R.total<1e4){sfx.fan();flash('#ffd23f');shake()}cont63(CT,R.total)})};
   at(t+150,()=>{done=true;fin()});
   const close=()=>{closeModal();phase='idle';if(esc)bubble(T('앗, 도망갔다!'),1200);render();checkDay40()};
@@ -5740,7 +5740,7 @@ const own83=()=>META.eng||(META.eng={}),cost83=()=>{const n=Object.keys(own83())
 function rep83(x,sel){return (hasJ('xEcho')&&sel[0]===x?4:0)+(hasJ('xAll')?2:0)}
 /* the pieces work after all other gear, in wearing order */
 {const _e=evo62;evo62=function(sel,k,C,M,S){[C,M]=_e(sel,k,C,M,S);if(!sel.length)return [C,M];
- const x=v=>{M=+(M*v).toFixed(2)},put=(j,t)=>S.push({k:'r',n:JOK[j.k].n+' '+t,C,M}),mul=(j,v)=>{if(v===1)return;v=+v.toFixed(2);x(v);put(j,'x'+v)};
+ const x=v=>{M=+(M*v).toFixed(2)},put=(j,t)=>S.push({k:'r',n:JOK[j.k].n+' '+t,C,M,x9:S.some(q=>q.x9===j.k)?0:j.k}),mul=(j,v)=>{if(v===1)return;v=+v.toFixed(2);x(v);put(j,'x'+v)};
  G.jok.forEach(j=>{const a=j.k;if(!JOK[a]||!JOK[a].x83)return;
   if(a==='xHeld'){const h=held73(sel);if(h.length){const c=h.reduce((s,q)=>s+fchips(q),0);const v=+(1.35**h.length).toFixed(2);C+=c;x(v);put(j,T('값')+' +'+c+', x'+v)}}
   else if(a==='xSolo')mul(j,1.7**(SLK.length-new Set(G.jok.map(q=>jSlot(q.k))).size));
@@ -6032,10 +6032,17 @@ function dep95(){TAB75='map';prep40();const b=$('goRun');if(b)b.click()}
 /* V796: the diary page shows how far the shells reach toward the next secret piece */
 {const _d=diary51;diary51=function(e,A){const r=_d.apply(this,arguments),h=e.querySelector('.pg .sh');if(!h||!ENG83.some(k=>!own83()[k]))return r;
  const c=cost83(),b=META.shells,a=Math.max(0,b-A.sum),ok=b>=c,p=v=>c?Math.min(100,Math.round(v/c*100)):100,n=ENG83.find(k=>!own83()[k]);
- h.insertAdjacentHTML('beforeend',`<div class="nx96${ok?' ok':''}${A.rows.length>4?' lo':''}">${gear78(n,28)}<div><span>${!c?T('첫 비법 장비를 고를 수 있어요!'):ok?T('새 비법 장비를 열 수 있어요!'):T`다음 비법 장비까지 조개 ${c-b}개`}</span><i><u style="width:${c?p(a):0}%"></u></i></div>${c?`<em>${b} / ${c}</em>`:''}</div>`);
+ h.parentNode.insertAdjacentHTML('beforeend',`<div class="nx96${ok?' ok':''}">${gear78(n,28)}<div><span>${!c?T('첫 비법 장비를 고를 수 있어요!'):ok?T('새 비법 장비를 열 수 있어요!'):T`다음 비법 장비까지 조개 ${c-b}개`}</span><i><u style="width:${c?p(a):0}%"></u></i></div>${c?`<em>${b} / ${c}</em>`:''}</div>`);
  setTimeout(()=>{const u=e.querySelector('.nx96 u');if(u){u.style.width=p(b)+'%';if(ok)setTimeout(()=>{const x=e.querySelector('.nx96');if(x&&e.isConnected){x.classList.add('hit');sfx.star(2)}},700)}},1300+A.rows.length*160);return r}}
-{const st=document.createElement('style');st.textContent=`#end51 .nx96{position:absolute;left:28px;bottom:14px;width:206px;display:flex;align-items:center;gap:6px;box-sizing:border-box}#end51 .nx96 .g78i{flex:none;filter:brightness(.35) saturate(.3)}#end51 .nx96>div{flex:1;min-width:0}#end51 .nx96 span{display:block;font:11px/15px 'Galmuri11',sans-serif;color:#4a2c1a;white-space:nowrap}#end51 .nx96 i:not(.g78i){display:block;height:7px;background:#d9c49c;border:1px solid #8a6a4a;box-sizing:border-box}#end51 .nx96 u{display:block;height:100%;background:#f0a030;transition:width .7s steps(14)}#end51 .nx96 em{align-self:flex-end;font:normal 10px/11px 'Galmuri9',sans-serif;color:#7a5a3a;white-space:nowrap}
-#end51 .nx96.lo{bottom:3px}#end51 .nx96.ok span{color:#b0480f}#end51 .nx96.hit .g78i{filter:none;animation:up83 .5s}`;document.head.appendChild(st)}
+{const st=document.createElement('style');st.textContent=`#end51 .nx96{position:absolute;left:28px;bottom:6px;width:214px;display:flex;align-items:center;gap:6px;box-sizing:border-box}#end51 .nx96 .g78i{flex:none;filter:brightness(.35) saturate(.3)}#end51 .nx96>div{flex:1;min-width:0}#end51 .nx96 span{display:block;font:11px/15px 'Galmuri11',sans-serif;color:#4a2c1a;white-space:nowrap}#end51 .nx96 i:not(.g78i){display:block;height:7px;background:#d9c49c;border:1px solid #8a6a4a;box-sizing:border-box}#end51 .nx96 u{display:block;height:100%;background:#f0a030;transition:width .7s steps(14)}#end51 .nx96 em{align-self:flex-end;font:normal 10px/11px 'Galmuri9',sans-serif;color:#7a5a3a;white-space:nowrap}
+#end51 .pg .sh{position:relative}#end51 .pg .sh .to{position:absolute;left:214px;top:0;margin:0}#end51 .pg:has(.rw p:nth-child(6)) .rw p{line-height:13px}#end51 .pg:has(.rw p:nth-child(8)) .rw p{line-height:11px}#end51 .nx96.ok span{color:#b0480f}#end51 .nx96.hit .g78i{filter:none;animation:up83 .5s}`;document.head.appendChild(st)}
+/* V797: a secret piece shows its power in a sale: it leaps from its slot into the multiplier box, a gold plate names it, and only then the number jumps */
+function s97(s,go){const i=G.jok.findIndex(j=>j.k===s.x9),e=$('sj'+i),M=$('sM'),R=document.querySelector('#panel .srel'),q=/([x+])([\d.]+)$/.exec(s.n),big=q&&q[1]==='x'?+q[2]:1;if(!e||!M||!R)return go();
+ e.classList.add('l97');tone(300,.05,'square',.05);tone(600,.09,'square',.05);
+ flyIcon(gear78(s.x9,40),gpos(e),gpos(M),240,()=>{e.classList.remove('l97');if(!M.isConnected||($('sTot')||{}).textContent)return;go();M.classList.remove('b97');void M.offsetWidth;M.classList.add('b97');
+  R.querySelectorAll('.p97').forEach(x=>x.remove());R.insertAdjacentHTML('beforeend',`<b class="p97">${JOK[s.x9].n}${q?` <u>${q[0]}</u>`:''}</b>`);rec(big>=3?'bigstamp':'stamp',.75);if(big>=2)shake()},-46,1,1.25)}
+{const st=document.createElement('style');st.textContent=`#game .srel span.l97{background:#ffe9a0;box-shadow:0 0 0 2px #d9a400}#game .srel span.l97 em{display:none}#game .bx.b97{animation:b97 .5s steps(8)}@keyframes b97{0%{box-shadow:0 0 0 0 #ffd23f}30%{box-shadow:0 0 0 7px #ffd23f,0 0 16px 9px #ffd23f99}100%{box-shadow:0 0 0 0 #ffd23f00}}
+#game .p97{position:absolute;left:50%;top:calc(100% + 5px);transform:translateX(-50%);font:400 15px/20px 'Galmuri14',sans-serif;color:#fff3c4;background:#6a3f08;border:2px solid #ffc94a;padding:1px 12px;white-space:nowrap;z-index:5;animation:p88 .25s cubic-bezier(.2,1.6,.4,1),q88 .2s .75s forwards}#game .srel.ct63 .p97{display:none}#game .p97 u{text-decoration:none;color:#ffd23f}`;document.head.appendChild(st)}
 {const _r=render40;render=render40=function(){_r();const b=$('dkBtn');if(b&&G&&G.deck)b.textContent=T('낚시터')+' '+pileLeft()}}
 }
 </script>

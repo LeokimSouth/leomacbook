@@ -1,6 +1,6 @@
 /* brand-new save, first loss: every screen from the lost day to the second departure */
 const { chromium } = require('playwright');const L=process.env.L||'ko',J=process.env.JUMP||"G.day=2;G.round=0;G.casts=1;G.sells=1;";
-(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:720}});p.on('pageerror',e=>console.log('ERR',e.message));
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:+(process.env.VW||1280),height:+(process.env.VH||720)}});p.on('pageerror',e=>console.log('ERR',e.message));
 await p.addInitScript(`if(!localStorage.getItem('zz')){localStorage.setItem('nyangLang','${L}');localStorage.setItem('zz',1)}`);await p.goto('http://127.0.0.1:8765/tt.html');await p.waitForTimeout(2500);
 const X=c=>p.evaluate(q=>window.__T.x(q),c).catch(e=>'XE '+e.message.slice(0,120));let n=0;
 const cl=()=>p.evaluate(()=>{const v=x=>{const r=x.getBoundingClientRect(),t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return x.offsetWidth&&!x.disabled&&t&&(x.contains(t))};const a=[...document.querySelectorAll('#game button,#game [data-go]')].filter(v);const g=a.filter(x=>x.classList.contains('go'));return JSON.stringify([a.map(x=>(x.id||'')+':'+x.textContent.trim().slice(0,16)).slice(0,22),g[0]&&g[0].id])});

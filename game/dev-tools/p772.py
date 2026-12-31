@@ -32,4 +32,9 @@ for a,b in [("G.tdO=(META.runs||0)>0||G.day>0||G.round>0?roll80()","G.tdO=(META.
 for a,b in [("비어 있는 장비 칸마다 배율 x2","비어 있는 장비 칸마다 배율 x1.7"),("mul(j,2**(SLK.length","mul(j,1.7**(SLK.length")]:
     if a not in s: print('no:',a)
     s=s.replace(a,b)
+for a,b in [("S.push({k:'r',n:JOK[j.k].n+' '+t,C,M})","S.push({k:'r',n:JOK[j.k].n+' '+t,C,M,x9:S.some(q=>q.x9===j.k)?0:j.k})"),
+ ("else if(s.k==='r'){logT(s.gh?","else if(s.x9){logT(T('비법 장비'));s97(s,()=>{if(done)return;bump($('sC'),s.C);bump($('sM'),s.M)})}else if(s.k==='r'){logT(s.gh?"),
+ ("t+=s.gh?1000:","t+=s.gh?1000:s.x9?Math.max(480,800-90*R.steps.slice(0,n).filter(q=>q.x9).length):")]:
+    if a not in s: print('no:',a)
+    s=s.replace(a,b)
 open(F,'w',encoding='utf-8').write(s)
