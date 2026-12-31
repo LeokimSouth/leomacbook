@@ -489,5 +489,14 @@
 "판 모양이 딱 2가지면 배율 x2": "x2 Mult if you sell exactly 2 suits",
 "풀어 주는 낚싯줄": "Letting-go Line",
 "오늘 놓아준 물고기마다 배율 +4": "+4 Mult per fish released today",
-"빈 어망 낚싯대": "Empty Net Rod"
+"빈 어망 낚싯대": "Empty Net Rod",
+"★★★ 물고기마다 배율 x1.4": "x1.4 mult per ★★★ fish",
+"숫자 1~5만 팔면 배율 x1.5": "x1.5 mult if you sell only 1-5",
+"J·Q·K만 팔면 배율 x1.2": "x1.2 mult if you sell only J, Q, K",
+"같은 숫자가 하나 늘 때마다 배율 x1.5": "x1.5 mult per extra matching number",
+"같은 모양 물고기마다 배율 x1.3": "x1.3 mult per fish of the same suit",
+"서로 다른 숫자마다 배율 x1.3": "x1.3 mult per different number",
+"가진 코인 8개마다 배율 x1.3 (6번까지)": "x1.3 mult per 8 coins held (max 6)",
+"오늘 놓아준 물고기마다 배율 x1.45 (6번까지)": "x1.45 mult per fish released today (max 6)",
+"주문을 맞추면 배율 x5": "x5 mult when the order is met"
 }

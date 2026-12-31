@@ -20,4 +20,10 @@ for a,b in L:
 for a,b in [('"바닥 친구 값 0":"Bottom-dwellers worth 0"','"바닥 친구 값 0":"▲ worth 0"'),('"팔 때마다 1마리 도망":"1 fish flees per sale"','"팔 때마다 1마리 도망":"1 flees per sale"'),('"각인 새기기":"Engrave a mark"','"각인 새기기":"Engrave"'),('"완벽 x{}":"Perfect x{}"','"완벽 x{}":"★3 x{}"')]:
     if a not in s: print('no:',a)
     s=s.replace(a,b)
+for a,b in [("Math.min(4,n)+'/4')+'|'","Math.min(6,n)+'/6')+'|'"),("'4: '+S.d4)+'||","'4: '+S.d4)+'<br>'+qa((n>=6?'✔ ':'')+'6: '+S.d6)+'||"),("${Math.min(4,n)}<b>${[1,2,3,4].map","${Math.min(6,n)}<b>${[1,2,3,4,5,6].map"),("Math.min(4,setN(s))+'/4';return a.join","Math.min(6,setN(s))+'/6';return a.join"),("${Math.min(4,n1)}/4</span>","${Math.min(6,n1)}/6</span>"),("n=Math.min(4,setN(s));return `<div class=\"jv81\"","n=Math.min(6,setN(s));return `<div class=\"jv81\""),("${n}/4</b>${[2,3,4].map","${n}/6</b>${[2,3,4,6].map"),("<span>${[1,2,3,4].map(i=>`<u${i<=n","<span>${[1,2,3,4,5,6].map(i=>`<u${i<=n"),("${n>=4?'✔ '+SETS[s].d4:","${n>=6?'✔ '+SETS[s].d6:n>=4?'6: '+SETS[s].d6:")]:
+    if a not in s: print('no:',a)
+    s=s.replace(a,b)
+for a,b in [("setLvl=n=>n>=4?4:","setLvl=n=>n>=6?6:n>=4?4:"),("${now[up]}/4</b>","${now[up]}/6</b>"),("'<br>4: '+qa(SETS[s].d4);","'<br>4: '+qa(SETS[s].d4)+'<br>6: '+qa(SETS[s].d6);"),("2개, 3개, 4개 모으면","2, 3, 4, 6개 모으면"),("2, 3 or 4 of a set","2, 3, 4 or 6 of a set")]:
+    if a not in s: print('no:',a)
+    s=s.replace(a,b)
 open(F,'w',encoding='utf-8').write(s)
