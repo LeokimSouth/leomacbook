@@ -1018,6 +1018,34 @@
   "narrator": "Seohyeon",
   "publishAt": "2026-12-31T03:00:00Z",
   "credits": 0,
-  "first_comment": "Ugw3ms5aWR7AbAqLAZF4AaABAg"
+  "first_comment": "Ugw3ms5aWR7AbAqLAZF4AaABAg",
+  "stats": {
+   "d1": {
+    "views": 1152,
+    "likes": 18
+   }
+  }
+ },
+ {
+  "date": "2027-01-01",
+  "format": "cat_daily",
+  "design": "v2_viral",
+  "video": "AOuGiFnR2zI",
+  "title": "새해 첫 사냥 나선 라떼, 근데 집 밖으론 절대 안 나옴 #로또라떼사랑 #고양이",
+  "clip": "latte_7Pfgv4",
+  "range": [
+   18.0,
+   33.0
+  ],
+  "anchor": 0.45,
+  "dur": 15.2,
+  "cats": [
+   "라떼"
+  ],
+  "situation": "box house + wand, new year",
+  "music": "sneakypets",
+  "narrator": "Seohyeon",
+  "publishAt": "2027-01-01T03:00:00Z",
+  "credits": 0
  }
 ]
