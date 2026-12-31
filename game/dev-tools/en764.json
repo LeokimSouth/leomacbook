@@ -498,5 +498,13 @@
 "서로 다른 숫자마다 배율 x1.3": "x1.3 mult per different number",
 "가진 코인 8개마다 배율 x1.3 (6번까지)": "x1.3 mult per 8 coins held (max 6)",
 "오늘 놓아준 물고기마다 배율 x1.45 (6번까지)": "x1.45 mult per fish released today (max 6)",
-"주문을 맞추면 배율 x5": "x5 mult when the order is met"
+"주문을 맞추면 배율 x5": "x5 mult when the order is met",
+"세트 부탁하기": "Ask for a set",
+"고른 세트의 장비가 다음 가게에 꼭 나와요": "The next shop will bring a piece of the set you pick",
+"오늘은 다른 세트로 공짜로 바꿀 수 있어요": "You can switch sets for free today",
+"부탁 값 {}코인, 지금 {}코인": "Costs {} coins, you have {}",
+"부탁: {}": "Asked: {}",
+"부탁하기": "Ask",
+"부탁": "Asked",
+"부탁할 때마다 2코인씩 올라요": "price goes up by 2 each time"
 }
