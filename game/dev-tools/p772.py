@@ -29,4 +29,7 @@ for a,b in [("setLvl=n=>n>=4?4:","setLvl=n=>n>=6?6:n>=4?4:"),("${now[up]}/4</b>"
 for a,b in [("G.tdO=(META.runs||0)>0||G.day>0||G.round>0?roll80()","G.tdO=(META.runs||0)>0||G.round>0?roll80()"),("!((META.runs||0)<1&&G.round===0&&G.day===0)","!((META.runs||0)<1&&G.round===0)"),("집세는 안 잊었겠지?","빚은 안 잊었겠지?"),("Haven't forgotten the rent, have you?","Haven't forgotten the debt, have you?")]:
     if a not in s: print('no:',a)
     s=s.replace(a,b)
+for a,b in [("비어 있는 장비 칸마다 배율 x2","비어 있는 장비 칸마다 배율 x1.7"),("mul(j,2**(SLK.length","mul(j,1.7**(SLK.length")]:
+    if a not in s: print('no:',a)
+    s=s.replace(a,b)
 open(F,'w',encoding='utf-8').write(s)

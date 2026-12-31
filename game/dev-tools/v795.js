@@ -1,0 +1,19 @@
+/* V795: the first loss leads straight to the first secret piece, and a piece just opened is worn from the first morning of the next trip */
+const F95=['xMix','xHeld','xAll'];
+const free95=()=>(META.runs||0)>0&&!ENG83.some(k=>own83()[k]);
+const can95=()=>(META.runs||0)>0&&ENG83.some(k=>!own83()[k])&&META.shells>=cost83();
+{const _p=page83;page83=function(){if(!free95()){let h=_p.apply(this,arguments);if(META.engN){const t=T('이제 가게에 나와요'),k=SEL83;if(k===META.engN||!k)h=h.replace(t,T('다음 여행에 끼고 떠나요'))}return h}
+  return `<div class="f95"><h3>${T('첫 비법 장비를 골라요')}</h3><p>${T('비법 장비는 파는 규칙을 바꿔요. 고르면 바로 끼고 떠나요.')}</p><div>${F95.map(k=>`<button data-f95="${k}"><small>${SLN[jSlot(k)]}</small>${gear78(k,72)}<b>${JOK[k].n}</b><span>${JOK[k].d}</span><i>${T('이걸로 떠나기')}</i></button>`).join('')}</div></div>`}}
+function dep95(){TAB75='map';prep40();const b=$('goRun');if(b)b.click()}
+{const _p=prep40;prep=prep40=function(){const r=_p.apply(this,arguments),M=$('modal'),go=$('goRun');if(!((META.runs||0)>0))return r;
+  M.classList.toggle('m95',TAB75==='eng'&&free95());
+  if(TAB75==='eng')M.querySelectorAll('[data-f95]').forEach(b=>b.onclick=()=>{const k=b.dataset.f95;if(own83()[k])return;own83()[k]=1;META.engN=k;SEL83=k;saveMeta();rec('boon',.9);sfx.lvl();M.querySelectorAll('[data-f95]').forEach(x=>{x.classList.add(x===b?'up':'off');x.disabled=true});setTimeout(dep95,900)});
+  const u=$('buy83');if(u){const f=u.onclick;u.onclick=function(){const k=(M.querySelector('.gr83 .sel')||{dataset:{}}).dataset.e83,h=own83()[k],r=f.apply(this,arguments);if(k&&!h&&own83()[k]){META.engN=k;saveMeta();prep40()}return r}}
+  if(go&&free95()){const f=go.onclick;go.onclick=function(){if(free95()){if(TAB75!=='eng'){TAB75='eng';sfx.page();prep40()}return}return f.apply(this,arguments)}}
+  return r}}
+{const _h=home51;home51=function(){_h.apply(this,arguments);setTimeout(()=>{const b=$('e51Go');if(!b||!can95()||dadOpen59()&&!META.dadS)return;const f=b.onclick;b.onclick=function(){const r=f.apply(this,arguments);if(!DAD59){TAB75='eng';prep40()}return r}},950)}}
+{const _n=newRun40;newRun40=function(q){const r=_n.apply(this,arguments),k=META.engN;if(!q&&k&&JOK[k]&&G&&G.jok){G.jok=G.jok.filter(j=>jSlot(j.k)!==jSlot(k));G.jok.push({k});if(k==='xAll')G.casts=Math.max(4,G.casts-2);META.engN=null;saveMeta();jSortS();render();saveRun();setTimeout(function w(){if($('cine71')||modalOn())return void setTimeout(w,300);banner(T`비법 장비를 끼고 왔어요: ${JOK[k].n}`,3);sfx.star(2)},900)}return r}}
+{const st=document.createElement('style');st.textContent=`.f95{height:100%;display:flex;flex-direction:column;align-items:center;gap:5px;box-sizing:border-box}#game .f95 h3{margin:2px 0 0;font:400 16px/20px 'Galmuri14',sans-serif;color:#7a3a1c}#game .f95>p{margin:0;font:11px/15px 'Galmuri11',sans-serif;color:#4a2c1a;text-align:center}
+.f95>div{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;flex:1;min-height:0}#game .f95 button{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fffaf0;border:2px solid #c9a878;border-radius:0;box-shadow:none;padding:6px 8px;justify-content:space-between;min-height:0;transform:none;transition:border-color .12s,background .12s}#game .f95 button:hover{border-color:#d9a400;background:#fff3c4}
+#game .f95 button small{font:9px/12px 'Galmuri9',sans-serif;color:#8a6a4a}#game .f95 button b{font:400 14px/18px 'Galmuri14',sans-serif;color:#7a3a1c}#game .f95 button span{font:11px/16px 'Galmuri11',sans-serif;color:#4a2c1a;word-break:keep-all;text-wrap:balance;flex:none;height:32px;white-space:normal}#game .f95 button>i:last-child{font:normal 11px/16px 'Galmuri11B',sans-serif;background:#ffc94a;color:#3a2010;border:2px solid #7a4a10;width:100%;box-sizing:border-box;padding:3px 0}
+#game .f95 button.up{border-color:#d9a400;background:#fff3c4;animation:up83 .5s}#game .f95 button.off{opacity:.35}#game #modal.m95 :is(#goRun,.ft75 p){display:none}`;document.head.appendChild(st)}

@@ -380,7 +380,6 @@
 "첫 비법은 무료": "The first one is free",
 "열어 둔 비법 장비는 다음 여행부터 가게에 나와요.": "Secret gear you open shows up in shops from your next trip.",
 "맨 왼쪽 물고기를 4번 더 세요": "The leftmost fish scores 4 more times",
-"비어 있는 장비 칸마다 배율 x2": "x2 mult per empty gear slot",
 "가장 많이 모은 세트의 장비마다 배율 x1.3": "x1.3 mult per piece of your biggest set",
 "소·중·대를 한 번에 섞어 팔면 배율 x6": "x6 mult if you sell S, M and L together",
 "팔 때마다 그 족보의 레벨이 2 올라가요": "Each sale raises the hand you sold by 2 levels",
@@ -506,5 +505,11 @@
 "부탁: {}": "Asked: {}",
 "부탁하기": "Ask",
 "부탁": "Asked",
-"부탁할 때마다 2코인씩 올라요": "price goes up by 2 each time"
+"부탁할 때마다 2코인씩 올라요": "price goes up by 2 each time",
+"첫 비법 장비를 골라요": "Choose your first secret gear",
+"비법 장비는 파는 규칙을 바꿔요. 고르면 바로 끼고 떠나요.": "Secret gear changes how selling works. You set off wearing the one you pick.",
+"이걸로 떠나기": "Set off with this",
+"다음 여행에 끼고 떠나요": "You will wear it on the next trip",
+"비법 장비를 끼고 왔어요: {}": "Wearing your secret gear: {}",
+"비어 있는 장비 칸마다 배율 x1.7": "x1.7 mult per empty gear slot"
 }
