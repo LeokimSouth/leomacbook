@@ -511,5 +511,8 @@
 "이걸로 떠나기": "Set off with this",
 "다음 여행에 끼고 떠나요": "You will wear it on the next trip",
 "비법 장비를 끼고 왔어요: {}": "Wearing your secret gear: {}",
-"비어 있는 장비 칸마다 배율 x1.7": "x1.7 mult per empty gear slot"
+"비어 있는 장비 칸마다 배율 x1.7": "x1.7 mult per empty gear slot",
+"첫 비법 장비를 고를 수 있어요!": "You can choose a secret gear!",
+"새 비법 장비를 열 수 있어요!": "You can open a secret gear!",
+"다음 비법 장비까지 조개 {}개": "{} shells to next secret"
 }
