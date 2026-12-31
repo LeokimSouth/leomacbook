@@ -26,4 +26,7 @@ for a,b in [("Math.min(4,n)+'/4')+'|'","Math.min(6,n)+'/6')+'|'"),("'4: '+S.d4)+
 for a,b in [("setLvl=n=>n>=4?4:","setLvl=n=>n>=6?6:n>=4?4:"),("${now[up]}/4</b>","${now[up]}/6</b>"),("'<br>4: '+qa(SETS[s].d4);","'<br>4: '+qa(SETS[s].d4)+'<br>6: '+qa(SETS[s].d6);"),("2개, 3개, 4개 모으면","2, 3, 4, 6개 모으면"),("2, 3 or 4 of a set","2, 3, 4 or 6 of a set")]:
     if a not in s: print('no:',a)
     s=s.replace(a,b)
+for a,b in [("G.tdO=(META.runs||0)>0||G.day>0||G.round>0?roll80()","G.tdO=(META.runs||0)>0||G.round>0?roll80()"),("!((META.runs||0)<1&&G.round===0&&G.day===0)","!((META.runs||0)<1&&G.round===0)"),("집세는 안 잊었겠지?","빚은 안 잊었겠지?"),("Haven't forgotten the rent, have you?","Haven't forgotten the debt, have you?")]:
+    if a not in s: print('no:',a)
+    s=s.replace(a,b)
 open(F,'w',encoding='utf-8').write(s)
