@@ -67,4 +67,13 @@ for a,b in [("S.push({k:'j',ji,o:o[0],v:o[1],C,M})});if(G.v71){[C,M]=duo79","S.p
 for a,b in [("*tdT80()*(G.hy||1)","*dx803()*tdT80()*(G.hy||1)")]:
     if a not in s: print('no:',a)
     s=s.replace(a,b)
+i0=s.index("  W.push({t:'w',i:2,w:1,fc:1,");i1=s.index("return W.concat(L)}}",i0)
+s=s[:i0]+"if(nv85()>2){const ok=G.jok.some(can802),p=pr804();W.push({t:'w',i:2,w:1,n:T('전문가 수업'),ic:s=>pk79('pH',s),d:S.xp?T('오늘 수업은 끝났어요'):ok?T('장비 하나가 고른 족보를 팔 때 한 번 더 발동해요'):T('점수 장비를 먼저 껴요'),p,b:{disabled:!!S.xp||!ok||G.coins<p,click:()=>les804()}})}"+s[i1:]
+for a,b in [("if(j.sp===k&&!j.fk){if(o[0]==='c')C+=o[1];else if(o[0]==='m')M+=o[1];else M=+(M*o[1]).toFixed(2);S.push({k:'j',ji,o:o[0],v:o[1],C,M,rp:1})}","for(let q=(j.sp===k&&!j.fk?1:0)+(G.al5?1:0);q>0;q--){if(o[0]==='c')C+=o[1];else if(o[0]==='m')M+=o[1];else M=+(M*o[1]).toFixed(2);S.push({k:'j',ji,o:o[0],v:o[1],C,M,rp:1})}"),
+ ("['m',T('섞기')],",""),
+ ("T('미끼를 걸어 둔 채로 팔면 배율 x1.4'),()=>G.hb?","T('오늘 미끼를 썼으면 배율 x1.4'),()=>G.baitDay?"),
+ ("<small class=\"nb68\" data-tip=\"${qa(T('내일 걸 미끼'))}|${qa(T('산 미끼는 다음 장날에 저절로 걸려요. 2개를 사면 섞여요.'))}||\">${LANG==='en'?'Next':T('내일')} ${[0,1].map(i=>nb[i]?cicon(nb[i],13):'<u></u>').join('')}</small>","<small>${G.cons.length}/${CMAX}</small>"),
+ ("T('미끼를 캐스팅 2번 더, 섞은 미끼는 2번 더 써요')","T('미끼 하나로 물고기를 1마리 더 바꿔요')")]:
+    if a not in s: print('no:',a)
+    s=s.replace(a,b)
 open(F,'w',encoding='utf-8').write(s)

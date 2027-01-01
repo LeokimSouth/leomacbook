@@ -1,0 +1,8 @@
+const { chromium } = require('playwright');const L=process.env.L||'ko';
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1728,height:972}});p.setDefaultTimeout(4000);p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,400)));
+await p.addInitScript(`localStorage.setItem('nyangLang','${L}');localStorage.setItem('nyangMeta1',JSON.stringify({tut:9,v40:1,runs:13,od50:1,fd62:1,f72:9,t84:1}))`);
+await p.goto('http://127.0.0.1:8765/tt.html');await p.waitForTimeout(2200);const X=c=>p.evaluate(q=>{try{return window.__T.x(q)}catch(e){return 'XE '+e.stack.slice(0,500)}},c);
+await X("$('title').classList.remove('on');newRun40(true);1");await p.waitForTimeout(2200);
+console.log(await X("{const c=$('cine71');if(c)c.remove()}closeModal();G.vq=[];G.tdO=null;G.ch={k:'dbl',d:2,c:0,s:0};G.coins=60;G.round=1;G.jok=SLK.slice(0,6).map(q=>({k:JKEYS.find(j=>jSlot(j)===q&&JOK[j].f)}));G.cons=['cWeed'];G.shop=null;phase='chest';shop40();1"));await p.waitForTimeout(600);console.log(await X("G.shop.c=['cGold','cTwin'];shop40();1"));await p.waitForTimeout(700);await p.screenshot({path:`bt5c${L}.png`});
+await p.click('.tl64.c .b68:not([disabled])');await p.waitForTimeout(700);console.log('bought',await X("G.cons+' '+G.coins"));
+await p.click('.tl64.w:nth-child(3) .b68');await p.waitForTimeout(400);await p.click('[data-xh]:nth-child(2)');await p.waitForTimeout(400);await p.screenshot({path:`bt5d${L}.png`});await p.click('[data-sp="1"]');await p.waitForTimeout(1700);await p.screenshot({path:`bt5e${L}.png`});console.log('lesson',await X("JSON.stringify([G.jok,G.coins,G.shop.xh])"));await b.close()})()
