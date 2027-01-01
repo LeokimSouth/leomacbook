@@ -64,4 +64,7 @@ for a,b in [("S.push({k:'j',ji,o:o[0],v:o[1],C,M})});if(G.v71){[C,M]=duo79","S.p
  ("<br>${qa(T`${left800(k)}번 더 팔면 레벨이 올라요`)}","<br>${qa(T`${left800(k)}번 더 팔면 레벨이 올라요`)}<br>${qa(T('팔아서 레벨을 두 번 올릴 때마다 전문 장비를 정해요'))}")]:
     if a not in s: print('no:',a)
     s=s.replace(a,b)
+for a,b in [("*tdT80()*(G.hy||1)","*dx803()*tdT80()*(G.hy||1)")]:
+    if a not in s: print('no:',a)
+    s=s.replace(a,b)
 open(F,'w',encoding='utf-8').write(s)

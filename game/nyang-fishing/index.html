@@ -2275,7 +2275,7 @@ let cicon=(k,sz=28)=>CONS[k].map?ricon('map',sz):bicon(CONS[k].b,sz);
 const TGT=[600,1300,2200,3800,6000,9000],DAYN=[T('작은 장'),T('큰 장'),T('주인의 날'),T('아빠와 승부')];
 const LRULE=[T('물속 카드가 2개만 나와요'),T('첫 판매는 배율이 절반'),T('▲ 바닥 친구는 값이 0'),T('놓아주기를 못 해요'),T('판매가 3번뿐'),T('팔 때마다 남은 물고기 1마리가 도망쳐요')],DADRULE=T('아빠가 제일 좋은 물속 카드를 먼저 채가요');
 const lordRule=()=>G.final?'dad':G.day===2?G.area:-1;
-const target=()=>Math.round((G.final?(G.v71?(G.vy?TGTR[3]*(3.6+(META.rank||0)):TGTR[2]*(1+.1*G.area)*(3.5+(META.rank||0))):TGT[SEA]*3):G.v71?TGTR[G.round||0]*(G.vy?1:1+.1*G.area*((G.round||0)+1)/3):TGT[G.area])*(G.final?1:[1,1.7,2.7][G.day])*(G.h98||HN98?rk98(META.rank||0,G.final?3:G.round||0):rkM56(META.rank||0,G.final?2:G.round||0))*tdT80()*(G.hy||1)*(G.deep?deepX():1)*(nv85()?1:.6));
+const target=()=>Math.round((G.final?(G.v71?(G.vy?TGTR[3]*(3.6+(META.rank||0)):TGTR[2]*(1+.1*G.area)*(3.5+(META.rank||0))):TGT[SEA]*3):G.v71?TGTR[G.round||0]*(G.vy?1:1+.1*G.area*((G.round||0)+1)/3):TGT[G.area])*(G.final?1:[1,1.7,2.7][G.day])*(G.h98||HN98?rk98(META.rank||0,G.final?3:G.round||0):rkM56(META.rank||0,G.final?2:G.round||0))*dx803()*tdT80()*(G.hy||1)*(G.deep?deepX():1)*(nv85()?1:.6));
 /* later difficulties raise the early rounds most: that is where a grown tree helps most */
 const rkM56=(k,rd)=>[1.6,2.2,3][Math.min(2,rd)]**k;
 const castsMax40=()=>(G.v71?10:8)+(G.rodLv>=5?1:0)+U4('cast')-(G.v71&&G.area===2?2:0)-(G.v71&&lordRule()===4?3:0);
@@ -6087,6 +6087,10 @@ function pick802(k,back){const H=HANDS[k][0],L=G.jok;rec('boon',.8);
 {const _r=render40;render=render40=function(){_r.apply(this,arguments);if(!G||!G.v71||!G.jok||!$('shelf'))return;document.querySelectorAll('#shelf .g8c').forEach((e,i)=>{const j=G.jok.find(x=>jSlot(x.k)===SLK[i]);if(j&&j.sp&&!e.querySelector('.c802'))e.insertAdjacentHTML('beforeend','<i class="c802"></i>')})}}
 {const st=document.createElement('style');st.textContent=`#game .sp802{font:400 11px/16px 'Galmuri11',sans-serif;font-style:normal;color:#fff3c4;background:#6a3f08;border:2px solid #ffc94a;padding:0 6px;white-space:nowrap}#game .sp802.big{display:inline-block;font-size:13px;line-height:22px}#game .sp802.st{position:absolute;left:50%;bottom:3px;transform:translate(-50%,0) rotate(-4deg);animation:s802 .25s cubic-bezier(.2,1.6,.4,1)}@keyframes s802{from{transform:translate(-50%,0) scale(2.4);opacity:0}}
 #game .c802{position:absolute;left:0;top:0;width:0;height:0;border:4px solid;border-color:#d9a400 transparent transparent #d9a400;z-index:2;pointer-events:none}#game .fg802 .fc62{min-height:90px!important}`;document.head.appendChild(st)}
+/* V803: goals by day on the first spot, and the second spot of the two hardest difficulties. New trips only (G.h98 = 3) */
+const D803=[null,null,[.6,1.2,1.6],[1.2,3,4],[.8,2.5,3]],L803=[1,1,1,2.3,2];
+function dx803(){const k=META.rank||0;if(!G||G.final||G.deep||!D803[k]||!(G.h98===3||HN98))return 1;const r=G.round||0;return r===0?D803[k][Math.min(2,G.day)]:r===1?L803[k]:1}
+{const _n=newRun40;newRun40=function(){const r=_n.apply(this,arguments);if(G){G.h98=3;render();saveRun&&!arguments[0]&&saveRun()}return r}}
 {const _r=render40;render=render40=function(){_r();const b=$('dkBtn');if(b&&G&&G.deck)b.textContent=T('낚시터')+' '+pileLeft()}}
 }
 </script>
