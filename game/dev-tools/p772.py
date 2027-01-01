@@ -52,4 +52,11 @@ for a,b in [("  if(G.rodLv>=15){M*=2;S.push({k:'r',n:T('전설의 낚싯대 x2')
  ("${T('값')} +${HUP[m][0]}, ${T('배율')} +${HUP[m][1]}</p>","${T('값')} +${HUP[m][0]}, ${T('배율')} +${HUP[m][1]}${up99(m)}</p>")]:
     if a not in s: print('no:',a)
     s=s.replace(a,b)
+for a,b in [("  R.steps.forEach((s,n)=>{at(t,()=>{\n","  const N8=R.steps.length;R.steps.forEach((s,n)=>{at(t,()=>{ht801(n,N8);\n"),
+ ("if(s.m)bump($('sM'),s.M);sfx.chip(n)}","if(s.m)bump($('sM'),s.M);sfx.chip(nt801(n,N8,14))}"),
+ ("sfx[s.o==='x'?'xm':'mul'](n)}\n","sfx[s.o==='x'?'xm':'mul'](nt801(n,N8,12))}\n"),
+ (":s.k==='f'?150:s.k==='j'?360:320});",":(s.k==='f'?150:s.k==='j'?360:320)*tp801(n,N8)});"),
+ ("fast=R.total<best*.2?.6:1","fast=rec0?1:R.total<best*.2?.45:.6")]:
+    if a not in s: print('no:',a)
+    s=s.replace(a,b)
 open(F,'w',encoding='utf-8').write(s)
