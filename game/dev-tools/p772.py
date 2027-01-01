@@ -59,4 +59,9 @@ for a,b in [("  R.steps.forEach((s,n)=>{at(t,()=>{\n","  const N8=R.steps.length
  ("fast=R.total<best*.2?.6:1","fast=rec0?1:R.total<best*.2?.45:.6")]:
     if a not in s: print('no:',a)
     s=s.replace(a,b)
+for a,b in [("S.push({k:'j',ji,o:o[0],v:o[1],C,M})});if(G.v71){[C,M]=duo79","S.push({k:'j',ji,o:o[0],v:o[1],C,M});if(j.sp===k&&!j.fk){if(o[0]==='c')C+=o[1];else if(o[0]==='m')M+=o[1];else M=+(M*o[1]).toFixed(2);S.push({k:'j',ji,o:o[0],v:o[1],C,M,rp:1})}});if(G.v71){[C,M]=duo79"),
+ ("logT(JOK[G.jok[s.ji]?G.jok[s.ji].k:'jFlat'].n);","logT(JOK[G.jok[s.ji]?G.jok[s.ji].k:'jFlat'].n+(s.rp?' · '+T('한 번 더!'):''));"),
+ ("<br>${qa(T`${left800(k)}번 더 팔면 레벨이 올라요`)}","<br>${qa(T`${left800(k)}번 더 팔면 레벨이 올라요`)}<br>${qa(T('팔아서 레벨을 두 번 올릴 때마다 전문 장비를 정해요'))}")]:
+    if a not in s: print('no:',a)
+    s=s.replace(a,b)
 open(F,'w',encoding='utf-8').write(s)
