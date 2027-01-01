@@ -1047,6 +1047,35 @@
   "narrator": "Seohyeon",
   "publishAt": "2027-01-01T03:00:00Z",
   "credits": 0,
-  "first_comment": "UgxTV0NiLh4A3Ydy34F4AaABAg"
+  "first_comment": "UgxTV0NiLh4A3Ydy34F4AaABAg",
+  "stats": {
+   "d1": {
+    "views": 878,
+    "likes": 2
+   }
+  }
+ },
+ {
+  "date": "2027-01-02",
+  "format": "cat_daily",
+  "design": "v2_viral",
+  "video": "oeLZOdpUA_o",
+  "title": "눈 감고 먹방 찍는 로또, 옆에서 조용히 기다리는 사랑이 #로또라떼사랑 #고양이",
+  "clip": "lotto_GwhOkw",
+  "range": [
+   14.0,
+   29.0
+  ],
+  "anchor": 0.9,
+  "dur": 15.2,
+  "cats": [
+   "로또",
+   "사랑"
+  ],
+  "situation": "eating close-up ASMR",
+  "music": "pizzicato",
+  "narrator": "Seohyeon",
+  "publishAt": "2027-01-02T03:00:00Z",
+  "credits": 0
  }
 ]

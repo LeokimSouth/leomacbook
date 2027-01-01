@@ -485,9 +485,15 @@
    "note": "12-27 Google Photos item AF1Qip..W6_lQa is an already-edited illustrated 'letter to mom' video with window/outside view: never use"
   },
   {
-   "name": "pending_GwhOkw",
-   "status": "pending",
-   "note": "12-29 video AF1QipOq9EGnelSHjsGv06snlkJUbUkPboPcyxGwhOkw (로또 drinking, 0:44): =m22 failed 12-30, retry"
+   "name": "lotto_GwhOkw",
+   "status": "ok",
+   "dur": 44.5,
+   "cats": [
+    "로또",
+    "사랑"
+   ],
+   "what": "로또 close-up licking from a white bowl, eyes closed, tongue visible; 사랑 dark at right edge; blurred window light only (no outside view); face-checked",
+   "source": "AF1QipOq9EGnelSHjsGv06snlkJUbUkPboPcyxGwhOkw"
   }
  ]
 }
