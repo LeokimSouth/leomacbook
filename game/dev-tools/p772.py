@@ -46,7 +46,7 @@ for a,b in [("${qa(RK50[k])}|${k?qa(T`추억 조개","${qa(RK50[k])}${k>1?'<br>'
     s=s.replace(a,b)
 for a,b in [("  if(G.rodLv>=15){M*=2;S.push({k:'r',n:T('전설의 낚싯대 x2'),C,M})}","  if(G.v71&&hlv(k)>1){const hx=hx99(k);M=+(M*hx).toFixed(2);S.push({k:'r',n:HANDS[k][0]+' Lv'+hlv(k)+' x'+hx,C,M})}\n  if(G.rodLv>=15){M*=2;S.push({k:'r',n:T('전설의 낚싯대 x2'),C,M})}"),
  ("<u>${c}</u>×<em>${m}</em></span>","<u>${c}</u>×<em>${m}</em>${hlv(k)>1?`<i class=\"x99\">x${hx99(k)}</i>`:''}</span>"),
- ("data-tip=\"${qa(HANDS[k][0])}|${qa(HDESC[k])}|${q.no?qa(T('지금 낚시터에는 이 족보를 만들 물고기가 모자라요')):''}|\"","data-tip=\"${qa(HANDS[k][0])}|${qa(HDESC[k])}|${q.no?qa(T('지금 낚시터에는 이 족보를 만들 물고기가 모자라요')):''}|${qa(T`레벨이 오를 때마다 마지막 배율이 x${HX99[k]}씩 커져요`)}\""),
+ ("data-tip=\"${qa(HANDS[k][0])}|${qa(HDESC[k])}|${q.no?qa(T('지금 낚시터에는 이 족보를 만들 물고기가 모자라요')):''}|\"","data-tip=\"${qa(HANDS[k][0])}|${qa(HDESC[k])}|${q.no?qa(T('지금 낚시터에는 이 족보를 만들 물고기가 모자라요')):''}|${qa(T`레벨이 오를 때마다 마지막 배율이 x${HX99[k]}씩 커져요`)}<br>${qa(T`${left800(k)}번 더 팔면 레벨이 올라요`)}\""),
  ("T`${HANDS[o.h][0]} 레벨 ${hlv(o.h)} → ${hlv(o.h)+1}`:B.d","T`레벨 ${hlv(o.h)} → ${hlv(o.h)+1}`+up99(o.h):B.d"),
  ("<p>${T`레벨 ${hlv(v.h)} → ${hlv(v.h)+1}`}</p>","<p>${T`레벨 ${hlv(v.h)} → ${hlv(v.h)+1}`}${up99(v.h)}</p>"),
  ("${T('값')} +${HUP[m][0]}, ${T('배율')} +${HUP[m][1]}</p>","${T('값')} +${HUP[m][0]}, ${T('배율')} +${HUP[m][1]}${up99(m)}</p>")]:

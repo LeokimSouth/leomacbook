@@ -517,5 +517,6 @@
 "다음 비법 장비까지 조개 {}개": "{} shells to next secret",
 "비법 장비를 모아 둔 사람에게 맞는 난이도예요": "Made for players with secret gear",
 "마지막 배율": "Final mult",
-"레벨이 오를 때마다 마지막 배율이 x{}씩 커져요": "Each level adds x{} to the final mult"
+"레벨이 오를 때마다 마지막 배율이 x{}씩 커져요": "Each level adds x{} to the final mult",
+"{}번 더 팔면 레벨이 올라요": "Sell it {} more times to level up"
 }
