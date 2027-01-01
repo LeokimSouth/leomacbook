@@ -515,5 +515,7 @@
 "첫 비법 장비를 고를 수 있어요!": "You can choose a secret gear!",
 "새 비법 장비를 열 수 있어요!": "You can open a secret gear!",
 "다음 비법 장비까지 조개 {}개": "{} shells to next secret",
-"비법 장비를 모아 둔 사람에게 맞는 난이도예요": "Made for players with secret gear"
+"비법 장비를 모아 둔 사람에게 맞는 난이도예요": "Made for players with secret gear",
+"마지막 배율": "Final mult",
+"레벨이 오를 때마다 마지막 배율이 x{}씩 커져요": "Each level adds x{} to the final mult"
 }
