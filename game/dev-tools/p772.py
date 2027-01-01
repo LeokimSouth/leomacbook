@@ -37,4 +37,11 @@ for a,b in [("S.push({k:'r',n:JOK[j.k].n+' '+t,C,M})","S.push({k:'r',n:JOK[j.k].
  ("t+=s.gh?1000:","t+=s.gh?1000:s.x9?Math.max(480,800-90*R.steps.slice(0,n).filter(q=>q.x9).length):")]:
     if a not in s: print('no:',a)
     s=s.replace(a,b)
+for a,b in [("*rkM56(META.rank||0,G.final?2:G.round||0)*tdT80()","*(G.h98||HN98?rk98(META.rank||0,G.final?3:G.round||0):rkM56(META.rank||0,G.final?2:G.round||0))*tdT80()"),
+ ("x${+rkM56(k,0).toFixed(1)}~${Math.round(rkM56(k,2))}","x${+rk98(k,0).toFixed(1)}~${Math.round(rk98(k,3))}")]:
+    if a not in s: print('no:',a)
+    s=s.replace(a,b)
+for a,b in [("${qa(RK50[k])}|${k?qa(T`추억 조개","${qa(RK50[k])}${k>1?'<br>'+qa(T('비법 장비를 모아 둔 사람에게 맞는 난이도예요')):''}|${k?qa(T`추억 조개")]:
+    if a not in s: print('no:',a)
+    s=s.replace(a,b)
 open(F,'w',encoding='utf-8').write(s)
